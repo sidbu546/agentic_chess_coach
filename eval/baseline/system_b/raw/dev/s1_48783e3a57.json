@@ -1,0 +1,33 @@
+{
+  "id": "s1_48783e3a57",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxa7+.",
+  "position": {
+    "moves": [],
+    "start_fen": "k2r4/p7/Qp6/P2N1p2/2Pq2pp/6P1/6NK/8 w - - 0 42"
+  },
+  "ground_truth": {
+    "contrast_uci": "a6a7",
+    "expected_san": "axb6",
+    "expected_uci": "a5b6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "a5b6",
+      "h4g3",
+      "h2g3"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 380.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 4.64
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "error": "LLMError: OpenAI rejected the API key (check OPENAI_API_KEY)."
+}

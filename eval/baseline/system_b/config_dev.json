@@ -1,0 +1,26 @@
+{
+  "system": "B",
+  "phase": "3B",
+  "dataset_version": "2026-11-23.1",
+  "split": "dev",
+  "provider": "openai",
+  "model_fast": "~openai/gpt-luna-latest",
+  "model_deep": "~openai/gpt-luna-latest",
+  "effort_fast": "low",
+  "effort_deep": "high",
+  "openai_base_url": "https://opencode.ai/inference/openai/v1",
+  "max_tool_rounds": 6,
+  "max_revisions": 1,
+  "prompts_sha256": "48edb3c1bf36dcb3ed58d104128ae623c7546549575adfa64c25291e58c259c7",
+  "coach_root": "/private/tmp/think64-ui/services/coach",
+  "coach_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+  "chess_api_url": "http://127.0.0.1:8064",
+  "chess_engine_commit": "a92d73b9ed6e37359d991a0352f3e8d82540bc9b",
+  "stockfish": {
+    "name": "Stockfish",
+    "version": "17.1"
+  },
+  "provisional_N_nodes": 150000,
+  "epsilon_expected": 0.015,
+  "note": "System B uses existing coach depth limits (not N). N=150k is for later review_move ops checks."
+}

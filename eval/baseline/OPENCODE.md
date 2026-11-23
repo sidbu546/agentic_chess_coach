@@ -21,8 +21,9 @@ cd /Users/jeet/github/agentic_chess_coach/services/chess-engine
 # terminal 2
 export OPENAI_API_KEY='…'   # OpenCode Console API key — do not commit
 export OPENAI_BASE_URL=https://opencode.ai/inference/openai/v1
-export COACH_MODEL_FAST=gpt-6.1-luna
-export COACH_MODEL_DEEP=gpt-6.1-luna
+# Quote the model id — unquoted ~ is expanded by the shell as a home-dir tilde.
+export COACH_MODEL_FAST='~openai/gpt-luna-latest'
+export COACH_MODEL_DEEP='~openai/gpt-luna-latest'
 export COACH_LLM=openai
 export COACH_ROOT=/tmp/think64-ui/services/coach
 export CHESS_API_URL=http://127.0.0.1:8064

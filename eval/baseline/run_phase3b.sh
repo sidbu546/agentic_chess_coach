@@ -16,8 +16,8 @@ fi
 
 export OPENAI_API_KEY
 export COACH_LLM=openai
-export COACH_MODEL_FAST="${COACH_MODEL_FAST:-gpt-6.1-luna}"
-export COACH_MODEL_DEEP="${COACH_MODEL_DEEP:-gpt-6.1-luna}"
+export COACH_MODEL_FAST="${COACH_MODEL_FAST:-~openai/gpt-luna-latest}"
+export COACH_MODEL_DEEP="${COACH_MODEL_DEEP:-~openai/gpt-luna-latest}"
 export COACH_EFFORT_FAST="${COACH_EFFORT_FAST:-low}"
 export COACH_EFFORT_DEEP="${COACH_EFFORT_DEEP:-high}"
 # Optional OpenAI-compatible gateway (OpenCode, etc.). Leave unset for api.openai.com.

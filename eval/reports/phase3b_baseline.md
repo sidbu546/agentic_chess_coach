@@ -15,7 +15,7 @@ See `eval/baseline/system_b/SYSTEM_B_CONFIG.md`.
 | --- | --- |
 | Coach | worktree `/tmp/think64-ui` @ `50bc438` (`siddhanth/person2-webapp-coach-llm-memory-eval`) |
 | Chess service | Phase 2 Stockfish 17.1 on this branch (`1f5b7e7`) |
-| Model | `gpt-6.1-luna` fast+deep via OpenCode (`OPENAI_BASE_URL`); effort low/high; max tool rounds 6 |
+| Model | `~openai/gpt-luna-latest` fast+deep via OpenCode (`OPENAI_BASE_URL`); effort low/high; max tool rounds 6 |
 | Tools | existing only (`analyze_position`, `compare_moves`, `explore_line`, `review_game`, `review_last_move`) |
 | `review_move` | none |
 
@@ -32,8 +32,8 @@ cd /Users/jeet/github/agentic_chess_coach/services/chess-engine
 # terminal 2 — official B via OpenCode (never commit the key)
 export OPENAI_API_KEY='…'   # OpenCode Console API key
 export OPENAI_BASE_URL=https://opencode.ai/inference/openai/v1
-export COACH_MODEL_FAST=gpt-6.1-luna
-export COACH_MODEL_DEEP=gpt-6.1-luna
+export COACH_MODEL_FAST='~openai/gpt-luna-latest'
+export COACH_MODEL_DEEP='~openai/gpt-luna-latest'
 export COACH_ROOT=/tmp/think64-ui/services/coach
 # if worktree missing:
 #   cd /Users/jeet/github/agentic_chess_coach && git worktree add /tmp/think64-ui origin/siddhanth/person2-webapp-coach-llm-memory-eval

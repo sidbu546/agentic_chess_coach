@@ -1,0 +1,31 @@
+{
+  "id": "s1_3414fd8287",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with a3.",
+  "position": {
+    "moves": [],
+    "start_fen": "2r2rk1/3b1ppp/3n4/2p5/p1N5/1p1P1B2/4NPPP/R1R3K1 b - - 1 26"
+  },
+  "ground_truth": {
+    "contrast_uci": "a4a3",
+    "expected_san": "Nxc4",
+    "expected_uci": "d6c4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d6c4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 306.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.52
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "error": "LLMError: OpenAI rejected the API key (check OPENAI_API_KEY)."
+}
