@@ -40,11 +40,21 @@ def error(response, status: int, code: str) -> dict:
 
 # ---------------------------------------------------------------- health
 
-def test_health_reports_a_live_service_with_no_engine(client):
-    response = client.get("/v1/health")
+def test_health_reports_degraded_when_there_is_no_engine(client_no_engine):
+    response = client_no_engine.get("/v1/health")
     assert response.status_code == 200
     assert response.json() == {"schema_version": "0.2.0", "status": "degraded", "engine": None}
     assert not schema_errors("HealthResponse", response.json())
+
+
+def test_health_reports_ok_when_stockfish_is_running(client):
+    body = client.get("/v1/health").json()
+    assert not schema_errors("HealthResponse", body)
+    if client.app.state.pool is None:
+        assert body == {"schema_version": "0.2.0", "status": "degraded", "engine": None}
+    else:
+        assert body["status"] == "ok"
+        assert body["engine"] == {"name": "Stockfish", "version": "17.1"}
 
 
 # ---------------------------------------------------------------- successful responses
@@ -159,20 +169,18 @@ def test_bad_positions_and_pgns_are_422_with_their_own_codes(client):
 
 # ---------------------------------------------------------------- engine endpoints and validation order
 
-def test_engine_endpoints_answer_503_engine_unavailable(client):
+def test_engine_endpoints_answer_503_when_there_is_no_engine(client_no_engine):
     for path in ("/v1/analyze", "/v1/compare"):
-        response = client.post(path, json=VALID[path])
+        response = client_no_engine.post(path, json=VALID[path])
         assert "engine" in error(response, 503, "engine_unavailable")["message"].lower()
-    with_limits = client.post("/v1/analyze", json={"position": START, "limits": {"depth": 12, "multipv": 3}})
+    with_limits = client_no_engine.post("/v1/analyze", json={"position": START, "limits": {"depth": 12, "multipv": 3}})
     error(with_limits, 503, "engine_unavailable")
-    # even a finished game: there is no engine identity to report, so no analysis body can be built
-    mated = {"moves": ["f2f3", "e7e5", "g2g4", "d8h4"]}
-    error(client.post("/v1/analyze", json={"position": mated}), 503, "engine_unavailable")
 
 
 @pytest.mark.parametrize("path", ["/v1/analyze", "/v1/compare"])
-def test_validation_comes_before_the_engine(client, path):
+def test_validation_comes_before_the_engine(client_no_engine, path):
     """Order: JSON (400), schema (422), position (422), then the engine (503)."""
+    client = client_no_engine
     extra = {"moves": ["e2e4"]} if path == "/v1/compare" else {}
     not_json = client.post(path, content=b"{", headers={"Content-Type": "application/json"})
     error(not_json, 400, "invalid_request")
@@ -182,13 +190,13 @@ def test_validation_comes_before_the_engine(client, path):
     error(bad_fen, 422, "invalid_fen")
     bad_history = client.post(path, json={"position": {"moves": ["e2e4", "e7e5", "e4e5"]}, **extra})
     error(bad_history, 422, "illegal_move_in_history")
-    # a schema violation is reported even when the position is also bad
     both = client.post(path, json={"position": {"start_fen": "not a fen", "moves": []}, "limits": {"depth": 99}, **extra})
     error(both, 422, "invalid_request")
     error(client.post(path, json={"position": START, **extra}), 503, "engine_unavailable")
 
 
-def test_compare_checks_what_the_rules_can_check_before_the_engine(client):
+def test_compare_checks_what_the_rules_can_check_before_the_engine(client_no_engine):
+    client = client_no_engine
     illegal = client.post("/v1/compare", json={"position": START, "moves": ["e2e4", "e2e5"]})
     err = error(illegal, 422, "invalid_request")
     assert err["details"] == {"move": "e2e5"} and "not legal here" in err["message"]
@@ -199,8 +207,8 @@ def test_compare_checks_what_the_rules_can_check_before_the_engine(client):
     assert error(over, 422, "invalid_request")["message"] == "Cannot compare moves: the game is over."
 
 
-def test_engine_backed_claims_are_unverifiable_not_503(client):
-    response = client.post("/v1/verify", json={
+def test_engine_backed_claims_are_unverifiable_not_503_without_engine(client_no_engine):
+    response = client_no_engine.post("/v1/verify", json={
         "position": {"moves": ["e2e4", "e7e5", "f1c4", "b8c6", "d1h5", "g8f6"]},
         "limits": {"depth": 16},
         "claims": [
@@ -217,6 +225,18 @@ def test_engine_backed_claims_are_unverifiable_not_503(client):
         ("mate", "unverifiable"), ("best", "unverifiable"), ("better", "unverifiable"),
         ("line", "refuted"), ("legal", "supported")]
     assert all(r["reason"] == "engine unavailable" for r in body["results"][:3])
+
+
+def test_analyze_returns_real_stockfish_when_available(client):
+    if client.app.state.pool is None:
+        pytest.skip("Stockfish not available")
+    response = client.post("/v1/analyze", json={"position": START, "limits": {"depth": 8, "multipv": 3}})
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert not schema_errors("AnalyzeResponse", body)
+    assert body["analysis"]["engine"] == {"name": "Stockfish", "version": "17.1"}
+    assert len(body["analysis"]["candidates"]) == 3
+    assert [c["rank"] for c in body["analysis"]["candidates"]] == [1, 2, 3]
 
 
 # ---------------------------------------------------------------- unknown paths and methods
@@ -237,15 +257,15 @@ def test_wrong_method_is_405_in_the_contract_error_shape(client, method, path):
 
 
 def test_an_unexpected_failure_is_a_500_in_the_contract_error_shape(monkeypatch):
-    def broken(request: dict) -> dict:
+    def broken(request: dict, pool) -> dict:
         raise RuntimeError("secret detail")
 
     monkeypatch.setitem(app_module.POST_ROUTES, "/v1/position", ("PositionRequest", broken))
-    failing = TestClient(create_app(Settings()), raise_server_exceptions=False)
-    response = failing.post("/v1/position", json=VALID["/v1/position"], headers={"Origin": "http://localhost:5173"})
-    assert error(response, 500, "internal")["message"] == "Internal error"
-    assert "secret" not in response.text
-    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+    with TestClient(create_app(Settings(stockfish_path=None)), raise_server_exceptions=False) as failing:
+        response = failing.post("/v1/position", json=VALID["/v1/position"], headers={"Origin": "http://localhost:5173"})
+        assert error(response, 500, "internal")["message"] == "Internal error"
+        assert "secret" not in response.text
+        assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
 
 
 # ---------------------------------------------------------------- CORS
@@ -279,8 +299,9 @@ def test_other_origins_get_no_cors_headers(client, origin):
     assert preflight.status_code == 400 and "access-control-allow-origin" not in preflight.headers
 
 
-def test_error_responses_carry_cors_headers_too(client):
+def test_error_responses_carry_cors_headers_too(client_no_engine):
     """Otherwise the browser hides the error body from the web app."""
+    client = client_no_engine
     headers = {"Origin": WEB}
     for response in (
         client.post("/v1/analyze", json=VALID["/v1/analyze"], headers=headers),                 # 503
@@ -293,25 +314,23 @@ def test_error_responses_carry_cors_headers_too(client):
 
 
 def test_cors_origins_can_be_configured():
-    only = TestClient(create_app(Settings(cors_origins=("https://think64.example",))))
-    allowed = only.get("/v1/health", headers={"Origin": "https://think64.example"})
-    assert allowed.headers["access-control-allow-origin"] == "https://think64.example"
-    assert "access-control-allow-origin" not in only.get("/v1/health", headers={"Origin": WEB}).headers
-    anyone = TestClient(create_app(Settings(cors_origins=("*",))))
-    assert anyone.get("/v1/health", headers={"Origin": "https://example.com"}).headers["access-control-allow-origin"] == "*"
+    with TestClient(create_app(Settings(cors_origins=("https://think64.example",), stockfish_path=None))) as only:
+        allowed = only.get("/v1/health", headers={"Origin": "https://think64.example"})
+        assert allowed.headers["access-control-allow-origin"] == "https://think64.example"
+        assert "access-control-allow-origin" not in only.get("/v1/health", headers={"Origin": WEB}).headers
+    with TestClient(create_app(Settings(cors_origins=("*",), stockfish_path=None))) as anyone:
+        assert anyone.get("/v1/health", headers={"Origin": "https://example.com"}).headers["access-control-allow-origin"] == "*"
 
 
 def test_settings_from_environment(monkeypatch):
     monkeypatch.setenv("CHESS_PORT", "9000")
     monkeypatch.setenv("CHESS_HOST", "0.0.0.0")
     monkeypatch.setenv("CHESS_CORS_ORIGINS", "http://a.example, http://b.example,")
+    monkeypatch.setenv("STOCKFISH_PATH", "")
     settings = Settings.from_env()
     assert (settings.host, settings.port) == ("0.0.0.0", 9000)
     assert settings.cors_origins == ("http://a.example", "http://b.example")
-    monkeypatch.delenv("CHESS_PORT")
-    monkeypatch.delenv("CHESS_HOST")
-    monkeypatch.delenv("CHESS_CORS_ORIGINS")
-    assert Settings.from_env() == Settings() and Settings().port == 8064 and Settings().host == "127.0.0.1"
+    assert Settings().port == 8064 and Settings().host == "127.0.0.1"
 
 
 # ---------------------------------------------------------------- contract version

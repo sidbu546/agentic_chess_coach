@@ -21,9 +21,14 @@ import pytest
 from chess_service.handlers.game import game
 from chess_service.handlers.move import play
 from chess_service.handlers.position import describe
-from chess_service.handlers.verify import verify
+from chess_service.handlers.verify import verify as verify_with_pool
 from tests import corpus
 from tests.support import EXAMPLES, SERVICE_ROOT, outcome, reference, reference_verify, schema_errors
+
+
+def verify(request: dict) -> dict:
+    """Rules-only verify for differential tests against chessref(..., eng=None)."""
+    return verify_with_pool(request, None)
 
 INCLUDES = [
     None,
@@ -249,10 +254,12 @@ def test_bad_positions_give_the_same_error_as_the_reference():
 _DIGEST_SCRIPT = """
 import hashlib, json
 from chess_service.handlers.position import describe
-from chess_service.handlers.verify import verify
+from chess_service.handlers.verify import verify as verify_with_pool
 from chess_service.handlers.game import game
 from tests import corpus
 import random
+def verify(request):
+    return verify_with_pool(request, None)
 rng = random.Random(5)
 out = []
 for ref in list(corpus.edge_refs()) + list(corpus.position_refs(9, 4)):

@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 from collections.abc import Callable
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,7 +24,9 @@ from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .. import SCHEMA_VERSION
-from ..config import LOCAL_ORIGIN_REGEX, Settings
+from ..config import EXPECTED_ENGINE_VERSION, Settings
+from ..engine.pool import EnginePool
+from ..engine.types import EngineUnavailable
 from ..errors import ContractError
 from ..handlers.analyze import analyze
 from ..handlers.compare import compare
@@ -36,11 +39,12 @@ from .validation import Contract
 
 log = logging.getLogger("chess_service")
 
-# path -> (request schema in openapi.yaml, handler)
-POST_ROUTES: dict[str, tuple[str, Callable[[dict], dict]]] = {
-    "/v1/position": ("PositionRequest", describe),
-    "/v1/move": ("MoveRequest", play),
-    "/v1/game": ("GameRequest", game),
+Handler = Callable[[dict, EnginePool | None], dict]
+
+POST_ROUTES: dict[str, tuple[str, Handler]] = {
+    "/v1/position": ("PositionRequest", lambda body, pool: describe(body)),
+    "/v1/move": ("MoveRequest", lambda body, pool: play(body)),
+    "/v1/game": ("GameRequest", lambda body, pool: game(body)),
     "/v1/analyze": ("AnalyzeRequest", analyze),
     "/v1/compare": ("CompareRequest", compare),
     "/v1/verify": ("VerifyRequest", verify),
@@ -51,7 +55,7 @@ def _error(status: int, code: str, message: str, details: dict | None = None) ->
     return JSONResponse(ContractError(code, message, status, details).body(), status_code=status)
 
 
-def _endpoint(contract: Contract, schema: str, handler: Callable[[dict], dict]):
+def _endpoint(contract: Contract, schema: str, handler: Handler):
     async def endpoint(request: Request) -> JSONResponse:
         raw = await request.body()
         try:
@@ -61,9 +65,9 @@ def _endpoint(contract: Contract, schema: str, handler: Callable[[dict], dict]):
         problems = contract.errors(schema, body)
         if problems:
             return _error(422, "invalid_request", problems[0], {"problems": problems[:10]})
+        pool: EnginePool | None = request.app.state.pool
         try:
-            # Handlers are synchronous and CPU-bound; keep them off the event loop.
-            return JSONResponse(await run_in_threadpool(handler, body))
+            return JSONResponse(await run_in_threadpool(handler, body, pool))
         except ContractError as exc:
             return JSONResponse(exc.body(), status_code=exc.status)
         except Exception:
@@ -73,19 +77,65 @@ def _endpoint(contract: Contract, schema: str, handler: Callable[[dict], dict]):
     return endpoint
 
 
+def _build_pool(settings: Settings) -> EnginePool | None:
+    if not settings.stockfish_path:
+        log.warning("STOCKFISH_PATH not set and no bundled binary found; engine endpoints degraded")
+        return None
+    pool = EnginePool(
+        settings.stockfish_path,
+        size=1,
+        threads=settings.engine_threads,
+        hash_mb=settings.engine_hash_mb,
+        hard_timeout_s=settings.engine_hard_timeout_s,
+        cache_size=settings.engine_cache_size,
+    )
+    try:
+        engine_id = pool.start()
+    except EngineUnavailable as exc:
+        log.error("engine_start_failed err=%s", exc)
+        pool.stop()
+        return None
+    if settings.require_stockfish_17_1 and engine_id.version != EXPECTED_ENGINE_VERSION:
+        log.error(
+            "engine_version_mismatch got=%r expected=%r; refusing to use this binary",
+            engine_id.version, EXPECTED_ENGINE_VERSION,
+        )
+        pool.stop()
+        return None
+    log.info("engine_ready name=%s version=%s path=%s", engine_id.name, engine_id.version, settings.stockfish_path)
+    return pool
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     contract = Contract(settings.contract_path)
     if contract.version != SCHEMA_VERSION:
         raise RuntimeError(f"Service implements contract {SCHEMA_VERSION} but {contract.path} is {contract.version}")
 
-    # The contract is openapi.yaml; FastAPI's generated docs would describe something else.
-    app = FastAPI(title="Think64 chess truth service", version=SCHEMA_VERSION,
-                  docs_url=None, redoc_url=None, openapi_url=None)
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.pool = _build_pool(settings)
+        try:
+            yield
+        finally:
+            pool = getattr(app.state, "pool", None)
+            if pool is not None:
+                pool.stop()
+            app.state.pool = None
+
+    app = FastAPI(
+        title="Think64 chess truth service",
+        version=SCHEMA_VERSION,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+        lifespan=lifespan,
+    )
     app.state.settings = settings
     app.state.contract = contract
+    app.state.pool = None
 
-    cors: dict = {"allow_methods": ["GET", "POST"], "allow_headers": ["*"]}
+    cors: dict = {"allow_methods": ["GET", "POST", "OPTIONS"], "allow_headers": ["*"]}
     if settings.cors_origins:
         cors["allow_origins"] = list(settings.cors_origins)
     else:
@@ -93,8 +143,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(CORSMiddleware, **cors)
 
     @app.get("/v1/health", response_model=None)
-    async def health_endpoint() -> JSONResponse:
-        return JSONResponse(health())
+    async def health_endpoint(request: Request) -> JSONResponse:
+        return JSONResponse(health(request.app.state.pool))
 
     for path, (schema, handler) in POST_ROUTES.items():
         app.add_api_route(path, _endpoint(contract, schema, handler), methods=["POST"], response_model=None)
@@ -111,3 +161,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                             status_code=exc.status_code, headers=exc.headers)
 
     return app
+
+
+# Re-export for CORS regex used above.
+from ..config import LOCAL_ORIGIN_REGEX  # noqa: E402

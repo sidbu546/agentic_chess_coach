@@ -1,4 +1,4 @@
-"""Dependency direction: api -> handlers -> rules, never the other way.
+"""Dependency direction: api -> handlers -> {rules, engine}, never the other way.
 
 The rules layer must stay importable and testable on its own: no web framework, no
 engine. These checks read the source, so they also catch imports inside functions.
@@ -16,7 +16,6 @@ from tests.support import SERVICE_ROOT
 
 PACKAGE = SERVICE_ROOT / "chess_service"
 WEB_FRAMEWORKS = {"fastapi", "starlette", "uvicorn", "pydantic", "httpx"}
-# python-chess's own engine and tablebase clients, plus the names a future engine layer would use
 ENGINE_MODULES = {"chess.engine", "chess.syzygy", "chess.gaviota", "stockfish",
                   "chess_service.engine", "chess_service.probes", "chess_service.skills"}
 
@@ -29,7 +28,7 @@ def imports_of(path: pathlib.Path) -> set[str]:
         if isinstance(node, ast.Import):
             found.update(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom):
-            if node.level:  # relative: resolve against this file's package
+            if node.level:
                 base = package.split(".")[: len(package.split(".")) - node.level + 1]
                 module = ".".join(base + ([node.module] if node.module else []))
                 found.add(module)
@@ -51,9 +50,11 @@ def sources(layer: str) -> list[pathlib.Path]:
 
 
 def test_layers_exist_as_expected():
-    assert {p.name for p in PACKAGE.iterdir() if p.is_dir() and not p.name.startswith("__")} == {"api", "handlers", "rules"}
+    assert {p.name for p in PACKAGE.iterdir() if p.is_dir() and not p.name.startswith("__")} == {
+        "api", "handlers", "rules", "engine"}
     assert {p.stem for p in sources("rules")} >= {"board", "status", "material", "relations", "structure",
                                                   "moves", "pgn", "claims"}
+    assert {p.stem for p in sources("engine")} >= {"types", "window", "worker", "pool", "cache", "budgets"}
 
 
 @pytest.mark.parametrize("path", sources("rules"), ids=lambda p: p.name)
@@ -65,12 +66,22 @@ def test_rules_import_no_web_framework_no_engine_and_no_upper_layer(path):
                                "chess_service.config"}), "the rules layer must not reach upwards"
 
 
+@pytest.mark.parametrize("path", sources("engine"), ids=lambda p: p.name)
+def test_engine_imports_no_web_framework_and_not_rules_or_handlers(path):
+    if path.name == "fake_uci.py":
+        return
+    imported = imports_of(path)
+    assert not uses(imported, WEB_FRAMEWORKS)
+    assert not uses(imported, {"chess_service.api", "chess_service.handlers", "chess_service.rules"})
+
+
 @pytest.mark.parametrize("path", sources("handlers"), ids=lambda p: p.name)
 def test_handlers_import_no_web_framework_and_not_the_api_layer(path):
     imported = imports_of(path)
     assert not uses(imported, WEB_FRAMEWORKS), "handlers are plain functions: dict in, dict out"
     assert not uses(imported, {"chess_service.api"})
-    assert not uses(imported, {"chess.engine", "stockfish"}), "Phase 1 has no engine"
+    # Handlers may use chess_service.engine, but not talk UCI themselves.
+    assert not uses(imported, {"chess.engine", "stockfish"})
 
 
 def test_only_the_api_layer_imports_the_web_framework():
@@ -81,12 +92,6 @@ def test_only_the_api_layer_imports_the_web_framework():
 
 
 def test_importing_the_rules_layer_loads_no_web_framework_and_no_upper_layer():
-    """Checked in a fresh interpreter so other tests' imports cannot hide a problem.
-
-    `chess.engine` is absent from this check on purpose: python-chess's own
-    `chess.pgn` module imports it (for score annotations). The rules layer never
-    uses it, which the source check above enforces.
-    """
     script = (
         "import sys\n"
         "import chess_service.rules.board, chess_service.rules.status, chess_service.rules.material\n"
@@ -94,7 +99,8 @@ def test_importing_the_rules_layer_loads_no_web_framework_and_no_upper_layer():
         "import chess_service.rules.pgn, chess_service.rules.claims\n"
         "bad = sorted(m for m in sys.modules if m.split('.')[0] in "
         "{'fastapi', 'starlette', 'uvicorn', 'pydantic', 'httpx', 'yaml', 'jsonschema'}"
-        " or m.startswith(('chess_service.api', 'chess_service.handlers', 'chess_service.errors')))\n"
+        " or m.startswith(('chess_service.api', 'chess_service.handlers', 'chess_service.errors',"
+        " 'chess_service.engine')))\n"
         "print(bad)\n"
     )
     run = subprocess.run([sys.executable, "-c", script], cwd=SERVICE_ROOT, capture_output=True, text=True,

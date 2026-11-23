@@ -21,16 +21,42 @@ jobs:
           sleep 2
           CONTRACT_BASE_URL=http://127.0.0.1:8064 pytest tests/ -q
 
-  # Phase 1: deterministic chess truth service (no Stockfish yet).
+  # Phase 1+2: chess truth service with pinned Stockfish 17.1
   chess-engine:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: services/chess-engine
+    env:
+      STOCKFISH_VERSION: "17.1"
+      STOCKFISH_ASSET: stockfish-ubuntu-x86-64-avx2.tar
+      STOCKFISH_BIN: stockfish/stockfish-ubuntu-x86-64-avx2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Install Stockfish ${{ env.STOCKFISH_VERSION }}
+        run: |
+          mkdir -p third_party
+          curl -fsSL -o third_party/stockfish.tar \
+            "https://github.com/official-stockfish/Stockfish/releases/download/sf_${STOCKFISH_VERSION}/${STOCKFISH_ASSET}"
+          tar -xf third_party/stockfish.tar -C third_party
+          chmod +x "third_party/${STOCKFISH_BIN}"
+          "third_party/${STOCKFISH_BIN}" <<< $'uci\nquit' | head -3
+          echo "STOCKFISH_PATH=${{ github.workspace }}/services/chess-engine/third_party/${STOCKFISH_BIN}" >> "$GITHUB_ENV"
       - run: pip install -r requirements.txt
-      - name: Phase 1 suite
+      - name: Service suite (rules + fake engine + Stockfish)
         run: pytest tests/ -q
+      - name: Live contract against the real service
+        run: |
+          python -m chess_service &
+          echo $! > /tmp/chess-service.pid
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8064/v1/health && break
+            sleep 0.5
+          done
+          curl -sf http://127.0.0.1:8064/v1/health
+          cd ../../packages/analysis-schema
+          pip install -r requirements.txt
+          CONTRACT_BASE_URL=http://127.0.0.1:8064 pytest tests/ -q
+          kill "$(cat /tmp/chess-service.pid)" || true

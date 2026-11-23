@@ -19,10 +19,19 @@ class ContractError(Exception):
         return {"error": error}
 
 
-def engine_unavailable() -> ContractError:
-    """503 for engine endpoints. Phase 1 has no engine at all."""
+def engine_unavailable(message: str | None = None) -> ContractError:
+    """503 for engine endpoints when Stockfish is missing or unusable."""
     return ContractError(
         "engine_unavailable",
-        "No chess engine is available: this build of the service is rules-only.",
+        message or "No chess engine is available.",
+        status=503,
+    )
+
+
+def engine_timeout(message: str | None = None) -> ContractError:
+    """503 when a search hit the hard watchdog."""
+    return ContractError(
+        "engine_timeout",
+        message or "The chess engine timed out.",
         status=503,
     )

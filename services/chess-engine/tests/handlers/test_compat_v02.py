@@ -37,7 +37,7 @@ def check(fen: str, *claims: dict) -> list[dict]:
     request = {"position": {"start_fen": fen, "moves": []},
                "claims": [{"id": str(i), **claim} for i, claim in enumerate(claims)]}
     assert not schema_errors("VerifyRequest", request)
-    response = verify(request)
+    response = verify(request, None)
     assert not schema_errors("VerifyResponse", response)
     assert [r["id"] for r in response["results"]] == [str(i) for i in range(len(claims))]
     return response["results"]

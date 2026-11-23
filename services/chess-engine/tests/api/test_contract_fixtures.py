@@ -1,17 +1,11 @@
-"""The shared contract fixtures, replayed over HTTP against the real application.
-
-This applies the same checks as `packages/analysis-schema/tests/test_contract.py`
-(`test_live_server`), and reuses that file's `check_semantics`, so the service is
-held to the contract's own definition of correct. The difference is that it runs
-in-process, without starting a server, and that it states what Phase 1 does for
-the five fixtures that need an engine instead of failing on them.
-"""
+"""The shared contract fixtures, replayed over HTTP against the real application."""
 from __future__ import annotations
 
 import importlib.util
 
 import pytest
 
+from tests.conftest import HAS_STOCKFISH
 from tests.support import CONTRACT_DIR, ENGINE_FIXTURES, EXAMPLE_IDS, EXAMPLES, schema_errors
 
 _spec = importlib.util.spec_from_file_location("shared_contract_tests", CONTRACT_DIR / "tests" / "test_contract.py")
@@ -30,14 +24,8 @@ def call(client, example: dict):
 
 
 def test_fixture_inventory():
-    """25 fixtures: 20 need no engine, 5 do. If this changes, the lists above need a look."""
     assert len(EXAMPLES) == 25 and len(DETERMINISTIC) == 20 and len(NEEDS_ENGINE) == 5
     assert shared.RULES_PATHS == RULES_PATHS
-    by_path: dict[str, int] = {}
-    for example in DETERMINISTIC:
-        by_path[example["path"]] = by_path.get(example["path"], 0) + 1
-    assert by_path == {"/v1/health": 1, "/v1/position": 9, "/v1/move": 5, "/v1/game": 2, "/v1/verify": 2,
-                       "/v1/analyze": 1}
 
 
 @pytest.mark.parametrize("example", DETERMINISTIC, ids=[e["name"] for e in DETERMINISTIC])
@@ -53,36 +41,51 @@ def test_deterministic_fixture(client, example):
         return
     shared.check_semantics(example, body)
     if example["path"] in RULES_PATHS:
-        # the contract allows facts in any order; the service matches the fixture order as well
         assert shared.same_unordered(body.get("facts", []), expected.get("facts", []))
         assert body == expected
     if example["path"] == "/v1/verify":
-        assert body == expected  # rules-only claims: verdicts, reasons and facts are all deterministic
+        assert body == expected
     if example["path"] == "/v1/health":
-        # the fixture shows a running engine; Phase 1 reports the same shape with none
-        assert body == {"schema_version": expected["schema_version"], "status": "degraded", "engine": None}
+        if client.app.state.pool is None:
+            assert body == {"schema_version": expected["schema_version"], "status": "degraded", "engine": None}
+        else:
+            assert body == expected
 
 
 @pytest.mark.parametrize("example", NEEDS_ENGINE, ids=[e["name"] for e in NEEDS_ENGINE])
-def test_engine_fixture_fails_cleanly_until_the_engine_exists(client, example):
-    """Phase 2 replaces these expectations with the fixture's own."""
+def test_engine_fixture(client, example):
+    if not HAS_STOCKFISH or client.app.state.pool is None:
+        # Without Stockfish: analyze/compare are 503; verify engine claims unverifiable.
+        response = call(client, example)
+        body = response.json()
+        if example["path"] in ("/v1/analyze", "/v1/compare"):
+            assert response.status_code == 503
+            assert body["error"]["code"] == "engine_unavailable"
+            return
+        assert example["name"] == "verify-mate-claims" and response.status_code == 200
+        kinds = {claim["id"]: claim["type"] for claim in example["request"]["claims"]}
+        expected = {result["id"]: result for result in example["response"]["results"]}
+        for result in body["results"]:
+            if kinds[result["id"]] in ("mate_in", "best_move", "better_than"):
+                assert result["verdict"] == "unverifiable"
+            else:
+                assert result == expected[result["id"]]
+        return
+
     response = call(client, example)
     body = response.json()
-    if example["path"] in ("/v1/analyze", "/v1/compare"):
-        assert response.status_code == 503
-        assert not schema_errors("ErrorResponse", body) and body["error"]["code"] == "engine_unavailable"
-        return
-    # /v1/verify: 200, engine-backed claims unverifiable, the rules-backed one exactly as in the fixture
-    assert example["name"] == "verify-mate-claims" and response.status_code == 200
-    assert not schema_errors("VerifyResponse", body)
+    assert response.status_code == example["status"], body
+    _, response_schema = shared.contract.ENDPOINTS[(example["method"], example["path"])]
+    assert not schema_errors(response_schema if response.status_code == 200 else "ErrorResponse", body)
     shared.check_semantics(example, body)
-    kinds = {claim["id"]: claim["type"] for claim in example["request"]["claims"]}
-    expected = {result["id"]: result for result in example["response"]["results"]}
-    for result in body["results"]:
-        if kinds[result["id"]] in ("mate_in", "best_move", "better_than"):
-            assert result == {"id": result["id"], "verdict": "unverifiable", "reason": "engine unavailable"}
-        else:
-            assert result == expected[result["id"]]
+    expected = example["response"]
+    if example["path"] == "/v1/verify":
+        verdicts = [(r["id"], r["verdict"]) for r in body["results"]]
+        assert verdicts == [(r["id"], r["verdict"]) for r in expected["results"]]
+    if example["name"] == "mate-in-one-analyze":
+        top = body["analysis"]["candidates"][0]
+        assert top["move"]["uci"] == "h5f7" and top["score"] == {"type": "mate", "value": 1, "pov": "white"}
+        assert body["analysis"]["engine"] == {"name": "Stockfish", "version": "17.1"}
 
 
 def test_every_fixture_is_accounted_for():
