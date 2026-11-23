@@ -50,7 +50,7 @@ System C must reuse this exact record unless a separate controlled experiment is
 cd services/coach
 python -m evaluation.run \
   --llm openai \
-  --models ~openai/gpt-luna-latest \
+  --models '~openai/gpt-luna-latest' \
   --chess-url http://127.0.0.1:8064 \
   --cases ../../eval/dataset/cases.jsonl \
   --split test \
