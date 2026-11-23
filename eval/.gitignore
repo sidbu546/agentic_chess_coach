@@ -4,7 +4,10 @@
 !calibration/results/epsilon_supplement.json
 !baseline/results/engine_s1_ceiling.json
 !baseline/results/system_b_status_latest.json
+# Phase 3B official baseline artifacts are committed once produced.
+!baseline/system_b/**
 dataset/build.log
 calibration/calibrate.log
 __pycache__/
 *.pyc
+*.sqlite3

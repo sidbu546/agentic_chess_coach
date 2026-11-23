@@ -27,11 +27,12 @@ Held-out **test** split is for the final B vs C comparison. Development work on
 | **N** (standard node budget) | **150_000** | Internal experimental budget; does not change v0.2 defaults |
 | Reference budget | 2e6–5e6 nodes | Used to freeze S2/S3 and calibrate ε |
 | **ε** (noise / equality) | **0.015** expected-score units | Lichess logistic / web `winChance` scale |
+| **δ** (pedagogical / explanation-worthy) | **0.10** expected-score units (DEV recommendation) | Distinct from ε; freeze for V1 unless DEV coaching outcomes force a revisit |
 | Severity transform | Lichess logistic `1/(1+exp(-0.00368208·cp))` | Matches `apps/web` `winChance/100`; prefer this over Stockfish's own WDL |
 
-δ (pedagogical “worth explaining”) remains a human product choice; suggested starting
-point for later work: ~0.10 expected-score (~Lichess “mistake” scale), independent of
-player rating for engine truth.
+ε = statistical noise floor. δ = product threshold above which `review_move` should
+invest in a causal explanation. Do not derive δ from the held-out split.
+
 
 ## Automatic metrics
 

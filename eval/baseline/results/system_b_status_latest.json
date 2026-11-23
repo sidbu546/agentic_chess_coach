@@ -1,22 +1,24 @@
 {
+  "system": "B",
+  "phase": "3B",
   "official_llm_baseline": false,
-  "reason": "OPENAI_API_KEY unavailable; services/coach full tree not on this branch",
-  "chess_service": {
-    "schema_version": "0.2.0",
-    "status": "ok",
-    "engine": {
-      "name": "Stockfish",
-      "version": "17.1"
-    }
-  },
-  "engine_s1_ceiling": {
-    "s1_total": 56,
-    "s1_hits": 56,
-    "s1_rate": 1.0,
-    "depth": 16
-  },
+  "reason": "OPENAI_API_KEY unavailable in agent environment; run eval/baseline/run_phase3b.sh locally",
   "dataset_version": "2026-11-23.1",
+  "coach_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+  "chess_engine_commit": "1f5b7e7",
+  "stockfish": "17.1",
   "frozen_N": 150000,
   "frozen_epsilon_expected": 0.015,
-  "harness": "eval/baseline/run_system_b.py"
+  "recommended_delta_expected": 0.10,
+  "n150k_ops_probe": {
+    "wall_ms_mean": 91.3,
+    "wall_ms_p50": 91.2,
+    "wall_ms_p95": 119.3
+  },
+  "harness": "eval/baseline/run_official_b.py",
+  "chess_health": {
+    "schema_version": "0.2.0",
+    "status": "ok",
+    "engine": {"name": "Stockfish", "version": "17.1"}
+  }
 }

@@ -59,6 +59,18 @@ cases into the teammate harness format or call the coach directly when present.
 
 ## Status in this environment
 
-`OPENAI_API_KEY` was **not** available when Phase 3 was executed. Official System B
-LLM scores are therefore **pending**. Engine-only ceilings and calibration are
-complete and committed under `eval/calibration/`.
+Phase **3A** (dataset + calibration) is complete. Phase **3B** (official LLM baseline)
+harness is ready under `eval/baseline/run_official_b.py` / `run_phase3b.sh`.
+
+`OPENAI_API_KEY` was **not** available inside the agent environment, so official
+System B LLM scores remain **pending**. Run locally:
+
+```bash
+export OPENAI_API_KEY=...
+export COACH_ROOT=/tmp/think64-ui/services/coach
+bash eval/baseline/run_phase3b.sh
+```
+
+Coach commit used for the harness: `50bc438` (teammate branch worktree). Do **not**
+use scripted LLM as System B. Inspect **DEV** failures only; freeze TEST outputs
+without using them for Phase 4 design. See `reports/phase3b_baseline.md`.

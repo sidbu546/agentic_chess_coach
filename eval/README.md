@@ -24,7 +24,11 @@ export STOCKFISH_PATH=/path/to/stockfish-17.1
 services/chess-engine/.venv/bin/python eval/baseline/run_system_b.py \
   --chess-url http://127.0.0.1:8064 --split all --engine-ceiling
 
-# Official System B requires OPENAI_API_KEY + coach tree (see baseline/SYSTEM_B.md)
+# Phase 3B official System B (real model required; worktree coach)
+# See baseline/system_b/SYSTEM_B_CONFIG.md and reports/phase3b_baseline.md
+export OPENAI_API_KEY=...
+export COACH_ROOT=/tmp/think64-ui/services/coach
+bash eval/baseline/run_phase3b.sh
 ```
 
 ## Frozen parameters
