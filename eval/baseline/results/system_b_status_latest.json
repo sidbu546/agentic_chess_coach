@@ -9,7 +9,7 @@
   "stockfish": "17.1",
   "model_fast": "~openai/gpt-luna-latest",
   "model_deep": "~openai/gpt-luna-latest",
-  "openai_base_url": "https://opencode.ai/inference/openai/v1",
+  "openai_base_url": "https://openrouter.ai/api/v1",
 
   "frozen_N": 150000,
   "frozen_epsilon_expected": 0.015,

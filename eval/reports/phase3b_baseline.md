@@ -15,7 +15,7 @@ See `eval/baseline/system_b/SYSTEM_B_CONFIG.md`.
 | --- | --- |
 | Coach | worktree `/tmp/think64-ui` @ `50bc438` (`siddhanth/person2-webapp-coach-llm-memory-eval`) |
 | Chess service | Phase 2 Stockfish 17.1 on this branch (`1f5b7e7`) |
-| Model | `~openai/gpt-luna-latest` fast+deep via OpenCode (`OPENAI_BASE_URL`); effort low/high; max tool rounds 6 |
+| Model | `~openai/gpt-luna-latest` fast+deep via OpenRouter (`OPENAI_BASE_URL`); effort low/high; max tool rounds 6 |
 | Tools | existing only (`analyze_position`, `compare_moves`, `explore_line`, `review_game`, `review_last_move`) |
 | `review_move` | none |
 
@@ -29,9 +29,9 @@ export STOCKFISH_PATH=/Users/jeet/github/agentic_chess_coach/services/chess-engi
 cd /Users/jeet/github/agentic_chess_coach/services/chess-engine
 .venv/bin/python -m chess_service
 
-# terminal 2 — official B via OpenCode (never commit the key)
-export OPENAI_API_KEY='…'   # OpenCode Console API key
-export OPENAI_BASE_URL=https://opencode.ai/inference/openai/v1
+# terminal 2 — official B via OpenRouter (never commit the key)
+export OPENAI_API_KEY='…'   # OpenRouter Console API key
+export OPENAI_BASE_URL=https://openrouter.ai/api/v1
 export COACH_MODEL_FAST='~openai/gpt-luna-latest'
 export COACH_MODEL_DEEP='~openai/gpt-luna-latest'
 export COACH_ROOT=/tmp/think64-ui/services/coach

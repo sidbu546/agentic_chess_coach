@@ -23,8 +23,8 @@ export COACH_LLM=openai
 export OPENAI_API_KEY=...
 export COACH_MODEL_FAST='~openai/gpt-luna-latest'
 export COACH_MODEL_DEEP='~openai/gpt-luna-latest'
-# OpenCode Console (OpenAI-compatible); omit OPENAI_BASE_URL for api.openai.com
-export OPENAI_BASE_URL=https://opencode.ai/inference/openai/v1
+# OpenRouter (OpenAI-compatible); omit OPENAI_BASE_URL for api.openai.com
+export OPENAI_BASE_URL=https://openrouter.ai/api/v1
 # do not use scripted LLM for the official baseline
 ```
 
@@ -33,7 +33,7 @@ export OPENAI_BASE_URL=https://opencode.ai/inference/openai/v1
 | Field | Value for official B |
 | --- | --- |
 | Provider | OpenAI-compatible Responses API (`coach/llm/openai_adapter.py`) |
-| Base URL | `OPENAI_BASE_URL` → OpenCode `https://opencode.ai/inference/openai/v1` |
+| Base URL | `OPENAI_BASE_URL` → OpenRouter `https://openrouter.ai/api/v1` |
 | Model (fast + deep) | `~openai/gpt-luna-latest` (frozen for official B / later C) |
 | Effort / reasoning | as in `COACH_EFFORT_FAST` / `COACH_EFFORT_DEEP` defaults |
 | Temperature | whatever the adapter sets (record from code at run time) |

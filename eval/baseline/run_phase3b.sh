@@ -20,8 +20,8 @@ export COACH_MODEL_FAST="${COACH_MODEL_FAST:-~openai/gpt-luna-latest}"
 export COACH_MODEL_DEEP="${COACH_MODEL_DEEP:-~openai/gpt-luna-latest}"
 export COACH_EFFORT_FAST="${COACH_EFFORT_FAST:-low}"
 export COACH_EFFORT_DEEP="${COACH_EFFORT_DEEP:-high}"
-# Optional OpenAI-compatible gateway (OpenCode, etc.). Leave unset for api.openai.com.
-# export OPENAI_BASE_URL=https://opencode.ai/inference/openai/v1
+# Optional OpenAI-compatible gateway (OpenRouter, etc.). Leave unset for api.openai.com.
+# export OPENAI_BASE_URL=https://openrouter.ai/api/v1
 export CHESS_API_URL
 export COACH_ROOT
 export STOCKFISH_PATH

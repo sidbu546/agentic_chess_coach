@@ -12,8 +12,8 @@ Frozen definition for the official baseline. Fill commit SHAs from the run’s `
 | Stockfish | 17.1 |
 | Dataset | `2026-11-23.1` (118 cases; DEV 83 / TEST 35) |
 | Provider | OpenAI-compatible Responses API (`coach/llm/openai_adapter.py`) |
-| Base URL | `OPENAI_BASE_URL` (default `https://api.openai.com/v1`; OpenCode: `https://opencode.ai/inference/openai/v1`) |
-| API key | `OPENAI_API_KEY` (OpenCode Console key works when base URL points at OpenCode) |
+| Base URL | `OPENAI_BASE_URL` (default `https://api.openai.com/v1`; OpenRouter: `https://openrouter.ai/api/v1`) |
+| API key | `OPENAI_API_KEY` (OpenRouter key (`sk-or-v1-…`) when base URL points at OpenRouter) |
 | Model fast/deep | `~openai/gpt-luna-latest` / `~openai/gpt-luna-latest` (frozen for B and later C) |
 | Effort | fast=`low`, deep=`high` |
 | Max tool rounds | 6 |
