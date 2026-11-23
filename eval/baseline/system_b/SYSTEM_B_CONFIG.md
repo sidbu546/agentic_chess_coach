@@ -12,7 +12,7 @@ Frozen definition for the official baseline. Fill commit SHAs from the run’s `
 | Stockfish | 17.1 |
 | Dataset | `2026-11-23.1` (118 cases; DEV 83 / TEST 35) |
 | Provider | OpenAI Responses API (`coach/llm/openai_adapter.py`) |
-| Model fast/deep | `gpt-6.1-sol` / `gpt-6.1-sol` |
+| Model fast/deep | `gpt-6-luna` / `gpt-6-luna` (frozen for B and later C; cheaper course-project baseline) |
 | Effort | fast=`low`, deep=`high` |
 | Max tool rounds | 6 |
 | Max revisions | 1 |

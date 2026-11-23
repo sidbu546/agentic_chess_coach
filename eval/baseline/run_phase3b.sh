@@ -16,8 +16,8 @@ fi
 
 export OPENAI_API_KEY
 export COACH_LLM=openai
-export COACH_MODEL_FAST="${COACH_MODEL_FAST:-gpt-6.1-sol}"
-export COACH_MODEL_DEEP="${COACH_MODEL_DEEP:-gpt-6.1-sol}"
+export COACH_MODEL_FAST="${COACH_MODEL_FAST:-gpt-6-luna}"
+export COACH_MODEL_DEEP="${COACH_MODEL_DEEP:-gpt-6-luna}"
 export COACH_EFFORT_FAST="${COACH_EFFORT_FAST:-low}"
 export COACH_EFFORT_DEEP="${COACH_EFFORT_DEEP:-high}"
 export CHESS_API_URL

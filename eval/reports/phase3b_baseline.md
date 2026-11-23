@@ -15,7 +15,7 @@ See `eval/baseline/system_b/SYSTEM_B_CONFIG.md`.
 | --- | --- |
 | Coach | worktree `/tmp/think64-ui` @ `50bc438` (`siddhanth/person2-webapp-coach-llm-memory-eval`) |
 | Chess service | Phase 2 Stockfish 17.1 on this branch (`1f5b7e7`) |
-| Model | `gpt-6.1-sol` fast+deep; effort low/high; max tool rounds 6 |
+| Model | `gpt-6-luna` fast+deep; effort low/high; max tool rounds 6 |
 | Tools | existing only (`analyze_position`, `compare_moves`, `explore_line`, `review_game`, `review_last_move`) |
 | `review_move` | none |
 
@@ -39,7 +39,7 @@ cd /Users/jeet/github/agentic_chess_coach
 bash eval/baseline/run_phase3b.sh
 ```
 
-Expected wall time: ~83 + 35 answers × ~$0.025 ≈ **~$3** and tens of minutes depending on tool loops.
+Expected cost with `gpt-6-luna` is much lower than Sol (order ~$0.001–0.005/answer depending on tool/reasoning tokens); wall time still dominates.
 
 After the run:
 

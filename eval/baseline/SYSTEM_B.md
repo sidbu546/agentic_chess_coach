@@ -21,8 +21,8 @@ cd services/coach
 export CHESS_API_URL=http://127.0.0.1:8064
 export COACH_LLM=openai
 export OPENAI_API_KEY=...
-export COACH_MODEL_FAST=gpt-6.1-sol
-export COACH_MODEL_DEEP=gpt-6.1-sol
+export COACH_MODEL_FAST=gpt-6-luna
+export COACH_MODEL_DEEP=gpt-6-luna
 # do not use scripted LLM for the official baseline
 ```
 
@@ -31,7 +31,7 @@ export COACH_MODEL_DEEP=gpt-6.1-sol
 | Field | Value for official B |
 | --- | --- |
 | Provider | OpenAI-compatible API used by `coach/llm/openai_adapter.py` |
-| Model (fast + deep) | `gpt-6.1-sol` (or the pair both teammates agree to freeze) |
+| Model (fast + deep) | `gpt-6-luna` (frozen for official B / later C) |
 | Effort / reasoning | as in `COACH_EFFORT_FAST` / `COACH_EFFORT_DEEP` defaults |
 | Temperature | whatever the adapter sets (record from code at run time) |
 | System prompt | `coach/prompts.py` git commit SHA |
@@ -47,7 +47,7 @@ System C must reuse this exact record unless a separate controlled experiment is
 cd services/coach
 python -m evaluation.run \
   --llm openai \
-  --models gpt-6.1-sol \
+  --models gpt-6-luna \
   --chess-url http://127.0.0.1:8064 \
   --cases ../../eval/dataset/cases.jsonl \
   --split test \
