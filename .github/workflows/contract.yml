@@ -20,3 +20,17 @@ jobs:
           python mock/server.py --port 8064 &
           sleep 2
           CONTRACT_BASE_URL=http://127.0.0.1:8064 pytest tests/ -q
+
+  # Phase 1: deterministic chess truth service (no Stockfish yet).
+  chess-engine:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/chess-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Phase 1 suite
+        run: pytest tests/ -q

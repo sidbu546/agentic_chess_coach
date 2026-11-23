@@ -1,0 +1,12 @@
+# Chess truth service (Person 1). Python 3.12.
+# python-chess is pinned: the service is tested for exact output parity with the
+# contract reference (packages/analysis-schema/tools/chessref.py) on this version.
+chess==1.11.2
+fastapi>=0.162
+uvicorn>=0.54
+jsonschema>=4.21
+referencing>=0.35
+PyYAML>=6.0
+# tests
+pytest>=8.0
+httpx2>=2.16  # Starlette's test client
