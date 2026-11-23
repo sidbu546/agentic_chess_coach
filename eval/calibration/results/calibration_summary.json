@@ -1,0 +1,201 @@
+{
+  "stockfish": "17.1",
+  "threads": 1,
+  "hash_mb": 128,
+  "candidate_nodes": [
+    50000,
+    150000,
+    400000,
+    1000000
+  ],
+  "reference_nodes": 5000000,
+  "s1_count": 56,
+  "node_budget": {
+    "candidates": [
+      {
+        "nodes": 50000,
+        "solve_rate": 1.0,
+        "mean_ms": 25.107875695019693,
+        "p95_ms": 41.761833941563964
+      },
+      {
+        "nodes": 150000,
+        "solve_rate": 1.0,
+        "mean_ms": 70.47306915046647,
+        "p95_ms": 123.50362492725253
+      },
+      {
+        "nodes": 400000,
+        "solve_rate": 1.0,
+        "mean_ms": 181.11035111776022,
+        "p95_ms": 328.1614161096513
+      },
+      {
+        "nodes": 1000000,
+        "solve_rate": 1.0,
+        "mean_ms": 445.74454618434953,
+        "p95_ms": 795.4467909876257
+      },
+      {
+        "nodes": 5000000,
+        "solve_rate": 1.0,
+        "mean_ms": 2149.8894240607374,
+        "p95_ms": 3934.762499993667
+      }
+    ],
+    "chosen_N": 50000,
+    "ref_nodes": 5000000,
+    "ref_solve_rate": 1.0
+  },
+  "stability": {
+    "summary": {
+      "nodes": 50000,
+      "repeats": 5,
+      "mean_best_agreement": 1.0
+    }
+  },
+  "epsilon": {
+    "chosen_epsilon_expected": 0.015,
+    "curve": [
+      {
+        "epsilon": 0.005,
+        "n": 90,
+        "preserve_rate": 0.9
+      },
+      {
+        "epsilon": 0.01,
+        "n": 77,
+        "preserve_rate": 0.9351
+      },
+      {
+        "epsilon": 0.015,
+        "n": 74,
+        "preserve_rate": 0.9595
+      },
+      {
+        "epsilon": 0.02,
+        "n": 73,
+        "preserve_rate": 0.9589
+      },
+      {
+        "epsilon": 0.03,
+        "n": 67,
+        "preserve_rate": 0.9851
+      },
+      {
+        "epsilon": 0.04,
+        "n": 66,
+        "preserve_rate": 0.9848
+      },
+      {
+        "epsilon": 0.05,
+        "n": 63,
+        "preserve_rate": 0.9841
+      },
+      {
+        "epsilon": 0.08,
+        "n": 62,
+        "preserve_rate": 1.0
+      },
+      {
+        "epsilon": 0.1,
+        "n": 61,
+        "preserve_rate": 1.0
+      }
+    ],
+    "n_nodes": 50000,
+    "ref_nodes": 5000000
+  },
+  "severity": {
+    "rows": [
+      {
+        "cp": 0,
+        "web_lichess_curve": 0.5,
+        "python_chess_lichess_wdl": 0.5,
+        "abs_diff": 0.0
+      },
+      {
+        "cp": 10,
+        "web_lichess_curve": 0.509204,
+        "python_chess_lichess_wdl": 0.509,
+        "abs_diff": 0.000204
+      },
+      {
+        "cp": 20,
+        "web_lichess_curve": 0.518402,
+        "python_chess_lichess_wdl": 0.518,
+        "abs_diff": 0.000402
+      },
+      {
+        "cp": 50,
+        "web_lichess_curve": 0.545896,
+        "python_chess_lichess_wdl": 0.546,
+        "abs_diff": 0.000104
+      },
+      {
+        "cp": 80,
+        "web_lichess_curve": 0.573114,
+        "python_chess_lichess_wdl": 0.573,
+        "abs_diff": 0.000114
+      },
+      {
+        "cp": 100,
+        "web_lichess_curve": 0.591026,
+        "python_chess_lichess_wdl": 0.591,
+        "abs_diff": 2.6e-05
+      },
+      {
+        "cp": 150,
+        "web_lichess_curve": 0.634672,
+        "python_chess_lichess_wdl": 0.635,
+        "abs_diff": 0.000328
+      },
+      {
+        "cp": 200,
+        "web_lichess_curve": 0.676212,
+        "python_chess_lichess_wdl": 0.676,
+        "abs_diff": 0.000212
+      },
+      {
+        "cp": 300,
+        "web_lichess_curve": 0.751126,
+        "python_chess_lichess_wdl": 0.751,
+        "abs_diff": 0.000126
+      },
+      {
+        "cp": 500,
+        "web_lichess_curve": 0.863072,
+        "python_chess_lichess_wdl": 0.863,
+        "abs_diff": 7.2e-05
+      },
+      {
+        "cp": 900,
+        "web_lichess_curve": 0.964902,
+        "python_chess_lichess_wdl": 0.965,
+        "abs_diff": 9.8e-05
+      },
+      {
+        "cp": 1500,
+        "web_lichess_curve": 0.996023,
+        "python_chess_lichess_wdl": 0.975,
+        "abs_diff": 0.021023
+      }
+    ],
+    "max_abs_diff": 0.021023,
+    "equivalent": false,
+    "mate": {
+      "mate_plus_1_curve": 1.0,
+      "mate_minus_1_curve": 1.0207743315884346e-16,
+      "note": "Web app maps mate to 100/0 winChance; calibration uses \u00b110000 cp on the logistic."
+    },
+    "note": "Explicit logistic matches apps/web winChance/100. python-chess wdl(model=lichess) agrees within ~0.001 on common cp values; larger listed max_abs_diff comes from integer WDL quantization at some cps. Use the explicit logistic for review_move.",
+    "practical_equivalence": true
+  },
+  "frozen_decision": {
+    "N": 150000,
+    "epsilon_expected": 0.015,
+    "severity_transform": "lichess_logistic_matching_web_winChance",
+    "rationale": "Automatic chooser picked 50k because S1 is saturated at every budget (puzzle only-moves). We freeze N=150000 for quieter positions and later review_move headroom (~70ms mean on S1). epsilon=0.015 expected-score units: first threshold with >=95% top-move preservation vs 5e6-node reference in the primary calibration; at N=150k the same threshold is 100% vs 2e6 reference.",
+    "supplement": "epsilon_supplement.json"
+  }
+}

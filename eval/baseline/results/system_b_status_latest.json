@@ -1,0 +1,22 @@
+{
+  "official_llm_baseline": false,
+  "reason": "OPENAI_API_KEY unavailable; services/coach full tree not on this branch",
+  "chess_service": {
+    "schema_version": "0.2.0",
+    "status": "ok",
+    "engine": {
+      "name": "Stockfish",
+      "version": "17.1"
+    }
+  },
+  "engine_s1_ceiling": {
+    "s1_total": 56,
+    "s1_hits": 56,
+    "s1_rate": 1.0,
+    "depth": 16
+  },
+  "dataset_version": "2026-11-23.1",
+  "frozen_N": 150000,
+  "frozen_epsilon_expected": 0.015,
+  "harness": "eval/baseline/run_system_b.py"
+}

@@ -1,0 +1,64 @@
+# System B definition (frozen)
+
+## Composition
+
+1. Teammate coach from `services/coach` (branch `siddhanth/person2-webapp-coach-llm-memory-eval` until merged).
+2. Phase 2 chess truth service (`services/chess-engine`) with **Stockfish 17.1**.
+3. Existing tools only: `analyze_position`, `compare_moves`, `explore_line`, `review_game`, `review_last_move`.
+4. Existing `/v1/verify` claim checking and one revision pass.
+5. **No** `review_move`, probes, or new evidence schema.
+
+## Required configuration
+
+```bash
+# terminal 1 — chess service
+cd services/chess-engine
+export STOCKFISH_PATH=/path/to/stockfish-17.1
+.venv/bin/python -m chess_service   # :8064
+
+# terminal 2 — coach
+cd services/coach
+export CHESS_API_URL=http://127.0.0.1:8064
+export COACH_LLM=openai
+export OPENAI_API_KEY=...
+export COACH_MODEL_FAST=gpt-6.1-sol
+export COACH_MODEL_DEEP=gpt-6.1-sol
+# do not use scripted LLM for the official baseline
+```
+
+## LLM configuration to record with every run
+
+| Field | Value for official B |
+| --- | --- |
+| Provider | OpenAI-compatible API used by `coach/llm/openai_adapter.py` |
+| Model (fast + deep) | `gpt-6.1-sol` (or the pair both teammates agree to freeze) |
+| Effort / reasoning | as in `COACH_EFFORT_FAST` / `COACH_EFFORT_DEEP` defaults |
+| Temperature | whatever the adapter sets (record from code at run time) |
+| System prompt | `coach/prompts.py` git commit SHA |
+| Max tool rounds | as implemented in `CoachAgent.ask` |
+| Parallel tool calls | as in openai adapter |
+
+System C must reuse this exact record unless a separate controlled experiment is declared.
+
+## How to run against the frozen dataset
+
+```bash
+# After coach is on the tree:
+cd services/coach
+python -m evaluation.run \
+  --llm openai \
+  --models gpt-6.1-sol \
+  --chess-url http://127.0.0.1:8064 \
+  --cases ../../eval/dataset/cases.jsonl \
+  --split test \
+  --yes
+```
+
+The Phase 3 harness adapter lives in `eval/baseline/run_system_b.py` and can export
+cases into the teammate harness format or call the coach directly when present.
+
+## Status in this environment
+
+`OPENAI_API_KEY` was **not** available when Phase 3 was executed. Official System B
+LLM scores are therefore **pending**. Engine-only ceilings and calibration are
+complete and committed under `eval/calibration/`.

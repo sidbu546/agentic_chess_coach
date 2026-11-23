@@ -1,0 +1,27 @@
+{
+  "purpose": "N selection judgment beyond S1-saturated 50k primary run",
+  "reference_nodes": 2000000,
+  "curves": {
+    "150000": [
+      {"eps": 0.005, "n": 77, "rate": 0.9221},
+      {"eps": 0.01, "n": 72, "rate": 0.9861},
+      {"eps": 0.015, "n": 66, "rate": 1.0},
+      {"eps": 0.02, "n": 63, "rate": 1.0},
+      {"eps": 0.03, "n": 61, "rate": 1.0},
+      {"eps": 0.05, "n": 60, "rate": 1.0}
+    ],
+    "400000": [
+      {"eps": 0.005, "n": 78, "rate": 0.9487},
+      {"eps": 0.01, "n": 70, "rate": 0.9857},
+      {"eps": 0.015, "n": 67, "rate": 1.0},
+      {"eps": 0.02, "n": 64, "rate": 1.0},
+      {"eps": 0.03, "n": 62, "rate": 1.0},
+      {"eps": 0.05, "n": 60, "rate": 1.0}
+    ]
+  },
+  "decision": {
+    "N": 150000,
+    "epsilon_expected": 0.015,
+    "rationale": "S1 solve rate is 56/56 at every candidate including 50k (puzzle-only-moves). Choose 150k for quieter positions and epsilon calibration headroom; at 150k, gaps >= 0.01 preserve top move vs 2e6-node reference in 98.6% of samples, and 0.015 is 100%."
+  }
+}
