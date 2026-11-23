@@ -1,0 +1,261 @@
+{
+  "id": "s2_3d18263c14",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am Black. Between dxe4 and Nd4, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bq1rk1/ppp2ppp/2n2n2/1Bbpp3/4P3/2NP1N1P/PPPB1PP1/R2Q1RK1 b - - 2 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "dxe4",
+    "move_a_uci": "d5e4",
+    "move_b_san": "Nd4",
+    "move_b_uci": "c6d4",
+    "ref_cp": [
+      20,
+      32
+    ],
+    "ref_gap_expected": 0.01102,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 44387.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.56
+    },
+    {
+      "kind": "analyze",
+      "ms": 314.29,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 404996,
+      "engine_time_ms": 307,
+      "best_uci": "d5e4"
+    },
+    {
+      "kind": "compare",
+      "ms": 503.09,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 9.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.61
+    },
+    {
+      "kind": "position",
+      "ms": 3.8
+    },
+    {
+      "kind": "analyze",
+      "ms": 117.46,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 143180,
+      "engine_time_ms": 114,
+      "best_uci": "c7c6"
+    },
+    {
+      "kind": "move",
+      "ms": 2.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "verify",
+      "ms": 116.7,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 934.8,
+  "error": null,
+  "answer": "Play 9...dxe4: it\u2019s the more accurate choice and keeps the position roughly level, while 9...Nd4 gives White a small edge. The useful difference is that after ...dxe4, your e-pawn can capture the knight on f3; White\u2019s f-pawn is absolutely pinned, so the recapture has to come from another piece: 9...dxe4 10.Bxc6 exf3 11.Qxf3. After 9...Nd4, White can instead simplify with 10.exd5 Nxd5. So ...Nd4 is playable, but ...dxe4 is the cleaner way to handle the center.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Play 9...dxe4: it\u2019s the more accurate choice.",
+      "checked": "dxe4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -18 cp, d5e4 -18 cp (mover's view)"
+      }
+    },
+    {
+      "text": "9...dxe4 is more accurate than 9...Nd4.",
+      "checked": "dxe4 scores better than Nd4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d5e4: -11 cp, c6d4: -32 cp (mover's view)"
+      }
+    },
+    {
+      "text": "White\u2019s f-pawn is absolutely pinned.",
+      "checked": "the piece on f2 is absolutely pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "f2 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "f2",
+              "type": "pawn",
+              "color": "white"
+            },
+            "pinner": {
+              "square": "c5",
+              "type": "bishop",
+              "color": "black"
+            },
+            "shielded": {
+              "square": "g1",
+              "type": "king",
+              "color": "white"
+            },
+            "absolute": true,
+            "ray": [
+              "c5",
+              "d4",
+              "e3",
+              "f2",
+              "g1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "9...dxe4 10.Bxc6 exf3 11.Qxf3",
+      "checked": "the moves dxe4 Bxc6 exf3 Qxf3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "After 9...Nd4, White can simplify with 10.exd5 Nxd5.",
+      "checked": "the moves Nd4 exd5 Nxd5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "9...dxe4 10.Bxc6 exf3 11.Qxf3",
+      "sans": [
+        "dxe4",
+        "Bxc6",
+        "exf3",
+        "Qxf3"
+      ],
+      "ucis": [
+        "d5e4",
+        "b5c6",
+        "e4f3",
+        "d1f3"
+      ]
+    },
+    {
+      "title": "After 9...Nd4, White can simplify with 10.exd5 Nxd5.",
+      "sans": [
+        "Nd4",
+        "exd5",
+        "Nxd5"
+      ],
+      "ucis": [
+        "c6d4",
+        "e4d5",
+        "f6d5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 12412,
+    "cached_tokens": 8989,
+    "output_tokens": 4650,
+    "reasoning_tokens": 3906,
+    "llm_calls": 3,
+    "cost_usd": 0.002757
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1085.4,
+  "approx_model_ms": 43302.4
+}

@@ -1,0 +1,410 @@
+{
+  "id": "s1_690cd2846a",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Rxb5.",
+  "position": {
+    "moves": [],
+    "start_fen": "8/5k2/1R2p3/1pr5/1b1P4/1P6/6P1/6K1 w - - 2 39"
+  },
+  "ground_truth": {
+    "contrast_uci": "b6b5",
+    "expected_san": "Rb7+",
+    "expected_uci": "b6b7",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "b6b7",
+      "f7f6",
+      "d4c5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 39631.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.31
+    },
+    {
+      "kind": "analyze",
+      "ms": 78.25,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 86536,
+      "engine_time_ms": 72,
+      "best_uci": "b6b7"
+    },
+    {
+      "kind": "compare",
+      "ms": 77.97,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.23
+    },
+    {
+      "kind": "move",
+      "ms": 3.82
+    },
+    {
+      "kind": "move",
+      "ms": 2.54
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "position",
+      "ms": 2.06
+    },
+    {
+      "kind": "analyze",
+      "ms": 23.23,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 23440,
+      "engine_time_ms": 20,
+      "best_uci": "c5e7"
+    },
+    {
+      "kind": "move",
+      "ms": 7.91
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "position",
+      "ms": 2.21
+    },
+    {
+      "kind": "analyze",
+      "ms": 20.72,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 42951,
+      "engine_time_ms": 17,
+      "best_uci": "g1f2"
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 2.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "verify",
+      "ms": 59.45,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.43,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.25,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.19,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 200.2,
+  "error": null,
+  "answer": "Rb7+! is the strongest move: the check forces Black to respond while your rook keeps the b5-pawn pinned to the bishop. For example, 39. Rb7+ Kf6 40. dxc5 Bxc5+ 41. Kf1 b4 42. Rb5 leaves Black\u2019s bishop attacked and undefended after you\u2019ve taken the rook. By contrast, 39. Rxb5? Rxb5 simply loses your rook for a pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Rb7+ is the strongest move.",
+      "checked": "Rb7+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 441 cp, b6b7 441 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Rb7+ is stronger than Rxb5.",
+      "checked": "Rb7+ scores better than Rxb5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b6b7: 460 cp, b6b5: -581 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Rb7+, the b5-pawn remains relatively pinned to the bishop.",
+      "checked": "after Rb7+: the piece on b5 is pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "b5 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "b5",
+              "type": "pawn",
+              "color": "black"
+            },
+            "pinner": {
+              "square": "b7",
+              "type": "rook",
+              "color": "white"
+            },
+            "shielded": {
+              "square": "b4",
+              "type": "bishop",
+              "color": "black"
+            },
+            "absolute": false,
+            "ray": [
+              "b7",
+              "b6",
+              "b5",
+              "b4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "For example, after 39. Rb7+ Kf6 40. dxc5 Bxc5+ 41. Kf1 b4 42. Rb5, the bishop on c5 is attacked and undefended.",
+      "checked": "after Rb7+ Kf6 dxc5 Bxc5+ Kf1 b4 Rb5: the piece on c5 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "c5 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "c5",
+              "type": "bishop",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "b5",
+                "type": "rook",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "The line 39. Rb7+ Kf6 40. dxc5 Bxc5+ 41. Kf1 b4 42. Rb5 is legal.",
+      "checked": "the moves Rb7+ Kf6 dxc5 Bxc5+ Kf1 b4 Rb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 7 moves are legal"
+      }
+    },
+    {
+      "text": "After 39. Rxb5 Rxb5, the material balance is six pawns in Black\u2019s favor.",
+      "checked": "after Rxb5 Rxb5: Black is 6 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is -600 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "The line 39. Rxb5 Rxb5 is legal.",
+      "checked": "the moves Rxb5 Rxb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 39. Rb7+ Kf6 40. dxc5 Bxc5+ 41. Kf1 b4 42. Rb5 is legal.",
+      "sans": [
+        "Rb7+",
+        "Kf6",
+        "dxc5",
+        "Bxc5+",
+        "Kf1",
+        "b4",
+        "Rb5"
+      ],
+      "ucis": [
+        "b6b7",
+        "f7f6",
+        "d4c5",
+        "b4c5",
+        "g1f1",
+        "b5b4",
+        "b7b5"
+      ]
+    },
+    {
+      "title": "The line 39. Rxb5 Rxb5 is legal.",
+      "sans": [
+        "Rxb5",
+        "Rxb5"
+      ],
+      "ucis": [
+        "b6b5",
+        "c5b5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 20287,
+    "cached_tokens": 16668,
+    "output_tokens": 3823,
+    "reasoning_tokens": 2788,
+    "llm_calls": 5,
+    "cost_usd": 0.00244
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 335.3,
+  "approx_model_ms": 39296.6
+}

@@ -1,0 +1,337 @@
+{
+  "id": "s3_7e5e6144ac",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am White and I am considering Nf5+. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1br4/pppqkpp1/2n2n2/1Nbpp2p/2BNP3/3P1P2/PPP3PP/R1BQ1K1R w - - 3 11"
+  },
+  "ground_truth": {
+    "best_san": "Nb3",
+    "best_uci": "d4b3",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Nf5+",
+    "played_uci": "d4f5",
+    "ref_cp": [
+      -89,
+      -220
+    ],
+    "ref_gap_expected": 0.11092,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 46437.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.85
+    },
+    {
+      "kind": "compare",
+      "ms": 287.35,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 8.16
+    },
+    {
+      "kind": "move",
+      "ms": 3.28
+    },
+    {
+      "kind": "move",
+      "ms": 2.81
+    },
+    {
+      "kind": "position",
+      "ms": 3.38
+    },
+    {
+      "kind": "analyze",
+      "ms": 50.67,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 48956,
+      "engine_time_ms": 47,
+      "best_uci": "d5c4"
+    },
+    {
+      "kind": "move",
+      "ms": 3.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "position",
+      "ms": 2.06
+    },
+    {
+      "kind": "analyze",
+      "ms": 54.42,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 59708,
+      "engine_time_ms": 52,
+      "best_uci": "d1d2"
+    },
+    {
+      "kind": "move",
+      "ms": 3.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "verify",
+      "ms": 151.5,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.62,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.24,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 392.4,
+  "error": null,
+  "answer": "The engine prefers 11. Nb3; it calls 11. Nf5+ an inaccuracy and rates it appreciably worse (about -1.7 for White, versus about -0.6 after Nb3). The check doesn\u2019t win the g-pawn: 11. Nf5+ Kf8 12. Nxg7? Kxg7 leaves White down a knight for a pawn. If instead 12. Bb3, Black has 12...dxe4, vacating d5 and opening the queen\u2019s line to Nd4; after 13. fxe4 Nxe4, that central tactic has worked. Prefer Nb3: get the d4-knight out of the queen\u2019s x-ray rather than spend a tempo checking a king that can step away.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The engine prefers 11. Nb3.",
+      "checked": "Nb3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -79 cp, d4b3 -79 cp (mover's view)"
+      }
+    },
+    {
+      "text": "11. Nb3 is better than 11. Nf5+.",
+      "checked": "Nb3 scores better than Nf5+ for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d4b3: -105 cp, d4f5: -168 cp (mover's view)"
+      }
+    },
+    {
+      "text": "11. Nf5+ Kf8 12. Nxg7 Kxg7 is a legal line.",
+      "checked": "the moves Nf5+ Kf8 Nxg7 Kxg7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "After 11. Nf5+ Kf8 12. Nxg7 Kxg7, White is down two pawns' worth of material.",
+      "checked": "after Nf5+ Kf8 Nxg7 Kxg7: Black is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is -200 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "11. Nf5+ Kf8 12. Bb3 dxe4 13. fxe4 Nxe4 is a legal line.",
+      "checked": "the moves Nf5+ Kf8 Bb3 dxe4 fxe4 Nxe4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    },
+    {
+      "text": "After 11. Nf5+ Kf8 12. Bb3 dxe4, the queen on d7 attacks the knight on d4.",
+      "checked": "after Nf5+ Kf8 Bb3 dxe4: the piece on d7 attacks d4",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "d7 attacks d4"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "11. Nf5+ Kf8 12. Bb3 dxe4 13. fxe4 Nxe4 is a legal line.",
+      "sans": [
+        "Nf5+",
+        "Kf8",
+        "Bb3",
+        "dxe4",
+        "fxe4",
+        "Nxe4"
+      ],
+      "ucis": [
+        "d4f5",
+        "e7f8",
+        "c4b3",
+        "d5e4",
+        "f3e4",
+        "f6e4"
+      ]
+    },
+    {
+      "title": "11. Nf5+ Kf8 12. Nxg7 Kxg7 is a legal line.",
+      "sans": [
+        "Nf5+",
+        "Kf8",
+        "Nxg7",
+        "Kxg7"
+      ],
+      "ucis": [
+        "d4f5",
+        "e7f8",
+        "f5g7",
+        "f8g7"
+      ]
+    },
+    {
+      "title": "The engine prefers 11. Nb3.",
+      "sans": [
+        "Nb3"
+      ],
+      "ucis": [
+        "d4b3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 16641,
+    "cached_tokens": 13232,
+    "output_tokens": 5059,
+    "reasoning_tokens": 4085,
+    "llm_calls": 4,
+    "cost_usd": 0.003003
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 609.9,
+  "approx_model_ms": 45827.8
+}

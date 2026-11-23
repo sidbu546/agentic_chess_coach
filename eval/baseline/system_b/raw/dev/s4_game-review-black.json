@@ -1,0 +1,253 @@
+{
+  "id": "s4_game-review-black",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "I am Black. What mistakes did I make this game, and what should I not repeat?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "b7b5",
+      "f1b5",
+      "e7e5",
+      "b5f1",
+      "d7d5",
+      "e4d5",
+      "d8d5",
+      "b1c3",
+      "c7c5",
+      "c3d5",
+      "a7a5",
+      "g1f3"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "tool_used": "review_game"
+      },
+      {
+        "mentions_all": [
+          "c5"
+        ]
+      },
+      {
+        "mentions_any": [
+          "b5"
+        ]
+      },
+      {
+        "mentions_any": [
+          "queen"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "game-review-black"
+  },
+  "level": "beginner",
+  "total_ms": 23381.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "position",
+      "ms": 7.69
+    },
+    {
+      "kind": "position",
+      "ms": 5.56
+    },
+    {
+      "kind": "position",
+      "ms": 4.71
+    },
+    {
+      "kind": "position",
+      "ms": 3.77
+    },
+    {
+      "kind": "position",
+      "ms": 3.76
+    },
+    {
+      "kind": "position",
+      "ms": 3.89
+    },
+    {
+      "kind": "position",
+      "ms": 3.61
+    },
+    {
+      "kind": "position",
+      "ms": 4.19
+    },
+    {
+      "kind": "position",
+      "ms": 3.12
+    },
+    {
+      "kind": "position",
+      "ms": 3.87
+    },
+    {
+      "kind": "position",
+      "ms": 3.07
+    },
+    {
+      "kind": "position",
+      "ms": 3.02
+    },
+    {
+      "kind": "position",
+      "ms": 3.26
+    },
+    {
+      "kind": "position",
+      "ms": 2.76
+    },
+    {
+      "kind": "compare",
+      "ms": 42.7,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 31.54,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 33.0,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 39.47,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 42.51,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 8.18,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 8.35,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 6,
+  "engine_wall_ms": 197.4,
+  "error": null,
+  "answer": "Your two costly mistakes were 1...b5 (pawn to b5), which let 2.Bxb5 (bishop takes on b5) win a pawn you never got back, and 5...c5 (pawn to c5), which ignored that 5.Nc3 (knight to c3) attacked your queen on d5. White then took your queen with 6.Nxd5 (knight takes on d5), leaving White about 10 pawns ahead. Before each move, check whether your opponent\u2019s last move attacked your queen or another piece\u2014especially before making a pawn move.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_game"
+  ],
+  "tools_used": [
+    "position",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "White is now about 10 pawns ahead.",
+      "checked": "White is 10 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "material balance is 1000 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 6147,
+    "cached_tokens": 5449,
+    "output_tokens": 2668,
+    "reasoning_tokens": 2417,
+    "llm_calls": 2,
+    "cost_usd": 0.001458
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 280.9,
+  "approx_model_ms": 23100.3
+}

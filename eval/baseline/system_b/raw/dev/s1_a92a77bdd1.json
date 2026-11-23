@@ -1,0 +1,200 @@
+{
+  "id": "s1_a92a77bdd1",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Rxb5.",
+  "position": {
+    "moves": [],
+    "start_fen": "1r1r2k1/p4ppp/4p3/Pq2P3/5P2/2p5/3Q1KPP/1RR5 w - - 0 26"
+  },
+  "ground_truth": {
+    "contrast_uci": "b1b5",
+    "expected_san": "Qxd8+",
+    "expected_uci": "d2d8",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d2d8",
+      "b8d8",
+      "b1b5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 46151.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.49
+    },
+    {
+      "kind": "analyze",
+      "ms": 67.11,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 123723,
+      "engine_time_ms": 63,
+      "best_uci": "d2d8"
+    },
+    {
+      "kind": "compare",
+      "ms": 145.44,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "verify",
+      "ms": 44.57,
+      "n_claims": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.87
+    },
+    {
+      "kind": "move",
+      "ms": 2.31
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 2.14
+    },
+    {
+      "kind": "verify",
+      "ms": 3.44,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 212.6,
+  "error": null,
+  "answer": "Play 26. Qxd8+! The key is the move order: after 26...Rxd8, 27. Rxb5 follows. Taking on b5 first instead allows the checking sequence 26...Rxd2+ 27. Kf3 Rxb5. So use the forcing check before playing Rxb5.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Play 26. Qxd8+!",
+      "checked": "Qxd8+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 531 cp, d2d8 531 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 26...Rxd8, 27. Rxb5 follows.",
+      "checked": "the moves Qxd8+ Rxd8 Rxb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "Taking on b5 first instead allows the checking sequence 26...Rxd2+ 27. Kf3 Rxb5.",
+      "checked": "the moves Rxb5 Rxd2+ Kf3 Rxb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "Qxd8+ is stronger than Rxb5.",
+      "checked": "Qxd8+ scores better than Rxb5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d2d8: 502 cp, b1b5: -571 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Taking on b5 first instead allows the checking sequence 26...Rxd2+ 27. Kf3 Rxb5.",
+      "sans": [
+        "Rxb5",
+        "Rxd2+",
+        "Kf3",
+        "Rxb5"
+      ],
+      "ucis": [
+        "b1b5",
+        "d8d2",
+        "f2f3",
+        "b8b5"
+      ]
+    },
+    {
+      "title": "After 26...Rxd8, 27. Rxb5 follows.",
+      "sans": [
+        "Qxd8+",
+        "Rxd8",
+        "Rxb5"
+      ],
+      "ucis": [
+        "d2d8",
+        "b8d8",
+        "b1b5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 12888,
+    "cached_tokens": 8999,
+    "output_tokens": 5184,
+    "reasoning_tokens": 3972,
+    "llm_calls": 3,
+    "cost_usd": 0.003071
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 282.8,
+  "approx_model_ms": 45868.9
+}

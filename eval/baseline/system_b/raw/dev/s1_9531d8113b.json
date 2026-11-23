@@ -1,0 +1,210 @@
+{
+  "id": "s1_9531d8113b",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxf7.",
+  "position": {
+    "moves": [],
+    "start_fen": "4rk2/3Q1pp1/p6p/1p6/3Nq3/1B5P/PP3P2/5K2 w - - 4 30"
+  },
+  "ground_truth": {
+    "contrast_uci": "b3f7",
+    "expected_san": "Qxf7#",
+    "expected_uci": "d7f7",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d7f7"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 32655.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.87
+    },
+    {
+      "kind": "analyze",
+      "ms": 44.24,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 28897,
+      "engine_time_ms": 39,
+      "best_uci": "d7f7"
+    },
+    {
+      "kind": "compare",
+      "ms": 14.25,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.87
+    },
+    {
+      "kind": "move",
+      "ms": 2.14
+    },
+    {
+      "kind": "move",
+      "ms": 2.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "verify",
+      "ms": 7.38,
+      "n_claims": 3
+    },
+    {
+      "kind": "move",
+      "ms": 2.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "position",
+      "ms": 2.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "position",
+      "ms": 1.86
+    },
+    {
+      "kind": "verify",
+      "ms": 2.71,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 58.5,
+  "error": null,
+  "answer": "The strongest move is 30. Qxf7#\u2014it checkmates immediately. 30. Bxf7? is too slow: Black can answer 30...Qh1# and win by checkmate. Take the forced mate rather than the pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The strongest move is 30. Qxf7#.",
+      "checked": "Qxf7# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, d7f7 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "It checkmates immediately.",
+      "checked": "after Qxf7#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    },
+    {
+      "text": "30. Bxf7? allows 30...Qh1#.",
+      "checked": "the moves Bxf7 Qh1# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "Black wins by checkmate after 30...Qh1#.",
+      "checked": "after Bxf7 Qh1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "30. Bxf7? allows 30...Qh1#.",
+      "sans": [
+        "Bxf7",
+        "Qh1#"
+      ],
+      "ucis": [
+        "b3f7",
+        "e4h1"
+      ]
+    },
+    {
+      "title": "The strongest move is 30. Qxf7#.",
+      "sans": [
+        "Qxf7#"
+      ],
+      "ucis": [
+        "d7f7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 15072,
+    "cached_tokens": 11720,
+    "output_tokens": 3359,
+    "reasoning_tokens": 2258,
+    "llm_calls": 4,
+    "cost_usd": 0.002132
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 99.5,
+  "approx_model_ms": 32556.0
+}

@@ -1,0 +1,139 @@
+{
+  "id": "s3_dcd99b13d0",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am White and I am considering Qxe7+. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1q1k2r/p1pbbpp1/np1Qpn2/3p3p/P1PPN3/5N2/1P2PPPP/1RB1KB1R w Kkq - 0 11"
+  },
+  "ground_truth": {
+    "best_san": "Nxf6+",
+    "best_uci": "e4f6",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Qxe7+",
+    "played_uci": "d6e7",
+    "ref_cp": [
+      -237,
+      -489
+    ],
+    "ref_gap_expected": 0.15292,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 18783.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.12
+    },
+    {
+      "kind": "compare",
+      "ms": 345.4,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 2.32
+    },
+    {
+      "kind": "verify",
+      "ms": 223.25,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 345.4,
+  "error": null,
+  "answer": "The preference is 11. Nxf6+, though White is still about two pawns worse. 11. Qxe7+? is a blunder: after 11...Kxe7, Black simply takes your queen. It wins the bishop on e7, but the check doesn\u2019t make the queen safe\u2014don\u2019t assume a checking capture is forcing unless you\u2019ve checked whether the king can take it.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The engine's preference is 11. Nxf6+.",
+      "checked": "Nxf6+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -215 cp, e4f6 -215 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nxf6+ is substantially better than Qxe7+.",
+      "checked": "Nxf6+ scores better than Qxe7+ for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e4f6: -195 cp, d6e7: -610 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Qxe7+ Kxe7, Black's king takes the queen.",
+      "checked": "the moves Qxe7+ Kxe7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After Qxe7+ Kxe7, Black's king takes the queen.",
+      "sans": [
+        "Qxe7+",
+        "Kxe7"
+      ],
+      "ucis": [
+        "d6e7",
+        "e8e7"
+      ]
+    },
+    {
+      "title": "The engine's preference is 11. Nxf6+.",
+      "sans": [
+        "Nxf6+"
+      ],
+      "ucis": [
+        "e4f6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6459,
+    "cached_tokens": 5448,
+    "output_tokens": 1797,
+    "reasoning_tokens": 1353,
+    "llm_calls": 2,
+    "cost_usd": 0.001054
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 577.0,
+  "approx_model_ms": 18206.6
+}

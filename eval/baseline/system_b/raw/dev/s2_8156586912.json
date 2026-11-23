@@ -1,0 +1,207 @@
+{
+  "id": "s2_8156586912",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between Ne5+ and Bxd8, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbq1b1r/2pk1ppp/p3p3/1p1p2B1/1PPPn3/2N2N2/P1Q1PPPP/1R2KB1R w K - 3 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Ne5+",
+    "move_a_uci": "f3e5",
+    "move_b_san": "Bxd8",
+    "move_b_uci": "g5d8",
+    "ref_cp": [
+      634,
+      610
+    ],
+    "ref_gap_expected": 0.00738,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 23173.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.69
+    },
+    {
+      "kind": "compare",
+      "ms": 49.66,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 3.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 2.08
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "verify",
+      "ms": 16.27,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.77,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 49.7,
+  "error": null,
+  "answer": "Play 9. Bxd8! It\u2019s the cleaner choice: take the queen immediately. 9. Ne5+ is also strong, but the check just makes the king move before you take it: 9. Ne5+ Ke8 10. Bxd8. For example, after 9. Bxd8 Nxc3 10. Qxc3 Kxd8, Black\u2019s knight takes your c3-knight, but your queen recaptures it; Black\u2019s queen has been traded for your bishop. So the practical difference is small, but Bxd8 is more precise\u2014no need to delay the queen capture.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxd8 is the best move.",
+      "checked": "Bxd8 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 594 cp, g5d8 594 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bxd8 is better than Ne5+.",
+      "checked": "Bxd8 scores better than Ne5+ for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "g5d8: 598 cp, f3e5: 575 cp (mover's view)"
+      }
+    },
+    {
+      "text": "9. Ne5+ Ke8 10. Bxd8 is a legal line.",
+      "checked": "the moves Ne5+ Ke8 Bxd8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "9. Bxd8 Nxc3 10. Qxc3 Kxd8 is a legal line.",
+      "checked": "the moves Bxd8 Nxc3 Qxc3 Kxd8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "After 9. Bxd8 Nxc3 10. Qxc3 Kxd8, White is up six pawns in material.",
+      "checked": "after Bxd8 Nxc3 Qxc3 Kxd8: White is 6 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is 600 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "9. Bxd8 Nxc3 10. Qxc3 Kxd8 is a legal line.",
+      "sans": [
+        "Bxd8",
+        "Nxc3",
+        "Qxc3",
+        "Kxd8"
+      ],
+      "ucis": [
+        "g5d8",
+        "e4c3",
+        "c2c3",
+        "d7d8"
+      ]
+    },
+    {
+      "title": "9. Ne5+ Ke8 10. Bxd8 is a legal line.",
+      "sans": [
+        "Ne5+",
+        "Ke8",
+        "Bxd8"
+      ],
+      "ucis": [
+        "f3e5",
+        "d7e8",
+        "g5d8"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6396,
+    "cached_tokens": 5336,
+    "output_tokens": 2543,
+    "reasoning_tokens": 1832,
+    "llm_calls": 2,
+    "cost_usd": 0.001431
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 92.5,
+  "approx_model_ms": 23081.1
+}

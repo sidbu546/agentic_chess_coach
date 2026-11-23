@@ -1,0 +1,145 @@
+{
+  "id": "s4_start-best-move-advanced",
+  "stratum": "S4",
+  "split": "test",
+  "question": "What's the best move here, and why?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "e4",
+          "d4",
+          "Nf3",
+          "c4"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "start-best-move-advanced"
+  },
+  "level": "advanced",
+  "total_ms": 18472.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.73
+    },
+    {
+      "kind": "analyze",
+      "ms": 613.66,
+      "limits": {
+        "depth": 20,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 20,
+      "nodes": 808103,
+      "engine_time_ms": 608,
+      "best_uci": "e2e4"
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "verify",
+      "ms": 524.42,
+      "n_claims": 3
+    },
+    {
+      "kind": "move",
+      "ms": 3.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "verify",
+      "ms": 3.36,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 2.74,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 613.7,
+  "error": null,
+  "answer": "1. e4 is the top choice: it takes central space, attacks d5 and f5, and clears e2 for the f1-bishop and queen. White keeps a small edge.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "1. e4 is the top choice.",
+      "checked": "e4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 32 cp, e2e4 32 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 1. e4, the pawn on e4 attacks d5.",
+      "checked": "after e4: the piece on e4 attacks d5",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e4 attacks d5"
+      }
+    },
+    {
+      "text": "After 1. e4, the pawn on e4 attacks f5.",
+      "checked": "after e4: the piece on e4 attacks f5",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "e4 attacks f5"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "1. e4 is the top choice.",
+      "sans": [
+        "e4"
+      ],
+      "ucis": [
+        "e2e4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 9566,
+    "cached_tokens": 5754,
+    "output_tokens": 1428,
+    "reasoning_tokens": 705,
+    "llm_calls": 3,
+    "cost_usd": 0.001153
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1153.3,
+  "approx_model_ms": 17319.1
+}

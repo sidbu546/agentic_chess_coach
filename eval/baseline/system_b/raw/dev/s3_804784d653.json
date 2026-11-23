@@ -1,0 +1,213 @@
+{
+  "id": "s3_804784d653",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am Black and I am considering Nxb4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnb1k1r1/pppp1ppp/8/2bnp3/1P2P1Pq/5P2/PBPPB2P/RN1Q1KNR b q - 4 8"
+  },
+  "ground_truth": {
+    "best_san": "Qf2#",
+    "best_uci": "h4f2",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Nxb4",
+    "played_uci": "d5b4",
+    "ref_cp": [
+      -10000,
+      -282
+    ],
+    "ref_gap_expected": 0.26147,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 31142.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.69
+    },
+    {
+      "kind": "analyze",
+      "ms": 46.32,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 27983,
+      "engine_time_ms": 40,
+      "best_uci": "h4f2"
+    },
+    {
+      "kind": "compare",
+      "ms": 45.2,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 5.64
+    },
+    {
+      "kind": "position",
+      "ms": 3.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.93
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "verify",
+      "ms": 8.19,
+      "n_claims": 5
+    },
+    {
+      "kind": "move",
+      "ms": 3.09
+    },
+    {
+      "kind": "move",
+      "ms": 2.12
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "position",
+      "ms": 1.97
+    },
+    {
+      "kind": "verify",
+      "ms": 4.37,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 91.5,
+  "error": null,
+  "answer": "Play 8...Qf2#! Nxb4 is legal, but it misses an immediate checkmate. Scan for forcing checks before making a material grab: here, the check ends the game at once.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nxb4 is legal.",
+      "checked": "Nxb4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "d5b4 is legal"
+      }
+    },
+    {
+      "text": "Qf2# is the best move.",
+      "checked": "Qf2# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "best 10000 cp, h4f2 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Qf2# is better than Nxb4.",
+      "checked": "Qf2# scores better than Nxb4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "h4f2: 10000 cp, d5b4: 286 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 8...Qf2# is legal.",
+      "checked": "the moves Qf2# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 1 moves are legal"
+      }
+    },
+    {
+      "text": "Qf2# checkmates White.",
+      "checked": "after Qf2#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Nxb4 is legal.",
+      "sans": [
+        "Nxb4"
+      ],
+      "ucis": [
+        "d5b4"
+      ]
+    },
+    {
+      "title": "Qf2# is the best move.",
+      "sans": [
+        "Qf2#"
+      ],
+      "ucis": [
+        "h4f2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 21334,
+    "cached_tokens": 17356,
+    "output_tokens": 3080,
+    "reasoning_tokens": 1855,
+    "llm_calls": 5,
+    "cost_usd": 0.002111
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 134.0,
+  "approx_model_ms": 31008.8
+}

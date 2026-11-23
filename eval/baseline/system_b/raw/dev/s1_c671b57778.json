@@ -1,0 +1,259 @@
+{
+  "id": "s1_c671b57778",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxg3.",
+  "position": {
+    "moves": [],
+    "start_fen": "5k2/1p5p/p2N1pp1/5b2/2P5/1P2p1P1/P4bBP/B1R2K2 b - - 0 27"
+  },
+  "ground_truth": {
+    "contrast_uci": "f2g3",
+    "expected_san": "Bd3#",
+    "expected_uci": "f5d3",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f5d3"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 24360.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.41
+    },
+    {
+      "kind": "analyze",
+      "ms": 65.81,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 177291,
+      "engine_time_ms": 61,
+      "best_uci": "f5d3"
+    },
+    {
+      "kind": "compare",
+      "ms": 30.5,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 6.55
+    },
+    {
+      "kind": "position",
+      "ms": 3.16
+    },
+    {
+      "kind": "move",
+      "ms": 8.36
+    },
+    {
+      "kind": "move",
+      "ms": 3.3
+    },
+    {
+      "kind": "position",
+      "ms": 3.29
+    },
+    {
+      "kind": "analyze",
+      "ms": 19.65,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 36779,
+      "engine_time_ms": 16,
+      "best_uci": "f5g4"
+    },
+    {
+      "kind": "move",
+      "ms": 3.55
+    },
+    {
+      "kind": "move",
+      "ms": 2.37
+    },
+    {
+      "kind": "position",
+      "ms": 2.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "verify",
+      "ms": 7.02,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.78,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.65,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 116.0,
+  "error": null,
+  "answer": "27...Bd3# is checkmate: the bishop checks Kf1 along d3\u2013e2\u2013f1, and White has no legal reply. By contrast, 27...Bxg3? misses the mate; 28.hxg3 simply captures that bishop, leaving White with a huge material edge. Take the immediate win rather than grabbing a pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "27...Bd3# is the strongest move.",
+      "checked": "Bd3# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, f5d3 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "27...Bd3# is checkmate for Black.",
+      "checked": "after Bd3#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    },
+    {
+      "text": "The line 27...Bd3# is legal.",
+      "checked": "the moves Bd3# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 1 moves are legal"
+      }
+    },
+    {
+      "text": "After 27...Bd3#, the bishop on d3 attacks the king on f1 along the diagonal.",
+      "checked": "after Bd3#: the piece on d3 attacks f1",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d3 attacks f1"
+      }
+    },
+    {
+      "text": "27...Bd3# is better than 27...Bxg3.",
+      "checked": "Bd3# scores better than Bxg3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "f5d3: 10000 cp, f2g3: -767 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 27...Bxg3 28.hxg3 is legal.",
+      "checked": "the moves Bxg3 hxg3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 27...Bxg3 28.hxg3, White has a material edge of about nine pawns.",
+      "checked": "after Bxg3 hxg3: White is 9 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is 900 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 27...Bxg3 28.hxg3 is legal.",
+      "sans": [
+        "Bxg3",
+        "hxg3"
+      ],
+      "ucis": [
+        "f2g3",
+        "h2g3"
+      ]
+    },
+    {
+      "title": "27...Bd3# is the strongest move.",
+      "sans": [
+        "Bd3#"
+      ],
+      "ucis": [
+        "f5d3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 18317,
+    "cached_tokens": 15770,
+    "output_tokens": 2439,
+    "reasoning_tokens": 1540,
+    "llm_calls": 5,
+    "cost_usd": 0.001632
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 170.9,
+  "approx_model_ms": 24189.7
+}

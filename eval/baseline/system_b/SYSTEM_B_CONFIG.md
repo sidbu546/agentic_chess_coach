@@ -11,10 +11,11 @@ Frozen definition for the official baseline. Fill commit SHAs from the run’s `
 | Chess-engine commit | `1f5b7e7` (Phase 3A freeze on `jitarth/phase1-rules-service`) |
 | Stockfish | 17.1 |
 | Dataset | `2026-11-23.1` (118 cases; DEV 83 / TEST 35) |
-| Provider | OpenAI-compatible Responses API (`coach/llm/openai_adapter.py`) |
-| Base URL | `OPENAI_BASE_URL` (default `https://api.openai.com/v1`; OpenRouter: `https://openrouter.ai/api/v1`) |
-| API key | `OPENAI_API_KEY` (OpenRouter key (`sk-or-v1-…`) when base URL points at OpenRouter) |
+| Provider | OpenAI-compatible Responses API (`coach/llm/openai_adapter.py`) via **OpenRouter** |
+| Base URL | `https://openrouter.ai/api/v1` (`OPENAI_BASE_URL`) |
+| API key | `OPENAI_API_KEY` = OpenRouter `sk-or-v1-…` (never commit) |
 | Model fast/deep | `~openai/gpt-luna-latest` / `~openai/gpt-luna-latest` (frozen for B and later C) |
+| Official run | DEV 83 + TEST 35 complete; see `config_dev.json` / `config_test.json` |
 | Effort | fast=`low`, deep=`high` |
 | Max tool rounds | 6 |
 | Max revisions | 1 |

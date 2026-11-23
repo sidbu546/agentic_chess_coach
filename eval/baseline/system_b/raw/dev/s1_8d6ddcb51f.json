@@ -1,0 +1,310 @@
+{
+  "id": "s1_8d6ddcb51f",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Nxd3.",
+  "position": {
+    "moves": [],
+    "start_fen": "5r2/4N1R1/p1pp2n1/1p4k1/1P2Pn2/P2P4/2P3PP/5RK1 b - - 7 37"
+  },
+  "ground_truth": {
+    "contrast_uci": "f4d3",
+    "expected_san": "Ne2+",
+    "expected_uci": "f4e2",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f4e2",
+      "g1h1",
+      "f8f1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 38464.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.0
+    },
+    {
+      "kind": "analyze",
+      "ms": 40.76,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 44392,
+      "engine_time_ms": 36,
+      "best_uci": "f4e2"
+    },
+    {
+      "kind": "compare",
+      "ms": 16.32,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.52
+    },
+    {
+      "kind": "move",
+      "ms": 2.41
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "verify",
+      "ms": 6.56,
+      "n_claims": 3
+    },
+    {
+      "kind": "move",
+      "ms": 2.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 2.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "position",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "position",
+      "ms": 1.5
+    },
+    {
+      "kind": "verify",
+      "ms": 2.14,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 2.32,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 57.1,
+  "error": null,
+  "answer": "The strongest move is 37...Ne2+! The knight moves with check and clears f4, opening the f-file so Black\u2019s rook can take White\u2019s rook. After 38. Kh1, 38...Rxf1# is mate. By contrast, 37...Nxd3 lets White mate with 38. Rxg6+ Kh4 39. Rxf8 Nf4 40. Rh8+ Nh5 41. Nf5#.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The strongest move is 37...Ne2+.",
+      "checked": "Ne2+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, f4e2 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The knight moves with check.",
+      "checked": "after Ne2+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "The knight moves with check and clears f4, opening the f-file so Black\u2019s rook can take White\u2019s rook.",
+      "checked": "after Ne2+: the piece on f8 attacks f1",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "f8 attacks f1"
+      }
+    },
+    {
+      "text": "Black has a forced mate in two.",
+      "checked": "black can force mate in 2 or fewer",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "engine score: mate -2"
+      }
+    },
+    {
+      "text": "After 38. Kh1, 38...Rxf1# is mate.",
+      "checked": "the moves Ne2+ Kh1 Rxf1# can be played",
+      "verdict": "unverifiable",
+      "result": {
+        "id": "c4",
+        "verdict": "unverifiable",
+        "reason": "a legal_line claim only checks that moves can be played, not this statement; use a claim type that tests it, or drop it"
+      }
+    },
+    {
+      "text": "After 38. Kh1, 38...Rxf1# is mate.",
+      "checked": "after Ne2+ Kh1 Rxf1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    },
+    {
+      "text": "By contrast, 37...Nxd3 lets White mate with 38. Rxg6+ Kh4 39. Rxf8 Nf4 40. Rh8+ Nh5 41. Nf5#.",
+      "checked": "the moves Nxd3 Rxg6+ Kh4 Rxf8 Nf4 Rh8+ Nh5 Nf5# can be played",
+      "verdict": "unverifiable",
+      "result": {
+        "id": "c6",
+        "verdict": "unverifiable",
+        "reason": "a legal_line claim only checks that moves can be played, not this statement; use a claim type that tests it, or drop it"
+      }
+    },
+    {
+      "text": "By contrast, 37...Nxd3 lets White mate with 38. Rxg6+ Kh4 39. Rxf8 Nf4 40. Rh8+ Nh5 41. Nf5#.",
+      "checked": "after Nxd3 Rxg6+ Kh4 Rxf8 Nf4 Rh8+ Nh5 Nf5#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c7",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The strongest move is 37...Ne2+.",
+      "sans": [
+        "Ne2+"
+      ],
+      "ucis": [
+        "f4e2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 16402,
+    "cached_tokens": 12546,
+    "output_tokens": 4122,
+    "reasoning_tokens": 2167,
+    "llm_calls": 4,
+    "cost_usd": 0.002572
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 125.9,
+  "approx_model_ms": 38338.7
+}

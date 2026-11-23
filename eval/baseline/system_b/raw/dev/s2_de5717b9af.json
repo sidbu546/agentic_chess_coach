@@ -1,0 +1,222 @@
+{
+  "id": "s2_de5717b9af",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between axb3 and cxb3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnb1kb1r/pp1nppp1/2p4p/3p4/3PPPQP/1q6/PPP3P1/RNBK1BNR w kq - 1 8"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "axb3",
+    "move_a_uci": "a2b3",
+    "move_b_san": "cxb3",
+    "move_b_uci": "c2b3",
+    "ref_cp": [
+      663,
+      652
+    ],
+    "ref_gap_expected": 0.00304,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 21364.3,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.76
+    },
+    {
+      "kind": "analyze",
+      "ms": 53.92,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 72648,
+      "engine_time_ms": 46,
+      "best_uci": "a2b3"
+    },
+    {
+      "kind": "compare",
+      "ms": 73.28,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "verify",
+      "ms": 24.49,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 2.11,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.88,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 127.2,
+  "error": null,
+  "answer": "Play axb3. Both captures take Black\u2019s queen, so either way you win a decisive amount of material. The difference is small: axb3 is about 0.2 pawn better, and opens the a-file for your rook; cxb3 instead opens the c-file. If you have no specific preference for which file to open, choose axb3.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "axb3 is the preferred move.",
+      "checked": "axb3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 682 cp, a2b3 682 cp (mover's view)"
+      }
+    },
+    {
+      "text": "axb3 is slightly better than cxb3.",
+      "checked": "axb3 scores better than cxb3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "a2b3: 669 cp, c2b3: 647 cp (mover's view)"
+      }
+    },
+    {
+      "text": "axb3 is a legal capture of Black\u2019s queen.",
+      "checked": "axb3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "a2b3 is legal"
+      }
+    },
+    {
+      "text": "cxb3 is also a legal capture of Black\u2019s queen.",
+      "checked": "cxb3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "c2b3 is legal"
+      }
+    },
+    {
+      "text": "After axb3, White has a semi-open a-file.",
+      "checked": "after axb3: the a-file is semi-open for white",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "a-file is semi-open for white (black pawns on it)"
+      }
+    },
+    {
+      "text": "After cxb3, White has a semi-open c-file.",
+      "checked": "after cxb3: the c-file is semi-open for white",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "c-file is semi-open for white (black pawns on it)"
+      }
+    },
+    {
+      "text": "After either capture, White has won a queen\u2019s worth of material.",
+      "checked": "after axb3: White is 9 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is 900 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "After either capture, White has won a queen\u2019s worth of material.",
+      "checked": "after cxb3: White is 9 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c7",
+        "verdict": "supported",
+        "reason": "material balance is 900 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "axb3 is the preferred move.",
+      "sans": [
+        "axb3"
+      ],
+      "ucis": [
+        "a2b3"
+      ]
+    },
+    {
+      "title": "cxb3 is also a legal capture of Black\u2019s queen.",
+      "sans": [
+        "cxb3"
+      ],
+      "ucis": [
+        "c2b3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7040,
+    "cached_tokens": 5427,
+    "output_tokens": 2432,
+    "reasoning_tokens": 1552,
+    "llm_calls": 2,
+    "cost_usd": 0.001432
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 167.1,
+  "approx_model_ms": 21197.2
+}

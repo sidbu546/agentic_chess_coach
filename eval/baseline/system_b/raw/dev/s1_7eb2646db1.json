@@ -1,0 +1,434 @@
+{
+  "id": "s1_7eb2646db1",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qa1.",
+  "position": {
+    "moves": [],
+    "start_fen": "q3kb1r/2p2ppp/2n1pn2/1B6/3P4/4PN2/5PPP/2BQK2R b Kk - 2 13"
+  },
+  "ground_truth": {
+    "contrast_uci": "a8a1",
+    "expected_san": "Qa5+",
+    "expected_uci": "a8a5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "a8a5",
+      "f3d2",
+      "a5b5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 68309.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.91
+    },
+    {
+      "kind": "analyze",
+      "ms": 100.06,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 108316,
+      "engine_time_ms": 96,
+      "best_uci": "a8a5"
+    },
+    {
+      "kind": "compare",
+      "ms": 121.15,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.7
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 2.37
+    },
+    {
+      "kind": "move",
+      "ms": 2.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "verify",
+      "ms": 59.17,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.71,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.51,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.41,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 2.34
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "verify",
+      "ms": 2.69,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.84,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.5,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.48,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 221.2,
+  "error": null,
+  "answer": "13...Qa5+! is strongest: it checks along a5\u2013e1 while also attacking Bb5. After 14.Bd2, 14...Qxb5 wins the bishop; Black uses the check to gain a tempo before collecting it. By contrast, 13...Qa1? lets White play 14.Bxc6+ Nd7 15.O-O Bd6 16.Bb5 O-O 17.Bxd7, collecting both knights with the bishop. The lesson: move the queen to a5 with tempo, not back to a1.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "13...Qa5+! is strongest",
+      "checked": "Qa5+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 447 cp, a8a5 447 cp (mover's view)"
+      }
+    },
+    {
+      "text": "it checks along a5\u2013e1",
+      "checked": "after Qa5+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "while also attacking Bb5",
+      "checked": "after Qa5+: the piece on a5 attacks b5",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "a5 attacks b5"
+      }
+    },
+    {
+      "text": "After 14.Bd2, 14...Qxb5 wins the bishop",
+      "checked": "the moves Qa5+ Bd2 Qxb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 14.Bd2, 14...Qxb5 wins the bishop",
+      "checked": "after Qa5+ Bd2 Qxb5: Black is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is -300 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "13...Qa1? lets White play 14.Bxc6+ Nd7 15.O-O Bd6 16.Bb5 O-O 17.Bxd7",
+      "checked": "the moves Qa1 Bxc6+ Nd7 O-O Bd6 Bb5 O-O Bxd7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    },
+    {
+      "text": "White is six pawns ahead in material after that sequence",
+      "checked": "after Qa1 Bxc6+ Nd7 O-O Bd6 Bb5 O-O Bxd7: White is 6 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is 600 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "13...Qa5+ is stronger than 13...Qa1",
+      "checked": "Qa5+ scores better than Qa1 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c7",
+        "verdict": "supported",
+        "reason": "a8a5: 452 cp, a8a1: -569 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "13...Qa1? lets White play 14.Bxc6+ Nd7 15.O-O Bd6 16.Bb5 O-O 17.Bxd7",
+      "sans": [
+        "Qa1",
+        "Bxc6+",
+        "Nd7",
+        "O-O",
+        "Bd6",
+        "Bb5",
+        "O-O",
+        "Bxd7"
+      ],
+      "ucis": [
+        "a8a1",
+        "b5c6",
+        "f6d7",
+        "e1g1",
+        "f8d6",
+        "c6b5",
+        "e8g8",
+        "b5d7"
+      ]
+    },
+    {
+      "title": "After 14.Bd2, 14...Qxb5 wins the bishop",
+      "sans": [
+        "Qa5+",
+        "Bd2",
+        "Qxb5"
+      ],
+      "ucis": [
+        "a8a5",
+        "c1d2",
+        "a5b5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 20195,
+    "cached_tokens": 12313,
+    "output_tokens": 7731,
+    "reasoning_tokens": 5794,
+    "llm_calls": 4,
+    "cost_usd": 0.004777
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 377.5,
+  "approx_model_ms": 67932.1
+}

@@ -1,0 +1,66 @@
+{
+  "id": "s4_stalemate",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "What's Black's best move here?",
+  "position": {
+    "moves": [],
+    "start_fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "stalemate",
+          "draw"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 0,
+    "teammate_id": "stalemate"
+  },
+  "level": "intermediate",
+  "total_ms": 5473.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.48
+    },
+    {
+      "kind": "verify",
+      "ms": 5.49,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 5.45,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "error": null,
+  "answer": "I couldn't put together an explanation that passed verification, so here is only what the chess service confirms. OPEN FILE: the a-file. OPEN FILE: the b-file. OPEN FILE: the c-file. OPEN FILE: the d-file. Try asking a narrower question, for example about one move.",
+  "tier": "fallback",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [],
+  "tools_used": [
+    "position",
+    "verify"
+  ],
+  "claims": [],
+  "lines": [],
+  "usage": {
+    "input_tokens": 5641,
+    "cached_tokens": 2632,
+    "output_tokens": 442,
+    "reasoning_tokens": 0,
+    "llm_calls": 2,
+    "cost_usd": 0.000548
+  },
+  "fallback": true,
+  "chess_api_wall_ms": 13.4,
+  "approx_model_ms": 5460.1
+}

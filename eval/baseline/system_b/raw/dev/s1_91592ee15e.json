@@ -1,0 +1,318 @@
+{
+  "id": "s1_91592ee15e",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxb2.",
+  "position": {
+    "moves": [],
+    "start_fen": "2r2rk1/pp1nbpp1/1qp1p2p/4P1Nb/3PQ3/P1B4P/1P2BPP1/R4RK1 b - - 1 18"
+  },
+  "ground_truth": {
+    "contrast_uci": "b6b2",
+    "expected_san": "Bg6",
+    "expected_uci": "h5g6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h5g6",
+      "e4g6",
+      "f7g6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 26744.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.01
+    },
+    {
+      "kind": "analyze",
+      "ms": 114.72,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 151607,
+      "engine_time_ms": 109,
+      "best_uci": "h5g6"
+    },
+    {
+      "kind": "compare",
+      "ms": 54.71,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 6.18
+    },
+    {
+      "kind": "move",
+      "ms": 7.11
+    },
+    {
+      "kind": "move",
+      "ms": 3.17
+    },
+    {
+      "kind": "move",
+      "ms": 2.52
+    },
+    {
+      "kind": "move",
+      "ms": 2.91
+    },
+    {
+      "kind": "position",
+      "ms": 3.28
+    },
+    {
+      "kind": "position",
+      "ms": 3.11
+    },
+    {
+      "kind": "analyze",
+      "ms": 19.86,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 23199,
+      "engine_time_ms": 17,
+      "best_uci": "g5e6"
+    },
+    {
+      "kind": "move",
+      "ms": 2.91
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "move",
+      "ms": 2.36
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "verify",
+      "ms": 25.02,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.77,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.7
+    },
+    {
+      "kind": "move",
+      "ms": 2.29
+    },
+    {
+      "kind": "move",
+      "ms": 2.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 2.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "position",
+      "ms": 1.74
+    },
+    {
+      "kind": "verify",
+      "ms": 2.54,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.67,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 189.3,
+  "error": null,
+  "answer": "18...Bg6! is strongest. The bishop looks loose, but 19.Qxg6? fxg6 lets Black win White\u2019s queen for the bishop. By contrast, 18...Qxb2?? allows the immediate 19.Qh7#\u2014the b-pawn is poisoned by the attack on your king.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "18...Bg6 is the strongest move.",
+      "checked": "Bg6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 307 cp, h5g6 307 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 18...Bg6 19.Qxg6 fxg6, Black wins White\u2019s queen for the bishop.",
+      "checked": "after Bg6 Qxg6 fxg6: Black is 6 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "material balance is -600 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "18...Bg6 19.Qxg6 fxg6 is a legal line.",
+      "checked": "the moves Bg6 Qxg6 fxg6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "18...Qxb2 19.Qh7# is a legal line.",
+      "checked": "the moves Qxb2 Qh7# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 18...Qxb2 19.Qh7#, White checkmates Black.",
+      "checked": "after Qxb2 Qh7#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "18...Bg6 19.Qxg6 fxg6 is a legal line.",
+      "sans": [
+        "Bg6",
+        "Qxg6",
+        "fxg6"
+      ],
+      "ucis": [
+        "h5g6",
+        "e4g6",
+        "f7g6"
+      ]
+    },
+    {
+      "title": "18...Qxb2 19.Qh7# is a legal line.",
+      "sans": [
+        "Qxb2",
+        "Qh7#"
+      ],
+      "ucis": [
+        "b6b2",
+        "e4h7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 22333,
+    "cached_tokens": 17704,
+    "output_tokens": 2773,
+    "reasoning_tokens": 1430,
+    "llm_calls": 5,
+    "cost_usd": 0.002026
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 297.1,
+  "approx_model_ms": 26447.8
+}

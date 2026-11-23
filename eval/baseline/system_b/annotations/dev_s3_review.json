@@ -1,0 +1,86 @@
+{
+  "s3_08b9ae0fd9": {
+    "ref_gap_expected": 0.12538,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "Your queen on d2 is attacked and undefended, so the engine prefers the forcing 9...Qxd1, leaving Black about 0.9 pawns better. After 9...Qxd1 10.Rxd1, Black can take the e4-pawn with 10...dxe4. By contrast, 9...Qa5 lets White hit your queen with 10.b4 and follow up with f5; the evaluation swings about 1.5 pawns, making"
+  },
+  "s3_08f2b16e39": {
+    "ref_gap_expected": 0.16344,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "Be2 is a serious mistake: compared with 7. Bxc6+, it gives Black about a 2-pawn evaluation swing (roughly +3.1 instead of +1.2 for Black). Your bishop on b5 is attacked, but it is also pinning Black\u2019s bishop on c6; 7. Bxc6+ uses that tension while giving check: 7. Bxc6+ Nxc6 8. gxf5. After Be2 the pin disappears, and B"
+  },
+  "s3_2ed0d915dd": {
+    "ref_gap_expected": 0.69651,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "11. bxa3 is overwhelmingly better: it captures the bishop on a3 and removes the bishop pinning your b-pawn. The engine rates that position about +5.2 for White; 11. Bxf6 instead swings to about \u22123.8 for White. The point is that Bxf6 doesn\u2019t save your other bishop on e4, which is already hanging, and leaves the bishop o"
+  },
+  "s3_4dff8ae61f": {
+    "ref_gap_expected": 0.57221,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "Play 11...Qxf2#: it is checkmate immediately. 11...Bxf2+ is a legal check, but it misses the mate; after 12.Kf1, White escapes, and the position is roughly equal rather than a forced win for Black. For example: 11...Bxf2+ 12.Kf1 Bg3+ 13.Nf3 Nxa1 14.Nxg3 Nf4 15.Bxf4 exf4 16.e5. The takeaway: before grabbing material wit"
+  },
+  "s3_5d6d284a1b": {
+    "ref_gap_expected": 0.22213,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "Nxd5 is playable, but it gives up a huge opportunity: the preference is 10. dxc5, leaving White about +3.5 rather than +0.6 after Nxd5. The key is urgency: your d4-pawn is attacking the bishop on c5, and after 10. Nxd5? exd4 Black removes that attacker and saves the bishop; material is then level, and your e4-pawn is h"
+  },
+  "s3_65f68529be": {
+    "ref_gap_expected": 0.23038,
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": false,
+    "excerpt": "Nxd5 is the engine\u2019s preference. Nf5 worsens the evaluation by about 2.5 pawns: after 12. Nf5 d4, Black\u2019s pawn attacks both Nc3 and Be3; if you continue with 13. Nh6+ Kh8, then 14...dxc3 takes the c3-knight. Nxd5 has a tactical answer to ...exd4: 12. Nxd5 exd4 13. Nxf6+ gxf6. The takeaway: before making an active knigh"
+  },
+  "s3_72e7d3c696": {
+    "ref_gap_expected": 0.27781,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "12. bxc5! is the critical move: the bishop on c5 is hanging, and taking it before anything else wins material. For example, 12. bxc5 dxc4 13. dxc4 Nf4 14. Nd5 Qd8 15. cxb5 trades your bishop for Black\u2019s bishop and picks up pawns. Rf1 is a major miss\u2014White\u2019s large advantage falls to roughly equal\u2014because 12. Rf1 dxc4 13"
+  },
+  "s3_7e5e6144ac": {
+    "ref_gap_expected": 0.11092,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "The engine prefers 11. Nb3; it calls 11. Nf5+ an inaccuracy and rates it appreciably worse (about -1.7 for White, versus about -0.6 after Nb3). The check doesn\u2019t win the g-pawn: 11. Nf5+ Kf8 12. Nxg7? Kxg7 leaves White down a knight for a pawn. If instead 12. Bb3, Black has 12...dxe4, vacating d5 and opening the queen\u2019"
+  },
+  "s3_804784d653": {
+    "ref_gap_expected": 0.26147,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "Play 8...Qf2#! Nxb4 is legal, but it misses an immediate checkmate. Scan for forcing checks before making a material grab: here, the check ends the game at once."
+  },
+  "s3_805bf24dd5": {
+    "ref_gap_expected": 0.17579,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "7...Bb4+ is legal, but 7...dxc4 is much stronger\u2014about 2.6 pawns better for Black by the evaluation. After 7...dxc4 8.Nxf7 Kxf7 9.Qh5+ g6 10.Qf3+ Ke8, Black is up about five pawns materially, so the knight sacrifice doesn\u2019t make up for the loss. By contrast, after 7...Bb4+ 8.c3 dxc4 9.cxb4 h6 10.Nf3 cxd3, Black is only"
+  },
+  "s3_c04ead99f1": {
+    "ref_gap_expected": 0.11471,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "Play 6...cxd4; it\u2019s about 1.3 pawns better than 6...exd4, which gives White a much stronger initiative. After 6...exd4, 7.a5 hits your queen on b6 before you\u2019ve dealt with your king\u2019s position; then 8.Nd5+ forces you to answer the check, and 9.Bxd5 hits the queen again. With 6...cxd4, White can check first, letting you"
+  },
+  "s3_d02b1e5d0c": {
+    "ref_gap_expected": 0.12591,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "Na4 is still a strong move, but axb4 is much more precise: Na4 costs about two pawns of evaluation, leaving White around +2.5 rather than +4.4. The point is to take the loose knight on b4 now: 10. axb4 dxc3 11. bxc5 leaves White a minor piece up after Black\u2019s knight takes on c3 and your pawn captures the bishop. Na4 al"
+  },
+  "s3_d07b7f38a6": {
+    "ref_gap_expected": 0.1461,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "Be2 is a sensible retreat, but Bxc8 is much stronger: it\u2019s the preferred move, and Be2 gives up about 1.25 pawns of evaluation\u2014turning a roughly 0.8-pawn White advantage into a roughly 0.6-pawn Black advantage. The idea is to trade your bishop on a6 for Black\u2019s bishop on c8; after 8. Bxc8 Qxc8 9. Nc3, you can answer .."
+  },
+  "s3_dcd99b13d0": {
+    "ref_gap_expected": 0.15292,
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "The preference is 11. Nxf6+, though White is still about two pawns worse. 11. Qxe7+? is a blunder: after 11...Kxe7, Black simply takes your queen. It wins the bishop on e7, but the check doesn\u2019t make the queen safe\u2014don\u2019t assume a checking capture is forcing unless you\u2019ve checked whether the king can take it."
+  }
+}

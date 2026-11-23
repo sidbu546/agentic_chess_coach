@@ -1,0 +1,360 @@
+{
+  "id": "s4_italian-why",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "Why is Nf6 a good move for Black here, and what should White do about it?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "e4"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "italian-why"
+  },
+  "level": "advanced",
+  "total_ms": 32640.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.91
+    },
+    {
+      "kind": "move",
+      "ms": 2.81
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "analyze",
+      "ms": 1270.34,
+      "limits": {
+        "depth": 20,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 20,
+      "nodes": 1683523,
+      "engine_time_ms": 1264,
+      "best_uci": "f3g5"
+    },
+    {
+      "kind": "move",
+      "ms": 11.53
+    },
+    {
+      "kind": "move",
+      "ms": 14.61
+    },
+    {
+      "kind": "move",
+      "ms": 3.7
+    },
+    {
+      "kind": "move",
+      "ms": 4.06
+    },
+    {
+      "kind": "position",
+      "ms": 5.29
+    },
+    {
+      "kind": "move",
+      "ms": 3.95
+    },
+    {
+      "kind": "move",
+      "ms": 4.06
+    },
+    {
+      "kind": "move",
+      "ms": 3.26
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "position",
+      "ms": 2.37
+    },
+    {
+      "kind": "analyze",
+      "ms": 63.94,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 60011,
+      "engine_time_ms": 59,
+      "best_uci": "a2a4"
+    },
+    {
+      "kind": "analyze",
+      "ms": 595.8,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 136000,
+      "engine_time_ms": 94,
+      "best_uci": "d5c6"
+    },
+    {
+      "kind": "compare",
+      "ms": 1583.86,
+      "limits": {
+        "depth": 20
+      },
+      "n_moves": 3
+    },
+    {
+      "kind": "move",
+      "ms": 3.09
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 2.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "verify",
+      "ms": 294.88,
+      "n_claims": 5
+    },
+    {
+      "kind": "verify",
+      "ms": 1.38,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.13,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 3513.9,
+  "error": null,
+  "answer": "Nf6 is useful development with a tempo: it attacks White\u2019s currently undefended e4-pawn. The simplest response is 4. d3, directly defending e4; 4...Bc5 is a natural continuation. For a sharper approach, 4. Ng5 attacks f7: 4...d5 5. exd5 Na5 6. Bb5+ c6 is a standard counterplay line. Don\u2019t assume the pawn is safe just because Black\u2019s knight has moved\u2014choose either to defend it or create a forcing threat of your own.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nf6 attacks White\u2019s currently undefended e4-pawn.",
+      "checked": "the piece on f6 attacks e4",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "f6 attacks e4"
+      }
+    },
+    {
+      "text": "White\u2019s e4-pawn is currently undefended and attacked.",
+      "checked": "the piece on e4 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e4 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "e4",
+              "type": "pawn",
+              "color": "white"
+            },
+            "attackers": [
+              {
+                "square": "f6",
+                "type": "knight",
+                "color": "black"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "4. d3 is the simplest response and the best move.",
+      "checked": "d3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "best 18 cp, d2d3 18 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 4. d3, the pawn on d3 defends e4.",
+      "checked": "after d3: the piece on d3 defends e4",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d3 defends e4"
+      }
+    },
+    {
+      "text": "4. d3 Bc5 is a legal continuation.",
+      "checked": "the moves d3 Bc5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 4. Ng5, the knight attacks f7.",
+      "checked": "after Ng5: the piece on g5 attacks f7",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "g5 attacks f7"
+      }
+    },
+    {
+      "text": "4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 is a legal line.",
+      "checked": "the moves Ng5 d5 exd5 Na5 Bb5+ c6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 is a legal line.",
+      "sans": [
+        "Ng5",
+        "d5",
+        "exd5",
+        "Na5",
+        "Bb5+",
+        "c6"
+      ],
+      "ucis": [
+        "f3g5",
+        "d7d5",
+        "e4d5",
+        "c6a5",
+        "c4b5",
+        "c7c6"
+      ]
+    },
+    {
+      "title": "4. d3 Bc5 is a legal continuation.",
+      "sans": [
+        "d3",
+        "Bc5"
+      ],
+      "ucis": [
+        "d2d3",
+        "f8c5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11421,
+    "cached_tokens": 6044,
+    "output_tokens": 3436,
+    "reasoning_tokens": 2480,
+    "llm_calls": 3,
+    "cost_usd": 0.002316
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 3905.4,
+  "approx_model_ms": 28734.8
+}

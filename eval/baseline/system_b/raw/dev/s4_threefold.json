@@ -1,0 +1,240 @@
+{
+  "id": "s4_threefold",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "Is this game a draw?",
+  "position": {
+    "moves": [
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8",
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "repetition",
+          "threefold",
+          "repeated"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 0,
+    "teammate_id": "threefold"
+  },
+  "level": "intermediate",
+  "total_ms": 8550.3,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 3.48
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "position",
+      "ms": 8.1
+    },
+    {
+      "kind": "position",
+      "ms": 4.48
+    },
+    {
+      "kind": "position",
+      "ms": 4.25
+    },
+    {
+      "kind": "position",
+      "ms": 3.68
+    },
+    {
+      "kind": "position",
+      "ms": 3.2
+    },
+    {
+      "kind": "position",
+      "ms": 3.29
+    },
+    {
+      "kind": "position",
+      "ms": 3.18
+    },
+    {
+      "kind": "position",
+      "ms": 3.19
+    },
+    {
+      "kind": "position",
+      "ms": 2.81
+    },
+    {
+      "kind": "compare",
+      "ms": 63.18,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 74.5,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 51.69,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 50.54,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 48.47,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 44.72,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 52.09,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 32.57,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "analyze",
+      "ms": 89.47,
+      "limits": {
+        "depth": 16,
+        "multipv": 1
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 76002,
+      "engine_time_ms": 84,
+      "best_uci": "e2e4"
+    },
+    {
+      "kind": "verify",
+      "ms": 6.84,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 6.35,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 9,
+  "engine_wall_ms": 507.2,
+  "error": null,
+  "answer": "Not automatically. The position is still ongoing, but White can claim a draw now by threefold repetition; otherwise, the game continues. The material is equal, and there is still plenty of play.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_game",
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "compare",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The material is equal.",
+      "checked": "material is equal",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "material balance is 0 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 12344,
+    "cached_tokens": 11277,
+    "output_tokens": 413,
+    "reasoning_tokens": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.000426
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 574.5,
+  "approx_model_ms": 7975.8
+}

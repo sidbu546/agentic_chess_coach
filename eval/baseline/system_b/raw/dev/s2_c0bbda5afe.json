@@ -1,0 +1,323 @@
+{
+  "id": "s2_c0bbda5afe",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between exd5 and Bxd5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqkb1r/pppp1ppp/2n5/3np3/2B1P2N/1P4P1/P1PP1P1P/RNBQK2R w KQkq - 1 7"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "exd5",
+    "move_a_uci": "e4d5",
+    "move_b_san": "Bxd5",
+    "move_b_uci": "c4d5",
+    "ref_cp": [
+      473,
+      418
+    ],
+    "ref_gap_expected": 0.02756,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 33707.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.73
+    },
+    {
+      "kind": "compare",
+      "ms": 75.88,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 9.27
+    },
+    {
+      "kind": "move",
+      "ms": 10.91
+    },
+    {
+      "kind": "move",
+      "ms": 3.88
+    },
+    {
+      "kind": "move",
+      "ms": 3.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 2.55
+    },
+    {
+      "kind": "move",
+      "ms": 2.48
+    },
+    {
+      "kind": "position",
+      "ms": 2.89
+    },
+    {
+      "kind": "move",
+      "ms": 3.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.76
+    },
+    {
+      "kind": "move",
+      "ms": 3.41
+    },
+    {
+      "kind": "position",
+      "ms": 3.07
+    },
+    {
+      "kind": "analyze",
+      "ms": 38.53,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 41622,
+      "engine_time_ms": 35,
+      "best_uci": "c6d4"
+    },
+    {
+      "kind": "analyze",
+      "ms": 53.63,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 29909,
+      "engine_time_ms": 25,
+      "best_uci": "f8e7"
+    },
+    {
+      "kind": "move",
+      "ms": 2.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 2.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "verify",
+      "ms": 19.37,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.92,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.48,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 168.0,
+  "error": null,
+  "answer": "Play 7. exd5: it\u2019s the cleaner, slightly stronger choice. You take the loose knight with a pawn, keep your bishop on c4, and open the e-file for White. 7. Bxd5 is still playable, but it allows a tactical sequence: 7...Nb4 8. O-O c6 9. a3 Nxd5 10. exd5, after which you\u2019ve traded your bishop for both black knights and are a knight ahead. So the difference is mostly practical: exd5 is simpler and preserves your bishop.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Play 7. exd5: it\u2019s the cleaner, slightly stronger choice.",
+      "checked": "exd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 492 cp, e4d5 492 cp (mover's view)"
+      }
+    },
+    {
+      "text": "exd5 is slightly stronger than Bxd5.",
+      "checked": "exd5 scores better than Bxd5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e4d5: 491 cp, c4d5: 446 cp (mover's view)"
+      }
+    },
+    {
+      "text": "You keep your bishop on c4.",
+      "checked": "after exd5: a white bishop is on c4",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "c4 holds: white bishop"
+      }
+    },
+    {
+      "text": "You open the e-file for White.",
+      "checked": "after exd5: the e-file is semi-open for white",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "e-file is semi-open for white (black pawns on it)"
+      }
+    },
+    {
+      "text": "7...Nb4 8. O-O c6 9. a3 Nxd5 10. exd5 is a legal line.",
+      "checked": "the moves Bxd5 Nb4 O-O c6 a3 Nxd5 exd5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 7 moves are legal"
+      }
+    },
+    {
+      "text": "After that line, White is a knight ahead.",
+      "checked": "after Bxd5 Nb4 O-O c6 a3 Nxd5 exd5: White is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is 300 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "7...Nb4 8. O-O c6 9. a3 Nxd5 10. exd5 is a legal line.",
+      "sans": [
+        "Bxd5",
+        "Nb4",
+        "O-O",
+        "c6",
+        "a3",
+        "Nxd5",
+        "exd5"
+      ],
+      "ucis": [
+        "c4d5",
+        "c6b4",
+        "e1g1",
+        "c7c6",
+        "a2a3",
+        "b4d5",
+        "e4d5"
+      ]
+    },
+    {
+      "title": "Play 7. exd5: it\u2019s the cleaner, slightly stronger choice.",
+      "sans": [
+        "exd5"
+      ],
+      "ucis": [
+        "e4d5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11656,
+    "cached_tokens": 8819,
+    "output_tokens": 3395,
+    "reasoning_tokens": 2548,
+    "llm_calls": 3,
+    "cost_usd": 0.002069
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 273.3,
+  "approx_model_ms": 33434.1
+}

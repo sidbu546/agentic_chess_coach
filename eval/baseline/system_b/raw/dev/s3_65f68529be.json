@@ -1,0 +1,252 @@
+{
+  "id": "s3_65f68529be",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am White and I am considering Nf5. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1b1qrk1/ppp2ppp/1bn2n2/1B1pp3/1P1NP3/2NPB3/P1P2PPP/R2Q1RK1 w - - 3 12"
+  },
+  "ground_truth": {
+    "best_san": "Nxd5",
+    "best_uci": "c3d5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Nf5",
+    "played_uci": "d4f5",
+    "ref_cp": [
+      -38,
+      -321
+    ],
+    "ref_gap_expected": 0.23038,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 28188.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.58
+    },
+    {
+      "kind": "compare",
+      "ms": 229.17,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 3.08
+    },
+    {
+      "kind": "move",
+      "ms": 3.28
+    },
+    {
+      "kind": "move",
+      "ms": 2.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "verify",
+      "ms": 97.7,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.48,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 229.2,
+  "error": null,
+  "answer": "Nxd5 is the engine\u2019s preference. Nf5 worsens the evaluation by about 2.5 pawns: after 12. Nf5 d4, Black\u2019s pawn attacks both Nc3 and Be3; if you continue with 13. Nh6+ Kh8, then 14...dxc3 takes the c3-knight. Nxd5 has a tactical answer to ...exd4: 12. Nxd5 exd4 13. Nxf6+ gxf6. The takeaway: before making an active knight move, check whether a central pawn push will hit more than one piece.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nxd5 is the engine\u2019s preference.",
+      "checked": "Nxd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -52 cp, c3d5 -52 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nxd5 is better than Nf5.",
+      "checked": "Nxd5 scores better than Nf5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c3d5: -56 cp, d4f5: -309 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Nf5 d4, the pawn on d4 attacks Nc3.",
+      "checked": "after Nf5 d4: the piece on d4 attacks c3",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "d4 attacks c3"
+      }
+    },
+    {
+      "text": "After Nf5 d4, the pawn on d4 attacks Be3.",
+      "checked": "after Nf5 d4: the piece on d4 attacks e3",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d4 attacks e3"
+      }
+    },
+    {
+      "text": "The line shows how Black can take the c3-knight with ...dxc3 after White continues with Nh6+ and Bg5.",
+      "checked": "the moves Nf5 d4 Nh6+ Kh8 Bg5 dxc3 Bxf6 gxf6 Qh5 a5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 10 moves are legal"
+      }
+    },
+    {
+      "text": "Nxd5 exd4 Nxf6+ gxf6 is a legal tactical sequence.",
+      "checked": "the moves Nxd5 exd4 Nxf6+ gxf6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line shows how Black can take the c3-knight with ...dxc3 after White continues with Nh6+ and Bg5.",
+      "sans": [
+        "Nf5",
+        "d4",
+        "Nh6+",
+        "Kh8",
+        "Bg5",
+        "dxc3",
+        "Bxf6",
+        "gxf6",
+        "Qh5",
+        "a5"
+      ],
+      "ucis": [
+        "d4f5",
+        "d5d4",
+        "f5h6",
+        "g8h8",
+        "e3g5",
+        "d4c3",
+        "g5f6",
+        "g7f6",
+        "d1h5",
+        "a7a5"
+      ]
+    },
+    {
+      "title": "Nxd5 exd4 Nxf6+ gxf6 is a legal tactical sequence.",
+      "sans": [
+        "Nxd5",
+        "exd4",
+        "Nxf6+",
+        "gxf6"
+      ],
+      "ucis": [
+        "c3d5",
+        "e5d4",
+        "d5f6",
+        "g7f6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6357,
+    "cached_tokens": 5433,
+    "output_tokens": 3293,
+    "reasoning_tokens": 2478,
+    "llm_calls": 2,
+    "cost_usd": 0.001793
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 361.9,
+  "approx_model_ms": 27826.2
+}

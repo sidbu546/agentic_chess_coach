@@ -1,0 +1,313 @@
+{
+  "id": "s2_3727fe15a1",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am Black. Between g5 and bxc5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbq1kr1/2p1bp1p/pp2pnp1/1NPp4/3P1B2/Q4N2/PP2PPPP/R3KB1R b KQ - 1 10"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "g5",
+    "move_a_uci": "g6g5",
+    "move_b_san": "bxc5",
+    "move_b_uci": "b6c5",
+    "ref_cp": [
+      -71,
+      -50
+    ],
+    "ref_gap_expected": 0.01909,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 27468.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 8.41
+    },
+    {
+      "kind": "move",
+      "ms": 8.83
+    },
+    {
+      "kind": "position",
+      "ms": 4.22
+    },
+    {
+      "kind": "position",
+      "ms": 4.54
+    },
+    {
+      "kind": "analyze",
+      "ms": 333.22,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 436564,
+      "engine_time_ms": 329,
+      "best_uci": "g6g5"
+    },
+    {
+      "kind": "analyze",
+      "ms": 703.87,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 266357,
+      "engine_time_ms": 172,
+      "best_uci": "f4c7"
+    },
+    {
+      "kind": "analyze",
+      "ms": 863.36,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 240276,
+      "engine_time_ms": 160,
+      "best_uci": "d4c5"
+    },
+    {
+      "kind": "compare",
+      "ms": 1088.57,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.49
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "position",
+      "ms": 3.92
+    },
+    {
+      "kind": "analyze",
+      "ms": 94.7,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 111384,
+      "engine_time_ms": 91,
+      "best_uci": "c7b8"
+    },
+    {
+      "kind": "move",
+      "ms": 5.99
+    },
+    {
+      "kind": "move",
+      "ms": 3.61
+    },
+    {
+      "kind": "move",
+      "ms": 2.98
+    },
+    {
+      "kind": "position",
+      "ms": 3.36
+    },
+    {
+      "kind": "analyze",
+      "ms": 190.31,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 219569,
+      "engine_time_ms": 187,
+      "best_uci": "a1c1"
+    },
+    {
+      "kind": "move",
+      "ms": 2.75
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 2.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "verify",
+      "ms": 167.83,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.35,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 6,
+  "engine_wall_ms": 3274.0,
+  "error": null,
+  "answer": "Both are good and essentially equal in strength; I slightly prefer 10...bxc5 as a practical choice. After 10...bxc5 11. dxc5 Ne4, you\u2019ve changed the center and brought your knight to an active square. 10...g5 is more forcing\u2014it attacks Bf4\u2014but White can reply 11. Bxc7 Qd7, so don\u2019t count on winning the bishop outright.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "I slightly prefer 10...bxc5 as a practical choice.",
+      "checked": "bxc5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 55 cp, b6c5 55 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 10...bxc5 11. dxc5 Ne4.",
+      "checked": "the moves bxc5 dxc5 Ne4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "10...g5 attacks Bf4.",
+      "checked": "after g5: the piece on g5 attacks f4",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "g5 attacks f4"
+      }
+    },
+    {
+      "text": "White can reply 11. Bxc7 Qd7.",
+      "checked": "the moves g5 Bxc7 Qd7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 10...bxc5 11. dxc5 Ne4.",
+      "sans": [
+        "bxc5",
+        "dxc5",
+        "Ne4"
+      ],
+      "ucis": [
+        "b6c5",
+        "d4c5",
+        "f6e4"
+      ]
+    },
+    {
+      "title": "White can reply 11. Bxc7 Qd7.",
+      "sans": [
+        "g5",
+        "Bxc7",
+        "Qd7"
+      ],
+      "ucis": [
+        "g6g5",
+        "f4c7",
+        "d8d7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 22281,
+    "cached_tokens": 17333,
+    "output_tokens": 2588,
+    "reasoning_tokens": 1920,
+    "llm_calls": 4,
+    "cost_usd": 0.001962
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 3519.3,
+  "approx_model_ms": 23949.2
+}

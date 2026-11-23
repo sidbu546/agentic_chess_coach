@@ -1,0 +1,230 @@
+{
+  "id": "s1_41c6bdd1f6",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxc5.",
+  "position": {
+    "moves": [],
+    "start_fen": "6k1/4qpp1/p1r5/1bn1PB1Q/1p6/4B1P1/PP5P/6K1 w - - 9 30"
+  },
+  "ground_truth": {
+    "contrast_uci": "e3c5",
+    "expected_san": "Qh7+",
+    "expected_uci": "h5h7",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h5h7",
+      "g8f8",
+      "h7h8"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 28543.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.44
+    },
+    {
+      "kind": "analyze",
+      "ms": 56.3,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 82434,
+      "engine_time_ms": 50,
+      "best_uci": "h5h7"
+    },
+    {
+      "kind": "compare",
+      "ms": 28.09,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 2.74
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 2.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "verify",
+      "ms": 7.74,
+      "n_claims": 5
+    },
+    {
+      "kind": "move",
+      "ms": 2.8
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 2.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "verify",
+      "ms": 4.39,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 84.4,
+  "error": null,
+  "answer": "Qh7+! is the strongest move: 30. Qh7+ Kf8 31. Qh8# is mate in two. The check drives the king to f8, where the queen\u2019s move to h8 finishes it. By contrast, Bxc5? allows ...Qxc5+\u2014Black takes your bishop with check\u2014so take the mating shot instead.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Qh7+ is the strongest move.",
+      "checked": "Qh7+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, h5h7 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "30. Qh7+ Kf8 31. Qh8# is a legal line.",
+      "checked": "the moves Qh7+ Kf8 Qh8# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "White has mate in two.",
+      "checked": "white can force mate in 2 or fewer",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "engine score: mate 2"
+      }
+    },
+    {
+      "text": "After Bxc5, Black can answer Qxc5+.",
+      "checked": "the moves Bxc5 Qxc5+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "Qh7+ is far stronger than Bxc5.",
+      "checked": "Qh7+ scores better than Bxc5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "h5h7: 10000 cp, e3c5: -581 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "30. Qh7+ Kf8 31. Qh8# is a legal line.",
+      "sans": [
+        "Qh7+",
+        "Kf8",
+        "Qh8#"
+      ],
+      "ucis": [
+        "h5h7",
+        "g8f8",
+        "h7h8"
+      ]
+    },
+    {
+      "title": "After Bxc5, Black can answer Qxc5+.",
+      "sans": [
+        "Bxc5",
+        "Qxc5+"
+      ],
+      "ucis": [
+        "e3c5",
+        "e7c5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 15451,
+    "cached_tokens": 12291,
+    "output_tokens": 2937,
+    "reasoning_tokens": 1641,
+    "llm_calls": 4,
+    "cost_usd": 0.001907
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 130.0,
+  "approx_model_ms": 28413.8
+}

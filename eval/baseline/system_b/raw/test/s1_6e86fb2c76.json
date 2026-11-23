@@ -1,0 +1,455 @@
+{
+  "id": "s1_6e86fb2c76",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxb4.",
+  "position": {
+    "moves": [],
+    "start_fen": "r4k2/8/p2bp1Q1/Pp1p2pR/1PpP4/2P1q3/8/R2K4 b - - 1 32"
+  },
+  "ground_truth": {
+    "contrast_uci": "d6b4",
+    "expected_san": "Qf3+",
+    "expected_uci": "e3f3",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e3f3",
+      "d1c1",
+      "f3c3"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 25841.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.75
+    },
+    {
+      "kind": "analyze",
+      "ms": 337.29,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 612160,
+      "engine_time_ms": 333,
+      "best_uci": "e3f3"
+    },
+    {
+      "kind": "compare",
+      "ms": 151.93,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.31
+    },
+    {
+      "kind": "move",
+      "ms": 9.21
+    },
+    {
+      "kind": "move",
+      "ms": 3.06
+    },
+    {
+      "kind": "move",
+      "ms": 3.3
+    },
+    {
+      "kind": "move",
+      "ms": 3.15
+    },
+    {
+      "kind": "move",
+      "ms": 2.91
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.41
+    },
+    {
+      "kind": "move",
+      "ms": 2.31
+    },
+    {
+      "kind": "move",
+      "ms": 2.3
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.49
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "position",
+      "ms": 2.15
+    },
+    {
+      "kind": "position",
+      "ms": 2.24
+    },
+    {
+      "kind": "analyze",
+      "ms": 105.14,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 166690,
+      "engine_time_ms": 101,
+      "best_uci": "f1g1"
+    },
+    {
+      "kind": "analyze",
+      "ms": 112.87,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 12672,
+      "engine_time_ms": 9,
+      "best_uci": "b4c3"
+    },
+    {
+      "kind": "move",
+      "ms": 3.07
+    },
+    {
+      "kind": "move",
+      "ms": 2.41
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "verify",
+      "ms": 128.15,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.58,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.36,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 707.2,
+  "error": null,
+  "answer": "32...Qf3+! is the strongest move: the check forces White\u2019s king to respond before Black takes the vulnerable c3-pawn with tempo. For example, 32...Qf3+ 33.Kd2 Bf4+ 34.Ke1 Qxc3+ 35.Ke2 Qe3+ 36.Kf1 Qf3+ leaves White in check again and Black in control. By contrast, 32...Bxb4?? lets White use a checking sequence: 33.Rh8+ Ke7 34.Qg7+ Kd6 35.Qe5+ Qxe5 36.dxe5+ Kxe5 37.Rxa8, winning the rook on a8. The lesson: in a sharp position, take the forcing check before grabbing a pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "32...Qf3+ is the strongest move.",
+      "checked": "Qf3+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 363 cp, e3f3 363 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Qf3+ is much stronger than Bxb4.",
+      "checked": "Qf3+ scores better than Bxb4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e3f3: 256 cp, d6b4: -324 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line shows Black\u2019s checks and capture of the c3-pawn.",
+      "checked": "the moves Qf3+ Kd2 Bf4+ Ke1 Qxc3+ Ke2 Qe3+ Kf1 Qf3+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 9 moves are legal"
+      }
+    },
+    {
+      "text": "White is in check after 32...Qf3+.",
+      "checked": "after Qf3+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "After Bxb4 and the checking sequence ending in Rxa8, White is three pawns ahead by material.",
+      "checked": "after Bxb4 Rh8+ Ke7 Qg7+ Kd6 Qe5+ Qxe5 dxe5+ Kxe5 Rxa8: White is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is 300 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "White can play the checking sequence ending with Rxa8 after Bxb4.",
+      "checked": "the moves Bxb4 Rh8+ Ke7 Qg7+ Kd6 Qe5+ Qxe5 dxe5+ Kxe5 Rxa8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 10 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "White can play the checking sequence ending with Rxa8 after Bxb4.",
+      "sans": [
+        "Bxb4",
+        "Rh8+",
+        "Ke7",
+        "Qg7+",
+        "Kd6",
+        "Qe5+",
+        "Qxe5",
+        "dxe5+",
+        "Kxe5",
+        "Rxa8"
+      ],
+      "ucis": [
+        "d6b4",
+        "h5h8",
+        "f8e7",
+        "g6g7",
+        "e7d6",
+        "g7e5",
+        "e3e5",
+        "d4e5",
+        "d6e5",
+        "h8a8"
+      ]
+    },
+    {
+      "title": "The line shows Black\u2019s checks and capture of the c3-pawn.",
+      "sans": [
+        "Qf3+",
+        "Kd2",
+        "Bf4+",
+        "Ke1",
+        "Qxc3+",
+        "Ke2",
+        "Qe3+",
+        "Kf1",
+        "Qf3+"
+      ],
+      "ucis": [
+        "e3f3",
+        "d1d2",
+        "d6f4",
+        "d2e1",
+        "f3c3",
+        "e1e2",
+        "c3e3",
+        "e2f1",
+        "e3f3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 15611,
+    "cached_tokens": 12406,
+    "output_tokens": 2651,
+    "reasoning_tokens": 1598,
+    "llm_calls": 4,
+    "cost_usd": 0.00177
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 950.6,
+  "approx_model_ms": 24890.6
+}

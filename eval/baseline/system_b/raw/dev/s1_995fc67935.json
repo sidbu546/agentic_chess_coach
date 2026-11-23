@@ -1,0 +1,320 @@
+{
+  "id": "s1_995fc67935",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxd6.",
+  "position": {
+    "moves": [],
+    "start_fen": "5b2/1b3Bk1/p2pQ1pp/8/1p3PP1/8/Pq3B1P/6K1 w - - 0 33"
+  },
+  "ground_truth": {
+    "contrast_uci": "e6d6",
+    "expected_san": "Qxg6+",
+    "expected_uci": "e6g6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e6g6",
+      "g7h8",
+      "g6g8"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 28402.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.35
+    },
+    {
+      "kind": "analyze",
+      "ms": 46.82,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 38628,
+      "engine_time_ms": 42,
+      "best_uci": "e6g6"
+    },
+    {
+      "kind": "compare",
+      "ms": 17.12,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "verify",
+      "ms": 5.73,
+      "n_claims": 5
+    },
+    {
+      "kind": "move",
+      "ms": 2.86
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.33
+    },
+    {
+      "kind": "position",
+      "ms": 1.42
+    },
+    {
+      "kind": "verify",
+      "ms": 3.43,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 63.9,
+  "error": null,
+  "answer": "Qxg6+! is the strongest move: the forcing check leads to 34. Qg8#, with your bishop supporting the queen on g8. By contrast, Qxd6? allows 33...Qa1+ 34. Qd1 Qxd1+ 35. Be1 Qxe1#\u2014a mating attack, not a safe pawn grab.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Qxg6+ is the strongest move.",
+      "checked": "Qxg6+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, e6g6 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The forcing line is Qxg6+ Kh8 Qg8#.",
+      "checked": "the moves Qxg6+ Kh8 Qg8# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "White mates in two.",
+      "checked": "white can force mate in 2 or fewer",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "engine score: mate 2"
+      }
+    },
+    {
+      "text": "Qxg6+ is much stronger than Qxd6.",
+      "checked": "Qxg6+ scores better than Qxd6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "e6g6: 10000 cp, e6d6: -10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Qxd6, the line Qa1+ Qd1 Qxd1+ Be1 Qxe1# is legal.",
+      "checked": "the moves Qxd6 Qa1+ Qd1 Qxd1+ Be1 Qxe1# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    },
+    {
+      "text": "That line ends in checkmate for Black.",
+      "checked": "after Qxd6 Qa1+ Qd1 Qxd1+ Be1 Qxe1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After Qxd6, the line Qa1+ Qd1 Qxd1+ Be1 Qxe1# is legal.",
+      "sans": [
+        "Qxd6",
+        "Qa1+",
+        "Qd1",
+        "Qxd1+",
+        "Be1",
+        "Qxe1#"
+      ],
+      "ucis": [
+        "e6d6",
+        "b2a1",
+        "d6d1",
+        "a1d1",
+        "f2e1",
+        "d1e1"
+      ]
+    },
+    {
+      "title": "The forcing line is Qxg6+ Kh8 Qg8#.",
+      "sans": [
+        "Qxg6+",
+        "Kh8",
+        "Qg8#"
+      ],
+      "ucis": [
+        "e6g6",
+        "g7h8",
+        "g6g8"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 15447,
+    "cached_tokens": 11965,
+    "output_tokens": 3113,
+    "reasoning_tokens": 1622,
+    "llm_calls": 4,
+    "cost_usd": 0.002024
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 126.6,
+  "approx_model_ms": 28276.3
+}

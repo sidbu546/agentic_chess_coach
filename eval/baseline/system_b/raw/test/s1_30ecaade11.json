@@ -1,0 +1,380 @@
+{
+  "id": "s1_30ecaade11",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Nxc5.",
+  "position": {
+    "moves": [],
+    "start_fen": "rn1q1bnr/3p1kpp/p3p3/2p5/Np1Pb3/5N2/PPP2PPP/R1BQK2R w KQ - 0 10"
+  },
+  "ground_truth": {
+    "contrast_uci": "a4c5",
+    "expected_san": "Ng5+",
+    "expected_uci": "f3g5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f3g5",
+      "f7e8",
+      "g5e4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 34341.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.24
+    },
+    {
+      "kind": "analyze",
+      "ms": 196.35,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 259983,
+      "engine_time_ms": 191,
+      "best_uci": "f3g5"
+    },
+    {
+      "kind": "compare",
+      "ms": 125.35,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 8.71
+    },
+    {
+      "kind": "move",
+      "ms": 10.57
+    },
+    {
+      "kind": "move",
+      "ms": 3.71
+    },
+    {
+      "kind": "move",
+      "ms": 3.67
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 2.79
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "position",
+      "ms": 2.86
+    },
+    {
+      "kind": "move",
+      "ms": 2.95
+    },
+    {
+      "kind": "position",
+      "ms": 3.26
+    },
+    {
+      "kind": "analyze",
+      "ms": 45.23,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 38358,
+      "engine_time_ms": 42,
+      "best_uci": "a4c5"
+    },
+    {
+      "kind": "analyze",
+      "ms": 128.57,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 128759,
+      "engine_time_ms": 87,
+      "best_uci": "d4d5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 2.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "verify",
+      "ms": 41.27,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.6,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.26,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.21,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 495.5,
+  "error": null,
+  "answer": "Play 10. Ng5+! The knight checks the king on f7 while attacking the bishop on e4, so after 10...Ke8 you can take it with 11. Nxe4, and the material is level. By contrast, 10. Nxc5? Bxc5 11. Ng5+ Ke8 12. Nxe4 Be7 leaves White still materially behind: you win the e4-bishop, but Black has already taken the knight that captured on c5. The lesson is to look for forcing checks before grabbing a pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Play 10. Ng5+!",
+      "checked": "Ng5+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 267 cp, f3g5 267 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The knight checks the king on f7",
+      "checked": "after Ng5+: black is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "black is in check"
+      }
+    },
+    {
+      "text": "while attacking the bishop on e4",
+      "checked": "after Ng5+: the piece on g5 attacks e4",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "g5 attacks e4"
+      }
+    },
+    {
+      "text": "after 10...Ke8 you can take it with 11. Nxe4",
+      "checked": "the moves Ng5+ Ke8 Nxe4 Be7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "the material is level",
+      "checked": "after Ng5+ Ke8 Nxe4 Be7: material is equal",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is 0 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "10. Nxc5? Bxc5 11. Ng5+ Ke8 12. Nxe4 Be7",
+      "checked": "the moves Nxc5 Bxc5 Ng5+ Ke8 Nxe4 Be7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    },
+    {
+      "text": "leaves White still materially behind",
+      "checked": "after Nxc5 Bxc5 Ng5+ Ke8 Nxe4 Be7: Black is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is -200 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "10. Nxc5? Bxc5 11. Ng5+ Ke8 12. Nxe4 Be7",
+      "sans": [
+        "Nxc5",
+        "Bxc5",
+        "Ng5+",
+        "Ke8",
+        "Nxe4",
+        "Be7"
+      ],
+      "ucis": [
+        "a4c5",
+        "f8c5",
+        "f3g5",
+        "f7e8",
+        "g5e4",
+        "c5e7"
+      ]
+    },
+    {
+      "title": "after 10...Ke8 you can take it with 11. Nxe4",
+      "sans": [
+        "Ng5+",
+        "Ke8",
+        "Nxe4",
+        "Be7"
+      ],
+      "ucis": [
+        "f3g5",
+        "f7e8",
+        "g5e4",
+        "f8e7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 16281,
+    "cached_tokens": 12356,
+    "output_tokens": 3868,
+    "reasoning_tokens": 2891,
+    "llm_calls": 4,
+    "cost_usd": 0.00245
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 627.5,
+  "approx_model_ms": 33714.4
+}

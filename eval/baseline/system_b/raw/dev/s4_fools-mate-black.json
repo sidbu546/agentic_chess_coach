@@ -1,0 +1,200 @@
+{
+  "id": "s4_fools-mate-black",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "How can Black win in 2 moves?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "I can see a win for Black"
+        ]
+      },
+      {
+        "mate_line": {
+          "hi": 2,
+          "lo": 1,
+          "side": "black"
+        }
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "fools-mate-black"
+  },
+  "level": "beginner",
+  "total_ms": 16047.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 5.62
+    },
+    {
+      "kind": "move",
+      "ms": 2.75
+    },
+    {
+      "kind": "move",
+      "ms": 3.15
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "position",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 7.49
+    },
+    {
+      "kind": "move",
+      "ms": 2.87
+    },
+    {
+      "kind": "move",
+      "ms": 2.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 2.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "verify",
+      "ms": 1.9,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.22
+    },
+    {
+      "kind": "position",
+      "ms": 1.76
+    },
+    {
+      "kind": "verify",
+      "ms": 1.69,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "error": null,
+  "answer": "I can see a win for Black: 1. f3 (pawn to f3) e5 (pawn to e5) 2. g4?? (pawn to g4) Qh4# (queen to h4, checkmate). Black\u2019s e-pawn clears the queen\u2019s path to h4, and White\u2019s pawn moves leave the king exposed to the queen\u2019s attack.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "1. f3 e5 2. g4 Qh4# is a legal line from the starting position.",
+      "checked": "the moves f3 e5 g4 Qh4# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "After 1. f3 e5 2. g4 Qh4#, Black has checkmated White.",
+      "checked": "after f3 e5 g4 Qh4#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "1. f3 e5 2. g4 Qh4# is a legal line from the starting position.",
+      "sans": [
+        "f3",
+        "e5",
+        "g4",
+        "Qh4#"
+      ],
+      "ucis": [
+        "f2f3",
+        "e7e5",
+        "g2g4",
+        "d8h4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 10982,
+    "cached_tokens": 6284,
+    "output_tokens": 1703,
+    "reasoning_tokens": 1021,
+    "llm_calls": 3,
+    "cost_usd": 0.001384
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 58.5,
+  "approx_model_ms": 15988.6
+}

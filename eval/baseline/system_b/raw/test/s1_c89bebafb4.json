@@ -1,0 +1,255 @@
+{
+  "id": "s1_c89bebafb4",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Rxb4+.",
+  "position": {
+    "moves": [],
+    "start_fen": "8/6N1/5p2/3np1p1/1p3kP1/2r2P2/PR2K3/8 w - - 0 48"
+  },
+  "ground_truth": {
+    "contrast_uci": "b2b4",
+    "expected_san": "Nh5#",
+    "expected_uci": "g7h5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "g7h5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 20645.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.25
+    },
+    {
+      "kind": "analyze",
+      "ms": 101.85,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 90991,
+      "engine_time_ms": 96,
+      "best_uci": "g7h5"
+    },
+    {
+      "kind": "move",
+      "ms": 5.33
+    },
+    {
+      "kind": "move",
+      "ms": 2.86
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "position",
+      "ms": 2.49
+    },
+    {
+      "kind": "analyze",
+      "ms": 99.91,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 127449,
+      "engine_time_ms": 97,
+      "best_uci": "b3b1"
+    },
+    {
+      "kind": "move",
+      "ms": 2.85
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 2.27
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "verify",
+      "ms": 10.0,
+      "n_claims": 2
+    },
+    {
+      "kind": "move",
+      "ms": 3.47
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "position",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "verify",
+      "ms": 2.78,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 201.8,
+  "error": null,
+  "answer": "Nh5# is the strongest move: it checkmates immediately. Rxb4+ is only a check; after 48. Rxb4+ Kg3 49. Nh5+ Kh4 50. Rb3 Rc4, Black has escaped the checks and is still slightly better. The key is to spot that the knight can deliver mate now rather than spend a tempo taking the b-pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nh5# is the strongest move.",
+      "checked": "Nh5# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, g7h5 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nh5# checkmates immediately.",
+      "checked": "after Nh5#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    },
+    {
+      "text": "48. Rxb4+ Kg3 49. Nh5+ Kh4 50. Rb3 Rc4 is a legal line.",
+      "checked": "the moves Rxb4+ Kg3 Nh5+ Kh4 Rb3 Rc4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "48. Rxb4+ Kg3 49. Nh5+ Kh4 50. Rb3 Rc4 is a legal line.",
+      "sans": [
+        "Rxb4+",
+        "Kg3",
+        "Nh5+",
+        "Kh4",
+        "Rb3",
+        "Rc4"
+      ],
+      "ucis": [
+        "b2b4",
+        "f4g3",
+        "g7h5",
+        "g3h4",
+        "b4b3",
+        "c3c4"
+      ]
+    },
+    {
+      "title": "Nh5# is the strongest move.",
+      "sans": [
+        "Nh5#"
+      ],
+      "ucis": [
+        "g7h5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 14263,
+    "cached_tokens": 11918,
+    "output_tokens": 1939,
+    "reasoning_tokens": 996,
+    "llm_calls": 4,
+    "cost_usd": 0.001323
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 273.2,
+  "approx_model_ms": 20372.6
+}

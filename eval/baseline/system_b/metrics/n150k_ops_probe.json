@@ -1,15 +1,15 @@
 {
   "nodes": 150000,
   "n": 40,
-  "wall_ms_mean": 1.485,
-  "wall_ms_p50": 1.1,
-  "wall_ms_p95": 1.5,
+  "wall_ms_mean": 1.76,
+  "wall_ms_p50": 1.6,
+  "wall_ms_p95": 1.9,
   "serialized_note": "Coach uses one chess client; searches are sequential per answer.",
   "rows": [
     {
       "id": "s1_093128109c",
       "stratum": "S1",
-      "wall_ms": 14.4,
+      "wall_ms": 9.4,
       "engine_time_ms": 110,
       "nodes": 150100,
       "depth": 16
@@ -17,7 +17,7 @@
     {
       "id": "s1_0bdf873578",
       "stratum": "S1",
-      "wall_ms": 1.2,
+      "wall_ms": 1.9,
       "engine_time_ms": 44,
       "nodes": 150122,
       "depth": 19
@@ -25,7 +25,7 @@
     {
       "id": "s1_1a475051bc",
       "stratum": "S1",
-      "wall_ms": 1.3,
+      "wall_ms": 1.9,
       "engine_time_ms": 105,
       "nodes": 150111,
       "depth": 16
@@ -33,7 +33,7 @@
     {
       "id": "s1_25e0011a5c",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.8,
       "engine_time_ms": 64,
       "nodes": 150109,
       "depth": 17
@@ -41,7 +41,7 @@
     {
       "id": "s1_2d98cbf387",
       "stratum": "S1",
-      "wall_ms": 1.0,
+      "wall_ms": 1.7,
       "engine_time_ms": 79,
       "nodes": 150001,
       "depth": 15
@@ -49,7 +49,7 @@
     {
       "id": "s1_32f61e529a",
       "stratum": "S1",
-      "wall_ms": 1.2,
+      "wall_ms": 1.6,
       "engine_time_ms": 108,
       "nodes": 150027,
       "depth": 17
@@ -57,7 +57,7 @@
     {
       "id": "s1_3414fd8287",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.7,
       "engine_time_ms": 112,
       "nodes": 150100,
       "depth": 14
@@ -65,7 +65,7 @@
     {
       "id": "s1_40098fcfe0",
       "stratum": "S1",
-      "wall_ms": 1.2,
+      "wall_ms": 1.6,
       "engine_time_ms": 99,
       "nodes": 150090,
       "depth": 17
@@ -73,7 +73,7 @@
     {
       "id": "s1_41c6bdd1f6",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.6,
       "engine_time_ms": 66,
       "nodes": 150116,
       "depth": 17
@@ -81,7 +81,7 @@
     {
       "id": "s1_48783e3a57",
       "stratum": "S1",
-      "wall_ms": 1.2,
+      "wall_ms": 1.3,
       "engine_time_ms": 77,
       "nodes": 150101,
       "depth": 17
@@ -89,7 +89,7 @@
     {
       "id": "s1_4c59f97a26",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.5,
       "engine_time_ms": 104,
       "nodes": 150142,
       "depth": 17
@@ -97,7 +97,7 @@
     {
       "id": "s1_524cf6d3df",
       "stratum": "S1",
-      "wall_ms": 1.4,
+      "wall_ms": 1.9,
       "engine_time_ms": 99,
       "nodes": 150168,
       "depth": 17
@@ -105,7 +105,7 @@
     {
       "id": "s1_60422d6041",
       "stratum": "S1",
-      "wall_ms": 1.2,
+      "wall_ms": 1.5,
       "engine_time_ms": 85,
       "nodes": 150099,
       "depth": 16
@@ -113,7 +113,7 @@
     {
       "id": "s1_690cd2846a",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.3,
       "engine_time_ms": 87,
       "nodes": 150135,
       "depth": 18
@@ -121,7 +121,7 @@
     {
       "id": "s1_758485d987",
       "stratum": "S1",
-      "wall_ms": 1.3,
+      "wall_ms": 1.6,
       "engine_time_ms": 97,
       "nodes": 150082,
       "depth": 17
@@ -129,7 +129,7 @@
     {
       "id": "s1_7b219091e6",
       "stratum": "S1",
-      "wall_ms": 1.7,
+      "wall_ms": 1.8,
       "engine_time_ms": 77,
       "nodes": 150071,
       "depth": 16
@@ -145,7 +145,7 @@
     {
       "id": "s1_8508b39cf6",
       "stratum": "S1",
-      "wall_ms": 1.4,
+      "wall_ms": 1.5,
       "engine_time_ms": 89,
       "nodes": 150169,
       "depth": 15
@@ -153,7 +153,7 @@
     {
       "id": "s1_8a16fc3414",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.4,
       "engine_time_ms": 116,
       "nodes": 150002,
       "depth": 17
@@ -161,7 +161,7 @@
     {
       "id": "s1_8d6ddcb51f",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.4,
       "engine_time_ms": 79,
       "nodes": 150245,
       "depth": 18
@@ -169,7 +169,7 @@
     {
       "id": "s1_8f0b250079",
       "stratum": "S1",
-      "wall_ms": 1.2,
+      "wall_ms": 1.5,
       "engine_time_ms": 117,
       "nodes": 150099,
       "depth": 19
@@ -177,7 +177,7 @@
     {
       "id": "s1_91592ee15e",
       "stratum": "S1",
-      "wall_ms": 1.2,
+      "wall_ms": 1.5,
       "engine_time_ms": 89,
       "nodes": 150046,
       "depth": 16
@@ -185,7 +185,7 @@
     {
       "id": "s1_9531d8113b",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.6,
       "engine_time_ms": 116,
       "nodes": 150136,
       "depth": 21
@@ -193,7 +193,7 @@
     {
       "id": "s1_995fc67935",
       "stratum": "S1",
-      "wall_ms": 1.0,
+      "wall_ms": 1.5,
       "engine_time_ms": 104,
       "nodes": 150097,
       "depth": 19
@@ -201,7 +201,7 @@
     {
       "id": "s1_a5afb74b7c",
       "stratum": "S1",
-      "wall_ms": 1.0,
+      "wall_ms": 1.9,
       "engine_time_ms": 63,
       "nodes": 150127,
       "depth": 16
@@ -209,7 +209,7 @@
     {
       "id": "s1_a92a77bdd1",
       "stratum": "S1",
-      "wall_ms": 1.2,
+      "wall_ms": 1.5,
       "engine_time_ms": 67,
       "nodes": 150005,
       "depth": 17
@@ -217,7 +217,7 @@
     {
       "id": "s1_a990e06c27",
       "stratum": "S1",
-      "wall_ms": 1.0,
+      "wall_ms": 1.5,
       "engine_time_ms": 69,
       "nodes": 150058,
       "depth": 15
@@ -225,7 +225,7 @@
     {
       "id": "s1_ae82962423",
       "stratum": "S1",
-      "wall_ms": 1.0,
+      "wall_ms": 1.4,
       "engine_time_ms": 104,
       "nodes": 150124,
       "depth": 17
@@ -233,7 +233,7 @@
     {
       "id": "s1_af10d0d552",
       "stratum": "S1",
-      "wall_ms": 1.2,
+      "wall_ms": 1.7,
       "engine_time_ms": 40,
       "nodes": 150143,
       "depth": 16
@@ -241,7 +241,7 @@
     {
       "id": "s1_af27a005a2",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.8,
       "engine_time_ms": 109,
       "nodes": 150126,
       "depth": 15
@@ -249,7 +249,7 @@
     {
       "id": "s1_af434417b1",
       "stratum": "S1",
-      "wall_ms": 1.0,
+      "wall_ms": 1.5,
       "engine_time_ms": 82,
       "nodes": 150083,
       "depth": 17
@@ -257,7 +257,7 @@
     {
       "id": "s1_b8bad4fb28",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.6,
       "engine_time_ms": 64,
       "nodes": 150077,
       "depth": 17
@@ -265,7 +265,7 @@
     {
       "id": "s1_c671b57778",
       "stratum": "S1",
-      "wall_ms": 1.0,
+      "wall_ms": 1.4,
       "engine_time_ms": 38,
       "nodes": 150160,
       "depth": 16
@@ -273,7 +273,7 @@
     {
       "id": "s1_ce660b2169",
       "stratum": "S1",
-      "wall_ms": 1.0,
+      "wall_ms": 1.6,
       "engine_time_ms": 84,
       "nodes": 150077,
       "depth": 17
@@ -281,7 +281,7 @@
     {
       "id": "s1_d98e7f1a8e",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.6,
       "engine_time_ms": 83,
       "nodes": 150089,
       "depth": 18
@@ -289,7 +289,7 @@
     {
       "id": "s1_da71687c9e",
       "stratum": "S1",
-      "wall_ms": 1.1,
+      "wall_ms": 1.6,
       "engine_time_ms": 127,
       "nodes": 150048,
       "depth": 19
@@ -297,7 +297,7 @@
     {
       "id": "s1_e8487503a7",
       "stratum": "S1",
-      "wall_ms": 1.5,
+      "wall_ms": 1.4,
       "engine_time_ms": 91,
       "nodes": 150060,
       "depth": 15
@@ -305,7 +305,7 @@
     {
       "id": "s1_f8af36a64a",
       "stratum": "S1",
-      "wall_ms": 1.0,
+      "wall_ms": 1.2,
       "engine_time_ms": 117,
       "nodes": 150072,
       "depth": 17
@@ -313,7 +313,7 @@
     {
       "id": "s1_fa83069c13",
       "stratum": "S1",
-      "wall_ms": 0.8,
+      "wall_ms": 1.2,
       "engine_time_ms": 88,
       "nodes": 150085,
       "depth": 15
@@ -321,7 +321,7 @@
     {
       "id": "s2_1ad4532564",
       "stratum": "S2",
-      "wall_ms": 1.1,
+      "wall_ms": 1.5,
       "engine_time_ms": 106,
       "nodes": 150101,
       "depth": 15

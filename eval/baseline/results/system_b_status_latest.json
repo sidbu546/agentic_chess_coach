@@ -1,28 +1,30 @@
 {
   "system": "B",
   "phase": "3B",
-  "official_llm_baseline": false,
-  "reason": "OPENAI_API_KEY unavailable in agent environment; run eval/baseline/run_phase3b.sh locally",
+  "official_llm_baseline": true,
   "dataset_version": "2026-11-23.1",
   "coach_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
-  "chess_engine_commit": "1f5b7e7",
+  "chess_engine_commit_at_run": "741edc34b38aed3acb743ad9470640b396024531",
   "stockfish": "17.1",
+  "provider_gateway": "https://openrouter.ai/api/v1",
   "model_fast": "~openai/gpt-luna-latest",
   "model_deep": "~openai/gpt-luna-latest",
-  "openai_base_url": "https://openrouter.ai/api/v1",
-
   "frozen_N": 150000,
   "frozen_epsilon_expected": 0.015,
   "recommended_delta_expected": 0.10,
-  "n150k_ops_probe": {
-    "wall_ms_mean": 91.3,
-    "wall_ms_p50": 91.2,
-    "wall_ms_p95": 119.3
+  "dev": {
+    "n": 83,
+    "errors": 0,
+    "fallbacks": 1,
+    "s1_refutation_recall": 1.0,
+    "s2_invented_causal_annotated": "7/17",
+    "cost_usd": 0.1745
   },
-  "harness": "eval/baseline/run_official_b.py",
-  "chess_health": {
-    "schema_version": "0.2.0",
-    "status": "ok",
-    "engine": {"name": "Stockfish", "version": "17.1"}
-  }
+  "test": {
+    "n": 35,
+    "errors": 0,
+    "frozen": true,
+    "not_used_for_phase4_design": true
+  },
+  "artifacts": "eval/baseline/system_b/"
 }
