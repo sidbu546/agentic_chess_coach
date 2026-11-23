@@ -26,7 +26,10 @@ services/chess-engine/.venv/bin/python eval/baseline/run_system_b.py \
 
 # Phase 3B official System B (real model required; worktree coach)
 # See baseline/system_b/SYSTEM_B_CONFIG.md and reports/phase3b_baseline.md
-export OPENAI_API_KEY=...
+export OPENAI_API_KEY=...          # OpenCode Console key (or OpenAI key)
+export OPENAI_BASE_URL=https://opencode.ai/inference/openai/v1
+export COACH_MODEL_FAST=gpt-6.1-luna
+export COACH_MODEL_DEEP=gpt-6.1-luna
 export COACH_ROOT=/tmp/think64-ui/services/coach
 bash eval/baseline/run_phase3b.sh
 ```
