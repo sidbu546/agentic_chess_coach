@@ -34,6 +34,7 @@ except ImportError:  # validation is optional; the mock still runs without it
 MOCK_ENGINE = {"name": "mock", "version": ref.SCHEMA_VERSION}
 REQUEST_SCHEMA = {"/v1/position": "PositionRequest", "/v1/move": "MoveRequest", "/v1/analyze": "AnalyzeRequest",
                   "/v1/compare": "CompareRequest", "/v1/review-move": "ReviewMoveRequest",
+                  "/v1/analyze-threats": "AnalyzeThreatsRequest",
                   "/v1/verify": "VerifyRequest", "/v1/game": "GameRequest"}
 
 
@@ -52,7 +53,9 @@ def key(path: str, body: dict | None) -> str:
 FIXTURES = {}
 for f in sorted((ROOT / "examples").glob("*.json")):
     ex = json.loads(f.read_text())
-    if ex["status"] == 200 and ex["path"] in ("/v1/analyze", "/v1/compare", "/v1/verify", "/v1/review-move"):
+    if ex["status"] == 200 and ex["path"] in (
+        "/v1/analyze", "/v1/compare", "/v1/verify", "/v1/review-move", "/v1/analyze-threats",
+    ):
         FIXTURES[key(ex["path"], ex["request"])] = ex["response"]
 
 
@@ -152,11 +155,61 @@ def fake_review_move(req):
     }
 
 
+def fake_analyze_threats(req):
+    board = ref.build_board(req["position"])
+    if board.is_game_over():
+        raise ref.ContractError("invalid_request", "Cannot analyze threats: the game is over.")
+    objective = req.get("objective") or "immediate_opportunities"
+    prefix = []
+    if objective == "after_move":
+        uci = req.get("proposed_move")
+        if not uci:
+            raise ref.ContractError("invalid_request", "after_move requires proposed_move (UCI)")
+        mv = ref.chess.Move.from_uci(uci)
+        if mv not in board.legal_moves:
+            raise ref.ContractError("invalid_request", f"{uci} is not legal here", details={"move": uci})
+        prefix = [ref.move_obj(board, mv)]
+    return {
+        "schema_version": ref.SCHEMA_VERSION,
+        "objective": objective,
+        "position": ref.position(board),
+        "status": ref.status(board),
+        "analysis_position_prefix": prefix,
+        "threats": [{
+            "id": "mock-threat",
+            "status": "no_concrete_threat",
+            "severity": "no_concrete_threat_established",
+            "note": "Mock threat analysis; use the real chess service for Stockfish-backed evidence.",
+            "defenses_investigated": [],
+        }],
+        "budget": {
+            "name": "threat_analysis",
+            "nodes_budget": 80000,
+            "nodes_used": 0,
+            "engine_calls": 0,
+            "max_engine_calls": 8,
+            "max_candidates": 5,
+            "max_defenses": 4,
+            "exhausted": False,
+            "notes": ["mock"],
+        },
+        "notes": ["Mock engine: threat findings are placeholders."],
+        "semantics": {
+            "attack": "Geometric or legal attacking relationship; not proof of material loss.",
+            "potential_threat": "Candidate requiring investigation.",
+            "concrete_threat": "Investigated opportunity with supported adverse consequence vs examined defenses.",
+            "forcing_move": "Constrains replies (checks/captures are candidates, not automatic).",
+            "forced_outcome": "Established against examined alternatives within budget — not a raw PV claim.",
+            "hypothetical_pass": "Not used. Opponent pressure uses in-check and hanging-own-piece facts.",
+        },
+    }
+
+
 # ---------------------------------------------------------------- routing
 
 LIVE = {"/v1/position": ref.describe, "/v1/move": ref.play, "/v1/game": ref.game}
 ENGINE = {"/v1/analyze": fake_analyze, "/v1/compare": fake_compare, "/v1/verify": fake_verify,
-          "/v1/review-move": fake_review_move}
+          "/v1/review-move": fake_review_move, "/v1/analyze-threats": fake_analyze_threats}
 
 
 def handle(path: str, body: dict) -> tuple[int, dict, str]:

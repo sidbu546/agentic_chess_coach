@@ -1,0 +1,82 @@
+{
+  "name": "analyze-threats-hanging",
+  "method": "POST",
+  "path": "/v1/analyze-threats",
+  "description": "Hanging bishop on b4: immediate_opportunities finds axb4 as a capture_hanging candidate.",
+  "request": {
+    "position": {
+      "start_fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "moves": []
+    },
+    "objective": "immediate_opportunities",
+    "proposed_move": null,
+    "candidate_move": null,
+    "focus_squares": null
+  },
+  "status": 200,
+  "response": {
+    "schema_version": "0.3.0",
+    "objective": "immediate_opportunities",
+    "position": {
+      "fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "side_to_move": "white",
+      "fullmove_number": 3,
+      "halfmove_clock": 0,
+      "ply": 0
+    },
+    "status": {
+      "state": "ongoing",
+      "is_game_over": false,
+      "in_check": false,
+      "winner": null,
+      "claimable_draws": []
+    },
+    "analysis_position_prefix": [],
+    "threats": [
+      {
+        "id": "t-example-axb4",
+        "candidate": {"uci": "a3b4", "san": "axb4"},
+        "candidate_kind": "capture_hanging",
+        "threatening_side": "white",
+        "target": {"square": "b4", "type": "bishop", "color": "black"},
+        "relationships": [{"kind": "target", "square": "b4", "type": "bishop", "color": "black"}],
+        "continuation": [{"uci": "a3b4", "san": "axb4"}],
+        "mover_material_gain_cp": 300,
+        "mate": false,
+        "mate_winner": null,
+        "defenses_investigated": [],
+        "defense_scope": "examined up to 0 replies; not exhaustive",
+        "severity": "concrete_material_loss_threat",
+        "status": "supported",
+        "limitations": [
+          "Defense list is bounded; unexamined legal replies may exist.",
+          "Attacker/defender counts are not full static exchange evaluation."
+        ]
+      }
+    ],
+    "budget": {
+      "name": "threat_analysis",
+      "nodes_budget": 80000,
+      "nodes_used": 0,
+      "engine_calls": 0,
+      "max_engine_calls": 8,
+      "max_candidates": 5,
+      "max_defenses": 4,
+      "exhausted": false,
+      "notes": []
+    },
+    "notes": [
+      "Checks/captures are candidate forcing moves, not automatic forced outcomes.",
+      "Illustrative engine PVs are not treated as forced unless examined defenses support that claim.",
+      "Hypothetical side-to-move pass is not used; opponent pressure uses hanging/in-check facts."
+    ],
+    "semantics": {
+      "attack": "Geometric or legal attacking relationship; not proof of material loss.",
+      "potential_threat": "Candidate requiring investigation.",
+      "concrete_threat": "Investigated opportunity with supported adverse consequence vs examined defenses.",
+      "forcing_move": "Constrains replies (checks/captures are candidates, not automatic).",
+      "forced_outcome": "Established against examined alternatives within budget — not a raw PV claim.",
+      "hypothetical_pass": "Not used. Opponent pressure uses in-check and hanging-own-piece facts."
+    }
+  }
+}

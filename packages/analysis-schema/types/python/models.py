@@ -490,6 +490,39 @@ class PassedPawnClaim(BaseModel):
     square: Square
 
 
+class White(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    pawn: Annotated[int, Field(ge=0)]
+    knight: Annotated[int, Field(ge=0)]
+    bishop: Annotated[int, Field(ge=0)]
+    rook: Annotated[int, Field(ge=0)]
+    queen: Annotated[int, Field(ge=0)]
+
+
+class Black(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    pawn: Annotated[int, Field(ge=0)]
+    knight: Annotated[int, Field(ge=0)]
+    bishop: Annotated[int, Field(ge=0)]
+    rook: Annotated[int, Field(ge=0)]
+    queen: Annotated[int, Field(ge=0)]
+
+
+class MaterialClaimEvidence(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    white: White
+    black: Black
+    balance_cp: int
+    summary: str
+    pure_pawn_imbalance: bool
+
+
 class Verdict(Enum):
     supported = 'supported'
     refuted = 'refuted'
@@ -731,6 +764,70 @@ class ReviewMoveResponse(BaseModel):
     policy: Policy
 
 
+class ThreatObjective(Enum):
+    immediate_opportunities = 'immediate_opportunities'
+    opponent_pressure = 'opponent_pressure'
+    after_move = 'after_move'
+    investigate_candidate = 'investigate_candidate'
+
+
+class FocusSquares(RootModel[list[Square]]):
+    root: Annotated[list[Square], Field(max_length=8)]
+
+
+class AnalyzeThreatsRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    position: PositionRef
+    objective: ThreatObjective
+    proposed_move: Annotated[
+        UciMove | None,
+        Field(
+            description='Required for after_move (UCI of a legal move from position).'
+        ),
+    ] = None
+    candidate_move: Annotated[
+        UciMove | None, Field(description='Required for investigate_candidate (UCI).')
+    ] = None
+    focus_squares: FocusSquares | None = None
+
+
+class ThreatBudget(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    name: str
+    nodes_budget: Annotated[int, Field(ge=0)]
+    nodes_used: Annotated[int, Field(ge=0)]
+    engine_calls: Annotated[int, Field(ge=0)]
+    max_engine_calls: Annotated[int, Field(ge=1)]
+    max_candidates: Annotated[int, Field(ge=1)]
+    max_defenses: Annotated[int, Field(ge=1)]
+    exhausted: bool
+    notes: list[str]
+
+
+class AnalyzeThreatsResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: SchemaVersion
+    objective: ThreatObjective
+    position: Position
+    status: GameStatus
+    analysis_position_prefix: list[Move]
+    threats: Annotated[
+        list[dict[str, Any]],
+        Field(
+            description='Structured threat findings (shape varies by objective; inspectable evidence).'
+        ),
+    ]
+    budget: ThreatBudget
+    notes: list[str]
+    semantics: dict[str, str]
+
+
 class GameRequest(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -865,17 +962,6 @@ class Claim(
     ]
 
 
-class MaterialClaimEvidence(BaseModel):
-    model_config = ConfigDict(
-        extra='forbid',
-    )
-    white: dict[str, int]
-    black: dict[str, int]
-    balance_cp: int
-    summary: str
-    pure_pawn_imbalance: bool
-
-
 class ClaimResult(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -892,7 +978,12 @@ class ClaimResult(BaseModel):
         list[ChessFact] | None,
         Field(description='Facts that back the verdict, when there are any.'),
     ] = None
-    material: MaterialClaimEvidence | None = None
+    material: Annotated[
+        MaterialClaimEvidence | None,
+        Field(
+            description='Present for material claim types; piece inventory used to decide the verdict.'
+        ),
+    ] = None
 
 
 class PositionResponse(BaseModel):

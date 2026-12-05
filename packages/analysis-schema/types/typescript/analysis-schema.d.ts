@@ -119,6 +119,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/analyze-threats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bounded threat investigation: candidate generation, consequence checks, and
+         *     defensive-resource sampling. Returns structured evidence, not coaching prose.
+         *     Search policy is server-owned; callers do not pass Stockfish limits.
+         */
+        post: operations["analyzeThreats"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/verify": {
         parameters: {
             query?: never;
@@ -517,7 +538,7 @@ export interface components {
             move: components["schemas"]["UciMove"];
             than: components["schemas"]["UciMove"];
         };
-        /** @description Material balance (White minus Black, pawn 100 / minor 300 / rook 500 / queen 900, as in Material.balance_cp) equals `balance_cp`. 0 means material is equal. */
+        /** @description Nominal material balance (White minus Black, pawn 100 / minor 300 / rook 500 / queen 900, as in Material.balance_cp) equals `balance_cp`. 0 means material is equal. This is a counting convention, not permission to describe the imbalance as 'N pawns up' when non-pawn pieces differ. */
         MaterialBalanceClaim: {
             id: string;
             /**
@@ -527,7 +548,7 @@ export interface components {
             type: "material_balance";
             balance_cp: number;
         };
-        /** @description `color` has exactly `delta` more pieces of `piece_type` than the opponent. */
+        /** @description `color` has exactly `delta` more pieces of `piece_type` than the opponent (positive means that colour is ahead in that piece type). */
         MaterialPieceDeltaClaim: {
             id: string;
             /**
@@ -538,25 +559,6 @@ export interface components {
             color: components["schemas"]["Color"];
             piece_type: components["schemas"]["PieceType"];
             delta: number;
-        };
-        MaterialClaimEvidence: {
-            white: {
-                pawn: number;
-                knight: number;
-                bishop: number;
-                rook: number;
-                queen: number;
-            };
-            black: {
-                pawn: number;
-                knight: number;
-                bishop: number;
-                rook: number;
-                queen: number;
-            };
-            balance_cp: number;
-            summary: string;
-            pure_pawn_imbalance: boolean;
         };
         /** @description `open_for` null: the file has no pawns at all (an open file). `open_for` a colour: the file has no pawns of that colour but has pawns of the other (semi-open for that side), as in SemiOpenFileFact. */
         OpenFileClaim: {
@@ -609,6 +611,26 @@ export interface components {
              */
             type: "passed_pawn";
             square: components["schemas"]["Square"];
+        };
+        /** @description Piece-count provenance attached to material_balance / material_piece_delta results. `balance_cp` is the nominal counting convention; `summary` is piece-language coaching text; `pure_pawn_imbalance` is true only when non-pawn piece counts are equal. */
+        MaterialClaimEvidence: {
+            white: {
+                pawn: number;
+                knight: number;
+                bishop: number;
+                rook: number;
+                queen: number;
+            };
+            black: {
+                pawn: number;
+                knight: number;
+                bishop: number;
+                rook: number;
+                queen: number;
+            };
+            balance_cp: number;
+            summary: string;
+            pure_pawn_imbalance: boolean;
         };
         ClaimResult: {
             id: string;
@@ -779,6 +801,44 @@ export interface components {
                 delta: number;
                 /** @enum {string} */
                 severity: "lichess_logistic";
+            };
+        };
+        /** @enum {string} */
+        ThreatObjective: "immediate_opportunities" | "opponent_pressure" | "after_move" | "investigate_candidate";
+        AnalyzeThreatsRequest: {
+            position: components["schemas"]["PositionRef"];
+            objective: components["schemas"]["ThreatObjective"];
+            /** @description Required for after_move (UCI of a legal move from position). */
+            proposed_move?: components["schemas"]["UciMove"] | null;
+            /** @description Required for investigate_candidate (UCI). */
+            candidate_move?: components["schemas"]["UciMove"] | null;
+            focus_squares?: components["schemas"]["Square"][] | null;
+        };
+        ThreatBudget: {
+            name: string;
+            nodes_budget: number;
+            nodes_used: number;
+            engine_calls: number;
+            max_engine_calls: number;
+            max_candidates: number;
+            max_defenses: number;
+            exhausted: boolean;
+            notes: string[];
+        };
+        AnalyzeThreatsResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            objective: components["schemas"]["ThreatObjective"];
+            position: components["schemas"]["Position"];
+            status: components["schemas"]["GameStatus"];
+            analysis_position_prefix: components["schemas"]["Move"][];
+            /** @description Structured threat findings (shape varies by objective; inspectable evidence). */
+            threats: {
+                [key: string]: unknown;
+            }[];
+            budget: components["schemas"]["ThreatBudget"];
+            notes: string[];
+            semantics: {
+                [key: string]: string;
             };
         };
         VerifyRequest: {
@@ -984,6 +1044,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReviewMoveResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+            503: components["responses"]["EngineUnavailable"];
+        };
+    };
+    analyzeThreats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeThreatsRequest"];
+            };
+        };
+        responses: {
+            /** @description Threat analysis finished */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyzeThreatsResponse"];
                 };
             };
             422: components["responses"]["Unprocessable"];

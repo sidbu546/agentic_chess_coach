@@ -8,8 +8,9 @@ info:
     This file is the single source of truth: the TypeScript and Python types, the mock server
     and the contract tests are all derived from it.
 
-    v0.3.0 is additive: existing v0.2 endpoints keep their shapes. New: `POST /v1/review-move`
-    (structured move-review evidence for explanation discipline).
+    v0.3.0 is additive: existing v0.2 endpoints keep their shapes. Includes `POST /v1/review-move`
+    (structured move-review evidence) and `POST /v1/analyze-threats` (bounded threat investigation
+    evidence for Phase 6D.1).
 
     Conventions (decided in week 1, change only by bumping the version):
     - All endpoints take and return JSON. Field names are snake_case.
@@ -147,6 +148,28 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ReviewMoveResponse" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "503": { $ref: "#/components/responses/EngineUnavailable" }
+
+  /v1/analyze-threats:
+    post:
+      operationId: analyzeThreats
+      tags: [engine]
+      summary: |
+        Bounded threat investigation: candidate generation, consequence checks, and
+        defensive-resource sampling. Returns structured evidence, not coaching prose.
+        Search policy is server-owned; callers do not pass Stockfish limits.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnalyzeThreatsRequest" }
+      responses:
+        "200":
+          description: Threat analysis finished
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnalyzeThreatsResponse" }
         "422": { $ref: "#/components/responses/Unprocessable" }
         "503": { $ref: "#/components/responses/EngineUnavailable" }
 
@@ -1098,6 +1121,75 @@ components:
             epsilon: { type: number }
             delta: { type: number }
             severity: { type: string, enum: [lichess_logistic] }
+
+    # ---------- analyze-threats (v0.3 additive, Phase 6D.1) ----------
+    ThreatObjective:
+      type: string
+      enum: [immediate_opportunities, opponent_pressure, after_move, investigate_candidate]
+    AnalyzeThreatsRequest:
+      type: object
+      additionalProperties: false
+      required: [position, objective]
+      properties:
+        position: { $ref: "#/components/schemas/PositionRef" }
+        objective: { $ref: "#/components/schemas/ThreatObjective" }
+        proposed_move:
+          description: Required for after_move (UCI of a legal move from position).
+          oneOf:
+            - { $ref: "#/components/schemas/UciMove" }
+            - { type: "null" }
+        candidate_move:
+          description: Required for investigate_candidate (UCI).
+          oneOf:
+            - { $ref: "#/components/schemas/UciMove" }
+            - { type: "null" }
+        focus_squares:
+          oneOf:
+            - type: array
+              items: { $ref: "#/components/schemas/Square" }
+              maxItems: 8
+            - { type: "null" }
+    ThreatBudget:
+      type: object
+      additionalProperties: false
+      required: [name, nodes_budget, nodes_used, engine_calls, max_engine_calls, max_candidates, max_defenses, exhausted, notes]
+      properties:
+        name: { type: string }
+        nodes_budget: { type: integer, minimum: 0 }
+        nodes_used: { type: integer, minimum: 0 }
+        engine_calls: { type: integer, minimum: 0 }
+        max_engine_calls: { type: integer, minimum: 1 }
+        max_candidates: { type: integer, minimum: 1 }
+        max_defenses: { type: integer, minimum: 1 }
+        exhausted: { type: boolean }
+        notes:
+          type: array
+          items: { type: string }
+    AnalyzeThreatsResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, objective, position, status, analysis_position_prefix, threats, budget, notes, semantics]
+      properties:
+        schema_version: { $ref: "#/components/schemas/SchemaVersion" }
+        objective: { $ref: "#/components/schemas/ThreatObjective" }
+        position: { $ref: "#/components/schemas/Position" }
+        status: { $ref: "#/components/schemas/GameStatus" }
+        analysis_position_prefix:
+          type: array
+          items: { $ref: "#/components/schemas/Move" }
+        threats:
+          type: array
+          description: Structured threat findings (shape varies by objective; inspectable evidence).
+          items:
+            type: object
+            additionalProperties: true
+        budget: { $ref: "#/components/schemas/ThreatBudget" }
+        notes:
+          type: array
+          items: { type: string }
+        semantics:
+          type: object
+          additionalProperties: { type: string }
 
     VerifyRequest:
       type: object

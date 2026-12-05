@@ -1,0 +1,27 @@
+{
+  "id": "d1_counterattack_check",
+  "label": "phase6d1_with_threat_skill",
+  "threat_analysis_enabled": true,
+  "answer": "The immediate problem is the rook\u2019s check, so you must move your king. Your legal escapes are Kd7, Kd8, Kf7, and Kf8; Kd8 is the top choice, and Kf7 scores less well. Whichever escape you choose, White remains a rook up against your bare king.",
+  "tools_called": [
+    "analyze_threats",
+    "analyze_threats",
+    "analyze_position"
+  ],
+  "used_analyze_threats": true,
+  "llm_calls": 5,
+  "cost_usd": 0.0,
+  "latency_s": 22.82,
+  "claims_n": 8,
+  "claim_verdicts": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+  ],
+  "fen_fixed": true
+}

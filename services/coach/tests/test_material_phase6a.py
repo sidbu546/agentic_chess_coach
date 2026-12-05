@@ -47,6 +47,43 @@ def test_l003_four_pawns_up_after_rook_win_is_refuted(chess_api_url):
     assert "rook" in body["claims"][0]["checked"]
 
 
+def test_two_pawns_ahead_after_bishop_win_is_refuted(chess_api_url):
+    """Phase 6C escape: 'two pawns ahead' after winning a bishop must not pass."""
+    # After axb4 on the fresh hanging-bishop diagnostic, White is up a bishop (not two pawns).
+    pos = {"moves": [], "start_fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3"}
+    llm = QueueLLM(
+        [
+            answer(
+                "axb4 wins the bishop, leaving White two pawns ahead.",
+                [
+                    claim(
+                        "After axb4, White is two pawns ahead.",
+                        "material_balance",
+                        balance_cp=300,
+                        after=["axb4"],
+                    )
+                ],
+            ),
+            answer(
+                "axb4 wins the undefended bishop; White is up a bishop.",
+                [
+                    claim(
+                        "After axb4, White is up a bishop.",
+                        "material_piece_delta",
+                        color="white",
+                        piece_type="bishop",
+                        delta=1,
+                        after=["axb4"],
+                    )
+                ],
+            ),
+        ]
+    )
+    body = ask(chess_api_url, llm, "Take the bishop?", pos).json()
+    assert "refuted" in llm.calls[1]["messages"][0]["content"].lower()
+    assert body["claims"][0]["result"]["verdict"] == "supported"
+
+
 def test_pure_pawn_imbalance_pawn_metaphor_still_ok(chess_api_url):
     """When only pawns differ, 'a pawn up' / balance language remains acceptable."""
     # White pawn on e4 vs empty — wait, need a clear +100 position from a start FEN.

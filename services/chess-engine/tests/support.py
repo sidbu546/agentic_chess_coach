@@ -26,7 +26,8 @@ EXAMPLE_IDS = [example["name"] for example in EXAMPLES]
 ENGINE_FIXTURES = {"start-analyze", "mate-in-one-analyze", "checkmate-analyze", "compare-italian",
                    "verify-mate-claims",
                    "review-move-best", "review-move-effectively-equal", "review-move-slightly-worse",
-                   "review-move-concrete", "review-move-gradual"}
+                   "review-move-concrete", "review-move-gradual",
+                   "analyze-threats-hanging"}
 
 
 def schema_errors(schema_name: str, instance) -> list[str]:

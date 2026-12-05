@@ -31,17 +31,23 @@ OVERREACH = re.compile(
     re.I,
 )
 
-# Prose that frames material as a pawn-count metaphor (Phase 6A / DEV L003).
-# Includes digit and common word counts ("four pawns up").
+# Prose that frames material as a pawn-count metaphor (Phase 6A / DEV L003 / 6D.1).
+# Includes digit and common word counts; "ahead"/"behind" are treated as metaphors too.
 _PAWN_COUNT = r"(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|a|an)"
 PAWN_METAPHOR = re.compile(
-    rf"\b{_PAWN_COUNT}\s*pawns?\s+up\b|\bup\s+{_PAWN_COUNT}\s*pawns?\b|\b{_PAWN_COUNT}\s*pawns?\s+down\b",
+    rf"\b{_PAWN_COUNT}\s*pawns?\s+(?:up|ahead|down|behind)\b|"
+    rf"\b(?:up|ahead|down|behind)\s+{_PAWN_COUNT}\s*pawns?\b|"
+    rf"\b{_PAWN_COUNT}\s*pawns?\s+ahead\b|"
+    rf"\bahead\s+(?:by\s+)?{_PAWN_COUNT}\s*pawns?\b|"
+    rf"\bbehind\s+(?:by\s+)?{_PAWN_COUNT}\s*pawns?\b",
     re.I,
 )
 PIECE_WIN_TALK = re.compile(
-    r"\b(wins?|winning|won|up)\s+(an?\s+)?(exchange|rook|queen|knight|bishop|piece)\b|"
-    r"\b(rook|queen|knight|bishop|exchange)\s+(up|ahead)\b|"
-    r"\bup\s+(an?\s+)?(exchange|rook|queen|knight|bishop)\b",
+    r"\b(wins?|winning|won|up|ahead)\s+(an?\s+)?(exchange|rook|queen|knight|bishop|piece|minor)\b|"
+    r"\b(rook|queen|knight|bishop|exchange|piece)\s+(up|ahead)\b|"
+    r"\bup\s+(an?\s+)?(exchange|rook|queen|knight|bishop|piece)\b|"
+    r"\bahead\s+(?:by\s+)?(an?\s+)?(exchange|rook|queen|knight|bishop|piece)\b|"
+    r"\b(winning|won)\s+(an?\s+)?(bishop|knight|rook|queen|piece)\b",
     re.I,
 )
 

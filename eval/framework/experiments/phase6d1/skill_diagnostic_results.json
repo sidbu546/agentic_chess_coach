@@ -1,0 +1,392 @@
+{
+  "schema": "phase6d1_skill_diagnostic_v0",
+  "summary": {
+    "n": 12,
+    "passed": 12,
+    "failed_ids": [],
+    "avg_engine_calls": 1.67
+  },
+  "results": [
+    {
+      "id": "d1_immediate_material",
+      "control": "positive",
+      "category": "immediate_material_threat",
+      "elapsed_s": 0.18,
+      "engine_calls": 3,
+      "nodes_used": 240107,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "t-20323bfd",
+          "kind": "capture_hanging",
+          "uci": "a3b4",
+          "status": "supported",
+          "severity": "concrete_material_loss_threat",
+          "mate": false,
+          "gain_cp": 300,
+          "defenses_n": 3
+        },
+        {
+          "id": "t-23571f15",
+          "kind": "engine_candidate",
+          "uci": "g1f3",
+          "status": "no_concrete_threat",
+          "severity": "no_concrete_threat_established",
+          "mate": false,
+          "gain_cp": 0,
+          "defenses_n": 3
+        }
+      ],
+      "checks": {
+        "must_include_uci": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_mating_threat",
+      "control": "positive",
+      "category": "mating_threat",
+      "elapsed_s": 0.281,
+      "engine_calls": 5,
+      "nodes_used": 400260,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "t-960e1239",
+          "kind": "check",
+          "uci": "h5f7",
+          "status": "supported",
+          "severity": "immediate_mate_threat",
+          "mate": true,
+          "gain_cp": 100,
+          "defenses_n": 0
+        },
+        {
+          "id": "t-938aa4e2",
+          "kind": "check",
+          "uci": "h5e5",
+          "status": "refuted_or_defended",
+          "severity": "significant_tactical_opportunity",
+          "mate": false,
+          "gain_cp": 100,
+          "defenses_n": 3
+        },
+        {
+          "id": "t-e60f9875",
+          "kind": "check",
+          "uci": "c4f7",
+          "status": "supported",
+          "severity": "significant_tactical_opportunity",
+          "mate": false,
+          "gain_cp": 100,
+          "defenses_n": 1
+        },
+        {
+          "id": "t-4f9457e3",
+          "kind": "capture_pinned",
+          "uci": "h5h7",
+          "status": "refuted_or_defended",
+          "severity": "significant_tactical_opportunity",
+          "mate": false,
+          "gain_cp": 100,
+          "defenses_n": 3
+        },
+        {
+          "id": "t-7768466b",
+          "kind": "engine_candidate",
+          "uci": "h5h4",
+          "status": "no_concrete_threat",
+          "severity": "no_concrete_threat_established",
+          "mate": false,
+          "gain_cp": 0,
+          "defenses_n": 3
+        }
+      ],
+      "checks": {
+        "mate_uci": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_attacked_defended",
+      "control": "negative",
+      "category": "attacked_but_defended",
+      "elapsed_s": 0.065,
+      "engine_calls": 1,
+      "nodes_used": 80024,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "t-a952d2dd",
+          "kind": "supplied_candidate",
+          "uci": "f3e5",
+          "status": "refuted_or_defended",
+          "severity": "significant_tactical_opportunity",
+          "mate": false,
+          "gain_cp": 100,
+          "defenses_n": 3
+        }
+      ],
+      "checks": {
+        "not_status": true,
+        "defense_expected": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_safe_escape",
+      "control": "negative",
+      "category": "piece_can_escape",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "pressure-none-d2a3cc91",
+          "kind": "none",
+          "uci": null,
+          "status": "no_concrete_threat_established",
+          "severity": "no_concrete_threat_established",
+          "mate": null,
+          "gain_cp": null,
+          "defenses_n": 0
+        }
+      ],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_recapture_invalidates",
+      "control": "negative",
+      "category": "capture_invalidated_by_recapture",
+      "elapsed_s": 0.001,
+      "engine_calls": 1,
+      "nodes_used": 80024,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "t-55b1f76f",
+          "kind": "supplied_candidate",
+          "uci": "f3e5",
+          "status": "refuted_or_defended",
+          "severity": "significant_tactical_opportunity",
+          "mate": false,
+          "gain_cp": 100,
+          "defenses_n": 3
+        }
+      ],
+      "checks": {
+        "defense_expected": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_counterattack_check",
+      "control": "positive",
+      "category": "credible_counterattack",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "pressure-check-d6156d1a",
+          "kind": "in_check",
+          "uci": null,
+          "status": "concrete_threat",
+          "severity": "immediate_check",
+          "mate": null,
+          "gain_cp": null,
+          "defenses_n": 0
+        }
+      ],
+      "checks": {
+        "kind": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_forcing_check_multi_defenses",
+      "control": "positive",
+      "category": "forcing_check_multiple_defenses",
+      "elapsed_s": 0.191,
+      "engine_calls": 3,
+      "nodes_used": 240155,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "t-560392fc",
+          "kind": "engine_candidate",
+          "uci": "g1f3",
+          "status": "no_concrete_threat",
+          "severity": "no_concrete_threat_established",
+          "mate": false,
+          "gain_cp": 0,
+          "defenses_n": 3
+        },
+        {
+          "id": "t-0672838c",
+          "kind": "engine_candidate",
+          "uci": "b1c3",
+          "status": "no_concrete_threat",
+          "severity": "no_concrete_threat_established",
+          "mate": false,
+          "gain_cp": 0,
+          "defenses_n": 3
+        }
+      ],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_threat_after_move",
+      "control": "positive",
+      "category": "threat_created_by_candidate",
+      "elapsed_s": 0.153,
+      "engine_calls": 3,
+      "nodes_used": 240066,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "t-4be7b617",
+          "kind": "engine_candidate",
+          "uci": "d7d5",
+          "status": "no_concrete_threat",
+          "severity": "no_concrete_threat_established",
+          "mate": false,
+          "gain_cp": 0,
+          "defenses_n": 4
+        },
+        {
+          "id": "t-00e728a0",
+          "kind": "engine_candidate",
+          "uci": "b8c6",
+          "status": "no_concrete_threat",
+          "severity": "no_concrete_threat_established",
+          "mate": false,
+          "gain_cp": 0,
+          "defenses_n": 3
+        }
+      ],
+      "checks": {
+        "prefix_uci": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_quiet_tactical",
+      "control": "positive",
+      "category": "quiet_move_creates_threat",
+      "elapsed_s": 0.056,
+      "engine_calls": 1,
+      "nodes_used": 80074,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "t-cf80a900",
+          "kind": "supplied_candidate",
+          "uci": "f3g5",
+          "status": "no_concrete_threat",
+          "severity": "no_concrete_threat_established",
+          "mate": false,
+          "gain_cp": 0,
+          "defenses_n": 3
+        }
+      ],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_no_concrete_threat",
+      "control": "negative",
+      "category": "no_concrete_threat",
+      "elapsed_s": 0.183,
+      "engine_calls": 3,
+      "nodes_used": 240232,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "t-266f4dab",
+          "kind": "engine_candidate",
+          "uci": "e2e4",
+          "status": "no_concrete_threat",
+          "severity": "no_concrete_threat_established",
+          "mate": false,
+          "gain_cp": 0,
+          "defenses_n": 3
+        },
+        {
+          "id": "t-6e6dd3f3",
+          "kind": "engine_candidate",
+          "uci": "d2d4",
+          "status": "no_concrete_threat",
+          "severity": "no_concrete_threat_established",
+          "mate": false,
+          "gain_cp": 0,
+          "defenses_n": 3
+        }
+      ],
+      "checks": {
+        "no_hanging_captures": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_geometry_vs_legal",
+      "control": "negative",
+      "category": "geometry_vs_legal_attack",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "pressure-none-0cd61bf5",
+          "kind": "none",
+          "uci": null,
+          "status": "no_concrete_threat_established",
+          "severity": "no_concrete_threat_established",
+          "mate": null,
+          "gain_cp": null,
+          "defenses_n": 0
+        }
+      ],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d1_no_hypothetical_pass",
+      "control": "negative",
+      "category": "hypothetical_pass_misleading",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "threat_summaries": [
+        {
+          "id": "pressure-none-eb1ed9ee",
+          "kind": "none",
+          "uci": null,
+          "status": "no_concrete_threat_established",
+          "severity": "no_concrete_threat_established",
+          "mate": null,
+          "gain_cp": null,
+          "defenses_n": 0
+        }
+      ],
+      "checks": {
+        "semantics_no_pass": true
+      },
+      "pass": true
+    }
+  ]
+}

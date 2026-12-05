@@ -165,6 +165,53 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "analyze_threats",
+        "description": (
+            "Investigate tactical threats with a bounded Core+Stockfish procedure: what is threatened, whether it "
+            "is credible, material/mate consequences, and examined defenses. Use for 'what is my opponent "
+            "threatening?', 'is this piece really in danger?', 'what does this move threaten?', 'can I ignore "
+            "this attack?', or 'how should I defend?'. Returns structured evidence — not coaching prose. Do not "
+            "call for every review_move; only when threat investigation is needed and existing evidence is "
+            "insufficient. Objectives: immediate_opportunities (threats you can create now), opponent_pressure "
+            "(hanging/in-check pressure you face — no illegal pass), after_move (after a proposed move), "
+            "investigate_candidate (one supplied move)."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "objective": {
+                    "type": "string",
+                    "enum": [
+                        "immediate_opportunities",
+                        "opponent_pressure",
+                        "after_move",
+                        "investigate_candidate",
+                    ],
+                    "description": "Which threat question to answer.",
+                },
+                "proposed_move": {
+                    "type": ["string", "null"],
+                    "description": "SAN/UCI required for after_move: the move whose threats to investigate.",
+                },
+                "candidate_move": {
+                    "type": ["string", "null"],
+                    "description": "SAN/UCI required for investigate_candidate.",
+                },
+                "focus_squares": {
+                    "type": ["array", "null"],
+                    "items": {"type": "string"},
+                    "description": "Optional squares of interest (e.g. [\"b4\", \"a3\"]).",
+                },
+                "hypothesis": {
+                    "type": ["string", "null"],
+                    "description": "Optional operational hypothesis being investigated (audit only).",
+                },
+            },
+            "required": ["objective", "proposed_move", "candidate_move", "focus_squares", "hypothesis"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -535,6 +582,116 @@ class ChessTools:
             "caution": "Advisory only. Retrieval does not establish applicability or truth.",
             "text": format_retrieval_block(hits) if hits else "No strongly matching principles.",
         }
+
+    async def _tool_analyze_threats(
+        self,
+        objective: str = "immediate_opportunities",
+        proposed_move: str | None = None,
+        candidate_move: str | None = None,
+        focus_squares: list[str] | None = None,
+        hypothesis: str | None = None,
+    ) -> dict[str, Any]:
+        self.investigation.threat_analyses += 1
+        proposed_uci = None
+        candidate_uci = None
+        if proposed_move:
+            self._note("move")
+            proposed_uci, reason = await self.client.to_uci(self.position, proposed_move)
+            if not proposed_uci:
+                return {"error": reason or f"{proposed_move} is not legal here"}
+        if candidate_move:
+            # For after_move, candidate is relative to the after-move board — resolve at root for investigate_candidate.
+            pos = self.position
+            if objective == "after_move" and proposed_uci:
+                # Candidate would be after proposed; leave as-is for investigate at root only.
+                pass
+            self._note("move")
+            candidate_uci, reason = await self.client.to_uci(pos, candidate_move)
+            if not candidate_uci:
+                return {"error": reason or f"{candidate_move} is not legal here"}
+        # Reuse review_move concrete evidence when it already answers the threat question.
+        if self.investigation.reviews and objective in ("immediate_opportunities", "opponent_pressure"):
+            for san, rev in self.investigation.reviews.items():
+                if rev.get("explanation_mode") == "CONCRETE" and rev.get("anchor"):
+                    note = (
+                        f"Prior review_move for {san} already has CONCRETE anchor "
+                        f"{(rev.get('anchor') or {}).get('kind')}; reuse before re-searching broadly."
+                    )
+                    self.investigation.reuse_notes.append(note)
+                    # Still run threat analysis if explicitly requested, but surface the reuse hint.
+                    break
+            else:
+                note = None
+        else:
+            note = None
+
+        self._note("analyze-threats")
+        try:
+            data = await self.client.analyze_threats(
+                self.position,
+                objective=objective,
+                proposed_move=proposed_uci,
+                candidate_move=candidate_uci,
+                focus_squares=focus_squares,
+            )
+        except ChessApiError as exc:
+            return {"error": f"{exc.code}: {exc}"}
+
+        threats = data.get("threats") or []
+        compact = []
+        for t in threats[:8]:
+            compact.append(
+                {
+                    "id": t.get("id"),
+                    "kind": t.get("candidate_kind") or t.get("kind"),
+                    "candidate": (t.get("candidate") or {}).get("san") or t.get("candidate"),
+                    "target": t.get("target"),
+                    "severity": t.get("severity"),
+                    "status": t.get("status"),
+                    "mover_material_gain_cp": t.get("mover_material_gain_cp"),
+                    "mate": t.get("mate"),
+                    "defenses": [
+                        {
+                            "san": (d.get("move") or {}).get("san"),
+                            "classification": d.get("classification"),
+                            "mover_net_cp_vs_root": d.get("mover_net_cp_vs_root"),
+                        }
+                        for d in (t.get("defenses_investigated") or [])[:4]
+                    ],
+                    "note": t.get("note"),
+                    "limitations": t.get("limitations") or t.get("defense_scope"),
+                }
+            )
+        if hypothesis:
+            supported = any(t.get("status") == "supported" for t in threats)
+            self.investigation.note_hypothesis(
+                hypothesis,
+                status="supported_in_scope" if supported else "investigation_pending",
+                evidence_refs=[t.get("id") for t in threats if t.get("id")][:6],
+                note="analyze_threats evidence; teach only supported/defensible findings",
+            )
+        budget = data.get("budget") or {}
+        out = {
+            "objective": data.get("objective"),
+            "prefix": [m.get("san") for m in (data.get("analysis_position_prefix") or [])],
+            "threats": compact,
+            "threat_count": len(threats),
+            "budget": {
+                "engine_calls": budget.get("engine_calls"),
+                "nodes_used": budget.get("nodes_used"),
+                "exhausted": budget.get("exhausted"),
+            },
+            "notes": data.get("notes"),
+            "semantics": data.get("semantics"),
+            "caution": (
+                "Structured threat evidence only. Do not claim forcing/forced outcomes beyond status and "
+                "examined defenses. Do not confuse engine eval with material counts. Prefer piece-language "
+                "material from material_after.summary when present."
+            ),
+        }
+        if note:
+            out["orchestration_note"] = note
+        return out
 
     async def _tool_review_last_move(self) -> dict[str, Any]:
         moves = self.position["moves"]

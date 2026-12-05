@@ -13,11 +13,14 @@ STANDARD_NODES = 250_000
 DEEP_NODES = 1_000_000
 # Frozen Phase 4 review_move experimental budget (server policy; not caller-tunable).
 REVIEW_MOVE_NODES = 150_000
+# Phase 6D.1 threat_analysis skill budget (server policy; not caller-tunable).
+THREAT_ANALYSIS_NODES = 80_000
 
 NAMED = {
     "standard": LimitSpec(nodes=STANDARD_NODES, name="standard"),
     "deep": LimitSpec(nodes=DEEP_NODES, name="deep"),
     "review_move": LimitSpec(nodes=REVIEW_MOVE_NODES, name="review_move"),
+    "threat_analysis": LimitSpec(nodes=THREAT_ANALYSIS_NODES, name="threat_analysis"),
 }
 
 

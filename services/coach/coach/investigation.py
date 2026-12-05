@@ -59,6 +59,7 @@ class InvestigationState:
     explores: int = 0
     relationship_inspects: int = 0
     knowledge_consults: int = 0
+    threat_analyses: int = 0
     reuse_notes: list[str] = field(default_factory=list)
     knowledge_retrieved: list[str] = field(default_factory=list)
     knowledge_ignored: list[str] = field(default_factory=list)
@@ -108,6 +109,7 @@ class InvestigationState:
                 "inspect_relationships": self.relationship_inspects,
                 "review_move": len(self.reviews),
                 "consult_knowledge": self.knowledge_consults,
+                "analyze_threats": self.threat_analyses,
             },
             "knowledge_retrieved": list(self.knowledge_retrieved),
             "knowledge_ignored": list(self.knowledge_ignored),
@@ -183,7 +185,7 @@ def teaching_policy_block() -> str:
     """DEV-motivated teaching guidance (L001–L007). Patterns, not rigid templates."""
     return """Investigation and teaching (Phase 6B)
 - Hypotheses: when explaining a move, form a short operational hypothesis (e.g. "exploit hanging Nd4", "add pressure to pinned Nc6", "clear the 8th rank then take Ra8"), optionally motivated by retrieved knowledge cards. Treat it as a proposal — verify with tools before asserting it as fact. Distinguish: observed relationship → proposed mechanism → evidence → supported_in_scope / refuted / unresolved. Relationships or engine preference alone do not support a mechanism.
-- Engine-guided path: after review_move/analyze identifies candidates, ask which board relationship or short continuation explains them. Relationship-guided path: start from inspect_relationships / position facts, propose a candidate, then verify with review_move or explore_line. A visible relationship does not prove exploiting it is best; an engine preference does not prove a specific mechanism.
+- Engine-guided path: after review_move/analyze identifies candidates, ask which board relationship or short continuation explains them. Relationship-guided path: start from inspect_relationships / position facts, propose a candidate, then verify with review_move or explore_line. Threat path: use analyze_threats when the question is about danger, defense, or what a move threatens and existing review/relationship evidence is insufficient. A visible relationship does not prove exploiting it is best; an engine preference does not prove a specific mechanism; a knowledge card does not establish a threat.
 - Evidence sufficiency: having enough evidence to recommend a move is not always enough to explain why, reject an alternative, or teach a mechanism. Continue only when the unanswered part of the question needs it; stop when verified evidence answers the question.
 - review_move licenses constrain unsupported claims; they do not forbid further investigation. BEST≠explained; EFFECTIVELY_EQUAL≠"no differences worth discussing"; GRADUAL≠"must invent a positional story"; CONCRETE≠"PV is forced" unless forcedness supports it.
 - Opponent resources (L006): if a featured reply is central to your argument, establish legality and practical relevance (explore_line / compare / review evidence). Do not use weak speculative counters as the reason a move is good.

@@ -42,6 +42,10 @@ class Settings:
         default_factory=lambda: _env("COACH_KNOWLEDGE", "1") not in ("0", "false", "False", "no")
     )
     knowledge_limit: int = field(default_factory=lambda: int(_env("COACH_KNOWLEDGE_LIMIT", "4")))
+    # Phase 6D.1 Threat Analysis skill exposure (tool + prompt guidance still mention it when on).
+    threat_analysis_enabled: bool = field(
+        default_factory=lambda: _env("COACH_THREAT_ANALYSIS", "1") not in ("0", "false", "False", "no")
+    )
 
     def resolved_llm(self) -> str:
         if self.llm == "auto":

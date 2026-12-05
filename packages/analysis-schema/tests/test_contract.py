@@ -109,6 +109,11 @@ def check_semantics(example: dict, body: dict):
         if mode == "GRADUAL":
             assert verdict == "MEANINGFULLY_WORSE" and body["explanation"]["anchor"] is None
         assert body["searches"], "searches provenance required"
+    if path == "/v1/analyze-threats":
+        assert body["objective"] == req["objective"]
+        assert body["budget"]["name"] == "threat_analysis"
+        assert isinstance(body["threats"], list)
+        assert "hypothetical_pass" in body["semantics"]
     if path == "/v1/game":
         ids = {n["id"] for n in body["nodes"]}
         for n in body["nodes"]:

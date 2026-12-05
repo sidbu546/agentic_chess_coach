@@ -61,6 +61,27 @@ class ChessClient:
         """POST /v1/review-move. `move` must be UCI; search policy is server-owned."""
         return await self._post("/v1/review-move", {"position": position, "move": move})
 
+    async def analyze_threats(
+        self,
+        position: dict[str, Any],
+        *,
+        objective: str = "immediate_opportunities",
+        proposed_move: str | None = None,
+        candidate_move: str | None = None,
+        focus_squares: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """POST /v1/analyze-threats. Search policy is server-owned."""
+        return await self._post(
+            "/v1/analyze-threats",
+            {
+                "position": position,
+                "objective": objective,
+                "proposed_move": proposed_move,
+                "candidate_move": candidate_move,
+                "focus_squares": focus_squares,
+            },
+        )
+
     async def to_uci(self, position: dict[str, Any], san: str) -> tuple[str | None, str | None]:
         """SAN (as the LLM writes it) -> UCI, decided by the chess API. Returns (uci, None) or (None, reason)."""
         san = san.strip()
