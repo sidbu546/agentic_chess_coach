@@ -1,7 +1,7 @@
 # Phase 6D.3 — Strategic Reasoning and Positional Plan Investigation
 
 **Branch:** `jitarth/phase6d3-strategic-reasoning`  
-**Commit:** `107baf8`  
+**Commit:** `79b5621`  
 **Foundation:** Phase 6D.2 `424126a`  
 **Constraint:** No FINAL_TEST learning/tuning; no extra agents; no weight updates; no eval redesign; no opening/endgame packs; no automatic feedback learning.
 
@@ -228,7 +228,7 @@ Do **not** implement the full cumulative evaluation in this task.
 ## Q. Changed files, branch and commit
 
 **Branch:** `jitarth/phase6d3-strategic-reasoning`  
-**Commit:** `107baf8`
+**Commit:** `79b5621`
 
 Primary paths:
 
