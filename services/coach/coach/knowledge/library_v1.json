@@ -1,0 +1,440 @@
+{
+  "schema": "knowledge_record_v1",
+  "status": "INITIAL_LIBRARY_NOT_UNCONDITIONAL_RULES",
+  "version": "1",
+  "records": [
+    {
+      "id": "K001_hanging_piece",
+      "concept": "Hanging or undefended piece",
+      "category": "tactics_material",
+      "description": "A piece that is attacked and not adequately defended may be capturable. Presence of a hanging piece motivates investigating captures and intermediate checks — it does not prove capture is best (zwischenzug, back-rank, or higher gains may exist).",
+      "applicable_fact_kinds": ["hanging"],
+      "question_tags": ["strongest", "best", "why", "hanging", "undefended", "take", "capture"],
+      "suggested_hypotheses": [
+        "Capturing the hanging piece wins material",
+        "An intermediate forcing move wins more than the hanging piece"
+      ],
+      "candidate_guidance": "Generate capture candidates on hanging squares; also check forcing checks/captures that improve the win.",
+      "required_facts": ["hanging"],
+      "suggested_procedures": ["inspect_relationships", "explore_line", "review_move", "compare_moves"],
+      "opponent_resources": ["recapture", "zwischenzug check", "counter-hanging piece"],
+      "evidence_requirements": [
+        "Legal capture line",
+        "Material or mating consequence verified after plausible replies"
+      ],
+      "disconfirming_evidence": [
+        "Capture loses to a forcing reply",
+        "Engine shows a much stronger non-capturing alternative"
+      ],
+      "exceptions": ["Poisoned pieces; hanging with compensation; hanging that is bait"],
+      "teaching_guidance": "Name the undefended piece and the capture before general advice.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "standard tactical motif (undefended unit)",
+        "dev_support": ["s1_093128109c"],
+        "not_from_final_test": true
+      },
+      "validation_status": "DEV_ALIGNED",
+      "version": "1"
+    },
+    {
+      "id": "K002_pressure_on_pin",
+      "concept": "Additional pressure on a pin",
+      "category": "tactics_pin",
+      "description": "A pinned piece often cannot safely move or capture. Adding attackers (or removing defenders) can increase pressure. A pin motivates investigating pile-ups — it does not prove that increasing pressure is the best move now.",
+      "applicable_fact_kinds": ["pin"],
+      "question_tags": ["strongest", "best", "why", "pin", "contrast", "pressure"],
+      "suggested_hypotheses": [
+        "Adding an attacker to the pinned piece creates a decisive threat",
+        "Exchanging on the pinned piece clarifies a material win"
+      ],
+      "candidate_guidance": "Consider moves that attack the pinned square or the pinner; compare with simplifying captures.",
+      "required_facts": ["pin"],
+      "suggested_procedures": ["inspect_relationships", "review_move", "explore_line", "compare_moves"],
+      "opponent_resources": ["break the pin", "defend the pinned unit", "counterattack"],
+      "evidence_requirements": [
+        "Pin fact established",
+        "Verified consequence of the proposed pressure move vs a relevant alternative"
+      ],
+      "disconfirming_evidence": [
+        "Pin is relative and capture is safe for the opponent",
+        "Pressure move fails tactically"
+      ],
+      "exceptions": ["Pin that is not exploitable this move; absolute vs relative pin differences"],
+      "teaching_guidance": "Lead with the pin relationship when it explains the recommendation (pattern, not a template).",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "classical pin exploitation / pile-up motif",
+        "dev_support": ["s1_1a475051bc", "L004", "L005"],
+        "not_from_final_test": true
+      },
+      "validation_status": "DEV_ALIGNED",
+      "version": "1"
+    },
+    {
+      "id": "K003_clearance_line_open",
+      "concept": "Clearance of a line or rank/file",
+      "category": "tactics_clearance",
+      "description": "A forcing move may vacate a square or open a line so a follow-up attack (often on a loose piece or king) works. Clearance is a hypothesis about move purpose — verify the follow-up.",
+      "applicable_fact_kinds": ["check", "xray", "hanging"],
+      "question_tags": ["strongest", "best", "why", "check", "clear"],
+      "suggested_hypotheses": [
+        "A check clears a line so a hanging piece can be taken next",
+        "Vacating a square enables a battery or skewer"
+      ],
+      "candidate_guidance": "Prefer short forcing lines (checks/captures) then inspect the resulting hanging/x-ray facts.",
+      "required_facts": [],
+      "suggested_procedures": ["explore_line", "inspect_relationships", "review_move"],
+      "opponent_resources": ["interpositions", "king flight squares", "counterchecks"],
+      "evidence_requirements": [
+        "Legal forcing sequence",
+        "Follow-up capture or mate verified after plausible replies"
+      ],
+      "disconfirming_evidence": ["King flight avoids the idea", "Follow-up is illegal or loses material"],
+      "exceptions": ["Quiet improvements that look like clearance but are not forcing"],
+      "teaching_guidance": "Explain the relationship opened by the forcing move, then the follow-up.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "clearance / skewer tactical motifs",
+        "dev_support": ["s1_0bdf873578"],
+        "not_from_final_test": true
+      },
+      "validation_status": "DEV_ALIGNED",
+      "version": "1"
+    },
+    {
+      "id": "K004_forcing_checks_first",
+      "concept": "Investigate forcing checks and captures first",
+      "category": "candidate_generation",
+      "description": "When seeking a concrete win or refutation, candidate generation should prioritize checks, captures, and threats. This is search hygiene — not a claim that quiet moves are never best.",
+      "applicable_fact_kinds": ["check", "hanging", "pin"],
+      "question_tags": ["strongest", "best", "why", "mate", "win", "contrast"],
+      "suggested_hypotheses": [
+        "A forcing check leads to material gain or mate",
+        "The asked quiet alternative fails to a forcing reply"
+      ],
+      "candidate_guidance": "Enumerate legal checks/captures on key targets before quiet improving moves.",
+      "required_facts": [],
+      "suggested_procedures": ["analyze_position", "explore_line", "compare_moves", "review_move"],
+      "opponent_resources": ["only-moves", "interpositions"],
+      "evidence_requirements": ["Compare forcing candidate vs the asked alternative with review/compare"],
+      "disconfirming_evidence": ["All forcing tries fail and a quiet move is clearly best"],
+      "exceptions": ["Prophylaxis and quiet endgame techniques"],
+      "teaching_guidance": "Do not call a reply forced unless forcedness evidence supports it.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "candidate-move checks-captures-threats heuristic",
+        "dev_support": [],
+        "not_from_final_test": true
+      },
+      "validation_status": "GENERAL",
+      "version": "1"
+    },
+    {
+      "id": "K005_equal_capture_tradeoffs",
+      "concept": "Practical differences between equal captures",
+      "category": "practical_choice",
+      "description": "When two captures win the same piece (or engine gap is tiny), investigate structure, development, king safety, and complexity — without inventing objective superiority.",
+      "applicable_fact_kinds": [],
+      "question_tags": ["between", "compare", "difference", "or", "which", "equal", "meaningful"],
+      "suggested_hypotheses": [
+        "Recapturing with a pawn changes structure (doubled/open file) with practical upside/downside",
+        "Recapturing with a piece develops or recentralizes with less structural cost"
+      ],
+      "candidate_guidance": "Explore both recaptures 1–2 plies; inspect pawn structure and piece activity after each.",
+      "required_facts": [],
+      "suggested_procedures": ["review_move", "explore_line", "inspect_relationships", "compare_moves"],
+      "opponent_resources": ["immediate tactics after each structure"],
+      "evidence_requirements": [
+        "Both moves legal",
+        "Documented structural or developmental difference OR explicit statement that differences are minor"
+      ],
+      "disconfirming_evidence": ["One capture loses tactically", "Engine gap is large — not actually equal"],
+      "exceptions": ["Do not auto-recommend 'simpler' for every player"],
+      "teaching_guidance": "Describe tradeoffs; optionally recommend by complexity/level without fake engine superiority (aligns with L001 teaching policy).",
+      "provenance": {
+        "type": "dev_reasoning_lesson_plus_general",
+        "independent_source": "standard recapture/structure tradeoffs",
+        "dev_support": ["s2_1ad4532564", "L001"],
+        "not_from_final_test": true
+      },
+      "validation_status": "DEV_ALIGNED",
+      "version": "1"
+    },
+    {
+      "id": "K006_open_file_rook",
+      "concept": "Rooks and open/semi-open files",
+      "category": "positional_files",
+      "description": "Open or semi-open files can be useful for rooks, especially against weak pawns or the enemy king. An open file motivates asking whether occupation is timely — not automatic occupation.",
+      "applicable_fact_kinds": ["open_file", "semi_open_file"],
+      "question_tags": ["rook", "file", "open", "semi-open", "should i"],
+      "suggested_hypotheses": [
+        "Occupying the open file creates useful pressure on a weak pawn or entry square",
+        "The open file is not yet exploitable; another priority comes first"
+      ],
+      "candidate_guidance": "Check entry squares, opposing control of the file, and hanging priorities elsewhere.",
+      "required_facts": ["open_file|semi_open_file"],
+      "suggested_procedures": ["inspect_relationships", "analyze_position", "explore_line"],
+      "opponent_resources": ["contest the file", "close the file with a pawn"],
+      "evidence_requirements": ["File fact + concrete follow-up or explicit reason occupation is premature"],
+      "disconfirming_evidence": ["File occupation hangs material or allows a forcing tactic"],
+      "exceptions": ["Files that look open but lack entry; endgames where king activity dominates"],
+      "teaching_guidance": "Tie the file to a target (weak pawn, 7th rank), not a slogan.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "rook on open file principle (conditional)",
+        "dev_support": [],
+        "not_from_final_test": true
+      },
+      "validation_status": "GENERAL",
+      "version": "1"
+    },
+    {
+      "id": "K007_xray_battery",
+      "concept": "X-ray / battery potential",
+      "category": "tactics_xray",
+      "description": "An x-ray indicates a piece would attack a target if a blocker moved. This motivates investigating discoveries and clearance — not claiming a discovery is currently forced.",
+      "applicable_fact_kinds": ["xray"],
+      "question_tags": ["why", "best", "strongest", "discovery", "battery"],
+      "suggested_hypotheses": [
+        "Moving the blocker creates a discovered attack that wins material",
+        "The x-ray is not exploitable this move"
+      ],
+      "candidate_guidance": "Try legal moves of the blocker that check or capture; verify the discovered target.",
+      "required_facts": ["xray"],
+      "suggested_procedures": ["inspect_relationships", "explore_line", "review_move"],
+      "opponent_resources": ["step off the line", "capture the discovering piece"],
+      "evidence_requirements": ["Legal discovery line with verified gain or threat"],
+      "disconfirming_evidence": ["Discovery is illegal/self-hanging", "Target can safely leave"],
+      "exceptions": ["Relative x-rays with no useful discovery"],
+      "teaching_guidance": "Name the battery pieces and the target square.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "discovered attack / x-ray motif",
+        "dev_support": [],
+        "not_from_final_test": true
+      },
+      "validation_status": "GENERAL",
+      "version": "1"
+    },
+    {
+      "id": "K008_check_king_safety",
+      "concept": "Checks and king safety",
+      "category": "tactics_forcing",
+      "description": "When the king is in check or exposed, forcing replies and flight squares dominate. King safety issues motivate checking lines — they do not prove mate exists.",
+      "applicable_fact_kinds": ["check"],
+      "question_tags": ["check", "mate", "king", "safe", "why"],
+      "suggested_hypotheses": [
+        "The check forces a concession (material or mating net)",
+        "The exposed king allows a verified mating sequence"
+      ],
+      "candidate_guidance": "List legal replies to check; explore the strongest checking continuation.",
+      "required_facts": ["check"],
+      "suggested_procedures": ["explore_line", "analyze_position", "review_move"],
+      "opponent_resources": ["capture checker", "interpose", "king flight"],
+      "evidence_requirements": ["Verified line for the claimed consequence"],
+      "disconfirming_evidence": ["All checks are covered without concession"],
+      "exceptions": ["Spite checks; perpetual as a defensive resource"],
+      "teaching_guidance": "Separate 'in check now' from 'king will be unsafe after a plan'.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "forcing moves / king safety",
+        "dev_support": [],
+        "not_from_final_test": true
+      },
+      "validation_status": "GENERAL",
+      "version": "1"
+    },
+    {
+      "id": "K009_defensive_responsibility",
+      "concept": "Overloaded or responsible defenders",
+      "category": "tactics_defense",
+      "description": "A piece defending multiple targets may be overloaded. This is harder to establish with current Core facts alone — treat as a hypothesis requiring explore/compare evidence, not as an automatic label from a single pin/hanging fact.",
+      "applicable_fact_kinds": ["hanging", "pin", "defends"],
+      "question_tags": ["why", "defend", "protect", "overloaded", "contrast"],
+      "suggested_hypotheses": [
+        "Removing or deflecting a defender wins one of the defended units",
+        "The apparent overload is covered by another defender"
+      ],
+      "candidate_guidance": "Identify the defended targets; try removing the defender with tempo.",
+      "required_facts": [],
+      "suggested_procedures": ["explore_line", "compare_moves", "analyze_position"],
+      "opponent_resources": ["re-defend", "intermezzo"],
+      "evidence_requirements": ["Concrete line showing at least one target falls after deflection/removal"],
+      "disconfirming_evidence": ["Both targets remain adequately defended"],
+      "exceptions": ["Core does not yet emit an 'overloaded' fact — do not claim overload without verified line"],
+      "teaching_guidance": "Prefer concrete targets over the word 'overloaded' unless verified.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "overload / deflection motifs",
+        "capability_gap": "No dedicated overloaded-defender Core fact; investigation via lines",
+        "not_from_final_test": true
+      },
+      "validation_status": "CAPABILITY_LIMITED",
+      "version": "1"
+    },
+    {
+      "id": "K010_local_not_universal",
+      "concept": "Local tactical lessons (not universal maxims)",
+      "category": "teaching_reasoning",
+      "description": "When a move fails for a local reason (e.g. leaves the queen hanging), teach that local reason. Do not convert it into a universal ban (aligns with L007 teaching policy — kept here as investigation/teaching guidance, not a board trigger).",
+      "applicable_fact_kinds": ["hanging"],
+      "question_tags": ["contrast", "why", "instead", "wrong", "mistake"],
+      "suggested_hypotheses": [
+        "The contrast move fails because a specific unit is left undefended",
+        "The contrast move fails for a different verified reason"
+      ],
+      "candidate_guidance": "Explore the asked contrast; identify the concrete failure, not a slogan.",
+      "required_facts": [],
+      "suggested_procedures": ["explore_line", "compare_moves", "review_move"],
+      "opponent_resources": [],
+      "evidence_requirements": ["Verified refutation of the contrast move"],
+      "disconfirming_evidence": ["Contrast move is actually fine"],
+      "exceptions": [],
+      "teaching_guidance": "State the local hanging/undefended reason; never 'never capture while your queen is attacked.'",
+      "provenance": {
+        "type": "dev_teaching_policy",
+        "dev_support": ["L007", "s1_093128109c"],
+        "not_from_final_test": true
+      },
+      "validation_status": "POLICY_ALIGNED",
+      "version": "1"
+    },
+    {
+      "id": "K011_opponent_reply_quality",
+      "concept": "Featured opponent replies must be relevant",
+      "category": "investigation_quality",
+      "description": "If an opponent reply is central to the explanation, establish legality and practical relevance. A legal move is not necessarily a good defense (L006).",
+      "applicable_fact_kinds": [],
+      "question_tags": ["why", "contrast", "if", "defense", "reply"],
+      "suggested_hypotheses": [
+        "The featured defense fails to a verified continuation",
+        "A stronger defense exists than the illustrative reply"
+      ],
+      "candidate_guidance": "Prefer PV/refutation replies from review_move; otherwise compare the featured reply.",
+      "required_facts": [],
+      "suggested_procedures": ["review_move", "explore_line", "compare_moves"],
+      "opponent_resources": ["best defense", "only-move"],
+      "evidence_requirements": ["Legal reply + engine/compare or forcedness context for featured defenses"],
+      "disconfirming_evidence": ["Featured reply is illegal or clearly losing for irrelevant reasons mis-sold as the point"],
+      "exceptions": ["Clearly labeled illustrative mistakes"],
+      "teaching_guidance": "Distinguish best, illustrative, and forced replies.",
+      "provenance": {
+        "type": "dev_investigation_policy",
+        "dev_support": ["L006", "s2_1ad4532564"],
+        "not_from_final_test": true
+      },
+      "validation_status": "POLICY_ALIGNED",
+      "version": "1"
+    },
+    {
+      "id": "K012_development_vs_greed",
+      "concept": "Development and king exposure vs opportunistic captures",
+      "category": "opening_practical",
+      "description": "In the opening, capturing material (including en passant) can be legal yet poor if it lags development or helps the opponent. This motivates comparing development-minded alternatives — not a ban on all captures.",
+      "applicable_fact_kinds": [],
+      "question_tags": ["en passant", "opening", "develop", "capture", "good idea", "should"],
+      "suggested_hypotheses": [
+        "The capture is legal but development-minded moves are stronger",
+        "The capture is correct because concrete tactics justify it"
+      ],
+      "candidate_guidance": "Compare the capture with developing moves (N/B/castle paths) via review/compare.",
+      "required_facts": [],
+      "suggested_procedures": ["review_move", "compare_moves", "analyze_position"],
+      "opponent_resources": ["rapid development with tempo"],
+      "evidence_requirements": ["Side-by-side evaluation or clear development deficit after the capture"],
+      "disconfirming_evidence": ["Capture wins decisive material/mate"],
+      "exceptions": ["Not an opening encyclopedia; defer opening-book skills"],
+      "teaching_guidance": "Explain the development/king-safety tradeoff concretely.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "opening principles: development before greed (conditional)",
+        "dev_support": [],
+        "not_from_final_test": true
+      },
+      "validation_status": "GENERAL",
+      "version": "1"
+    },
+    {
+      "id": "K013_irrelevant_relationship",
+      "concept": "Visible relationship may be irrelevant to the best move",
+      "category": "negative_control",
+      "description": "Pins, hanging pieces, or open files in the fact list may be unrelated to the recommended move. Retrieval of a principle must not force narrating that principle.",
+      "applicable_fact_kinds": ["pin", "hanging", "open_file", "semi_open_file", "xray"],
+      "question_tags": ["strongest", "best", "why"],
+      "suggested_hypotheses": [
+        "The visible relationship does not explain the engine-preferred move",
+        "Another mechanism explains the preference"
+      ],
+      "candidate_guidance": "After review_move, test whether the preferred move relates to the relationship; if not, do not feature it.",
+      "required_facts": [],
+      "suggested_procedures": ["review_move", "inspect_relationships", "explore_line"],
+      "opponent_resources": [],
+      "evidence_requirements": ["Show preferred move's idea independently OR explicitly mark the relationship as unrelated"],
+      "disconfirming_evidence": ["Preferred move clearly exploits the relationship"],
+      "exceptions": [],
+      "teaching_guidance": "Silence on irrelevant pins/files is better than forced concept spam.",
+      "provenance": {
+        "type": "methodology_negative_control",
+        "independent_source": "Phase 6C validation requirement",
+        "not_from_final_test": true
+      },
+      "validation_status": "METHODOLOGY",
+      "version": "1"
+    },
+    {
+      "id": "K014_restricted_mobility_not_trapped",
+      "concept": "Restricted mobility vs genuinely trapped",
+      "category": "negative_control",
+      "description": "A piece may have few legal squares without being trapped (unable to avoid material loss). Do not claim 'trapped' from low mobility alone — Core has no trapped-piece detector.",
+      "applicable_fact_kinds": [],
+      "question_tags": ["trapped", "escape", "mobility", "stuck"],
+      "suggested_hypotheses": [
+        "The piece has limited squares but can still move safely",
+        "The piece is truly trapped — verify with concrete capturing lines"
+      ],
+      "candidate_guidance": "List legal moves of the piece; only claim trapped if every escape loses material to a verified line.",
+      "required_facts": [],
+      "suggested_procedures": ["explore_line", "analyze_position"],
+      "opponent_resources": ["escape squares", "sacrificial breakouts"],
+      "evidence_requirements": ["Enumeration of escapes + verified refutation of each before saying trapped"],
+      "disconfirming_evidence": ["Any safe legal square remains"],
+      "exceptions": ["Capability gap: no dedicated trapped-piece Core primitive in Phase 6C"],
+      "teaching_guidance": "Prefer 'few squares' over 'trapped' unless verified.",
+      "provenance": {
+        "type": "methodology_negative_control",
+        "capability_gap": "trapped-piece detection deferred to Phase 6D",
+        "not_from_final_test": true
+      },
+      "validation_status": "METHODOLOGY",
+      "version": "1"
+    },
+    {
+      "id": "K015_material_after_sequence",
+      "concept": "Material consequences of a verified sequence",
+      "category": "material_verification",
+      "description": "After a capture sequence, describe material with piece language (rook up, pawn down, etc.). Nominal balance_cp alone does not license pawn metaphors for piece wins (L003 / Phase 6A).",
+      "applicable_fact_kinds": [],
+      "question_tags": ["material", "up", "down", "win", "exchange", "why"],
+      "suggested_hypotheses": [
+        "The sequence wins a specific piece type",
+        "The net material is a piece-for-pawns imbalance"
+      ],
+      "candidate_guidance": "Explore the line then assert material_piece_delta / correct piece-language summary.",
+      "required_facts": [],
+      "suggested_procedures": ["explore_line", "inspect_relationships"],
+      "opponent_resources": ["zwischenzug changing the material"],
+      "evidence_requirements": ["Verified legal line + correct piece-count description"],
+      "disconfirming_evidence": ["Wrong-position material claim", "Pawn-metaphor for non-pawn imbalance"],
+      "exceptions": [],
+      "teaching_guidance": "Use 'up a rook but a pawn down' style language when deltas mixed.",
+      "provenance": {
+        "type": "verification_policy",
+        "dev_support": ["L003"],
+        "not_from_final_test": true
+      },
+      "validation_status": "VERIFICATION_ALIGNED",
+      "version": "1"
+    }
+  ]
+}

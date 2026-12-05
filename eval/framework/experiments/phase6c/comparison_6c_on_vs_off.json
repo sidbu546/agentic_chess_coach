@@ -1,0 +1,268 @@
+{
+  "phase6c_knowledge_on": {
+    "n": 6,
+    "avg_latency": 36.21,
+    "avg_llm_calls": 5.67,
+    "avg_tools": 7.0,
+    "inspect_rel_rate": 0.5,
+    "review_dup_rate": 1.0,
+    "all_claims_supported": true
+  },
+  "phase6c_knowledge_off": {
+    "n": 6,
+    "avg_latency": 32.76,
+    "avg_llm_calls": 5.67,
+    "avg_tools": 7.5,
+    "inspect_rel_rate": 0.83,
+    "review_dup_rate": 0.83,
+    "all_claims_supported": true
+  },
+  "per_case": [
+    {
+      "id": "dev_pin_ne5",
+      "knowledge_ids": [
+        "K002_pressure_on_pin",
+        "K007_xray_battery",
+        "K004_forcing_checks_first",
+        "K006_open_file_rook"
+      ],
+      "corpus_C_tools": [
+        "analyze_position",
+        "review_move",
+        "review_move"
+      ],
+      "on_tools": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "explore_line",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "off_tools": [
+        "analyze_position",
+        "review_move",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "review_move",
+        "explore_line",
+        "explore_line"
+      ],
+      "on_latency": 40.77,
+      "off_latency": 33.24,
+      "on_answer_head": "10. Ne5! is strongest. The c6-knight appears to attack e5, but it is absolutely pinned to the king by Bb5 and cannot capture there. If Black tries 10...Qd6 11.Qf3 Qxe5??, then 12.B",
+      "off_answer_head": "Play 10. Ne5! The key is the absolute pin on Nc6: moving that knight would uncover the bishop\u2019s line to the black king, so Black can\u2019t simply answer ...Nxe5. For example, after 10.",
+      "mentions_pin_on": true,
+      "mentions_pin_off": true,
+      "mentions_trapped_on": false,
+      "mentions_trapped_off": false,
+      "pawn_metaphor_on": false,
+      "pawn_metaphor_off": false
+    },
+    {
+      "id": "dev_hanging_fork_qg1",
+      "knowledge_ids": [
+        "K002_pressure_on_pin",
+        "K001_hanging_piece",
+        "K004_forcing_checks_first",
+        "K006_open_file_rook"
+      ],
+      "corpus_C_tools": [
+        "analyze_position",
+        "review_move"
+      ],
+      "on_tools": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "explore_line",
+        "inspect_relationships"
+      ],
+      "off_tools": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "on_latency": 25.16,
+      "off_latency": 40.71,
+      "on_answer_head": "The strongest move is 28...Qg1+: it saves the attacked queen with check, so White must respond, and the queen now attacks the undefended bishop on g2. For example, 28...Qg1+ 29.Re1",
+      "off_answer_head": "The strongest move is 28...Qg1+! It gives check while attacking the undefended bishop on g2. If 29.Re1, then 29...Qxg2; the more resilient 29.Be1 can be met by 29...Bh4 30.Qe2 Bxe1",
+      "mentions_pin_on": false,
+      "mentions_pin_off": false,
+      "mentions_trapped_on": false,
+      "mentions_trapped_off": false,
+      "pawn_metaphor_on": false,
+      "pawn_metaphor_off": false
+    },
+    {
+      "id": "dev_clearance_rh8",
+      "knowledge_ids": [
+        "K001_hanging_piece",
+        "K006_open_file_rook",
+        "K004_forcing_checks_first",
+        "K003_clearance_line_open"
+      ],
+      "corpus_C_tools": [
+        "analyze_position",
+        "compare_moves",
+        "explore_line",
+        "explore_line"
+      ],
+      "on_tools": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "explore_line"
+      ],
+      "off_tools": [
+        "analyze_position",
+        "review_move",
+        "explore_line",
+        "inspect_relationships",
+        "explore_line",
+        "inspect_relationships"
+      ],
+      "on_latency": 23.59,
+      "off_latency": 34.26,
+      "on_answer_head": "Rh8+! is strongest: it checks the king along the eighth rank, and after Ke7 your rook sweeps across to take Black\u2019s rook with Rxa8. By contrast, 36. a4? allows 36...Rxa4, so Black ",
+      "off_answer_head": "36. Rh8+! is the strongest move: it checks the king, and after 36...Ke7, 37. Rxa8 captures Black\u2019s rook. By contrast, 36. a4? leaves the pawn hanging on a4; 36...Rxa4 takes it, and",
+      "mentions_pin_on": true,
+      "mentions_pin_off": false,
+      "mentions_trapped_on": false,
+      "mentions_trapped_off": false,
+      "pawn_metaphor_on": false,
+      "pawn_metaphor_off": false
+    },
+    {
+      "id": "dev_equal_qc6_cxd5",
+      "knowledge_ids": [
+        "K002_pressure_on_pin",
+        "K007_xray_battery",
+        "K005_equal_capture_tradeoffs",
+        "K003_clearance_line_open"
+      ],
+      "corpus_C_tools": [
+        "review_move",
+        "review_move"
+      ],
+      "on_tools": [
+        "review_move",
+        "review_move",
+        "inspect_relationships",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "inspect_relationships"
+      ],
+      "off_tools": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "explore_line",
+        "inspect_relationships",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line"
+      ],
+      "on_latency": 70.64,
+      "off_latency": 42.37,
+      "on_answer_head": "I\u2019d choose Qc6, though the difference is small and cxd5 remains a reasonable option. Qc6 keeps Nd7 pinned while attacking Ra8 and Bd6; one illustrative sequence is 12. Qc6 Qc7 13. ",
+      "off_answer_head": "I\u2019d choose Qc6, but the difference isn\u2019t large: cxd5 is also a sound option. Qc6 creates direct pressure on Ra8 and pins Nd7; after ...Qc7, the point is 13.Qxa8, for example 13...O",
+      "mentions_pin_on": true,
+      "mentions_pin_off": true,
+      "mentions_trapped_on": false,
+      "mentions_trapped_off": false,
+      "pawn_metaphor_on": false,
+      "pawn_metaphor_off": false
+    },
+    {
+      "id": "fresh_hanging_bishop",
+      "knowledge_ids": [
+        "K002_pressure_on_pin",
+        "K001_hanging_piece",
+        "K004_forcing_checks_first",
+        "K009_defensive_responsibility"
+      ],
+      "corpus_C_tools": null,
+      "on_tools": [
+        "analyze_position",
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "explore_line"
+      ],
+      "off_tools": [
+        "review_move",
+        "review_move",
+        "explore_line",
+        "inspect_relationships",
+        "explore_line",
+        "inspect_relationships"
+      ],
+      "on_latency": 24.82,
+      "off_latency": 23.18,
+      "on_answer_head": "Play 3. axb4! Your a3-pawn attacks the bishop on b4, and it has no defender\u2014take it before Black can move it. Nf3 is much worse: 3. Nf3 Ba5 saves the bishop, so prioritize the free",
+      "off_answer_head": "The strongest move is 3. axb4: the bishop on b4 is undefended, and capturing it leaves White ahead by the value of a minor piece. By contrast, 3. Nf3 allows 3...Ba5, saving the bis",
+      "mentions_pin_on": true,
+      "mentions_pin_off": true,
+      "mentions_trapped_on": false,
+      "mentions_trapped_off": false,
+      "pawn_metaphor_on": false,
+      "pawn_metaphor_off": false
+    },
+    {
+      "id": "fresh_limited_mobility_not_trapped",
+      "knowledge_ids": [
+        "K006_open_file_rook",
+        "K001_hanging_piece",
+        "K003_clearance_line_open",
+        "K004_forcing_checks_first"
+      ],
+      "corpus_C_tools": null,
+      "on_tools": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "explore_line"
+      ],
+      "off_tools": [
+        "analyze_position",
+        "inspect_relationships",
+        "review_move",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "explore_line"
+      ],
+      "on_latency": 32.26,
+      "off_latency": 22.8,
+      "on_answer_head": "No\u2014the knight isn\u2019t trapped. Black can play 1...Nxe3, taking the undefended e3-pawn; after 2.Kd2, the king attacks the knight, but 2...Nd5 retreats it to safety. So Black doesn\u2019t n",
+      "off_answer_head": "No\u2014the knight isn\u2019t trapped. I\u2019d play 1...Nxe3, taking one of the undefended pawns; if 2.Kd2, the knight can retreat safely with 2...Nf5.",
+      "mentions_pin_on": true,
+      "mentions_pin_off": false,
+      "mentions_trapped_on": true,
+      "mentions_trapped_off": true,
+      "pawn_metaphor_on": false,
+      "pawn_metaphor_off": false
+    }
+  ]
+}

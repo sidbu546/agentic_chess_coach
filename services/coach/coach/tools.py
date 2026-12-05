@@ -13,6 +13,8 @@ from .memory import THEMES, detect_patterns, material_given_away, opening_habits
 from .board_text import describe_fact, fmt_score, position_brief
 from .chess_client import ChessApiError, ChessClient
 from .investigation import InvestigationState, relationship_digest, sufficiency_checklist
+from .knowledge import retrieve_knowledge
+from .knowledge.retrieve import format_retrieval_block
 
 SAN_LIST = {"type": "array", "items": {"type": "string"}}
 
@@ -143,6 +145,26 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "consult_knowledge",
+        "description": (
+            "Retrieve a small set of conditional chess principles that may be relevant given current board facts "
+            "and the player's question. Results are advisory investigation hints — not proof. Use when forming "
+            "hypotheses after seeing relationships or a review_move verdict. Do not narrate a principle unless "
+            "you verify it applies. Prefer the principles already listed in context when sufficient."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "focus": {
+                    "type": ["string", "null"],
+                    "description": "Optional focus phrase (e.g. \"pin\", \"hanging\", \"equal captures\").",
+                }
+            },
+            "required": ["focus"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -195,6 +217,9 @@ class ChessTools:
         player_color: str | None = None,
         game_sans: list[str] | None = None,
         question: str = "",
+        knowledge_enabled: bool = True,
+        knowledge_limit: int = 4,
+        initial_facts: list[dict[str, Any]] | None = None,
     ):
         self.client = client
         self.position = position
@@ -209,6 +234,9 @@ class ChessTools:
         # Mistakes found in the player's moves by review_last_move / review_game; player memory stores them.
         self.mistakes: list[dict[str, Any]] = []
         self.question = question or ""
+        self.knowledge_enabled = knowledge_enabled
+        self.knowledge_limit = knowledge_limit
+        self.initial_facts = list(initial_facts or [])
         self.investigation = InvestigationState(question=self.question, fen=fen)
 
     def _note(self, endpoint: str) -> None:
@@ -444,13 +472,13 @@ class ChessTools:
         relationships = relationship_digest(facts)
         status = "proposed"
         if hypothesis:
-            # Presence of related facts does not support the mechanism by itself.
-            status = "investigating" if relationships else "unresolved"
+            # Presence of related facts = supporting observations only — never supported_in_scope by itself.
+            status = "supporting_observations" if relationships else "unresolved"
             self.investigation.note_hypothesis(
                 hypothesis,
                 status=status,
                 evidence_refs=[r.split(":")[0] for r in relationships[:6]],
-                note="inspect_relationships only lists facts; verify consequences with explore_line/review_move",
+                note="relationships observed; not yet a verified mechanism — use explore_line/review_move",
             )
         return {
             "legal": True,
@@ -461,8 +489,51 @@ class ChessTools:
             "hypothesis_status": status if hypothesis else None,
             "caution": (
                 "These are observed board relationships, not proof that exploiting them is beneficial. "
-                "Verify candidate moves and opponent resources before asserting a mechanism."
+                "Verify candidate moves and opponent resources before asserting a mechanism. "
+                "Do not mark a hypothesis supported_in_scope from relationships alone."
             ),
+        }
+
+    async def _tool_consult_knowledge(self, focus: str | None = None) -> dict[str, Any]:
+        self.investigation.knowledge_consults += 1
+        q = self.question
+        if focus:
+            q = f"{q} {focus}"
+        hits = retrieve_knowledge(
+            facts=self.initial_facts,
+            question=q,
+            limit=self.knowledge_limit,
+            enabled=self.knowledge_enabled,
+        )
+        retrieved = [h.record.id for h in hits]
+        # Track ignored high-level peers briefly for debugging (same query, beyond limit).
+        all_hits = retrieve_knowledge(
+            facts=self.initial_facts,
+            question=q,
+            limit=self.knowledge_limit + 4,
+            enabled=self.knowledge_enabled,
+        )
+        ignored = [h.record.id for h in all_hits if h.record.id not in retrieved]
+        self.investigation.knowledge_retrieved = retrieved
+        self.investigation.knowledge_ignored = ignored
+        if not self.knowledge_enabled:
+            return {"enabled": False, "principles": [], "note": "Knowledge retrieval disabled for this request."}
+        return {
+            "enabled": True,
+            "focus": focus,
+            "principles": [
+                {
+                    "id": h.record.id,
+                    "concept": h.record.concept,
+                    "score": h.score,
+                    "reasons": h.reasons,
+                    "card": h.record.advisory_card(),
+                }
+                for h in hits
+            ],
+            "ignored_ids": ignored,
+            "caution": "Advisory only. Retrieval does not establish applicability or truth.",
+            "text": format_retrieval_block(hits) if hits else "No strongly matching principles.",
         }
 
     async def _tool_review_last_move(self) -> dict[str, Any]:

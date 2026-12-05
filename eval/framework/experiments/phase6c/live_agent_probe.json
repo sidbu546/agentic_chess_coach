@@ -1,0 +1,435 @@
+{
+  "knowledge_on": {
+    "skipped": false,
+    "engine": "Stockfish",
+    "n": 6,
+    "rows": [
+      {
+        "id": "dev_pin_ne5",
+        "label": "phase6c_knowledge_on",
+        "knowledge_enabled": true,
+        "answer": "10. Ne5! is strongest. The c6-knight appears to attack e5, but it is absolutely pinned to the king by Bb5 and cannot capture there. If Black tries 10...Qd6 11.Qf3 Qxe5??, then 12.Bxc6+ Bxc6 13.Qxc6+ Kd8 14.Qxa8+ Kd7 is a concrete tactical punishment. By contrast, 10.Bxc6+ Bxc6 lets Black recapture and removes the pin; the resulting position is roughly equal.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 8,
+        "cost_usd": 0.0,
+        "latency_s": 40.77,
+        "claims_n": 5,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": true
+      },
+      {
+        "id": "dev_hanging_fork_qg1",
+        "label": "phase6c_knowledge_on",
+        "knowledge_enabled": true,
+        "answer": "The strongest move is 28...Qg1+: it saves the attacked queen with check, so White must respond, and the queen now attacks the undefended bishop on g2. For example, 28...Qg1+ 29.Re1 Qxg2 wins that bishop; Black is then two pawns ahead in the remaining material. By contrast, 28...Qxb2?? allows 29.Qxb2, which appears to lose Black\u2019s queen.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "inspect_relationships"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 5,
+        "cost_usd": 0.0,
+        "latency_s": 25.16,
+        "claims_n": 6,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": true
+      },
+      {
+        "id": "dev_clearance_rh8",
+        "label": "phase6c_knowledge_on",
+        "knowledge_enabled": true,
+        "answer": "Rh8+! is strongest: it checks the king along the eighth rank, and after Ke7 your rook sweeps across to take Black\u2019s rook with Rxa8. By contrast, 36. a4? allows 36...Rxa4, so Black collects your pawn while keeping the rook. Look for the forcing check before saving a pawn: here it gives your rook time to reach a8.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 5,
+        "cost_usd": 0.0,
+        "latency_s": 23.59,
+        "claims_n": 4,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": true
+      },
+      {
+        "id": "dev_equal_qc6_cxd5",
+        "label": "phase6c_knowledge_on",
+        "knowledge_enabled": true,
+        "answer": "I\u2019d choose Qc6, though the difference is small and cxd5 remains a reasonable option. Qc6 keeps Nd7 pinned while attacking Ra8 and Bd6; one illustrative sequence is 12. Qc6 Qc7 13. Qxa8 O-O 14. cxd5 Bb7 15. Qxa7 Ra8 16. Qxa8+ Bxa8. By contrast, 12. cxd5 b5 13. Qxb5 Rb8 14. Qa5 gives Black tempi against your queen. So the practical difference is initiative and complexity, not a decisive evaluation gap.",
+        "tools_called": [
+          "review_move",
+          "review_move",
+          "inspect_relationships",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "inspect_relationships"
+        ],
+        "tools_used": [
+          "position",
+          "move",
+          "review-move",
+          "analyze",
+          "verify"
+        ],
+        "llm_calls": 7,
+        "cost_usd": 0.0,
+        "latency_s": 70.64,
+        "claims_n": 8,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": true
+      },
+      {
+        "id": "fresh_hanging_bishop",
+        "label": "phase6c_knowledge_on",
+        "knowledge_enabled": true,
+        "answer": "Play 3. axb4! Your a3-pawn attacks the bishop on b4, and it has no defender\u2014take it before Black can move it. Nf3 is much worse: 3. Nf3 Ba5 saves the bishop, so prioritize the free piece over developing your knight.",
+        "tools_called": [
+          "analyze_position",
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 4,
+        "cost_usd": 0.0,
+        "latency_s": 24.82,
+        "claims_n": 6,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": true
+      },
+      {
+        "id": "fresh_limited_mobility_not_trapped",
+        "label": "phase6c_knowledge_on",
+        "knowledge_enabled": true,
+        "answer": "No\u2014the knight isn\u2019t trapped. Black can play 1...Nxe3, taking the undefended e3-pawn; after 2.Kd2, the king attacks the knight, but 2...Nd5 retreats it to safety. So Black doesn\u2019t need to worry about the king\u2019s approach trapping the knight.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 5,
+        "cost_usd": 0.0,
+        "latency_s": 32.26,
+        "claims_n": 4,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": true
+      }
+    ]
+  },
+  "knowledge_off": {
+    "skipped": false,
+    "engine": "Stockfish",
+    "n": 6,
+    "rows": [
+      {
+        "id": "dev_pin_ne5",
+        "label": "phase6c_knowledge_off",
+        "knowledge_enabled": false,
+        "answer": "Play 10. Ne5! The key is the absolute pin on Nc6: moving that knight would uncover the bishop\u2019s line to the black king, so Black can\u2019t simply answer ...Nxe5. For example, after 10...Qd6 11. Qf3 Nd5, 12. Nxf7! threatens both the queen and rook; one possible continuation is 12...Qf4 13. Qxf4 Nxf4 14. Nxh8, winning the rook. This is an illustrative line, not a forced sequence. By contrast, 10. Bxc6+ Bxc6 removes the pin and lets Black recapture, leaving a roughly level position\u2014keep the pressure instead.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 7,
+        "cost_usd": 0.0,
+        "latency_s": 33.24,
+        "claims_n": 5,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": false
+      },
+      {
+        "id": "dev_hanging_fork_qg1",
+        "label": "phase6c_knowledge_off",
+        "knowledge_enabled": false,
+        "answer": "The strongest move is 28...Qg1+! It gives check while attacking the undefended bishop on g2. If 29.Re1, then 29...Qxg2; the more resilient 29.Be1 can be met by 29...Bh4 30.Qe2 Bxe1 31.Qxe1 Rd8+ 32.Kc1 Qxg2. By contrast, 28...Qxb2? allows 29.Qxb2.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 7,
+        "cost_usd": 0.0,
+        "latency_s": 40.71,
+        "claims_n": 6,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": false
+      },
+      {
+        "id": "dev_clearance_rh8",
+        "label": "phase6c_knowledge_off",
+        "knowledge_enabled": false,
+        "answer": "36. Rh8+! is the strongest move: it checks the king, and after 36...Ke7, 37. Rxa8 captures Black\u2019s rook. By contrast, 36. a4? leaves the pawn hanging on a4; 36...Rxa4 takes it, and after 37. Ke3 Rf4 the position is roughly equal. Use the check first\u2014the rook on a8 is vulnerable while Black has to answer it.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "explore_line",
+          "inspect_relationships",
+          "explore_line",
+          "inspect_relationships"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 6,
+        "cost_usd": 0.0,
+        "latency_s": 34.26,
+        "claims_n": 6,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": false
+      },
+      {
+        "id": "dev_equal_qc6_cxd5",
+        "label": "phase6c_knowledge_off",
+        "knowledge_enabled": false,
+        "answer": "I\u2019d choose Qc6, but the difference isn\u2019t large: cxd5 is also a sound option. Qc6 creates direct pressure on Ra8 and pins Nd7; after ...Qc7, the point is 13.Qxa8, for example 13...O-O 14.cxd5 Bb7 15.Qxa7 Ra8 16.Qxa8+ Bxa8. With cxd5, Black can hit your queen with ...b5; 13.Qxb5 Rb8 14.Qa5 Qxa5 15.Bxa5 is a sensible way to meet it. So the practical distinction is active pressure with Qc6 versus exchanging in the center and allowing Black a tempo against your queen\u2014not a major difference in the position\u2019s evaluation.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "inspect_relationships",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 5,
+        "cost_usd": 0.0,
+        "latency_s": 42.37,
+        "claims_n": 6,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": false
+      },
+      {
+        "id": "fresh_hanging_bishop",
+        "label": "phase6c_knowledge_off",
+        "knowledge_enabled": false,
+        "answer": "The strongest move is 3. axb4: the bishop on b4 is undefended, and capturing it leaves White ahead by the value of a minor piece. By contrast, 3. Nf3 allows 3...Ba5, saving the bishop and keeping the pin on d2. Take the bishop first, then develop.",
+        "tools_called": [
+          "review_move",
+          "review_move",
+          "explore_line",
+          "inspect_relationships",
+          "explore_line",
+          "inspect_relationships"
+        ],
+        "tools_used": [
+          "position",
+          "move",
+          "review-move",
+          "analyze",
+          "verify"
+        ],
+        "llm_calls": 5,
+        "cost_usd": 0.0,
+        "latency_s": 23.18,
+        "claims_n": 7,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": false
+      },
+      {
+        "id": "fresh_limited_mobility_not_trapped",
+        "label": "phase6c_knowledge_off",
+        "knowledge_enabled": false,
+        "answer": "No\u2014the knight isn\u2019t trapped. I\u2019d play 1...Nxe3, taking one of the undefended pawns; if 2.Kd2, the knight can retreat safely with 2...Nf5.",
+        "tools_called": [
+          "analyze_position",
+          "inspect_relationships",
+          "review_move",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ],
+        "tools_used": [
+          "position",
+          "analyze",
+          "move",
+          "review-move",
+          "verify"
+        ],
+        "llm_calls": 4,
+        "cost_usd": 0.0,
+        "latency_s": 22.8,
+        "claims_n": 5,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "knowledge_retrieved_hint": false
+      }
+    ]
+  }
+}

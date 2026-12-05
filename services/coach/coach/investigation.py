@@ -22,14 +22,29 @@ MOVE_REVIEW = re.compile(
 RELATIONSHIP_KINDS = frozenset({"pin", "hanging", "check", "xray", "open_file", "semi_open_file"})
 
 
+# Hypothesis lifecycle (audit metadata — not verified player-facing truth by itself).
+HYPOTHESIS_STATUSES = frozenset(
+    {
+        "proposed",
+        "investigation_pending",
+        "supporting_observations",
+        "contradictory_observations",
+        "supported_in_scope",
+        "refuted",
+        "unresolved",
+    }
+)
+
+
 @dataclass
 class HypothesisRecord:
     """Concise operational hypothesis for auditing — not player-facing CoT."""
 
     id: str
     mechanism: str
-    status: str  # proposed | investigating | supported | rejected | unresolved
+    status: str  # see HYPOTHESIS_STATUSES
     evidence_refs: list[str] = field(default_factory=list)
+    knowledge_ids: list[str] = field(default_factory=list)
     note: str = ""
 
 
@@ -38,18 +53,50 @@ class InvestigationState:
     question: str
     fen: str
     hypotheses: list[HypothesisRecord] = field(default_factory=list)
-    reviews: dict[str, dict[str, Any]] = field(default_factory=dict)  # san/uci → payload
+    reviews: dict[str, dict[str, Any]] = field(default_factory=dict)  # san → payload (keyed by reviewed SAN; match by _uci)
     analyzes: int = 0
     compares: int = 0
     explores: int = 0
     relationship_inspects: int = 0
+    knowledge_consults: int = 0
     reuse_notes: list[str] = field(default_factory=list)
+    knowledge_retrieved: list[str] = field(default_factory=list)
+    knowledge_ignored: list[str] = field(default_factory=list)
 
-    def note_hypothesis(self, mechanism: str, status: str = "proposed", evidence_refs: list[str] | None = None, note: str = "") -> HypothesisRecord:
+    def note_hypothesis(
+        self,
+        mechanism: str,
+        status: str = "proposed",
+        evidence_refs: list[str] | None = None,
+        note: str = "",
+        knowledge_ids: list[str] | None = None,
+    ) -> HypothesisRecord:
+        if status not in HYPOTHESIS_STATUSES:
+            status = "proposed"
         hid = f"h{len(self.hypotheses)}"
-        rec = HypothesisRecord(id=hid, mechanism=mechanism[:200], status=status, evidence_refs=evidence_refs or [], note=note[:300])
+        rec = HypothesisRecord(
+            id=hid,
+            mechanism=mechanism[:200],
+            status=status,
+            evidence_refs=evidence_refs or [],
+            knowledge_ids=knowledge_ids or [],
+            note=note[:300],
+        )
         self.hypotheses.append(rec)
         return rec
+
+    def update_hypothesis(self, hid: str, *, status: str | None = None, evidence_ref: str | None = None, note: str | None = None) -> HypothesisRecord | None:
+        for h in self.hypotheses:
+            if h.id != hid:
+                continue
+            if status and status in HYPOTHESIS_STATUSES:
+                h.status = status
+            if evidence_ref:
+                h.evidence_refs.append(evidence_ref[:120])
+            if note:
+                h.note = (h.note + " | " + note)[:300] if h.note else note[:300]
+            return h
+        return None
 
     def snapshot(self) -> dict[str, Any]:
         return {
@@ -60,9 +107,19 @@ class InvestigationState:
                 "explore_line": self.explores,
                 "inspect_relationships": self.relationship_inspects,
                 "review_move": len(self.reviews),
+                "consult_knowledge": self.knowledge_consults,
             },
+            "knowledge_retrieved": list(self.knowledge_retrieved),
+            "knowledge_ignored": list(self.knowledge_ignored),
             "hypotheses": [
-                {"id": h.id, "mechanism": h.mechanism, "status": h.status, "evidence_refs": h.evidence_refs, "note": h.note}
+                {
+                    "id": h.id,
+                    "mechanism": h.mechanism,
+                    "status": h.status,
+                    "evidence_refs": h.evidence_refs,
+                    "knowledge_ids": h.knowledge_ids,
+                    "note": h.note,
+                }
                 for h in self.hypotheses
             ],
             "reuse_notes": list(self.reuse_notes),
@@ -125,7 +182,7 @@ def sufficiency_checklist(verdict: str | None, explanation_mode: str | None, que
 def teaching_policy_block() -> str:
     """DEV-motivated teaching guidance (L001–L007). Patterns, not rigid templates."""
     return """Investigation and teaching (Phase 6B)
-- Hypotheses: when explaining a move, form a short operational hypothesis (e.g. "exploit hanging Nd4", "add pressure to pinned Nc6", "clear the 8th rank then take Ra8"). Treat it as a proposal — verify with tools before asserting it as fact. Distinguish: observed relationship → proposed mechanism → evidence → conclusion or unresolved.
+- Hypotheses: when explaining a move, form a short operational hypothesis (e.g. "exploit hanging Nd4", "add pressure to pinned Nc6", "clear the 8th rank then take Ra8"), optionally motivated by retrieved knowledge cards. Treat it as a proposal — verify with tools before asserting it as fact. Distinguish: observed relationship → proposed mechanism → evidence → supported_in_scope / refuted / unresolved. Relationships or engine preference alone do not support a mechanism.
 - Engine-guided path: after review_move/analyze identifies candidates, ask which board relationship or short continuation explains them. Relationship-guided path: start from inspect_relationships / position facts, propose a candidate, then verify with review_move or explore_line. A visible relationship does not prove exploiting it is best; an engine preference does not prove a specific mechanism.
 - Evidence sufficiency: having enough evidence to recommend a move is not always enough to explain why, reject an alternative, or teach a mechanism. Continue only when the unanswered part of the question needs it; stop when verified evidence answers the question.
 - review_move licenses constrain unsupported claims; they do not forbid further investigation. BEST≠explained; EFFECTIVELY_EQUAL≠"no differences worth discussing"; GRADUAL≠"must invent a positional story"; CONCRETE≠"PV is forced" unless forcedness supports it.

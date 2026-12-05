@@ -23,6 +23,8 @@ from .game import GameReplay, numbered_game
 from .memory import ANONYMOUS, DEFAULT_DEPTH, DEFAULT_LEVEL, PlayerMemory
 from .pricing import cost_usd
 from .investigation import is_move_review_question, relationship_digest
+from .knowledge import retrieve_knowledge
+from .knowledge.retrieve import format_retrieval_block
 from .prompts import ANSWER_SCHEMA, revision_request, system_prompt
 from .schemas import BoardAnnotations, BoardArrow, BoardHighlight, CheckedClaim, CoachLine, CoachRequest, CoachResponse, Usage
 from .tools import TOOL_DEFINITIONS, ChessTools
@@ -149,6 +151,9 @@ class CoachAgent:
             self.chess, position, fen, limits,
             engine_real=await self._engine_is_real(), player_color=req.player_color, game_sans=game_sans,
             question=req.question,
+            knowledge_enabled=self.settings.knowledge_enabled,
+            knowledge_limit=self.settings.knowledge_limit,
+            initial_facts=pos.get("facts") or [],
         )
         tools.used.append("position")
 
@@ -161,7 +166,14 @@ class CoachAgent:
             for t in req.history[-6:]
         ]
         memory_note = self.memory.context(profile, req.session_id) if profile else None
-        context = self._context(pos, req, memory_note, game_sans)
+        knowledge_hits = retrieve_knowledge(
+            facts=pos.get("facts") or [],
+            question=req.question,
+            limit=self.settings.knowledge_limit,
+            enabled=self.settings.knowledge_enabled,
+        )
+        tools.investigation.knowledge_retrieved = [h.record.id for h in knowledge_hits]
+        context = self._context(pos, req, memory_note, game_sans, knowledge_hits=knowledge_hits)
         if task:
             context += f"\n\nTask: give a line that ends in {task.text()}."
         messages.append({"role": "user", "content": context})
@@ -239,7 +251,13 @@ class CoachAgent:
     # ---------------------------------------------------------------- context
 
     @staticmethod
-    def _context(pos: dict[str, Any], req: CoachRequest, memory_note: str | None = None, game_sans: list[str] | None = None) -> str:
+    def _context(
+        pos: dict[str, Any],
+        req: CoachRequest,
+        memory_note: str | None = None,
+        game_sans: list[str] | None = None,
+        knowledge_hits: list | None = None,
+    ) -> str:
         last = req.last_move.san if req.last_move else None
         game = numbered_game(game_sans, req.position.start_fen) if game_sans else "none yet"
         side = (
@@ -264,6 +282,9 @@ class CoachAgent:
                 "\nOrchestration hint: this looks like a move-review question — prefer review_move "
                 "(once per candidate), then inspect_relationships / explore_line if you still need a mechanism.\n"
             )
+        knowledge_block = format_retrieval_block(knowledge_hits or [])
+        if knowledge_block:
+            knowledge_block = "\n" + knowledge_block + "\n"
         return (
             (f"{memory_note}\n\n" if memory_note else "")
             + side
@@ -271,6 +292,7 @@ class CoachAgent:
             "Current position (ground truth from the rules engine):\n"
             f"{position_brief(pos, last)}\n"
             f"{rel_block}"
+            f"{knowledge_block}"
             f"{review_hint}\n"
             f"Question: {req.question.strip()}"
         )

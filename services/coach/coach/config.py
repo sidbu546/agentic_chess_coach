@@ -37,6 +37,11 @@ class Settings:
     max_revisions: int = 1
     # Tool-call rounds per model run before the model must answer.
     max_tool_rounds: int = 6
+    # Phase 6C conditional knowledge (advisory retrieval into context / consult_knowledge).
+    knowledge_enabled: bool = field(
+        default_factory=lambda: _env("COACH_KNOWLEDGE", "1") not in ("0", "false", "False", "no")
+    )
+    knowledge_limit: int = field(default_factory=lambda: int(_env("COACH_KNOWLEDGE_LIMIT", "4")))
 
     def resolved_llm(self) -> str:
         if self.llm == "auto":
