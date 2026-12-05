@@ -27,7 +27,8 @@ ENGINE_FIXTURES = {"start-analyze", "mate-in-one-analyze", "checkmate-analyze", 
                    "verify-mate-claims",
                    "review-move-best", "review-move-effectively-equal", "review-move-slightly-worse",
                    "review-move-concrete", "review-move-gradual",
-                   "analyze-threats-hanging", "analyze-tactics-hanging"}
+                   "analyze-threats-hanging", "analyze-tactics-hanging",
+                   "analyze-strategy-open-file"}
 
 
 def schema_errors(schema_name: str, instance) -> list[str]:

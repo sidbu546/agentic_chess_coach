@@ -1,0 +1,362 @@
+{
+  "schema": "phase6d3_skill_diagnostic_v0",
+  "summary": {
+    "n": 15,
+    "passed": 15,
+    "failed_ids": [],
+    "avg_engine_calls": 1.4,
+    "avg_elapsed_s": 0.071
+  },
+  "results": [
+    {
+      "id": "d3_open_file_useful",
+      "control": "positive",
+      "elapsed_s": 0.037,
+      "engine_calls": 2,
+      "nodes_used": 160141,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "isolated_pawn_target",
+        "open_file",
+        "outpost_candidate"
+      ],
+      "plans": [
+        {
+          "objective": "open_file_occupation",
+          "level": "engine_supported_viability",
+          "hyp": "Place a rook on the open f-file",
+          "candidates": [
+            "Rf1"
+          ]
+        }
+      ],
+      "checks": {
+        "kinds_any": true,
+        "levels_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_open_file_no_entry",
+      "control": "negative",
+      "elapsed_s": 0.06,
+      "engine_calls": 3,
+      "nodes_used": 240200,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "open_file",
+        "outpost_candidate"
+      ],
+      "plans": [
+        {
+          "objective": "open_file_occupation",
+          "level": "supported_in_scope",
+          "hyp": "Place a rook on the open h-file",
+          "candidates": [
+            "Rxh8+"
+          ]
+        }
+      ],
+      "checks": {
+        "not_only_supported": true,
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_piece_improve",
+      "control": "positive",
+      "elapsed_s": 0.032,
+      "engine_calls": 2,
+      "nodes_used": 160064,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "open_file",
+        "outpost_candidate",
+        "passed_pawn"
+      ],
+      "plans": [
+        {
+          "objective": "piece_improvement",
+          "level": "supported_in_scope",
+          "hyp": "Improve knight on g1",
+          "candidates": [
+            "Nh3"
+          ]
+        }
+      ],
+      "checks": {
+        "plans_min": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_piece_duty",
+      "control": "negative",
+      "elapsed_s": 0.121,
+      "engine_calls": 2,
+      "nodes_used": 160050,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "open_file",
+        "outpost_candidate",
+        "passed_pawn"
+      ],
+      "plans": [
+        {
+          "objective": "piece_improvement",
+          "level": "supported_in_scope",
+          "hyp": "Improve knight on d1",
+          "candidates": [
+            "Ne3"
+          ]
+        }
+      ],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_pawn_break_ok",
+      "control": "positive",
+      "elapsed_s": 0.133,
+      "engine_calls": 2,
+      "nodes_used": 160137,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "development",
+        "outpost_candidate"
+      ],
+      "plans": [
+        {
+          "objective": "pawn_break",
+          "level": "engine_supported_viability",
+          "hyp": "central pawn break d4",
+          "candidates": [
+            "d4"
+          ]
+        }
+      ],
+      "checks": {
+        "levels_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_pawn_break_fail",
+      "control": "negative",
+      "elapsed_s": 0.134,
+      "engine_calls": 2,
+      "nodes_used": 160061,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "development",
+        "outpost_candidate"
+      ],
+      "plans": [
+        {
+          "objective": "pawn_break",
+          "level": "engine_supported_viability",
+          "hyp": "f5 break",
+          "candidates": [
+            "f5"
+          ]
+        }
+      ],
+      "checks": {
+        "levels_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_isolani_target",
+      "control": "positive",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "isolated_pawn_target",
+        "open_file",
+        "outpost_candidate"
+      ],
+      "plans": [],
+      "checks": {
+        "kinds_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_isolani_activity",
+      "control": "negative",
+      "elapsed_s": 0.142,
+      "engine_calls": 2,
+      "nodes_used": 160156,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "development",
+        "open_file",
+        "outpost_candidate"
+      ],
+      "plans": [
+        {
+          "objective": "piece_improvement",
+          "level": "engine_supported_viability",
+          "hyp": "Improve rook on a1",
+          "candidates": [
+            "Rb1"
+          ]
+        }
+      ],
+      "checks": {
+        "no_auto_weakness_support": true,
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_outpost",
+      "control": "positive",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "isolated_pawn_target",
+        "open_file",
+        "outpost_candidate"
+      ],
+      "plans": [],
+      "checks": {
+        "kinds_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_fake_outpost",
+      "control": "negative",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "open_file",
+        "outpost_candidate"
+      ],
+      "plans": [],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_dev_advantage",
+      "control": "positive",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "development",
+        "outpost_candidate"
+      ],
+      "plans": [],
+      "checks": {
+        "kinds_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_dev_aggression_unsound",
+      "control": "negative",
+      "elapsed_s": 0.129,
+      "engine_calls": 2,
+      "nodes_used": 160141,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "development",
+        "outpost_candidate"
+      ],
+      "plans": [
+        {
+          "objective": "plan",
+          "level": "unresolved",
+          "hyp": "early queen attack",
+          "candidates": [
+            "Qh5"
+          ]
+        }
+      ],
+      "checks": {
+        "levels_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_exchange",
+      "control": "positive",
+      "elapsed_s": 0.14,
+      "engine_calls": 2,
+      "nodes_used": 160177,
+      "exhausted": false,
+      "opportunity_kinds": [],
+      "plans": [
+        {
+          "objective": "practical_comparison",
+          "level": "engine_supported_viability",
+          "hyp": "Bxf7 vs solid development",
+          "candidates": [
+            "Bxf7+",
+            "d3"
+          ]
+        }
+      ],
+      "checks": {
+        "plans_min": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_near_equal",
+      "control": "positive",
+      "elapsed_s": 0.134,
+      "engine_calls": 2,
+      "nodes_used": 160072,
+      "exhausted": false,
+      "opportunity_kinds": [],
+      "plans": [
+        {
+          "objective": "practical_comparison",
+          "level": "engine_supported_viability",
+          "hyp": "central space vs solid development",
+          "candidates": [
+            "e4",
+            "d4"
+          ]
+        }
+      ],
+      "checks": {
+        "plans_min": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d3_quiet_multiplan",
+      "control": "negative",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "opportunity_kinds": [
+        "development",
+        "outpost_candidate"
+      ],
+      "plans": [],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    }
+  ]
+}

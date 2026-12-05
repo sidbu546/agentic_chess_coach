@@ -264,6 +264,62 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "analyze_strategy",
+        "description": (
+            "Investigate positional opportunities and conditional plans: open files, pawn structure, "
+            "piece improvement, pawn breaks, exchanges, quiet-move explanations, and practical differences "
+            "between alternatives. Use for 'what is my plan?', 'which piece should I improve?', "
+            "'which pawn break?', 'should I exchange?', or why a quiet move is preferable — when existing "
+            "evidence is insufficient. Returns structured strategic evidence (facts / opportunities / "
+            "plans with evidence levels) — not coaching prose. Do NOT auto-call merely because "
+            "review_move returned GRADUAL or NONE. Objectives: assess_opportunities, investigate_plan, "
+            "explain_quiet_move, compare_alternatives, investigate_piece_improvement, "
+            "investigate_pawn_break, investigate_exchange."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "objective": {
+                    "type": "string",
+                    "enum": [
+                        "assess_opportunities",
+                        "investigate_plan",
+                        "explain_quiet_move",
+                        "compare_alternatives",
+                        "investigate_piece_improvement",
+                        "investigate_pawn_break",
+                        "investigate_exchange",
+                    ],
+                },
+                "candidate_move": {
+                    "type": ["string", "null"],
+                    "description": "SAN/UCI for plan/quiet-move/break/exchange/compare objectives.",
+                },
+                "comparison_move": {
+                    "type": ["string", "null"],
+                    "description": "SAN/UCI alternative for compare_alternatives.",
+                },
+                "strategic_hypothesis": {
+                    "type": ["string", "null"],
+                    "description": "Optional hypothesis (e.g. 'occupy open h-file', 'central pawn break').",
+                },
+                "focus_squares": {
+                    "type": ["array", "null"],
+                    "items": {"type": "string"},
+                    "description": "Optional focus piece/square for piece-improvement investigations.",
+                },
+            },
+            "required": [
+                "objective",
+                "candidate_move",
+                "comparison_move",
+                "strategic_hypothesis",
+                "focus_squares",
+            ],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -822,6 +878,118 @@ class ChessTools:
             "caution": (
                 "Mechanism evidence only. Do not treat geometric motifs or engine preference as proof. "
                 "supported_in_scope is vs sampled defenses — not exhaustive force. Name motifs only when useful."
+            ),
+        }
+
+    async def _tool_analyze_strategy(
+        self,
+        objective: str = "assess_opportunities",
+        candidate_move: str | None = None,
+        comparison_move: str | None = None,
+        strategic_hypothesis: str | None = None,
+        focus_squares: list[str] | None = None,
+    ) -> dict[str, Any]:
+        self.investigation.strategic_analyses += 1
+        cand_uci = None
+        cmp_uci = None
+        if candidate_move:
+            self._note("move")
+            cand_uci, reason = await self.client.to_uci(self.position, candidate_move)
+            if not cand_uci:
+                return {"error": reason or f"{candidate_move} is not legal here"}
+        if comparison_move:
+            self._note("move")
+            cmp_uci, reason = await self.client.to_uci(self.position, comparison_move)
+            if not cmp_uci:
+                return {"error": reason or f"{comparison_move} is not legal here"}
+        self._note("analyze-strategy")
+        try:
+            data = await self.client.analyze_strategy(
+                self.position,
+                objective=objective,
+                candidate_move=cand_uci,
+                comparison_move=cmp_uci,
+                strategic_hypothesis=strategic_hypothesis,
+                focus_squares=focus_squares,
+            )
+        except ChessApiError as exc:
+            return {"error": f"{exc.code}: {exc}"}
+        plans = data.get("plans") or []
+        opportunities = data.get("opportunities") or []
+        compact_plans = []
+        for p in plans[:5]:
+            compact_plans.append(
+                {
+                    "id": p.get("id"),
+                    "objective": p.get("strategic_objective"),
+                    "evidence_level": p.get("evidence_level"),
+                    "hypothesis": p.get("hypothesis"),
+                    "candidates": [
+                        (m.get("san") if isinstance(m, dict) else m)
+                        for m in (p.get("candidate_first_moves") or [])[:3]
+                    ],
+                    "opponent_resources": (p.get("opponent_resources") or [])[:4],
+                    "competing": (p.get("competing_interpretations") or [])[:3],
+                    "engine_best": ((p.get("engine_viability") or {}).get("best_move") or {}).get("san"),
+                    "tactical_screen": {
+                        "hanging_after": (p.get("tactical_screen") or {}).get("own_pieces_hanging_after"),
+                        "threat_status": (p.get("tactical_screen") or {}).get("threat_status"),
+                    }
+                    if p.get("tactical_screen")
+                    else None,
+                    "note": p.get("note"),
+                    "forcedness_claim": p.get("forcedness_claim"),
+                }
+            )
+        compact_opps = [
+            {
+                "id": o.get("id"),
+                "kind": o.get("kind"),
+                "evidence_level": o.get("evidence_level"),
+                "hypothesis": o.get("hypothesis"),
+            }
+            for o in opportunities[:6]
+        ]
+        if strategic_hypothesis:
+            supported = any(p.get("evidence_level") == "supported_in_scope" for p in plans)
+            self.investigation.note_hypothesis(
+                strategic_hypothesis,
+                status="supported_in_scope" if supported else "investigation_pending",
+                evidence_refs=[p.get("id") for p in plans if p.get("id")][:6],
+                note="analyze_strategy evidence; positional feature ≠ plan support",
+            )
+        facts = data.get("positional_facts") or {}
+        budget = data.get("budget") or {}
+        return {
+            "objective": data.get("objective"),
+            "candidate": (data.get("candidate_move") or {}).get("san"),
+            "comparison": (data.get("comparison_move") or {}).get("san"),
+            "positional_facts": {
+                "open_files": [
+                    {"file": f.get("file"), "kind": f.get("kind")}
+                    for f in (facts.get("open_files") or [])[:4]
+                ],
+                "enemy_isolated": (facts.get("enemy_isolated") or [])[:4],
+                "own_passed": (facts.get("own_passed") or [])[:4],
+                "undeveloped_minors": facts.get("undeveloped_minors") or [],
+                "candidate_outposts": [
+                    o.get("square") for o in (facts.get("candidate_outposts") or [])[:4]
+                ],
+            },
+            "opportunities": compact_opps,
+            "plans": compact_plans,
+            "plan_count": len(plans),
+            "budget": {
+                "engine_calls": budget.get("engine_calls"),
+                "nodes_used": budget.get("nodes_used"),
+                "exhausted": budget.get("exhausted"),
+            },
+            "notes": data.get("notes"),
+            "semantics": data.get("semantics"),
+            "caution": (
+                "Strategic evidence only. Positional facts ≠ importance; engine preference ≠ unique plan; "
+                "feature diffs ≠ causality. Multiple viable plans and unresolved outcomes are valid. "
+                "Do not dump feature lists as coaching."
             ),
         }
 

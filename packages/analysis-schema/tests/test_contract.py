@@ -119,6 +119,11 @@ def check_semantics(example: dict, body: dict):
         assert body["budget"]["name"] == "tactical_mechanism"
         assert isinstance(body["mechanisms"], list)
         assert body.get("forcedness_claim", "none") or True
+    if path == "/v1/analyze-strategy":
+        assert body["objective"] == req["objective"]
+        assert body["budget"]["name"] == "strategic_reasoning"
+        assert isinstance(body["plans"], list)
+        assert isinstance(body["opportunities"], list)
     if path == "/v1/game":
         ids = {n["id"] for n in body["nodes"]}
         for n in body["nodes"]:

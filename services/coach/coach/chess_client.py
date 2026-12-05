@@ -105,6 +105,29 @@ class ChessClient:
             },
         )
 
+    async def analyze_strategy(
+        self,
+        position: dict[str, Any],
+        *,
+        objective: str = "assess_opportunities",
+        candidate_move: str | None = None,
+        comparison_move: str | None = None,
+        strategic_hypothesis: str | None = None,
+        focus_squares: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """POST /v1/analyze-strategy. Search policy is server-owned."""
+        return await self._post(
+            "/v1/analyze-strategy",
+            {
+                "position": position,
+                "objective": objective,
+                "candidate_move": candidate_move,
+                "comparison_move": comparison_move,
+                "strategic_hypothesis": strategic_hypothesis,
+                "focus_squares": focus_squares,
+            },
+        )
+
     async def to_uci(self, position: dict[str, Any], san: str) -> tuple[str | None, str | None]:
         """SAN (as the LLM writes it) -> UCI, decided by the chess API. Returns (uci, None) or (None, reason)."""
         san = san.strip()

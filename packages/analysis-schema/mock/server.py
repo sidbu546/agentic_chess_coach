@@ -36,6 +36,7 @@ REQUEST_SCHEMA = {"/v1/position": "PositionRequest", "/v1/move": "MoveRequest", 
                   "/v1/compare": "CompareRequest", "/v1/review-move": "ReviewMoveRequest",
                   "/v1/analyze-threats": "AnalyzeThreatsRequest",
                   "/v1/analyze-tactics": "AnalyzeTacticsRequest",
+                  "/v1/analyze-strategy": "AnalyzeStrategyRequest",
                   "/v1/verify": "VerifyRequest", "/v1/game": "GameRequest"}
 
 
@@ -56,7 +57,7 @@ for f in sorted((ROOT / "examples").glob("*.json")):
     ex = json.loads(f.read_text())
     if ex["status"] == 200 and ex["path"] in (
         "/v1/analyze", "/v1/compare", "/v1/verify", "/v1/review-move",
-        "/v1/analyze-threats", "/v1/analyze-tactics",
+        "/v1/analyze-threats", "/v1/analyze-tactics", "/v1/analyze-strategy",
     ):
         FIXTURES[key(ex["path"], ex["request"])] = ex["response"]
 
@@ -255,9 +256,57 @@ def fake_analyze_tactics(req):
 # ---------------------------------------------------------------- routing
 
 LIVE = {"/v1/position": ref.describe, "/v1/move": ref.play, "/v1/game": ref.game}
+def fake_analyze_strategy(req):
+    board = ref.build_board(req["position"])
+    if board.is_game_over():
+        raise ref.ContractError("invalid_request", "Cannot analyze strategy: the game is over.")
+    objective = req.get("objective") or "assess_opportunities"
+    return {
+        "schema_version": ref.SCHEMA_VERSION,
+        "objective": objective,
+        "position": ref.position(board),
+        "status": ref.status(board),
+        "candidate_move": None,
+        "comparison_move": None,
+        "strategic_hypothesis": req.get("strategic_hypothesis"),
+        "positional_facts": {"structure": {}, "note": "mock"},
+        "opportunities": [{
+            "id": "mock-opp",
+            "kind": "open_file",
+            "hypothesis": "Mock strategic opportunity placeholder",
+            "evidence_level": "unresolved",
+        }],
+        "plans": [{
+            "id": "mock-plan",
+            "strategic_objective": "unresolved",
+            "hypothesis": "Mock plan placeholder",
+            "evidence_level": "unresolved",
+            "forcedness_claim": "none",
+        }],
+        "budget": {
+            "name": "strategic_reasoning",
+            "nodes_budget": 80000,
+            "nodes_used": 0,
+            "engine_calls": 0,
+            "max_engine_calls": 10,
+            "max_candidates": 4,
+            "max_defenses": 3,
+            "max_hypotheses": 4,
+            "exhausted": False,
+            "notes": ["mock"],
+        },
+        "searches": [],
+        "notes": ["Mock engine: strategic findings are placeholders."],
+        "semantics": {
+            "positional_fact": "Mechanically established board feature.",
+            "forcedness": "none claimed",
+        },
+    }
+
+
 ENGINE = {"/v1/analyze": fake_analyze, "/v1/compare": fake_compare, "/v1/verify": fake_verify,
           "/v1/review-move": fake_review_move, "/v1/analyze-threats": fake_analyze_threats,
-          "/v1/analyze-tactics": fake_analyze_tactics}
+          "/v1/analyze-tactics": fake_analyze_tactics, "/v1/analyze-strategy": fake_analyze_strategy}
 
 
 def handle(path: str, body: dict) -> tuple[int, dict, str]:

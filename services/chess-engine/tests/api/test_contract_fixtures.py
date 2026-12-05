@@ -24,7 +24,7 @@ def call(client, example: dict):
 
 
 def test_fixture_inventory():
-    assert len(EXAMPLES) == 32 and len(DETERMINISTIC) == 20 and len(NEEDS_ENGINE) == 12
+    assert len(EXAMPLES) == 33 and len(DETERMINISTIC) == 20 and len(NEEDS_ENGINE) == 13
     assert shared.RULES_PATHS == RULES_PATHS
 
 
@@ -59,7 +59,8 @@ def test_engine_fixture(client, example):
         response = call(client, example)
         body = response.json()
         if example["path"] in (
-            "/v1/analyze", "/v1/compare", "/v1/review-move", "/v1/analyze-threats", "/v1/analyze-tactics",
+            "/v1/analyze", "/v1/compare", "/v1/review-move",
+            "/v1/analyze-threats", "/v1/analyze-tactics", "/v1/analyze-strategy",
         ):
             assert response.status_code == 503
             assert body["error"]["code"] == "engine_unavailable"
@@ -104,6 +105,11 @@ def test_engine_fixture(client, example):
         assert body["objective"] == expected["objective"]
         assert body["budget"]["name"] == "tactical_mechanism"
         assert any(m.get("kind") == "hanging_capture" for m in body["mechanisms"])
+    if example["path"] == "/v1/analyze-strategy":
+        assert body["objective"] == expected["objective"]
+        assert body["budget"]["name"] == "strategic_reasoning"
+        assert body["positional_facts"] is not None
+        assert isinstance(body["plans"], list)
 
 
 def test_every_fixture_is_accounted_for():

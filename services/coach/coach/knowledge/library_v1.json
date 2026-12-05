@@ -435,6 +435,138 @@
       },
       "validation_status": "VERIFICATION_ALIGNED",
       "version": "1"
+    },
+    {
+      "id": "K016_open_file_occupation",
+      "concept": "Open or semi-open file as a conditional plan cue",
+      "category": "strategy_files",
+      "description": "An open or semi-open file may justify investigating rook occupation and entry squares. File openness is a positional fact — it does not prove the file is useful, uncontestable, or the best plan.",
+      "applicable_fact_kinds": ["open_file", "semi_open_file"],
+      "question_tags": ["plan", "file", "rook", "open", "occupy", "entry"],
+      "suggested_hypotheses": [
+        "Occupying the open file creates useful pressure if entry squares are accessible",
+        "The open file has no useful entry or is easily contested — other plans matter more"
+      ],
+      "candidate_guidance": "Generate rook-to-file moves; check entry squares and opponent contests with analyze_strategy / explore_line.",
+      "required_facts": [],
+      "suggested_procedures": ["analyze_strategy", "inspect_relationships", "explore_line", "compare_moves"],
+      "opponent_resources": ["contest the file", "ignore if no entry", "tactical counterplay while you maneuver"],
+      "evidence_requirements": [
+        "File openness established",
+        "Candidate occupation moves legal",
+        "Entry/contest assessment within investigated scope"
+      ],
+      "disconfirming_evidence": [
+        "No useful entry squares",
+        "Occupation hangs material or fails tactically",
+        "Engine shows a much stronger unrelated plan"
+      ],
+      "exceptions": ["Open files that are irrelevant to the question; files already controlled"],
+      "teaching_guidance": "Name the file and what occupation would achieve — do not treat openness alone as a plan.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "classical open-file occupation (conditional)",
+        "dev_support": ["phase6d3_open_file"],
+        "not_from_final_test": true
+      },
+      "validation_status": "GENERAL",
+      "version": "1"
+    },
+    {
+      "id": "K017_pawn_break_conditional",
+      "concept": "Pawn breaks change structure conditionally",
+      "category": "strategy_pawns",
+      "description": "A pawn break may open lines, create passed pawns, or transform pawn majorities — or hand the opponent counterplay. Propose breaks as hypotheses; verify legality, structure change, and tactical screens.",
+      "applicable_fact_kinds": [],
+      "question_tags": ["plan", "break", "pawn", "structure", "open", "center"],
+      "suggested_hypotheses": [
+        "A central or wing pawn break opens useful lines given development/activity",
+        "The tempting break fails tactically or helps the opponent"
+      ],
+      "candidate_guidance": "Use analyze_strategy investigate_pawn_break; compare resulting structure and tactical screen before recommending.",
+      "required_facts": [],
+      "suggested_procedures": ["analyze_strategy", "explore_line", "review_move", "analyze_threats"],
+      "opponent_resources": ["ignore and counter elsewhere", "capture and open your king", "blockade"],
+      "evidence_requirements": [
+        "Legal candidate break",
+        "Observed structural/relationship changes",
+        "Bounded tactical screen of immediate replies"
+      ],
+      "disconfirming_evidence": ["Break loses material", "Opens decisive opponent attack", "No useful resulting structure"],
+      "exceptions": ["Opening the center is not always desirable"],
+      "teaching_guidance": "Explain what the break changes and what the opponent can do — not that opening is always good.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "classical pawn-break planning (conditional)",
+        "dev_support": ["phase6d3_pawn_break"],
+        "not_from_final_test": true
+      },
+      "validation_status": "GENERAL",
+      "version": "1"
+    },
+    {
+      "id": "K018_piece_improvement_vs_duty",
+      "concept": "Piece improvement vs defensive duties",
+      "category": "strategy_activity",
+      "description": "A restricted piece may benefit from relocation, but low mobility alone does not justify moving it if it defends key squares or prevents tactics. Investigate destinations and duties together.",
+      "applicable_fact_kinds": [],
+      "question_tags": ["improve", "piece", "plan", "activity", "reposition", "bad bishop"],
+      "suggested_hypotheses": [
+        "Improving the restricted piece increases coordination without losing necessary defense",
+        "The piece should stay because of defensive responsibilities"
+      ],
+      "candidate_guidance": "Use analyze_strategy investigate_piece_improvement; screen for hanging/tactical failures after relocation.",
+      "required_facts": [],
+      "suggested_procedures": ["analyze_strategy", "inspect_relationships", "explore_line"],
+      "opponent_resources": ["exploit vacated defensive square", "ignore the improvement"],
+      "evidence_requirements": [
+        "Mobility/placement facts",
+        "Candidate relocation legality",
+        "Tactical/defensive screen of the new placement"
+      ],
+      "disconfirming_evidence": ["Relocation hangs material", "Vacates a necessary defender", "No useful destination"],
+      "exceptions": ["Do not equate higher move-count with better placement"],
+      "teaching_guidance": "Distinguish restricted from poorly placed; name duties that constrain improvement.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "classical piece improvement / prophylactic duties (conditional)",
+        "dev_support": ["phase6d3_piece_improvement"],
+        "not_from_final_test": true
+      },
+      "validation_status": "GENERAL",
+      "version": "1"
+    },
+    {
+      "id": "K019_isolated_pawn_dual",
+      "concept": "Isolated pawn as target or activity source",
+      "category": "strategy_pawns",
+      "description": "An isolated pawn may be a long-term target, a source of space/activity, or both. Feature presence motivates investigation — not automatic 'weakness' conclusions.",
+      "applicable_fact_kinds": [],
+      "question_tags": ["isolated", "pawn", "weakness", "structure", "plan", "target"],
+      "suggested_hypotheses": [
+        "The isolated pawn can be pressured usefully",
+        "Activity/compensation makes treating it as a pure weakness incorrect"
+      ],
+      "candidate_guidance": "Establish isolation fact; investigate attacks on the pawn and activity of the side owning it via analyze_strategy.",
+      "required_facts": [],
+      "suggested_procedures": ["analyze_strategy", "inspect_relationships", "compare_moves"],
+      "opponent_resources": ["use the isolani for activity", "liquidate before it becomes a target"],
+      "evidence_requirements": [
+        "Isolation established",
+        "Attack/defense resources considered",
+        "Competing activity interpretation acknowledged when relevant"
+      ],
+      "disconfirming_evidence": ["Isolani cannot be attacked usefully", "Owner has decisive activity"],
+      "exceptions": ["Endgame vs middlegame isolani differences"],
+      "teaching_guidance": "Avoid 'isolated = always bad'; state which interpretation the evidence supports.",
+      "provenance": {
+        "type": "general_chess_principle",
+        "independent_source": "classical isolani dual nature (conditional)",
+        "dev_support": ["phase6d3_isolated"],
+        "not_from_final_test": true
+      },
+      "validation_status": "GENERAL",
+      "version": "1"
     }
   ]
 }

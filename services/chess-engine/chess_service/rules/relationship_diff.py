@@ -12,6 +12,7 @@ from . import material
 from .mobility import piece_mobility, mobility_wire
 from .relations import alignments, hanging_pieces, attacked_squares
 from .status import game_status
+from .structure import structure_snapshot
 
 
 def _hanging_keys(board: chess.Board) -> set[str]:
@@ -64,6 +65,7 @@ def snapshot_relationships(board: chess.Board, focus: set[chess.Square] | None =
         "material_summary": material.imbalance_summary(board),
         "balance_cp": material.balance(board),
         "mobility_focus": mobility,
+        "structure": structure_snapshot(board),
     }
 
 
@@ -98,8 +100,11 @@ def relationship_diff(before: chess.Board, after: chess.Board, focus: set[chess.
         "check_after": a["check"],
         "material_delta_cp": a["balance_cp"] - b["balance_cp"],
         "opened_attacks_by_moved_piece": opened_attacks,
+        "structure_before": b.get("structure"),
+        "structure_after": a.get("structure"),
         "caution": (
             "Relationship differences are factual observations after a legal move. "
-            "They do not by themselves prove why a move is preferred by the engine."
+            "They do not by themselves prove why a move is preferred by the engine "
+            "or establish a unique strategic cause."
         ),
     }

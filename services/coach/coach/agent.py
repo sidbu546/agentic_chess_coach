@@ -183,6 +183,8 @@ class CoachAgent:
             disabled.add("analyze_threats")
         if not self.settings.tactical_mechanism_enabled:
             disabled.add("analyze_tactics")
+        if not self.settings.strategic_reasoning_enabled:
+            disabled.add("analyze_strategy")
         if disabled:
             tool_defs = [t for t in TOOL_DEFINITIONS if t["name"] not in disabled]
         common = dict(

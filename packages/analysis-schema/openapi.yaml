@@ -9,8 +9,8 @@ info:
     and the contract tests are all derived from it.
 
     v0.3.0 is additive: existing v0.2 endpoints keep their shapes. Includes `POST /v1/review-move`,
-    `POST /v1/analyze-threats` (Phase 6D.1), and `POST /v1/analyze-tactics` (Phase 6D.2 tactical
-    mechanism investigation).
+    `POST /v1/analyze-threats` (6D.1), `POST /v1/analyze-tactics` (6D.2), and
+    `POST /v1/analyze-strategy` (6D.3 strategic/positional investigation).
 
     Conventions (decided in week 1, change only by bumping the version):
     - All endpoints take and return JSON. Field names are snake_case.
@@ -192,6 +192,28 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/AnalyzeTacticsResponse" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "503": { $ref: "#/components/responses/EngineUnavailable" }
+
+  /v1/analyze-strategy:
+    post:
+      operationId: analyzeStrategy
+      tags: [engine]
+      summary: |
+        Bounded strategic/positional investigation: structure facts, opportunities,
+        conditional plans, and engine viability screens. Returns structured evidence.
+        Search policy is server-owned.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnalyzeStrategyRequest" }
+      responses:
+        "200":
+          description: Strategy analysis finished
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnalyzeStrategyResponse" }
         "422": { $ref: "#/components/responses/Unprocessable" }
         "503": { $ref: "#/components/responses/EngineUnavailable" }
 
@@ -1283,6 +1305,89 @@ components:
             - type: object
               additionalProperties: true
             - { type: "null" }
+        budget: { $ref: "#/components/schemas/ThreatBudget" }
+        searches:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        notes:
+          type: array
+          items: { type: string }
+        semantics:
+          type: object
+          additionalProperties: true
+
+    # ---------- analyze-strategy (v0.3 additive, Phase 6D.3) ----------
+    StrategyObjective:
+      type: string
+      enum:
+        - assess_opportunities
+        - investigate_plan
+        - explain_quiet_move
+        - compare_alternatives
+        - investigate_piece_improvement
+        - investigate_pawn_break
+        - investigate_exchange
+    AnalyzeStrategyRequest:
+      type: object
+      additionalProperties: false
+      required: [position, objective]
+      properties:
+        position: { $ref: "#/components/schemas/PositionRef" }
+        objective: { $ref: "#/components/schemas/StrategyObjective" }
+        candidate_move:
+          oneOf:
+            - { $ref: "#/components/schemas/UciMove" }
+            - { type: "null" }
+        comparison_move:
+          oneOf:
+            - { $ref: "#/components/schemas/UciMove" }
+            - { type: "null" }
+        strategic_hypothesis:
+          oneOf:
+            - { type: string }
+            - { type: "null" }
+        focus_squares:
+          oneOf:
+            - type: array
+              items: { $ref: "#/components/schemas/Square" }
+              maxItems: 8
+            - { type: "null" }
+    AnalyzeStrategyResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, objective, position, status, positional_facts, opportunities, plans, budget, notes, semantics]
+      properties:
+        schema_version: { $ref: "#/components/schemas/SchemaVersion" }
+        objective: { $ref: "#/components/schemas/StrategyObjective" }
+        position: { $ref: "#/components/schemas/Position" }
+        status: { $ref: "#/components/schemas/GameStatus" }
+        candidate_move:
+          oneOf:
+            - { $ref: "#/components/schemas/Move" }
+            - { type: "null" }
+        comparison_move:
+          oneOf:
+            - { $ref: "#/components/schemas/Move" }
+            - { type: "null" }
+        strategic_hypothesis:
+          oneOf:
+            - { type: string }
+            - { type: "null" }
+        positional_facts:
+          type: object
+          additionalProperties: true
+        opportunities:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        plans:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
         budget: { $ref: "#/components/schemas/ThreatBudget" }
         searches:
           type: array

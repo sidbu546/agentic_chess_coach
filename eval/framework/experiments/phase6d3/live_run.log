@@ -1,0 +1,77 @@
+FEN validation OK
+Skill diagnostics: {
+  "n": 15,
+  "passed": 15,
+  "failed_ids": [],
+  "avg_engine_calls": 1.4,
+  "avg_elapsed_s": 0.071
+}
+Running live compare...
+live phase6d2_no_strategy_skill d3_open_file_useful: 15.21 strategy=False
+live phase6d2_no_strategy_skill d3_open_file_no_entry: 16.13 strategy=False
+live phase6d2_no_strategy_skill d3_piece_improve: 14.41 strategy=False
+live phase6d2_no_strategy_skill d3_pawn_break_ok: 23.19 strategy=False
+live phase6d2_no_strategy_skill d3_pawn_break_fail: 34.83 strategy=False
+live phase6d2_no_strategy_skill d3_isolani_target: 26.24 strategy=False
+live phase6d2_no_strategy_skill d3_dev_aggression_unsound: 13.82 strategy=False
+live phase6d2_no_strategy_skill d3_exchange: 20.11 strategy=False
+live phase6d2_no_strategy_skill d3_near_equal: 6.92 strategy=False
+live phase6d2_no_strategy_skill d3_quiet_multiplan: 18.0 strategy=False
+live phase6d3_with_strategy_skill d3_open_file_useful: 22.86 strategy=True
+live phase6d3_with_strategy_skill d3_open_file_no_entry: 6.36 strategy=False
+live phase6d3_with_strategy_skill d3_piece_improve: 19.72 strategy=True
+live phase6d3_with_strategy_skill d3_pawn_break_ok: 27.76 strategy=True
+live phase6d3_with_strategy_skill d3_pawn_break_fail: 40.75 strategy=True
+live phase6d3_with_strategy_skill d3_isolani_target: 23.2 strategy=True
+live phase6d3_with_strategy_skill d3_dev_aggression_unsound: 21.06 strategy=True
+live phase6d3_with_strategy_skill d3_exchange: 25.79 strategy=False
+live phase6d3_with_strategy_skill d3_near_equal: 10.29 strategy=True
+live phase6d3_with_strategy_skill d3_quiet_multiplan: 13.44 strategy=True
+Live: {
+  "schema": "phase6d3_live_compare_v0",
+  "arms": {
+    "phase6d2_no_strategy_skill": [
+      {
+        "id": "d3_open_file_useful",
+        "label": "phase6d2_no_strategy_skill",
+        "strategic_reasoning_enabled": false,
+        "answer": "The h-file is open, so it gives your rook a clear route to h7\u2014but the useful target is the pawn on e7, not the h-file itself. First activate your king with 1. Kd2; then advance it while preparing Rh7, which attacks e7 across the seventh rank: 1. Kd2 Kd7 2. Kd3 Ke6 3. Ke4 Kf6 4. Rh7 Kg5 5. Rxe7. The idea is to use the open file to get the rook to the seventh rank while your king helps force the pawn loose.",
+        "tools_called": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "used_analyze_strategy": false,
+        "used_analyze_threats": false,
+        "used_analyze_tactics": false,
+        "llm_calls": 3,
+        "cost_usd": 0.0,
+        "latency_s": 15.21
+      },
+      {
+        "id": "d3_open_file_no_entry",
+        "label": "phase6d2_no_strategy_skill",
+        "strategic_reasoning_enabled": false,
+        "answer": "Yes\u2014play 1. Rxh8+! The black rook is undefended, and your capture comes with check; after 1...Kd7, White is up a rook.",
+        "tools_called": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "used_analyze_strategy": false,
+        "used_analyze_threats": false,
+        "used_analyze_tactics": false,
+        "llm_calls": 3,
+        "cost_usd": 0.0,
+        "latency_s": 16.13
+      },
+      {
+        "id": "d3_piece_improve",
+        "label": "phase6d2_no_strategy_skill",
+        "strategic_reasoning_enabled": false,
+        "answer": "Try Nf3 first, aiming to bring the knight toward the center via d4 and f5. For example: 1. Nf3 Kd7 2. Ra6 Ke7 3. e3 Kf7 4. Nd4 Kg8 5. Nf5.",
+        "tools_called": [
+          "analyze_position",
+          "analyze_tactics",
+          "review_move",
+          "review_move",
+          "explore_line"
+       

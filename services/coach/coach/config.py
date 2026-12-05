@@ -50,6 +50,10 @@ class Settings:
     tactical_mechanism_enabled: bool = field(
         default_factory=lambda: _env("COACH_TACTICAL_MECHANISM", "1") not in ("0", "false", "False", "no")
     )
+    # Phase 6D.3 Strategic Reasoning skill exposure.
+    strategic_reasoning_enabled: bool = field(
+        default_factory=lambda: _env("COACH_STRATEGIC_REASONING", "1") not in ("0", "false", "False", "no")
+    )
 
     def resolved_llm(self) -> str:
         if self.llm == "auto":

@@ -114,6 +114,8 @@ kinds they don't know. Renaming or removing anything is a breaking change; agree
 
 **v0.3.0 (Phase 6D.2 additive)** — `POST /v1/analyze-tactics` (tactical mechanism investigation evidence).
 
+**v0.3.0 (Phase 6D.3 additive)** — `POST /v1/analyze-strategy` (strategic/positional investigation evidence).
+
 **v0.2.0** — six structural claim types for `/v1/verify`, so the coach can verify what it says about
 material and pawn structure, not only tactics. All are rules-only (no engine) and deterministic.
 Example 21 covers each one with true and false cases.

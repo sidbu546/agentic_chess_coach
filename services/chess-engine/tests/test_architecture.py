@@ -54,7 +54,7 @@ def test_layers_exist_as_expected():
         "api", "handlers", "rules", "engine", "skills"}
     assert {p.stem for p in sources("skills")} >= {
         "policy", "anchor", "forcedness", "review_move", "threat_analysis",
-        "tactical_mechanism", "shared_budget",
+        "tactical_mechanism", "shared_budget", "strategic_reasoning",
     }
     assert {p.stem for p in sources("rules")} >= {
         "board", "status", "material", "relations", "structure",

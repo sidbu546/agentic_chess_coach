@@ -16,6 +16,7 @@ REVIEW_MOVE_NODES = 150_000
 # Phase 6D.1 threat_analysis skill budget (server policy; not caller-tunable).
 THREAT_ANALYSIS_NODES = 80_000
 TACTICAL_MECHANISM_NODES = 80_000
+STRATEGIC_REASONING_NODES = 80_000
 
 NAMED = {
     "standard": LimitSpec(nodes=STANDARD_NODES, name="standard"),
@@ -23,6 +24,7 @@ NAMED = {
     "review_move": LimitSpec(nodes=REVIEW_MOVE_NODES, name="review_move"),
     "threat_analysis": LimitSpec(nodes=THREAT_ANALYSIS_NODES, name="threat_analysis"),
     "tactical_mechanism": LimitSpec(nodes=TACTICAL_MECHANISM_NODES, name="tactical_mechanism"),
+    "strategic_reasoning": LimitSpec(nodes=STRATEGIC_REASONING_NODES, name="strategic_reasoning"),
 }
 
 

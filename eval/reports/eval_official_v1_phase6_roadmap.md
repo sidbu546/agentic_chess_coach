@@ -5,6 +5,8 @@
 **Phase 6B:** Implemented on `jitarth/phase6b-hypothesis-investigation-policy` — see `eval/reports/phase6b_hypothesis_investigation_policy.md` (hypothesis investigation, orchestration, teaching policy; material summary up/down fix).  
 **Phase 6C:** Implemented on `jitarth/phase6c-conditional-chess-knowledge` — see `eval/reports/phase6c_conditional_chess_knowledge.md` (conditional knowledge library + retrieval + live on/off diagnostics).
 
+**Phase 6D.3:** Implemented on `jitarth/phase6d3-strategic-reasoning` — see `eval/reports/phase6d3_strategic_reasoning_skill.md` (Strategic Reasoning skill, positional plan investigation, live 6D.2-toggle vs 6D.3 compare).
+
 **Phase 6D.2:** Implemented on `jitarth/phase6d2-tactical-mechanism-analysis` — see `eval/reports/phase6d2_tactical_mechanism_analysis.md`.
 
 **Phase 6D.1:** Implemented on `jitarth/phase6d1-threat-analysis-skill` — see `eval/reports/phase6d1_threat_analysis_skill.md` (Threat Analysis skill, material ahead/behind regression, live 6C-toggle vs 6D.1 compare).  
