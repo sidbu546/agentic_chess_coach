@@ -1,0 +1,122 @@
+{
+  "id": "cd_qp_02_quiet_prophylaxis",
+  "system": "D",
+  "category": "quiet_positional",
+  "control": "positive",
+  "level": "advanced",
+  "question": "The position looks quiet. What useful quiet idea should White consider before Black increases the pressure?",
+  "position": {
+    "start_fen": "r1bq1rk1/ppp2ppp/2n2n2/3pp3/1bB1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 8",
+    "moves": []
+  },
+  "latency_s": 42.339,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "White shouldn\u2019t spend a tempo on a quiet move: Black\u2019s d5-pawn is already attacking the bishop on c4, so ...dxc4 is the danger. The useful idea is to resolve the center immediately with 8.Nxd5!; after 8...Nxd5 9.Bxd5, White has exchanged knights and won the d-pawn. The tempting 8.a3? allows 8...Bxc3 9.bxc3 dxc4, leaving Black a piece up.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "analyze_strategy",
+    "inspect_relationships",
+    "review_move",
+    "review_move",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "analyze-strategy",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black\u2019s d5-pawn attacks White\u2019s bishop on c4.",
+      "checked": "the piece on d5 attacks c4",
+      "verdict": "supported"
+    },
+    {
+      "text": "8.Nxd5 is the best move.",
+      "checked": "Nxd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "8.Nxd5 Nxd5 9.Bxd5 is a legal line.",
+      "checked": "the moves Nxd5 Nxd5 Bxd5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 8.Nxd5 Nxd5 9.Bxd5, White is a pawn ahead materially.",
+      "checked": "after Nxd5 Nxd5 Bxd5: White is up a pawn",
+      "verdict": "supported"
+    },
+    {
+      "text": "8.Nxd5 is better than 8.a3.",
+      "checked": "Nxd5 scores better than a3 for the side to move",
+      "verdict": "supported"
+    },
+    {
+      "text": "8.a3 Bxc3 9.bxc3 dxc4 is a legal line, after which Black is a piece ahead materially.",
+      "checked": "the moves a3 Bxc3 bxc3 dxc4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 8.a3 Bxc3 9.bxc3 dxc4, Black is a piece ahead materially.",
+      "checked": "after a3 Bxc3 bxc3 dxc4: Black is up a knight",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "8.a3 Bxc3 9.bxc3 dxc4 is a legal line, after which Black is a piece ahead materially.",
+      "sans": [
+        "a3",
+        "Bxc3",
+        "bxc3",
+        "dxc4"
+      ]
+    },
+    {
+      "title": "8.Nxd5 Nxd5 9.Bxd5 is a legal line.",
+      "sans": [
+        "Nxd5",
+        "Nxd5",
+        "Bxd5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 70949,
+    "cached_tokens": 61808,
+    "output_tokens": 6128,
+    "reasoning_tokens": 4898,
+    "llm_calls": 7,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.007045,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 43.045
+}

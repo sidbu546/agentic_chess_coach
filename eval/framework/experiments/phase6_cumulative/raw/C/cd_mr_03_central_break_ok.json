@@ -1,0 +1,66 @@
+{
+  "id": "cd_mr_03_central_break_ok",
+  "system": "C",
+  "category": "move_review",
+  "control": "positive",
+  "level": "advanced",
+  "question": "I played cxd5 against this Slav-like structure. Was that inaccurate, or a reasonable clarifying choice?",
+  "position": {
+    "start_fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+    "moves": [
+      "c4d5"
+    ]
+  },
+  "latency_s": 9.41,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "If you mean Black\u2019s ...cxd5 here, it\u2019s sound, not an inaccuracy: it is the top move. It\u2019s a reasonable way to clarify the center; there\u2019s no meaningful engine difference to criticize in the choice.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "...cxd5 is the top move.",
+      "checked": "cxd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "...cxd5 is the top move.",
+      "sans": [
+        "cxd5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7162,
+    "cached_tokens": 3475,
+    "output_tokens": 1229,
+    "reasoning_tokens": 1034,
+    "llm_calls": 2,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.001535,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 10.124
+}

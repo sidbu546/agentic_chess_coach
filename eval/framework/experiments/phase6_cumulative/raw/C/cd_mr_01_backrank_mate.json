@@ -1,0 +1,55 @@
+{
+  "id": "cd_mr_01_backrank_mate",
+  "system": "C",
+  "category": "move_review",
+  "control": "positive",
+  "level": "beginner",
+  "question": "I just played Qd8+. Was that a good move, and why does it work?",
+  "position": {
+    "start_fen": "6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+    "moves": [
+      "d1d8"
+    ]
+  },
+  "latency_s": 6.662,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Qd8# (queen to d8, checkmate) was a winning move. Your \u201c+\u201d should be \u201c#\u201d: the queen checks the black king, and Black has no legal move to escape, capture the queen, or block the check. The key lesson is that a checking move is mate only when the king has no legal reply.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [],
+  "tools_used": [
+    "position",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Qd8 is checkmate",
+      "checked": "it is checkmate; white wins",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 7549,
+    "cached_tokens": 6736,
+    "output_tokens": 944,
+    "reasoning_tokens": 594,
+    "llm_calls": 2,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.000918,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 7.397
+}

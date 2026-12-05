@@ -1,0 +1,85 @@
+{
+  "id": "cd_mr_01_backrank_mate",
+  "system": "D",
+  "category": "move_review",
+  "control": "positive",
+  "level": "beginner",
+  "question": "I just played Qd8+. Was that a good move, and why does it work?",
+  "position": {
+    "start_fen": "6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+    "moves": [
+      "d1d8"
+    ]
+  },
+  "latency_s": 23.15,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Qd8+ (queen to d8, check) is actually Qd8# (queen to d8, checkmate), so White wins immediately. The queen checks the king along the eighth rank; Black\u2019s own pawns on f7, g7, and h7 crowd its escape squares, and there is no legal reply. Write # rather than + because the check ends the game.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [],
+  "tools_used": [
+    "position",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Qd8+ is actually Qd8#; White wins immediately.",
+      "checked": "it is checkmate; white wins",
+      "verdict": "supported"
+    },
+    {
+      "text": "The queen checks the king along the eighth rank.",
+      "checked": "the piece on d8 attacks g8",
+      "verdict": "supported"
+    },
+    {
+      "text": "Black\u2019s own pawns on f7, g7, and h7 crowd its escape squares.",
+      "checked": "a black pawn is on f7",
+      "verdict": "supported"
+    },
+    {
+      "text": "Black\u2019s own pawns on f7, g7, and h7 crowd its escape squares.",
+      "checked": "a black pawn is on g7",
+      "verdict": "supported"
+    },
+    {
+      "text": "Black\u2019s own pawns on f7, g7, and h7 crowd its escape squares.",
+      "checked": "a black pawn is on h7",
+      "verdict": "supported"
+    },
+    {
+      "text": "There is no legal reply.",
+      "checked": "it is checkmate; white wins",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 16068,
+    "cached_tokens": 12846,
+    "output_tokens": 4072,
+    "reasoning_tokens": 2756,
+    "llm_calls": 2,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.003865,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 23.997
+}

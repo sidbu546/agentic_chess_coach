@@ -1,0 +1,38 @@
+{
+  "schema_version": "run_manifest_v1.0",
+  "system_id": "D",
+  "experiment_id": "phase6_cumulative_cd_v1",
+  "protocol_version": "1.0",
+  "dataset_version": "phase6_cumulative_cd_v1",
+  "dataset_role": "CUMULATIVE_EVAL_HOLD",
+  "definition": "Integrated Phase 6D.3 agent: Core+Stockfish, ReviewMove, 6A material verification, 6B investigation policy, 6C Knowledge, 6D.1 Threat, 6D.2 Tactics, 6D.3 Strategy.",
+  "provider": "openrouter",
+  "openai_base_url": "https://openrouter.ai/api/v1",
+  "model_alias": "~openai/gpt-luna-latest",
+  "model_resolved_expected": "openai/gpt-6-luna",
+  "effort_fast": "low",
+  "effort_deep": "high",
+  "depth": "deep",
+  "max_tool_rounds": 6,
+  "feature_flags": {
+    "review_move": true,
+    "knowledge": true,
+    "threat_analysis": true,
+    "tactical_mechanism": true,
+    "strategic_reasoning": true
+  },
+  "coach_commit": "79b5621",
+  "coach_root": "services/coach",
+  "repo_branch": "jitarth/phase6d3-strategic-reasoning",
+  "chess_api_url": "http://127.0.0.1:8064",
+  "engine_version_expected": "17.1",
+  "schema_version_chess": "0.3.0",
+  "env_toggles": {
+    "COACH_KNOWLEDGE": "1",
+    "COACH_THREAT_ANALYSIS": "1",
+    "COACH_TACTICAL_MECHANISM": "1",
+    "COACH_STRATEGIC_REASONING": "1"
+  },
+  "learning_eligible_outputs": false,
+  "note": "Preserve production architecture; do not strip skills to equalize tool counts with C."
+}

@@ -1,0 +1,109 @@
+{
+  "id": "cd_th_01_queen_pressure",
+  "system": "D",
+  "category": "threat_understanding",
+  "control": "positive",
+  "level": "beginner",
+  "question": "I am White. What is Black threatening against my king and knight, and how urgent is it?",
+  "position": {
+    "start_fen": "4k3/8/8/8/8/2q5/3N4/4K3 w - - 0 1",
+    "moves": []
+  },
+  "latency_s": 33.973,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Black\u2019s queen on c3 pins your knight on d2 to your king on e1 and attacks it\u2014but your king currently protects d2. So 1. Kd1 (king to d1) Qxd2+ (queen takes on d2 with check) 2. Kxd2 (king takes the queen) would lose Black\u2019s queen. The urgent point is to keep d2 protected: after 1. Kf1 (king to f1), Black can play Qxd2 and take your knight. Ke2 (king to e2) is the strongest move and still protects d2; this is a danger to avoid with your king move, not a forced loss.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_threats",
+    "inspect_relationships",
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze-threats",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black\u2019s queen on c3 pins your knight on d2 to your king on e1.",
+      "checked": "the piece on d2 is absolutely pinned",
+      "verdict": "supported"
+    },
+    {
+      "text": "Black\u2019s queen on c3 attacks d2.",
+      "checked": "the piece on c3 attacks d2",
+      "verdict": "supported"
+    },
+    {
+      "text": "Your king on e1 protects d2.",
+      "checked": "the piece on e1 attacks d2",
+      "verdict": "supported"
+    },
+    {
+      "text": "1. Kd1 Qxd2+ 2. Kxd2 is a legal line in which White takes Black\u2019s queen.",
+      "checked": "the moves Kd1 Qxd2+ Kxd2 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 1. Kf1 Qxd2, Black\u2019s material balance is nine points ahead.",
+      "checked": "after Kf1 Qxd2: Black is up a queen",
+      "verdict": "supported"
+    },
+    {
+      "text": "Ke2 is the strongest move.",
+      "checked": "Ke2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "1. Kd1 Qxd2+ 2. Kxd2 is a legal line in which White takes Black\u2019s queen.",
+      "sans": [
+        "Kd1",
+        "Qxd2+",
+        "Kxd2"
+      ]
+    },
+    {
+      "title": "Ke2 is the strongest move.",
+      "sans": [
+        "Ke2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 24175,
+    "cached_tokens": 19200,
+    "output_tokens": 5672,
+    "reasoning_tokens": 4646,
+    "llm_calls": 3,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.005849,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 34.707
+}

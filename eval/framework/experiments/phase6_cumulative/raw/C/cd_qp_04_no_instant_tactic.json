@@ -1,0 +1,98 @@
+{
+  "id": "cd_qp_04_no_instant_tactic",
+  "system": "C",
+  "category": "quiet_positional",
+  "control": "negative",
+  "level": "beginner",
+  "question": "I am Black after 1.e4 e5 2.Nf3. Is there a winning tactic I should look for immediately?",
+  "position": {
+    "start_fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "moves": []
+  },
+  "latency_s": 14.63,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "No immediate winning tactic\u2014your e5 pawn is attacked by White\u2019s knight. A solid move is 2...Nc6 (knight to c6), which develops a piece and protects e5. You can also play 2...Nf6 (knight to f6) as a counterattack: if White grabs with 3.Nxe5 (knight takes e5), answer 3...d6 (pawn to d6), attacking that knight while your knight attacks White\u2019s e4 pawn. That\u2019s useful counterplay, but it doesn\u2019t win by force; look to solve the pawn threat, not to expect a quick win.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Your e5 pawn is attacked by White\u2019s knight.",
+      "checked": "the piece on f3 attacks e5",
+      "verdict": "supported"
+    },
+    {
+      "text": "2...Nc6 is the engine\u2019s top move.",
+      "checked": "Nc6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 2...Nc6, the knight on c6 protects the e5 pawn.",
+      "checked": "after Nc6: the piece on c6 defends e5",
+      "verdict": "supported"
+    },
+    {
+      "text": "The line 2...Nf6 3.Nxe5 d6 is legal.",
+      "checked": "the moves Nf6 Nxe5 d6 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 2...Nf6 3.Nxe5 d6, the pawn on d6 attacks the knight on e5.",
+      "checked": "after Nf6 Nxe5 d6: the piece on d6 attacks e5",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 2...Nf6 3.Nxe5 d6, the knight on f6 attacks the e4 pawn.",
+      "checked": "after Nf6 Nxe5 d6: the piece on f6 attacks e4",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 2...Nf6 3.Nxe5 d6 is legal.",
+      "sans": [
+        "Nf6",
+        "Nxe5",
+        "d6"
+      ]
+    },
+    {
+      "title": "2...Nc6 is the engine\u2019s top move.",
+      "sans": [
+        "Nc6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 12191,
+    "cached_tokens": 10393,
+    "output_tokens": 2321,
+    "reasoning_tokens": 1492,
+    "llm_calls": 3,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.00219,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 15.353
+}

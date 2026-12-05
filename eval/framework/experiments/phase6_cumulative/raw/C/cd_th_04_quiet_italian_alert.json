@@ -1,0 +1,109 @@
+{
+  "id": "cd_th_04_quiet_italian_alert",
+  "system": "C",
+  "category": "threat_understanding",
+  "control": "positive",
+  "level": "advanced",
+  "question": "I am White. What tactical threats from Black should I watch for before I castle?",
+  "position": {
+    "start_fen": "r1bqk2r/ppp2ppp/2n2n2/2bpp3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+    "moves": []
+  },
+  "latency_s": 55.689,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "The main tactical motif is ...dxe4: if your king is still on e1 and you recapture with the d-pawn, ...Qxd1+ comes with check on the opened d-file. For example, 6. h3 dxe4 7. dxe4 Qxd1+ 8. Kxd1 Bxf2, and Black has taken the f-pawn. So don\u2019t drift with a waiting move and assume the recapture is harmless; if you castle first, the rook on f1 can recapture on d1. Also watch ...d4, which hits Nc3\u2014a tempo against the knight, not an immediate king attack.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "For example, 6. h3 dxe4 7. dxe4 Qxd1+ 8. Kxd1 Bxf2 is a legal line.",
+      "checked": "the moves h3 dxe4 dxe4 Qxd1+ Kxd1 Bxf2 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After ...Qxd1+, White is in check.",
+      "checked": "after h3 dxe4 dxe4 Qxd1+: white is in check",
+      "verdict": "supported"
+    },
+    {
+      "text": "After the example line, Black is a pawn up.",
+      "checked": "after h3 dxe4 dxe4 Qxd1+ Kxd1 Bxf2: Black is 1 pawns up in material",
+      "verdict": "supported"
+    },
+    {
+      "text": "After castling, ...dxe4  ...dxe4 ...Bg4, Bg5, ...Qxd1, Rfxd1 is a legal line showing the f1-rook recapturing on d1.",
+      "checked": "the moves O-O dxe4 dxe4 Bg4 Bg5 Qxd1 Rfxd1 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After ...d4, the pawn on d4 attacks the knight on c3.",
+      "checked": "after O-O d4: the piece on d4 attacks c3",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "After castling, ...dxe4  ...dxe4 ...Bg4, Bg5, ...Qxd1, Rfxd1 is a legal line showing the f1-rook recapturing on d1.",
+      "sans": [
+        "O-O",
+        "dxe4",
+        "dxe4",
+        "Bg4",
+        "Bg5",
+        "Qxd1",
+        "Rfxd1"
+      ]
+    },
+    {
+      "title": "For example, 6. h3 dxe4 7. dxe4 Qxd1+ 8. Kxd1 Bxf2 is a legal line.",
+      "sans": [
+        "h3",
+        "dxe4",
+        "dxe4",
+        "Qxd1+",
+        "Kxd1",
+        "Bxf2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 50870,
+    "cached_tokens": 43451,
+    "output_tokens": 8644,
+    "reasoning_tokens": 7656,
+    "llm_calls": 7,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.009326,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 56.558
+}

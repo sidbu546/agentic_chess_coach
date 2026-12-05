@@ -1,0 +1,73 @@
+{
+  "id": "cd_th_02_backrank_threat",
+  "system": "C",
+  "category": "threat_understanding",
+  "control": "positive",
+  "level": "intermediate",
+  "question": "I am White to move. What am I threatening on the c-file, and does Black have to react?",
+  "position": {
+    "start_fen": "2r3k1/5ppp/8/8/8/8/5PPP/2R3K1 w - - 0 1",
+    "moves": []
+  },
+  "latency_s": 11.491,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "The c-file tactic is immediate: play 1. Rxc8#, taking Black\u2019s rook and delivering checkmate. Black doesn\u2019t need to make a defensive move first\u2014White can end the game now, and there is no reply after the move.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "1. Rxc8# is White\u2019s best move.",
+      "checked": "Rxc8# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "White can play 1. Rxc8# from this position.",
+      "checked": "the moves Rxc8# can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 1. Rxc8#, Black is checkmated.",
+      "checked": "after Rxc8#: it is checkmate; white wins",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "1. Rxc8# is White\u2019s best move.",
+      "sans": [
+        "Rxc8#"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 12210,
+    "cached_tokens": 10218,
+    "output_tokens": 1674,
+    "reasoning_tokens": 926,
+    "llm_calls": 3,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.001601,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 12.236
+}

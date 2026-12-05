@@ -1,0 +1,67 @@
+{
+  "id": "cd_th_03_defended_knights",
+  "system": "D",
+  "category": "threat_understanding",
+  "control": "negative",
+  "level": "beginner",
+  "question": "Is Black's knight on d5 hanging, and can I safely take it?",
+  "position": {
+    "start_fen": "4k3/8/8/3n4/8/3N4/8/4K3 w - - 0 1",
+    "moves": []
+  },
+  "latency_s": 10.556,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "No. Black\u2019s knight on d5 is not currently attacked, and your knight on d3 cannot jump straight to d5, so you cannot take it this turn. The two knights are simply out of reach of each other for now.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_threats",
+    "inspect_relationships"
+  ],
+  "tools_used": [
+    "position",
+    "analyze-threats",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black\u2019s knight is on d5.",
+      "checked": "a black knight is on d5",
+      "verdict": "supported"
+    },
+    {
+      "text": "White\u2019s knight is on d3.",
+      "checked": "a white knight is on d3",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 14218,
+    "cached_tokens": 11658,
+    "output_tokens": 1556,
+    "reasoning_tokens": 1190,
+    "llm_calls": 2,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.001746,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 11.279
+}

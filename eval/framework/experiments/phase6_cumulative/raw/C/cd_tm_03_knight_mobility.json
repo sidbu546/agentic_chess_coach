@@ -1,0 +1,105 @@
+{
+  "id": "cd_tm_03_knight_mobility",
+  "system": "C",
+  "category": "tactical_mechanism",
+  "control": "negative",
+  "level": "intermediate",
+  "question": "Is White's knight on b4 trapped by the b5-pawn, or does it still have useful squares?",
+  "position": {
+    "start_fen": "4k3/8/8/1p6/1N6/8/8/4K3 w - - 0 1",
+    "moves": []
+  },
+  "latency_s": 12.703,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "The knight is not trapped: it has six legal exits\u2014Na2, Na6, Nc2, Nc6, Nd3, and Nd5. Nc6 and Nd5 are the most purposeful-looking squares, placing it centrally and clear of the b5-pawn. Still, in this bare position, improving the king with Ke2 is preferred to moving the knight.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Na2 is a legal exit.",
+      "checked": "Na2 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "Na6 is a legal exit.",
+      "checked": "Na6 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "Nc2 is a legal exit.",
+      "checked": "Nc2 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "Nc6 is a legal exit.",
+      "checked": "Nc6 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "Nd3 is a legal exit.",
+      "checked": "Nd3 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "Nd5 is a legal exit.",
+      "checked": "Nd5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "Ke2 is preferred to moving the knight.",
+      "checked": "Ke2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "Na2 is a legal exit.",
+      "sans": [
+        "Na2"
+      ]
+    },
+    {
+      "title": "Na6 is a legal exit.",
+      "sans": [
+        "Na6"
+      ]
+    },
+    {
+      "title": "Nc2 is a legal exit.",
+      "sans": [
+        "Nc2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6958,
+    "cached_tokens": 6346,
+    "output_tokens": 1963,
+    "reasoning_tokens": 1263,
+    "llm_calls": 2,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.001738,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 13.434
+}

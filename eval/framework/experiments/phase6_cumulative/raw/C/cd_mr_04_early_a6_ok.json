@@ -1,0 +1,72 @@
+{
+  "id": "cd_mr_04_early_a6_ok",
+  "system": "C",
+  "category": "move_review",
+  "control": "negative",
+  "level": "intermediate",
+  "question": "Black just played ...a6 against my 1.d4/2.c4 setup. Did Black blunder, or is that still a playable idea?",
+  "position": {
+    "start_fen": "rnbqkb1r/1ppppppp/p4n2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+    "moves": []
+  },
+  "latency_s": 10.27,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "No\u2014...a6 isn\u2019t a blunder; it\u2019s playable, though a little slow. The idea is to support ...b5 on the queenside, but Black has spent a move there before developing further or challenging your center, so you have a small edge rather than a concrete win. I\u2019d play 3. Nc3 and continue developing; for example, 3...d5 4. cxd5 Nxd5 5. g3.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "3. Nc3 is White\u2019s best move here.",
+      "checked": "Nc3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "For example, 3. Nc3 d5 4. cxd5 Nxd5 5. g3 is a legal line.",
+      "checked": "the moves Nc3 d5 cxd5 Nxd5 g3 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "For example, 3. Nc3 d5 4. cxd5 Nxd5 5. g3 is a legal line.",
+      "sans": [
+        "Nc3",
+        "d5",
+        "cxd5",
+        "Nxd5",
+        "g3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7214,
+    "cached_tokens": 3461,
+    "output_tokens": 1336,
+    "reasoning_tokens": 959,
+    "llm_calls": 2,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.001557,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 11.149
+}

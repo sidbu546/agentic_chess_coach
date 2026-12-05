@@ -1,0 +1,85 @@
+{
+  "id": "cd_tm_04_no_pin_story",
+  "system": "C",
+  "category": "tactical_mechanism",
+  "control": "negative",
+  "level": "advanced",
+  "question": "I am White. What is a strong continuation here, and does a pin story explain it?",
+  "position": {
+    "start_fen": "r2q1rk1/ppp2ppp/2n1bn2/3pp3/2P5/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 0 9",
+    "moves": []
+  },
+  "latency_s": 18.182,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "9. cxd5! is the strongest continuation; White is already decisively better. The d5-pawn is indeed relatively pinned to the queen on d8, but that pin alone is not a forcing win: Black can recapture with 9...Nxd5. The main line continues 10. e4 Nxc3 11. bxc3 Qxd1 12. Rxd1 Rad8 13. Re1 f6. So the pin is a real positional feature, but it shouldn\u2019t be treated as the complete explanation for White\u2019s advantage.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "9. cxd5 is the strongest continuation.",
+      "checked": "cxd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "The black pawn on d5 is relatively pinned to the queen on d8.",
+      "checked": "the piece on d5 is pinned",
+      "verdict": "supported"
+    },
+    {
+      "text": "9. cxd5 Nxd5 10. e4 Nxc3 11. bxc3 Qxd1 12. Rxd1 Rad8 13. Re1 f6 is a legal line.",
+      "checked": "the moves cxd5 Nxd5 e4 Nxc3 bxc3 Qxd1 Rxd1 Rad8 Re1 f6 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "9. cxd5 Nxd5 10. e4 Nxc3 11. bxc3 Qxd1 12. Rxd1 Rad8 13. Re1 f6 is a legal line.",
+      "sans": [
+        "cxd5",
+        "Nxd5",
+        "e4",
+        "Nxc3",
+        "bxc3",
+        "Qxd1",
+        "Rxd1",
+        "Rad8",
+        "Re1",
+        "f6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11738,
+    "cached_tokens": 10363,
+    "output_tokens": 2618,
+    "reasoning_tokens": 2070,
+    "llm_calls": 3,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.002585,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 18.9
+}
