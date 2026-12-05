@@ -40,6 +40,7 @@ ENDPOINTS = {
     ("POST", "/v1/compare"): ("CompareRequest", "CompareResponse"),
     ("POST", "/v1/review-move"): ("ReviewMoveRequest", "ReviewMoveResponse"),
     ("POST", "/v1/analyze-threats"): ("AnalyzeThreatsRequest", "AnalyzeThreatsResponse"),
+    ("POST", "/v1/analyze-tactics"): ("AnalyzeTacticsRequest", "AnalyzeTacticsResponse"),
     ("POST", "/v1/verify"): ("VerifyRequest", "VerifyResponse"),
     ("POST", "/v1/game"): ("GameRequest", "GameResponse"),
 }

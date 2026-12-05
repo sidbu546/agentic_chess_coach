@@ -140,6 +140,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/analyze-tactics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bounded tactical mechanism investigation: relationship facts, hypotheses,
+         *     sampled defenses, and consequence linkage. Returns structured evidence.
+         *     Search policy is server-owned.
+         */
+        post: operations["analyzeTactics"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/verify": {
         parameters: {
             query?: never;
@@ -822,6 +843,8 @@ export interface components {
             max_engine_calls: number;
             max_candidates: number;
             max_defenses: number;
+            /** @description Optional; used by composed tactical-mechanism budgets. */
+            max_hypotheses?: number;
             exhausted: boolean;
             notes: string[];
         };
@@ -839,6 +862,43 @@ export interface components {
             notes: string[];
             semantics: {
                 [key: string]: string;
+            };
+            /** @description Optional search provenance (Phase 6D.1+). */
+            searches?: {
+                [key: string]: unknown;
+            }[];
+        };
+        /** @enum {string} */
+        TacticObjective: "explain_move" | "investigate_hypothesis" | "identify_mechanisms" | "contrast_moves" | "investigate_trapped";
+        AnalyzeTacticsRequest: {
+            position: components["schemas"]["PositionRef"];
+            objective: components["schemas"]["TacticObjective"];
+            candidate_move?: components["schemas"]["UciMove"] | null;
+            comparison_move?: components["schemas"]["UciMove"] | null;
+            mechanism_hypothesis?: string | null;
+            focus_squares?: components["schemas"]["Square"][] | null;
+        };
+        AnalyzeTacticsResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            objective: components["schemas"]["TacticObjective"];
+            position: components["schemas"]["Position"];
+            status: components["schemas"]["GameStatus"];
+            candidate_move?: components["schemas"]["Move"] | null;
+            comparison_move?: components["schemas"]["Move"] | null;
+            mechanism_hypothesis?: string | null;
+            mechanisms: {
+                [key: string]: unknown;
+            }[];
+            contrast?: {
+                [key: string]: unknown;
+            } | null;
+            budget: components["schemas"]["ThreatBudget"];
+            searches?: {
+                [key: string]: unknown;
+            }[];
+            notes: string[];
+            semantics: {
+                [key: string]: unknown;
             };
         };
         VerifyRequest: {
@@ -1070,6 +1130,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnalyzeThreatsResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+            503: components["responses"]["EngineUnavailable"];
+        };
+    };
+    analyzeTactics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeTacticsRequest"];
+            };
+        };
+        responses: {
+            /** @description Tactical mechanism analysis finished */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyzeTacticsResponse"];
                 };
             };
             422: components["responses"]["Unprocessable"];

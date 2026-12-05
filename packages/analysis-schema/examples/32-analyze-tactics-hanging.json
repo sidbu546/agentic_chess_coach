@@ -1,0 +1,71 @@
+{
+  "name": "analyze-tactics-hanging",
+  "method": "POST",
+  "path": "/v1/analyze-tactics",
+  "description": "Hanging bishop: explain_move for axb4 returns a hanging_capture mechanism hypothesis.",
+  "request": {
+    "position": {
+      "start_fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "moves": []
+    },
+    "objective": "explain_move",
+    "candidate_move": "a3b4",
+    "comparison_move": null,
+    "mechanism_hypothesis": "hanging piece",
+    "focus_squares": null
+  },
+  "status": 200,
+  "response": {
+    "schema_version": "0.3.0",
+    "objective": "explain_move",
+    "position": {
+      "fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "side_to_move": "white",
+      "fullmove_number": 3,
+      "halfmove_clock": 0,
+      "ply": 0
+    },
+    "status": {
+      "state": "ongoing",
+      "is_game_over": false,
+      "in_check": false,
+      "winner": null,
+      "claimable_draws": []
+    },
+    "candidate_move": {"uci": "a3b4", "san": "axb4"},
+    "comparison_move": null,
+    "mechanism_hypothesis": "hanging piece",
+    "mechanisms": [
+      {
+        "id": "m-example",
+        "kind": "hanging_capture",
+        "evidence_level": "mechanism_supported_in_scope",
+        "hypothesis": "Capture hanging/undefended piece",
+        "candidate": {"uci": "a3b4", "san": "axb4"},
+        "relationships": [{"kind": "hanging", "square": "b4"}],
+        "forcedness_claim": "none"
+      }
+    ],
+    "contrast": null,
+    "budget": {
+      "name": "tactical_mechanism",
+      "nodes_budget": 80000,
+      "nodes_used": 0,
+      "engine_calls": 0,
+      "max_engine_calls": 10,
+      "max_candidates": 4,
+      "max_defenses": 4,
+      "max_hypotheses": 4,
+      "exhausted": false,
+      "notes": []
+    },
+    "searches": [],
+    "notes": [
+      "Mechanism support requires relationship↔consequence linkage within sampled defenses."
+    ],
+    "semantics": {
+      "forcedness": "none claimed; consequences are vs sampled defenses within shared budget",
+      "composition": "Reuses Threat Analysis helpers under SharedBudget; no recursive HTTP"
+    }
+  }
+}

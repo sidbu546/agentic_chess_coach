@@ -804,6 +804,12 @@ class ThreatBudget(BaseModel):
     max_engine_calls: Annotated[int, Field(ge=1)]
     max_candidates: Annotated[int, Field(ge=1)]
     max_defenses: Annotated[int, Field(ge=1)]
+    max_hypotheses: Annotated[
+        int | None,
+        Field(
+            description='Optional; used by composed tactical-mechanism budgets.', ge=1
+        ),
+    ] = None
     exhausted: bool
     notes: list[str]
 
@@ -826,6 +832,49 @@ class AnalyzeThreatsResponse(BaseModel):
     budget: ThreatBudget
     notes: list[str]
     semantics: dict[str, str]
+    searches: Annotated[
+        list[dict[str, Any]] | None,
+        Field(description='Optional search provenance (Phase 6D.1+).'),
+    ] = None
+
+
+class TacticObjective(Enum):
+    explain_move = 'explain_move'
+    investigate_hypothesis = 'investigate_hypothesis'
+    identify_mechanisms = 'identify_mechanisms'
+    contrast_moves = 'contrast_moves'
+    investigate_trapped = 'investigate_trapped'
+
+
+class AnalyzeTacticsRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    position: PositionRef
+    objective: TacticObjective
+    candidate_move: UciMove | None = None
+    comparison_move: UciMove | None = None
+    mechanism_hypothesis: str | None = None
+    focus_squares: FocusSquares | None = None
+
+
+class AnalyzeTacticsResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: SchemaVersion
+    objective: TacticObjective
+    position: Position
+    status: GameStatus
+    candidate_move: Move | None = None
+    comparison_move: Move | None = None
+    mechanism_hypothesis: str | None = None
+    mechanisms: list[dict[str, Any]]
+    contrast: dict[str, Any] | None = None
+    budget: ThreatBudget
+    searches: list[dict[str, Any]] | None = None
+    notes: list[str]
+    semantics: dict[str, Any]
 
 
 class GameRequest(BaseModel):

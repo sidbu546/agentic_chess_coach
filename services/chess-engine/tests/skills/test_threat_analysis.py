@@ -38,11 +38,16 @@ def test_hanging_bishop_capture_supported(engine_pool):
     assert "a3b4" in ucis
     hit = next(t for t in out["threats"] if (t.get("candidate") or {}).get("uci") == "a3b4")
     assert hit["mover_material_gain_cp"] >= 300
-    assert hit["status"] in ("supported", "defensible")
+    assert hit["status"] in ("supported_vs_sampled_defenses", "defensible", "supported")
+    assert hit.get("forcedness_claim") == "none"
+    assert hit.get("consequence_kind") in (
+        "consequence_vs_sampled_defenses", "mate", "unresolved_outcome",
+    )
     assert hit["severity"] in (
         "concrete_material_loss_threat",
         "significant_tactical_opportunity",
         "defensible_threat",
+        "immediate_mate_threat",
     )
 
 

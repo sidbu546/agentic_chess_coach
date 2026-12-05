@@ -178,8 +178,13 @@ class CoachAgent:
             context += f"\n\nTask: give a line that ends in {task.text()}."
         messages.append({"role": "user", "content": context})
         tool_defs = TOOL_DEFINITIONS
+        disabled = set()
         if not self.settings.threat_analysis_enabled:
-            tool_defs = [t for t in TOOL_DEFINITIONS if t["name"] != "analyze_threats"]
+            disabled.add("analyze_threats")
+        if not self.settings.tactical_mechanism_enabled:
+            disabled.add("analyze_tactics")
+        if disabled:
+            tool_defs = [t for t in TOOL_DEFINITIONS if t["name"] not in disabled]
         common = dict(
             model=tier_cfg.model,
             effort=tier_cfg.effort,

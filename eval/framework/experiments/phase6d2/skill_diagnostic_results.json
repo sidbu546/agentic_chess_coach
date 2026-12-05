@@ -1,0 +1,266 @@
+{
+  "schema": "phase6d2_skill_diagnostic_v0",
+  "summary": {
+    "n": 12,
+    "passed": 12,
+    "failed_ids": [],
+    "avg_engine_calls": 1.0
+  },
+  "results": [
+    {
+      "id": "d2_abs_pin_exploit",
+      "control": "positive",
+      "elapsed_s": 0.07,
+      "engine_calls": 1,
+      "nodes_used": 80048,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "pin_exploitation",
+          "level": "refuted",
+          "hyp": "Pressure relative alignment (not proven material loss from alignment alone)"
+        }
+      ],
+      "checks": {
+        "kinds_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_irrelevant_pin",
+      "control": "negative",
+      "elapsed_s": 0.068,
+      "engine_calls": 2,
+      "nodes_used": 160202,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "hanging_capture",
+          "level": "refuted",
+          "hyp": "Capture that may win material after defenses"
+        },
+        {
+          "kind": "clearance_discovery",
+          "level": "refuted",
+          "hyp": "Clearance / discovered attack / opened line after the candidate move"
+        }
+      ],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_relative_pin_not_loss",
+      "control": "negative",
+      "elapsed_s": 0.122,
+      "engine_calls": 2,
+      "nodes_used": 160039,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "clearance_discovery",
+          "level": "hypothesis_proposed",
+          "hyp": "Clearance / discovered attack / opened line after the candidate move"
+        }
+      ],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_winning_fork",
+      "control": "positive",
+      "elapsed_s": 0.032,
+      "engine_calls": 1,
+      "nodes_used": 80076,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "fork",
+          "level": "mechanism_supported_in_scope",
+          "hyp": "Double attack / fork against multiple vulnerable targets"
+        }
+      ],
+      "checks": {
+        "kinds_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_geo_fork_fails",
+      "control": "negative",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "hanging_capture",
+          "level": "unresolved",
+          "hyp": "fork"
+        }
+      ],
+      "checks": {
+        "not_only_supported": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_clearance",
+      "control": "positive",
+      "elapsed_s": 0.055,
+      "engine_calls": 4,
+      "nodes_used": 320128,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "hanging_capture",
+          "level": "mechanism_supported_in_scope",
+          "hyp": "Capture hanging/undefended piece"
+        },
+        {
+          "kind": "pin_exploitation",
+          "level": "mechanism_supported_in_scope",
+          "hyp": "Pressure relative alignment (not proven material loss from alignment alone)"
+        },
+        {
+          "kind": "clearance_discovery",
+          "level": "continuation_observed",
+          "hyp": "Clearance / discovered attack / opened line after the candidate move"
+        },
+        {
+          "kind": "hanging_capture",
+          "level": "mechanism_supported_in_scope",
+          "hyp": "Capture hanging/undefended piece"
+        },
+        {
+          "kind": "pin_exploitation",
+          "level": "mechanism_supported_in_scope",
+          "hyp": "Pressure relative alignment (not proven material loss from alignment alone)"
+        }
+      ],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_open_line_no_consequence",
+      "control": "negative",
+      "elapsed_s": 0.001,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "hanging_capture",
+          "level": "unresolved",
+          "hyp": "No mechanism established for this move within budget"
+        }
+      ],
+      "checks": {
+        "no_forced_support": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_trapped_in_scope",
+      "control": "positive",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "restricted_mobility",
+          "level": "refuted",
+          "hyp": "Piece on b1 may be trapped / restricted"
+        }
+      ],
+      "checks": {
+        "kind": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_safe_escape",
+      "control": "negative",
+      "elapsed_s": 0.0,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "restricted_mobility",
+          "level": "refuted",
+          "hyp": "Piece on d5 may be trapped / restricted"
+        }
+      ],
+      "checks": {
+        "kind": true,
+        "escape_ok": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_hanging_bishop",
+      "control": "positive",
+      "elapsed_s": 0.048,
+      "engine_calls": 1,
+      "nodes_used": 80023,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "hanging_capture",
+          "level": "mechanism_supported_in_scope",
+          "hyp": "Capture hanging/undefended piece"
+        }
+      ],
+      "checks": {
+        "kinds_any": true,
+        "levels_any": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_unresolved_mechanism",
+      "control": "negative",
+      "elapsed_s": 0.002,
+      "engine_calls": 0,
+      "nodes_used": 0,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "clearance_discovery",
+          "level": "hypothesis_proposed",
+          "hyp": "Clearance / discovered attack / opened line after the candidate move"
+        }
+      ],
+      "checks": {
+        "completed": true
+      },
+      "pass": true
+    },
+    {
+      "id": "d2_defended_not_hanging",
+      "control": "negative",
+      "elapsed_s": 0.061,
+      "engine_calls": 1,
+      "nodes_used": 80024,
+      "exhausted": false,
+      "mechanisms": [
+        {
+          "kind": "hanging_capture",
+          "level": "refuted",
+          "hyp": "Capture that may win material after defenses"
+        }
+      ],
+      "checks": {
+        "not_only_supported": true
+      },
+      "pass": true
+    }
+  ]
+}

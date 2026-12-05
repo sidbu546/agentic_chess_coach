@@ -1,0 +1,129 @@
+{
+  "schema": "phase6d2_tactical_mechanism_cases_v0",
+  "notes": ["DEV/constructed only — no FINAL_TEST learning."],
+  "cases": [
+    {
+      "id": "d2_abs_pin_exploit",
+      "control": "positive",
+      "category": "exploitable_absolute_pin",
+      "start_fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 3 3",
+      "question": "I am White. How can I exploit the pin on the knight?",
+      "objective": "explain_move",
+      "candidate_move": "b5c6",
+      "mechanism_hypothesis": "pin",
+      "expect": {"kinds_any": ["pin_exploitation", "hanging_capture", "clearance_discovery"]}
+    },
+    {
+      "id": "d2_irrelevant_pin",
+      "control": "negative",
+      "category": "irrelevant_visible_pin",
+      "start_fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5",
+      "question": "I am White. What is the strongest move here?",
+      "objective": "identify_mechanisms",
+      "expect": {"no_forced_pin_support_required": true}
+    },
+    {
+      "id": "d2_relative_pin_not_loss",
+      "control": "negative",
+      "category": "relative_alignment_not_material",
+      "start_fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "question": "Is Black's knight on c6 really losing material to a pin?",
+      "objective": "identify_mechanisms",
+      "expect": {"budget_ok": true}
+    },
+    {
+      "id": "d2_winning_fork",
+      "control": "positive",
+      "category": "genuine_winning_fork",
+      "start_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "question": "I am White. What is the tactical point of Ng5?",
+      "objective": "explain_move",
+      "candidate_move": "g5f7",
+      "mechanism_hypothesis": "fork",
+      "expect": {"kinds_any": ["fork", "hanging_capture"]}
+    },
+    {
+      "id": "d2_geo_fork_fails",
+      "control": "negative",
+      "category": "geometric_fork_fails",
+      "start_fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "question": "If I play Nxe5, is that a winning fork?",
+      "objective": "explain_move",
+      "candidate_move": "f3e5",
+      "mechanism_hypothesis": "fork",
+      "expect": {"not_only_supported": true}
+    },
+    {
+      "id": "d2_clearance",
+      "control": "positive",
+      "category": "clearance_combination",
+      "start_fen": "r3k2r/ppp2ppp/2n5/3qp3/1bB1P3/2N2N2/PPP2PPP/R1BQK2R w KQkq - 0 8",
+      "question": "What tactical idea does White have with a discovered attack or clearance?",
+      "objective": "identify_mechanisms",
+      "expect": {"budget_ok": true}
+    },
+    {
+      "id": "d2_open_line_no_consequence",
+      "control": "negative",
+      "category": "opened_line_no_consequence",
+      "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "question": "Does e4 open a decisive tactical line right now?",
+      "objective": "explain_move",
+      "candidate_move": "e2e4",
+      "expect": {"no_mechanism_supported_required": true}
+    },
+    {
+      "id": "d2_trapped_in_scope",
+      "control": "positive",
+      "category": "genuinely_trapped_in_scope",
+      "start_fen": "4k3/8/8/8/8/8/1p6/1N2K3 w - - 0 1",
+      "question": "Is White's knight trapped?",
+      "objective": "investigate_trapped",
+      "focus_squares": ["b1"],
+      "expect": {"kind": "restricted_mobility"}
+    },
+    {
+      "id": "d2_safe_escape",
+      "control": "negative",
+      "category": "restricted_with_escape",
+      "start_fen": "4k3/8/8/3n4/8/2P1P3/8/4K3 b - - 0 1",
+      "question": "Is Black's knight trapped?",
+      "objective": "investigate_trapped",
+      "focus_squares": ["d5"],
+      "expect": {"kind": "restricted_mobility", "not_apparently_trapped_only": true}
+    },
+    {
+      "id": "d2_hanging_bishop",
+      "control": "positive",
+      "category": "hanging_capture",
+      "start_fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "question": "Why does axb4 win material?",
+      "objective": "explain_move",
+      "candidate_move": "a3b4",
+      "mechanism_hypothesis": "hanging",
+      "expect": {"kinds_any": ["hanging_capture"], "levels_any": ["mechanism_supported_in_scope", "consequence_vs_sampled"]}
+    },
+    {
+      "id": "d2_unresolved_mechanism",
+      "control": "negative",
+      "category": "concrete_but_unresolved_mechanism",
+      "start_fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/3P4/2NBPN2/PPP2PPP/R1BQ1RK1 w - - 0 8",
+      "question": "Why is Ne5 better than a3 strategically/tactically?",
+      "objective": "contrast_moves",
+      "candidate_move": "f3e5",
+      "comparison_move": "a2a3",
+      "expect": {"budget_ok": true}
+    },
+    {
+      "id": "d2_defended_not_hanging",
+      "control": "negative",
+      "category": "attacked_but_defended",
+      "start_fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "question": "Can I take on e5 for free?",
+      "objective": "explain_move",
+      "candidate_move": "f3e5",
+      "mechanism_hypothesis": "hanging",
+      "expect": {"not_only_supported": true}
+    }
+  ]
+}

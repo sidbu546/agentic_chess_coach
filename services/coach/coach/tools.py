@@ -212,6 +212,58 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "analyze_tactics",
+        "description": (
+            "Investigate why a tactical idea works: board relationships → hypothesis → candidate → sampled "
+            "defenses → consequence. Use for 'why does this tactic work?', 'how do I exploit this pin?', "
+            "'why is this piece trapped?', 'what tactical idea did I miss?', or contrasting why A beats B "
+            "tactically. Returns mechanism evidence levels (geometric → supported_in_scope / refuted / "
+            "unresolved) — not coaching prose. Do not call after every review_move/analyze_threats; only when "
+            "mechanism explanation is needed. Objectives: explain_move, investigate_hypothesis, "
+            "identify_mechanisms, contrast_moves, investigate_trapped."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "objective": {
+                    "type": "string",
+                    "enum": [
+                        "explain_move",
+                        "investigate_hypothesis",
+                        "identify_mechanisms",
+                        "contrast_moves",
+                        "investigate_trapped",
+                    ],
+                },
+                "candidate_move": {
+                    "type": ["string", "null"],
+                    "description": "SAN/UCI for explain_move / investigate_hypothesis / contrast_moves.",
+                },
+                "comparison_move": {
+                    "type": ["string", "null"],
+                    "description": "SAN/UCI alternative for contrast_moves.",
+                },
+                "mechanism_hypothesis": {
+                    "type": ["string", "null"],
+                    "description": "Optional hypothesis text (e.g. 'absolute pin', 'fork', 'trapped knight').",
+                },
+                "focus_squares": {
+                    "type": ["array", "null"],
+                    "items": {"type": "string"},
+                    "description": "Required for investigate_trapped (target square); optional otherwise.",
+                },
+            },
+            "required": [
+                "objective",
+                "candidate_move",
+                "comparison_move",
+                "mechanism_hypothesis",
+                "focus_squares",
+            ],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -663,12 +715,14 @@ class ChessTools:
                 }
             )
         if hypothesis:
-            supported = any(t.get("status") == "supported" for t in threats)
+            supported = any(
+                t.get("status") in ("supported", "supported_vs_sampled_defenses") for t in threats
+            )
             self.investigation.note_hypothesis(
                 hypothesis,
                 status="supported_in_scope" if supported else "investigation_pending",
                 evidence_refs=[t.get("id") for t in threats if t.get("id")][:6],
-                note="analyze_threats evidence; teach only supported/defensible findings",
+                note="analyze_threats evidence; teach only supported/defensible findings; not exhaustive force",
             )
         budget = data.get("budget") or {}
         out = {
@@ -685,13 +739,91 @@ class ChessTools:
             "semantics": data.get("semantics"),
             "caution": (
                 "Structured threat evidence only. Do not claim forcing/forced outcomes beyond status and "
-                "examined defenses. Do not confuse engine eval with material counts. Prefer piece-language "
-                "material from material_after.summary when present."
+                "examined defenses (supported_vs_sampled ≠ mathematically forced). Do not confuse engine eval "
+                "with material counts. Prefer piece-language material from material_after.summary when present."
             ),
         }
         if note:
             out["orchestration_note"] = note
         return out
+
+    async def _tool_analyze_tactics(
+        self,
+        objective: str = "identify_mechanisms",
+        candidate_move: str | None = None,
+        comparison_move: str | None = None,
+        mechanism_hypothesis: str | None = None,
+        focus_squares: list[str] | None = None,
+    ) -> dict[str, Any]:
+        self.investigation.tactical_mechanisms += 1
+        cand_uci = None
+        cmp_uci = None
+        if candidate_move:
+            self._note("move")
+            cand_uci, reason = await self.client.to_uci(self.position, candidate_move)
+            if not cand_uci:
+                return {"error": reason or f"{candidate_move} is not legal here"}
+        if comparison_move:
+            self._note("move")
+            cmp_uci, reason = await self.client.to_uci(self.position, comparison_move)
+            if not cmp_uci:
+                return {"error": reason or f"{comparison_move} is not legal here"}
+        self._note("analyze-tactics")
+        try:
+            data = await self.client.analyze_tactics(
+                self.position,
+                objective=objective,
+                candidate_move=cand_uci,
+                comparison_move=cmp_uci,
+                mechanism_hypothesis=mechanism_hypothesis,
+                focus_squares=focus_squares,
+            )
+        except ChessApiError as exc:
+            return {"error": f"{exc.code}: {exc}"}
+        mechanisms = data.get("mechanisms") or []
+        compact = []
+        for m in mechanisms[:6]:
+            compact.append(
+                {
+                    "id": m.get("id"),
+                    "kind": m.get("kind"),
+                    "evidence_level": m.get("evidence_level"),
+                    "hypothesis": m.get("hypothesis"),
+                    "candidate": (m.get("candidate") or {}).get("san") or m.get("candidate"),
+                    "relationships": (m.get("relationships") or [])[:6],
+                    "threat_status": (m.get("threat_evidence") or {}).get("status"),
+                    "note": m.get("note"),
+                    "forcedness_claim": m.get("forcedness_claim"),
+                }
+            )
+        if mechanism_hypothesis:
+            supported = any(m.get("evidence_level") == "mechanism_supported_in_scope" for m in mechanisms)
+            self.investigation.note_hypothesis(
+                mechanism_hypothesis,
+                status="supported_in_scope" if supported else "investigation_pending",
+                evidence_refs=[m.get("id") for m in mechanisms if m.get("id")][:6],
+                note="analyze_tactics evidence; motif alone is not support",
+            )
+        budget = data.get("budget") or {}
+        return {
+            "objective": data.get("objective"),
+            "candidate": (data.get("candidate_move") or {}).get("san"),
+            "comparison": (data.get("comparison_move") or {}).get("san"),
+            "mechanisms": compact,
+            "mechanism_count": len(mechanisms),
+            "contrast_caution": (data.get("contrast") or {}).get("caution"),
+            "budget": {
+                "engine_calls": budget.get("engine_calls"),
+                "nodes_used": budget.get("nodes_used"),
+                "exhausted": budget.get("exhausted"),
+            },
+            "notes": data.get("notes"),
+            "semantics": data.get("semantics"),
+            "caution": (
+                "Mechanism evidence only. Do not treat geometric motifs or engine preference as proof. "
+                "supported_in_scope is vs sampled defenses — not exhaustive force. Name motifs only when useful."
+            ),
+        }
 
     async def _tool_review_last_move(self) -> dict[str, Any]:
         moves = self.position["moves"]

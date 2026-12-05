@@ -35,6 +35,7 @@ from ..handlers.health import health
 from ..handlers.move import play
 from ..handlers.position import describe
 from ..handlers.review_move import review_move
+from ..handlers.tactical_mechanism import analyze_tactics
 from ..handlers.threat_analysis import analyze_threats
 from ..handlers.verify import verify
 from .validation import Contract
@@ -51,6 +52,7 @@ POST_ROUTES: dict[str, tuple[str, Handler]] = {
     "/v1/compare": ("CompareRequest", compare),
     "/v1/review-move": ("ReviewMoveRequest", review_move),
     "/v1/analyze-threats": ("AnalyzeThreatsRequest", analyze_threats),
+    "/v1/analyze-tactics": ("AnalyzeTacticsRequest", analyze_tactics),
     "/v1/verify": ("VerifyRequest", verify),
 }
 

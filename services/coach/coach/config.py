@@ -46,6 +46,10 @@ class Settings:
     threat_analysis_enabled: bool = field(
         default_factory=lambda: _env("COACH_THREAT_ANALYSIS", "1") not in ("0", "false", "False", "no")
     )
+    # Phase 6D.2 Tactical Mechanism Analysis skill exposure.
+    tactical_mechanism_enabled: bool = field(
+        default_factory=lambda: _env("COACH_TACTICAL_MECHANISM", "1") not in ("0", "false", "False", "no")
+    )
 
     def resolved_llm(self) -> str:
         if self.llm == "auto":

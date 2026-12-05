@@ -7,19 +7,18 @@ Operational definitions (skill-local):
 - attack: geometric attacking relationship (may ignore pins for geometry).
 - potential_threat: candidate move/idea needing investigation.
 - concrete_threat: investigated candidate with a supported adverse consequence
-  against examined defenses within budget.
+  against *sampled* defenses within budget (not exhaustively forced).
 - forcing_move: substantially constrains replies (checks/captures are candidates).
-- forced_outcome: consequence established against examined alternatives (not PV-alone).
+- consequence_vs_sampled_defenses: outcome established against examined replies only.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 from typing import Any
 from uuid import uuid4
 
 import chess
 
-from ..engine.budgets import THREAT_ANALYSIS_NODES, LimitSpec
+from ..engine.budgets import THREAT_ANALYSIS_NODES
 from ..engine.pool import EnginePool
 from ..engine.search import _request
 from ..engine.types import EngineTimeout, EngineUnavailable, SearchResult
@@ -29,8 +28,8 @@ from ..rules import material
 from ..rules.board import is_legal, parse_uci
 from ..rules.relations import alignments, hanging_pieces
 from ..rules.status import game_status
+from .shared_budget import SharedBudget
 
-# Frozen skill budget (server-owned); node limit lives in engine.budgets.
 MAX_CANDIDATES = 5
 MAX_DEFENSES = 4
 MAX_ENGINE_CALLS = 8
@@ -38,34 +37,32 @@ BUDGET_NAME = "threat_analysis"
 
 OBJECTIVES = frozenset(
     {
-        "immediate_opportunities",  # threats STM can create now
-        "opponent_pressure",  # pressure STM must address (hanging/in-check); no illegal pass
-        "after_move",  # after a proposed legal move: what it threatens
-        "investigate_candidate",  # investigate one supplied candidate
+        "immediate_opportunities",
+        "opponent_pressure",
+        "after_move",
+        "investigate_candidate",
+    }
+)
+
+CONSEQUENCE_KINDS = frozenset(
+    {
+        "legal_illustrative_continuation",
+        "engine_supported_consequence",
+        "consequence_vs_sampled_defenses",
+        "exhaustively_established_consequence",  # reserved; skill does not claim this under bounded budgets
+        "unresolved_outcome",
     }
 )
 
 
-@dataclass
-class Budget:
-    nodes: int = THREAT_ANALYSIS_NODES
-    max_candidates: int = MAX_CANDIDATES
-    max_defenses: int = MAX_DEFENSES
-    max_engine_calls: int = MAX_ENGINE_CALLS
-    engine_calls: int = 0
-    nodes_used: int = 0
-    exhausted: bool = False
-    notes: list[str] = field(default_factory=list)
-
-    def limit(self) -> LimitSpec:
-        return LimitSpec(nodes=self.nodes, name=BUDGET_NAME)
-
-    def charge(self, result: SearchResult) -> None:
-        self.engine_calls += 1
-        self.nodes_used += int(result.nodes or 0)
-        if self.engine_calls >= self.max_engine_calls:
-            self.exhausted = True
-            self.notes.append("engine-call budget exhausted")
+def _new_budget() -> SharedBudget:
+    return SharedBudget(
+        name=BUDGET_NAME,
+        nodes=THREAT_ANALYSIS_NODES,
+        max_engine_calls=MAX_ENGINE_CALLS,
+        max_candidates=MAX_CANDIDATES,
+        max_defenses=MAX_DEFENSES,
+    )
 
 
 def _move_obj(board: chess.Board, move: chess.Move) -> dict:
@@ -87,7 +84,15 @@ def _material_snapshot(board: chess.Board) -> dict:
     }
 
 
-def _search(pool: EnginePool, board: chess.Board, budget: Budget, *, multipv: int = 1, root_moves=None) -> SearchResult | None:
+def _search(
+    pool: EnginePool,
+    board: chess.Board,
+    budget: SharedBudget,
+    *,
+    multipv: int = 1,
+    root_moves=None,
+    role: str = "threat_search",
+) -> SearchResult | None:
     if budget.exhausted:
         return None
     try:
@@ -96,7 +101,8 @@ def _search(pool: EnginePool, board: chess.Board, budget: Budget, *, multipv: in
         raise engine_timeout(str(exc)) from exc
     except EngineUnavailable as exc:
         raise engine_unavailable(str(exc)) from exc
-    budget.charge(result)
+    roots = list(root_moves) if root_moves is not None else None
+    budget.charge(result, role=role, multipv=multipv, root_moves=roots)
     return result
 
 
@@ -115,8 +121,8 @@ def _loose_enemy_targets(board: chess.Board) -> list[chess.Square]:
     return out
 
 
-def _candidate_moves(board: chess.Board) -> list[tuple[chess.Move, str, dict]]:
-    """Bounded STM candidates: checks, hanging captures, loose captures, then quiet multipv later."""
+def candidate_threat_moves(board: chess.Board) -> list[tuple[chess.Move, str, dict]]:
+    """Public helper for composition: bounded STM threat candidates."""
     cands: list[tuple[chess.Move, str, dict]] = []
     seen: set[str] = set()
 
@@ -138,11 +144,9 @@ def _candidate_moves(board: chess.Board) -> list[tuple[chess.Move, str, dict]]:
         elif board.is_capture(move) and move.to_square in loose:
             add(move, "capture_loose", {"target": _piece_wire(board, move.to_square)})
 
-    # Pin-aware: captures of absolutely/relatively pinned enemy pieces (alignment facts).
     for aln in alignments(board):
         if not aln.shields_own_piece:
             continue
-        # Enemy piece on the pin line (front) is a capture target for the STM.
         if aln.front.color == board.turn:
             continue
         for move in board.legal_moves:
@@ -155,11 +159,10 @@ def _candidate_moves(board: chess.Board) -> list[tuple[chess.Move, str, dict]]:
                         "absolute": aln.is_absolute_pin,
                     },
                 )
-
     return cands
 
 
-def _classify_severity(after: chess.Board, before: chess.Board, *, mate: bool, material_gain_cp: int, defended: bool) -> str:
+def _classify_severity(*, mate: bool, material_gain_cp: int, defended: bool) -> str:
     if mate:
         return "immediate_mate_threat"
     if material_gain_cp >= 300 and not defended:
@@ -173,22 +176,23 @@ def _classify_severity(after: chess.Board, before: chess.Board, *, mate: bool, m
     return "potential_unconfirmed"
 
 
-def _investigate_candidate(
+def investigate_threat_candidate(
     board: chess.Board,
     move: chess.Move,
     kind: str,
     meta: dict,
     pool: EnginePool,
-    budget: Budget,
+    budget: SharedBudget,
     *,
-    threat_id: str,
+    threat_id: str | None = None,
 ) -> dict[str, Any]:
+    """Investigate one candidate; charges `budget` (shared-safe)."""
+    threat_id = threat_id or f"t-{uuid4().hex[:8]}"
     before_mat = material.balance(board)
     san_before = board.san(move)
     after = board.copy()
     after.push(move)
     after_mat = material.balance(after)
-    # Gain from mover's perspective (White-minus-Black): if White moved, positive delta helps White.
     raw_delta = after_mat - before_mat
     mover_gain = raw_delta if board.turn == chess.WHITE else -raw_delta
     status = game_status(after)
@@ -201,20 +205,19 @@ def _investigate_candidate(
 
     defenses: list[dict] = []
     best_defense_holds = False
+    search_ids: list[str] = []
     if not mate and not status.is_game_over and not budget.exhausted:
-        # Opponent replies: prefer engine multipv among legal moves.
-        result = _search(pool, after, budget, multipv=min(3, budget.max_defenses))
+        result = _search(pool, after, budget, multipv=min(3, budget.max_defenses), role="defense_multipv")
         reply_moves: list[chess.Move] = []
         if result and result.lines:
+            search_ids.append(result.id)
             for line in result.lines[: budget.max_defenses]:
                 if line.pv:
                     reply_moves.append(line.pv[0])
-        # Always include capturing the checking/capturing piece if legal.
         for m in after.legal_moves:
-            if after.is_capture(m) and m.to_square == move.to_square:
-                if m not in reply_moves:
-                    reply_moves.insert(0, m)
-        seen = set()
+            if after.is_capture(m) and m.to_square == move.to_square and m not in reply_moves:
+                reply_moves.insert(0, m)
+        seen: set[str] = set()
         for rm in reply_moves[: budget.max_defenses]:
             if rm.uci() in seen or not is_legal(after, rm):
                 continue
@@ -223,11 +226,8 @@ def _investigate_candidate(
             san = after.san(rm)
             b2.push(rm)
             bal2 = material.balance(b2)
-            # Did the defense restore material / escape mate?
             gain_after_reply = (bal2 - before_mat) if board.turn == chess.WHITE else -(bal2 - before_mat)
             st2 = game_status(b2)
-            viable = not st2.is_game_over or st2.state != "checkmate" or st2.winner == (not board.turn)
-            # Viable if mover's net gain collapses near 0 or defender mates
             holds = gain_after_reply <= 50 and not mate
             if st2.state == "checkmate" and st2.winner != board.turn:
                 holds = True
@@ -243,13 +243,23 @@ def _investigate_candidate(
                 }
             )
 
-    severity = _classify_severity(after, board, mate=mate, material_gain_cp=mover_gain, defended=best_defense_holds)
+    severity = _classify_severity(mate=mate, material_gain_cp=mover_gain, defended=best_defense_holds)
     supported = mate or (mover_gain >= 100 and not best_defense_holds)
-    outcome = "supported" if supported else ("unresolved" if budget.exhausted else "refuted_or_defended")
     if severity == "no_concrete_threat_established":
         outcome = "no_concrete_threat"
-    if severity == "defensible_threat":
+        consequence_kind = "unresolved_outcome"
+    elif severity == "defensible_threat":
         outcome = "defensible"
+        consequence_kind = "consequence_vs_sampled_defenses"
+    elif supported:
+        outcome = "supported_vs_sampled_defenses"
+        consequence_kind = "mate" if mate else "consequence_vs_sampled_defenses"
+    elif budget.exhausted:
+        outcome = "unresolved"
+        consequence_kind = "unresolved_outcome"
+    else:
+        outcome = "refuted_or_defended"
+        consequence_kind = "consequence_vs_sampled_defenses"
 
     return {
         "id": threat_id,
@@ -268,24 +278,31 @@ def _investigate_candidate(
         "defense_scope": f"examined up to {len(defenses)} replies; not exhaustive",
         "severity": severity,
         "status": outcome,
+        "consequence_kind": consequence_kind,
+        "forcedness_claim": "none",
+        "search_ids": search_ids,
         "limitations": [
             "Defense list is bounded; unexamined legal replies may exist.",
             "Attacker/defender counts are not full static exchange evaluation.",
+            "Supported status means consequence held against sampled defenses, not mathematical force.",
         ],
     }
 
 
 def _opponent_pressure(board: chess.Board) -> list[dict]:
-    """Pressure the side to move must consider — no hypothetical pass."""
+    """Direct board pressure only: in-check and hanging own pieces. Not exhaustive opponent threats."""
     findings = []
     if board.is_check():
         findings.append(
             {
                 "id": f"pressure-check-{uuid4().hex[:8]}",
                 "kind": "in_check",
-                "status": "concrete_threat",
+                "status": "direct_board_pressure",
                 "severity": "immediate_check",
-                "note": "Side to move is in check; replies are constrained to legal check evasions.",
+                "note": (
+                    "Side to move is in check; replies are constrained to legal check evasions. "
+                    "This is direct board pressure, not a complete opponent-threat catalogue."
+                ),
                 "hanging": [],
             }
         )
@@ -303,9 +320,13 @@ def _opponent_pressure(board: chess.Board) -> list[dict]:
                 ],
                 "note": (
                     "Own piece is currently hanging (attacked, not defended). Opponent may capture it on a "
-                    "subsequent turn if it remains hanging after our move. This is not a hypothetical pass."
+                    "subsequent turn if it remains hanging after our move. Not a hypothetical pass; not proof "
+                    "of a verified tactical intention beyond the hanging fact."
                 ),
-                "limitations": ["Whether every STM move leaves it hanging was not exhaustively checked here."],
+                "limitations": [
+                    "opponent_pressure is limited to checks and hanging own pieces — not exhaustive threat detection.",
+                    "Whether every STM move leaves it hanging was not exhaustively checked here.",
+                ],
             }
         )
     if not findings:
@@ -315,7 +336,10 @@ def _opponent_pressure(board: chess.Board) -> list[dict]:
                 "kind": "none",
                 "status": "no_concrete_threat_established",
                 "severity": "no_concrete_threat_established",
-                "note": "No check and no hanging own pieces detected by Core hanging rules.",
+                "note": (
+                    "No check and no hanging own pieces under Core hanging rules. "
+                    "Quiet tactical threats are out of scope for opponent_pressure."
+                ),
             }
         )
     return findings
@@ -329,19 +353,24 @@ def analyze_threats(
     proposed_move: str | None = None,
     candidate_move: str | None = None,
     focus_squares: list[str] | None = None,
+    budget: SharedBudget | None = None,
 ) -> dict:
     if objective not in OBJECTIVES:
         raise ContractError("invalid_request", f"unknown objective {objective!r}; choose from {sorted(OBJECTIVES)}")
     if board.is_game_over():
         raise ContractError("invalid_request", "Cannot analyze threats: the game is over.")
 
-    budget = Budget()
+    own_budget = budget is None
+    budget = budget or _new_budget()
     threats: list[dict] = []
     notes: list[str] = [
         "Checks/captures are candidate forcing moves, not automatic forced outcomes.",
-        "Illustrative engine PVs are not treated as forced unless examined defenses support that claim.",
-        "Hypothetical side-to-move pass is not used; opponent pressure uses hanging/in-check facts.",
+        "Illustrative engine PVs are not treated as forced; consequences are vs sampled defenses.",
+        "Hypothetical side-to-move pass is not used; opponent_pressure is checks + hanging own pieces only.",
+        "supported_vs_sampled_defenses ≠ exhaustively forced.",
     ]
+    if not own_budget:
+        notes.append("Using shared/composed investigation budget.")
 
     root = board
     prefix: list[dict] = []
@@ -366,22 +395,18 @@ def analyze_threats(
         mv = parse_uci(candidate_move)
         if not is_legal(root, mv):
             raise ContractError("invalid_request", f"{candidate_move} is not legal in the analysis position")
-        threats.append(
-            _investigate_candidate(root, mv, "supplied_candidate", {}, pool, budget, threat_id=f"t-{uuid4().hex[:8]}")
-        )
+        threats.append(investigate_threat_candidate(root, mv, "supplied_candidate", {}, pool, budget))
         return _response(board, objective, threats, budget, notes, prefix=prefix)
 
-    # immediate_opportunities or after_move opportunities for the side to move in `root`
-    cands = _candidate_moves(root)
+    cands = candidate_threat_moves(root)
     if focus_squares:
         focus = {chess.parse_square(s) for s in focus_squares if s}
         cands = [c for c in cands if c[0].from_square in focus or c[0].to_square in focus] + [
             c for c in cands if c[0].from_square not in focus and c[0].to_square not in focus
         ]
 
-    # Optionally seed with engine top move if not already included and budget allows.
     if not budget.exhausted:
-        discovery = _search(pool, root, budget, multipv=2)
+        discovery = _search(pool, root, budget, multipv=2, role="discovery")
         if discovery and discovery.lines:
             for line in discovery.lines[:2]:
                 if not line.pv:
@@ -389,7 +414,7 @@ def analyze_threats(
                 m0 = line.pv[0]
                 if all(m0.uci() != c[0].uci() for c in cands):
                     kind = "engine_candidate"
-                    meta = {}
+                    meta: dict = {}
                     if root.gives_check(m0):
                         kind = "check"
                     elif root.is_capture(m0):
@@ -405,9 +430,7 @@ def analyze_threats(
         if budget.exhausted:
             notes.append("Stopped candidate investigation: budget exhausted.")
             break
-        threats.append(
-            _investigate_candidate(root, move, kind, meta, pool, budget, threat_id=f"t-{uuid4().hex[:8]}")
-        )
+        threats.append(investigate_threat_candidate(root, move, kind, meta, pool, budget))
 
     if not threats:
         threats.append(
@@ -415,6 +438,8 @@ def analyze_threats(
                 "id": f"t-none-{uuid4().hex[:8]}",
                 "status": "no_concrete_threat",
                 "severity": "no_concrete_threat_established",
+                "consequence_kind": "unresolved_outcome",
+                "forcedness_claim": "none",
                 "note": "No check/capture/hanging/loose candidates generated within skill rules.",
                 "defenses_investigated": [],
             }
@@ -427,7 +452,7 @@ def _response(
     board: chess.Board,
     objective: str,
     threats: list[dict],
-    budget: Budget,
+    budget: SharedBudget,
     notes: list[str],
     *,
     prefix: list[dict],
@@ -438,24 +463,17 @@ def _response(
         "status": wire.status(game_status(board)),
         "analysis_position_prefix": prefix,
         "threats": threats,
-        "budget": {
-            "name": BUDGET_NAME,
-            "nodes_budget": budget.nodes,
-            "nodes_used": budget.nodes_used,
-            "engine_calls": budget.engine_calls,
-            "max_engine_calls": budget.max_engine_calls,
-            "max_candidates": budget.max_candidates,
-            "max_defenses": budget.max_defenses,
-            "exhausted": budget.exhausted,
-            "notes": budget.notes,
-        },
+        "budget": budget.as_wire(),
+        "searches": list(budget.searches),
         "notes": notes,
         "semantics": {
             "attack": "Geometric or legal attacking relationship; not proof of material loss.",
             "potential_threat": "Candidate requiring investigation.",
-            "concrete_threat": "Investigated opportunity with supported adverse consequence vs examined defenses.",
+            "concrete_threat": "Opportunity with adverse consequence against sampled defenses (not exhaustive force).",
             "forcing_move": "Constrains replies (checks/captures are candidates, not automatic).",
-            "forced_outcome": "Established against examined alternatives within budget — not a raw PV claim.",
-            "hypothetical_pass": "Not used. Opponent pressure uses in-check and hanging-own-piece facts.",
+            "consequence_vs_sampled_defenses": "Held against examined replies within budget — not mathematically forced.",
+            "exhaustively_established_consequence": "Not claimed by this skill under bounded budgets.",
+            "hypothetical_pass": "Not used. opponent_pressure = in-check + hanging own pieces only.",
+            "opponent_pressure_scope": "Not exhaustive opponent-threat detection.",
         },
     }
