@@ -56,6 +56,9 @@ RULES_BACKED: dict[str, Callable[[chess.Board, dict], ClaimCheck]] = {
     "hanging": lambda board, c: claims.hanging(board, _square(c["square"])),
     "in_check": lambda board, c: claims.in_check(board, _color(c["color"])),
     "material_balance": lambda board, c: claims.material_balance(board, c["balance_cp"]),
+    "material_piece_delta": lambda board, c: claims.material_piece_delta(
+        board, _color(c["color"]), wire.PIECE_TYPE_BY_NAME[c["piece_type"]], int(c["delta"])
+    ),
     "open_file": lambda board, c: claims.open_file(board, _file(c["file"]), _color(c["open_for"])),
     "bishop_pair": lambda board, c: claims.bishop_pair(board, _color(c["color"])),
     "doubled_pawns": lambda board, c: claims.doubled_pawns(board, _color(c["color"]), _file(c["file"])),
@@ -136,6 +139,15 @@ def _result(board: chess.Board, claim: dict, pool: EnginePool | None, limits: di
     result: dict = {"verdict": "supported" if outcome.holds else "refuted", "reason": outcome.reason}
     if outcome.evidence:
         result["facts"] = [wire.fact(relation) for relation in outcome.evidence]
+    # Attach inventory provenance for material claims (Phase 6A).
+    if kind in ("material_balance", "material_piece_delta"):
+        from ..rules import material as material_rules
+
+        result["material"] = {
+            **material_rules.inventory_both(board),
+            "summary": material_rules.imbalance_summary(board),
+            "pure_pawn_imbalance": material_rules.pure_pawn_imbalance(board),
+        }
     return result
 
 

@@ -1,4 +1,4 @@
-# analysis-schema — the Think64 shared contract (v0.2.0)
+# analysis-schema — the Think64 shared contract (v0.3.0)
 
 This package is the only thing the two halves of Think64 share. Person 1 (chess truth
 service) implements it; Person 2 (coach and product) calls it. Once both of you sign off
@@ -108,13 +108,16 @@ kinds they don't know. Renaming or removing anything is a breaking change; agree
 
 ## Changes
 
+**v0.3.0** — additive `POST /v1/review-move` (explanation-discipline evidence).
+
 **v0.2.0** — six structural claim types for `/v1/verify`, so the coach can verify what it says about
 material and pawn structure, not only tactics. All are rules-only (no engine) and deterministic.
 Example 21 covers each one with true and false cases.
 
 | Claim type | Fields | Supported when |
 | --- | --- | --- |
-| `material_balance` | `balance_cp` | White-minus-Black material (as in `Material.balance_cp`) equals it |
+| `material_balance` | `balance_cp` | White-minus-Black material (as in `Material.balance_cp`) equals it. Counting convention only — not permission to say “N pawns up” when non-pawn pieces differ. Results may include `material` inventory provenance. |
+| `material_piece_delta` | `color`, `piece_type`, `delta` | That colour has exactly `delta` more pieces of that type than the opponent |
 | `open_file` | `file`, `open_for` | `open_for` null: no pawns on the file. A colour: none of that colour's pawns, some of the other's |
 | `bishop_pair` | `color` | That side has bishops on both light and dark squares |
 | `doubled_pawns` | `color`, `file` | That side has two or more pawns on the file |
@@ -122,7 +125,7 @@ Example 21 covers each one with true and false cases.
 | `passed_pawn` | `square` | A pawn there, and no enemy pawn in front of it on its own or an adjacent file |
 
 Person 1: the real `/v1/verify` must support these; `_verify_structural` in `tools/chessref.py` is
-the reference. `schema_version` is now `0.2.0` in every response.
+the reference. `schema_version` is now `0.3.0` in every response.
 
 ## Not yet in the contract (planned)
 

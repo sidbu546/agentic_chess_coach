@@ -1,0 +1,152 @@
+{
+  "name": "review-move-gradual",
+  "method": "POST",
+  "path": "/v1/review-move",
+  "description": "S3 quiet mistake: MEANINGFULLY_WORSE with GRADUAL (no V1 concrete anchor).",
+  "request": {
+    "position": {
+      "moves": [],
+      "start_fen": "rn2kbnr/pp2p1pp/2p1bp2/3p4/3PPP2/7N/PPPqBKPP/RNBQ3R b kq - 5 9"
+    },
+    "move": "d2a5"
+  },
+  "status": 200,
+  "response": {
+    "schema_version": "0.3.0",
+    "reviewed_move": {
+      "uci": "d2a5",
+      "san": "Qa5"
+    },
+    "best_move": {
+      "uci": "d2d1",
+      "san": "Qxd1"
+    },
+    "verdict": "MEANINGFULLY_WORSE",
+    "gap": {
+      "expected_delta": 0.129038,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "best_score": {
+        "type": "cp",
+        "value": -62,
+        "pov": "white"
+      },
+      "reviewed_score": {
+        "type": "cp",
+        "value": 79,
+        "pov": "white"
+      }
+    },
+    "explanation": {
+      "mode": "GRADUAL",
+      "anchor": null
+    },
+    "refutation_line": [
+      {
+        "uci": "d2a5",
+        "san": "Qa5"
+      },
+      {
+        "uci": "b2b4",
+        "san": "b4"
+      },
+      {
+        "uci": "a5b4",
+        "san": "Qxb4"
+      },
+      {
+        "uci": "f4f5",
+        "san": "f5"
+      },
+      {
+        "uci": "e6f7",
+        "san": "Bf7"
+      },
+      {
+        "uci": "e4d5",
+        "san": "exd5"
+      },
+      {
+        "uci": "c6d5",
+        "san": "cxd5"
+      },
+      {
+        "uci": "b1a3",
+        "san": "Na3"
+      }
+    ],
+    "forcedness": "MULTIPLE_STRONG_REPLIES",
+    "searches": [
+      {
+        "id": "a42d6c5f71b8",
+        "role": "discovery",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 150033,
+        "depth": 17,
+        "time_ms": 115,
+        "multipv": 1,
+        "truncated": false,
+        "from_cache": false
+      },
+      {
+        "id": "daebf596bc28",
+        "role": "comparison",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 150034,
+        "depth": 16,
+        "time_ms": 118,
+        "multipv": 2,
+        "truncated": false,
+        "from_cache": false,
+        "root_moves": [
+          "d2d1",
+          "d2a5"
+        ]
+      },
+      {
+        "id": "e92efeda4a3a",
+        "role": "forcedness",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 150129,
+        "depth": 14,
+        "time_ms": 114,
+        "multipv": 2,
+        "truncated": false,
+        "from_cache": false
+      }
+    ],
+    "policy": {
+      "budget_name": "review_move",
+      "nodes": 150000,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "severity": "lichess_logistic"
+    },
+    "position": {
+      "fen": "rn2kbnr/pp2p1pp/2p1bp2/3p4/3PPP2/7N/PPPqBKPP/RNBQ3R b kq - 5 9",
+      "side_to_move": "black",
+      "fullmove_number": 9,
+      "halfmove_clock": 5,
+      "ply": 0
+    },
+    "status": {
+      "state": "ongoing",
+      "is_game_over": false,
+      "in_check": false,
+      "winner": null,
+      "claimable_draws": []
+    }
+  }
+}

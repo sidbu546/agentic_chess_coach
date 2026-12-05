@@ -14,7 +14,7 @@ class SchemaVersion(RootModel[str]):
         str,
         Field(
             description='Contract version. Minor bumps may add fields; anything else is a breaking change.',
-            pattern='^0\\.2\\.\\d+$',
+            pattern='^0\\.3\\.\\d+$',
         ),
     ]
 
@@ -432,6 +432,17 @@ class MaterialBalanceClaim(BaseModel):
     balance_cp: int
 
 
+class MaterialPieceDeltaClaim(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: str
+    type: Literal['material_piece_delta']
+    color: Color
+    piece_type: PieceType
+    delta: int
+
+
 class OpenFileClaim(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -595,6 +606,131 @@ class CompareRequest(BaseModel):
     limits: Limits | None = None
 
 
+class ReviewMoveRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    position: PositionRef
+    move: UciMove
+
+
+class ReviewMoveVerdict(Enum):
+    BEST = 'BEST'
+    EFFECTIVELY_EQUAL = 'EFFECTIVELY_EQUAL'
+    SLIGHTLY_WORSE = 'SLIGHTLY_WORSE'
+    MEANINGFULLY_WORSE = 'MEANINGFULLY_WORSE'
+
+
+class ReviewExplanationMode(Enum):
+    NONE = 'NONE'
+    SLIGHT_ONLY = 'SLIGHT_ONLY'
+    CONCRETE = 'CONCRETE'
+    GRADUAL = 'GRADUAL'
+
+
+class ReviewAnchorKind(Enum):
+    MATE = 'MATE'
+    MATERIAL_LOSS = 'MATERIAL_LOSS'
+    FORCED_DRAW = 'FORCED_DRAW'
+
+
+class ReviewForcedness(Enum):
+    UNIQUE_OR_NEAR_UNIQUE = 'UNIQUE_OR_NEAR_UNIQUE'
+    MULTIPLE_STRONG_REPLIES = 'MULTIPLE_STRONG_REPLIES'
+    UNKNOWN = 'UNKNOWN'
+
+
+class ReviewGap(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    expected_delta: Annotated[
+        float,
+        Field(
+            description='Advantage of best over reviewed in expected-score units (mover POV).'
+        ),
+    ]
+    epsilon: float
+    delta: float
+    best_score: Score
+    reviewed_score: Score
+
+
+class ReviewAnchor(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: str
+    kind: ReviewAnchorKind
+    at_ply: Annotated[int, Field(ge=1)]
+    summary: str
+
+
+class ReviewExplanation(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    mode: ReviewExplanationMode
+    anchor: ReviewAnchor | None
+
+
+class Role(Enum):
+    discovery = 'discovery'
+    comparison = 'comparison'
+    refutation = 'refutation'
+    forcedness = 'forcedness'
+
+
+class ReviewSearchMeta(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: str
+    role: Role
+    engine: EngineInfo
+    budget_name: str
+    nodes: Annotated[int, Field(ge=0)]
+    depth: Annotated[int, Field(ge=0)]
+    time_ms: Annotated[int, Field(ge=0)]
+    multipv: Annotated[int, Field(ge=1)]
+    root_moves: list[UciMove] | None = None
+    truncated: bool
+    from_cache: bool
+
+
+class Severity(Enum):
+    lichess_logistic = 'lichess_logistic'
+
+
+class Policy(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    budget_name: str
+    nodes: int
+    epsilon: float
+    delta: float
+    severity: Severity
+
+
+class ReviewMoveResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: SchemaVersion
+    position: Position
+    status: GameStatus
+    reviewed_move: Move
+    best_move: Move
+    verdict: ReviewMoveVerdict
+    gap: ReviewGap
+    explanation: ReviewExplanation
+    refutation_line: list[Move] | None
+    forcedness: ReviewForcedness
+    searches: list[ReviewSearchMeta]
+    policy: Policy
+
+
 class GameRequest(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -695,6 +831,7 @@ class Claim(
         | BestMoveClaim
         | BetterThanClaim
         | MaterialBalanceClaim
+        | MaterialPieceDeltaClaim
         | OpenFileClaim
         | BishopPairClaim
         | DoubledPawnsClaim
@@ -715,6 +852,7 @@ class Claim(
         | BestMoveClaim
         | BetterThanClaim
         | MaterialBalanceClaim
+        | MaterialPieceDeltaClaim
         | OpenFileClaim
         | BishopPairClaim
         | DoubledPawnsClaim
@@ -725,6 +863,17 @@ class Claim(
             discriminator='type',
         ),
     ]
+
+
+class MaterialClaimEvidence(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    white: dict[str, int]
+    black: dict[str, int]
+    balance_cp: int
+    summary: str
+    pure_pawn_imbalance: bool
 
 
 class ClaimResult(BaseModel):
@@ -743,6 +892,7 @@ class ClaimResult(BaseModel):
         list[ChessFact] | None,
         Field(description='Facts that back the verdict, when there are any.'),
     ] = None
+    material: MaterialClaimEvidence | None = None
 
 
 class PositionResponse(BaseModel):

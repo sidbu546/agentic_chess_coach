@@ -89,6 +89,36 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/review-move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Review one legal move with server-side node budget and epsilon/delta gates.
+         *     Returns a verdict and explanation mode (NONE / SLIGHT_ONLY / CONCRETE / GRADUAL).
+         *     Callers must not pass search limits; policy is server-owned.
+         * @description Explanation licenses for coach integration (Phase 5):
+         *     - BEST / EFFECTIVELY_EQUAL (mode NONE): do not invent a superiority explanation.
+         *     - SLIGHTLY_WORSE (mode SLIGHT_ONLY): may state a small engine preference; do not present
+         *       a concrete causal reason as established unless separately verified.
+         *     - CONCRETE: may cite the verified refutation line, anchor, and forcedness-qualified language.
+         *     - GRADUAL: may state that the engine preference is meaningful and that no single verified
+         *       tactical event explains it in the searched horizon. Further strategic wording is LLM
+         *       interpretation and must be hedged accordingly.
+         *     GRADUAL is a first-class success (not a failure): the service must not force a mechanism.
+         */
+        post: operations["reviewMove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/verify": {
         parameters: {
             query?: never;
@@ -372,7 +402,7 @@ export interface components {
             differences: components["schemas"]["Difference"][];
         };
         /** @description A checkable statement the coach wants to make. `id` is chosen by the caller and echoed back. */
-        Claim: components["schemas"]["LegalMoveClaim"] | components["schemas"]["LegalLineClaim"] | components["schemas"]["PieceOnClaim"] | components["schemas"]["AttacksClaim"] | components["schemas"]["DefendsClaim"] | components["schemas"]["PinnedClaim"] | components["schemas"]["HangingClaim"] | components["schemas"]["InCheckClaim"] | components["schemas"]["MateInClaim"] | components["schemas"]["BestMoveClaim"] | components["schemas"]["BetterThanClaim"] | components["schemas"]["MaterialBalanceClaim"] | components["schemas"]["OpenFileClaim"] | components["schemas"]["BishopPairClaim"] | components["schemas"]["DoubledPawnsClaim"] | components["schemas"]["IsolatedPawnClaim"] | components["schemas"]["PassedPawnClaim"];
+        Claim: components["schemas"]["LegalMoveClaim"] | components["schemas"]["LegalLineClaim"] | components["schemas"]["PieceOnClaim"] | components["schemas"]["AttacksClaim"] | components["schemas"]["DefendsClaim"] | components["schemas"]["PinnedClaim"] | components["schemas"]["HangingClaim"] | components["schemas"]["InCheckClaim"] | components["schemas"]["MateInClaim"] | components["schemas"]["BestMoveClaim"] | components["schemas"]["BetterThanClaim"] | components["schemas"]["MaterialBalanceClaim"] | components["schemas"]["MaterialPieceDeltaClaim"] | components["schemas"]["OpenFileClaim"] | components["schemas"]["BishopPairClaim"] | components["schemas"]["DoubledPawnsClaim"] | components["schemas"]["IsolatedPawnClaim"] | components["schemas"]["PassedPawnClaim"];
         LegalMoveClaim: {
             id: string;
             /**
@@ -497,6 +527,37 @@ export interface components {
             type: "material_balance";
             balance_cp: number;
         };
+        /** @description `color` has exactly `delta` more pieces of `piece_type` than the opponent. */
+        MaterialPieceDeltaClaim: {
+            id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "material_piece_delta";
+            color: components["schemas"]["Color"];
+            piece_type: components["schemas"]["PieceType"];
+            delta: number;
+        };
+        MaterialClaimEvidence: {
+            white: {
+                pawn: number;
+                knight: number;
+                bishop: number;
+                rook: number;
+                queen: number;
+            };
+            black: {
+                pawn: number;
+                knight: number;
+                bishop: number;
+                rook: number;
+                queen: number;
+            };
+            balance_cp: number;
+            summary: string;
+            pure_pawn_imbalance: boolean;
+        };
         /** @description `open_for` null: the file has no pawns at all (an open file). `open_for` a colour: the file has no pawns of that colour but has pawns of the other (semi-open for that side), as in SemiOpenFileFact. */
         OpenFileClaim: {
             id: string;
@@ -560,6 +621,8 @@ export interface components {
             reason: string;
             /** @description Facts that back the verdict, when there are any. */
             facts?: components["schemas"]["ChessFact"][];
+            /** @description Present for material claim types; piece inventory used to decide the verdict. */
+            material?: components["schemas"]["MaterialClaimEvidence"];
         };
         GameNode: {
             id: string;
@@ -652,6 +715,71 @@ export interface components {
             best: components["schemas"]["CandidateLine"];
             /** @description One per requested move, in request order. */
             lines: components["schemas"]["ComparedLine"][];
+        };
+        ReviewMoveRequest: {
+            position: components["schemas"]["PositionRef"];
+            move: components["schemas"]["UciMove"];
+        };
+        /** @enum {string} */
+        ReviewMoveVerdict: "BEST" | "EFFECTIVELY_EQUAL" | "SLIGHTLY_WORSE" | "MEANINGFULLY_WORSE";
+        /** @enum {string} */
+        ReviewExplanationMode: "NONE" | "SLIGHT_ONLY" | "CONCRETE" | "GRADUAL";
+        /** @enum {string} */
+        ReviewAnchorKind: "MATE" | "MATERIAL_LOSS" | "FORCED_DRAW";
+        /** @enum {string} */
+        ReviewForcedness: "UNIQUE_OR_NEAR_UNIQUE" | "MULTIPLE_STRONG_REPLIES" | "UNKNOWN";
+        ReviewGap: {
+            /** @description Advantage of best over reviewed in expected-score units (mover POV). */
+            expected_delta: number;
+            epsilon: number;
+            delta: number;
+            best_score: components["schemas"]["Score"];
+            reviewed_score: components["schemas"]["Score"];
+        };
+        ReviewAnchor: {
+            id: string;
+            kind: components["schemas"]["ReviewAnchorKind"];
+            at_ply: number;
+            summary: string;
+        };
+        ReviewExplanation: {
+            mode: components["schemas"]["ReviewExplanationMode"];
+            anchor: components["schemas"]["ReviewAnchor"] | null;
+        };
+        ReviewSearchMeta: {
+            id: string;
+            /** @enum {string} */
+            role: "discovery" | "comparison" | "refutation" | "forcedness";
+            engine: components["schemas"]["EngineInfo"];
+            budget_name: string;
+            nodes: number;
+            depth: number;
+            time_ms: number;
+            multipv: number;
+            root_moves?: components["schemas"]["UciMove"][];
+            truncated: boolean;
+            from_cache: boolean;
+        };
+        ReviewMoveResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            position: components["schemas"]["Position"];
+            status: components["schemas"]["GameStatus"];
+            reviewed_move: components["schemas"]["Move"];
+            best_move: components["schemas"]["Move"];
+            verdict: components["schemas"]["ReviewMoveVerdict"];
+            gap: components["schemas"]["ReviewGap"];
+            explanation: components["schemas"]["ReviewExplanation"];
+            refutation_line: components["schemas"]["Move"][] | null;
+            forcedness: components["schemas"]["ReviewForcedness"];
+            searches: components["schemas"]["ReviewSearchMeta"][];
+            policy: {
+                budget_name: string;
+                nodes: number;
+                epsilon: number;
+                delta: number;
+                /** @enum {string} */
+                severity: "lichess_logistic";
+            };
         };
         VerifyRequest: {
             position: components["schemas"]["PositionRef"];
@@ -830,6 +958,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompareResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+            503: components["responses"]["EngineUnavailable"];
+        };
+    };
+    reviewMove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewMoveRequest"];
+            };
+        };
+        responses: {
+            /** @description Move reviewed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewMoveResponse"];
                 };
             };
             422: components["responses"]["Unprocessable"];

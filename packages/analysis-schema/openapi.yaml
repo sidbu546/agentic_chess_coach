@@ -1,12 +1,15 @@
 openapi: 3.1.0
 info:
   title: Think64 chess truth API
-  version: 0.2.0
+  version: 0.3.0
   summary: The contract between the chess truth service (Person 1) and the coach and product (Person 2).
   description: |
     Everything that crosses the boundary between the two halves of Think64 is defined here.
     This file is the single source of truth: the TypeScript and Python types, the mock server
     and the contract tests are all derived from it.
+
+    v0.3.0 is additive: existing v0.2 endpoints keep their shapes. New: `POST /v1/review-move`
+    (structured move-review evidence for explanation discipline).
 
     Conventions (decided in week 1, change only by bumping the version):
     - All endpoints take and return JSON. Field names are snake_case.
@@ -115,6 +118,38 @@ paths:
         "422": { $ref: "#/components/responses/Unprocessable" }
         "503": { $ref: "#/components/responses/EngineUnavailable" }
 
+  /v1/review-move:
+    post:
+      operationId: reviewMove
+      tags: [engine]
+      summary: |
+        Review one legal move with server-side node budget and epsilon/delta gates.
+        Returns a verdict and explanation mode (NONE / SLIGHT_ONLY / CONCRETE / GRADUAL).
+        Callers must not pass search limits; policy is server-owned.
+      description: |
+        Explanation licenses for coach integration (Phase 5):
+        - BEST / EFFECTIVELY_EQUAL (mode NONE): do not invent a superiority explanation.
+        - SLIGHTLY_WORSE (mode SLIGHT_ONLY): may state a small engine preference; do not present
+          a concrete causal reason as established unless separately verified.
+        - CONCRETE: may cite the verified refutation line, anchor, and forcedness-qualified language.
+        - GRADUAL: may state that the engine preference is meaningful and that no single verified
+          tactical event explains it in the searched horizon. Further strategic wording is LLM
+          interpretation and must be hedged accordingly.
+        GRADUAL is a first-class success (not a failure): the service must not force a mechanism.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ReviewMoveRequest" }
+      responses:
+        "200":
+          description: Move reviewed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReviewMoveResponse" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "503": { $ref: "#/components/responses/EngineUnavailable" }
+
   /v1/verify:
     post:
       operationId: verifyClaims
@@ -169,7 +204,7 @@ components:
     # ---------- primitives ----------
     SchemaVersion:
       type: string
-      pattern: "^0\\.2\\.\\d+$"
+      pattern: "^0\\.3\\.\\d+$"
       description: Contract version. Minor bumps may add fields; anything else is a breaking change.
     Square:
       type: string
@@ -531,6 +566,7 @@ components:
         - { $ref: "#/components/schemas/BestMoveClaim" }
         - { $ref: "#/components/schemas/BetterThanClaim" }
         - { $ref: "#/components/schemas/MaterialBalanceClaim" }
+        - { $ref: "#/components/schemas/MaterialPieceDeltaClaim" }
         - { $ref: "#/components/schemas/OpenFileClaim" }
         - { $ref: "#/components/schemas/BishopPairClaim" }
         - { $ref: "#/components/schemas/DoubledPawnsClaim" }
@@ -551,6 +587,7 @@ components:
           best_move: "#/components/schemas/BestMoveClaim"
           better_than: "#/components/schemas/BetterThanClaim"
           material_balance: "#/components/schemas/MaterialBalanceClaim"
+          material_piece_delta: "#/components/schemas/MaterialPieceDeltaClaim"
           open_file: "#/components/schemas/OpenFileClaim"
           bishop_pair: "#/components/schemas/BishopPairClaim"
           doubled_pawns: "#/components/schemas/DoubledPawnsClaim"
@@ -663,13 +700,30 @@ components:
     # Structural claims (v0.2). Rules-only and deterministic: no engine involved.
     MaterialBalanceClaim:
       type: object
-      description: "Material balance (White minus Black, pawn 100 / minor 300 / rook 500 / queen 900, as in Material.balance_cp) equals `balance_cp`. 0 means material is equal."
+      description: >
+        Nominal material balance (White minus Black, pawn 100 / minor 300 / rook 500 / queen 900,
+        as in Material.balance_cp) equals `balance_cp`. 0 means material is equal.
+        This is a counting convention, not permission to describe the imbalance as 'N pawns up'
+        when non-pawn pieces differ.
       additionalProperties: false
       required: [id, type, balance_cp]
       properties:
         id: { type: string }
         type: { const: material_balance }
         balance_cp: { type: integer }
+    MaterialPieceDeltaClaim:
+      type: object
+      description: >
+        `color` has exactly `delta` more pieces of `piece_type` than the opponent
+        (positive means that colour is ahead in that piece type).
+      additionalProperties: false
+      required: [id, type, color, piece_type, delta]
+      properties:
+        id: { type: string }
+        type: { const: material_piece_delta }
+        color: { $ref: "#/components/schemas/Color" }
+        piece_type: { $ref: "#/components/schemas/PieceType" }
+        delta: { type: integer }
     OpenFileClaim:
       type: object
       description: "`open_for` null: the file has no pawns at all (an open file). `open_for` a colour: the file has no pawns of that colour but has pawns of the other (semi-open for that side), as in SemiOpenFileFact."
@@ -720,6 +774,38 @@ components:
         id: { type: string }
         type: { const: passed_pawn }
         square: { $ref: "#/components/schemas/Square" }
+    MaterialClaimEvidence:
+      type: object
+      description: >
+        Piece-count provenance attached to material_balance / material_piece_delta results.
+        `balance_cp` is the nominal counting convention; `summary` is piece-language coaching text;
+        `pure_pawn_imbalance` is true only when non-pawn piece counts are equal.
+      additionalProperties: false
+      required: [white, black, balance_cp, summary, pure_pawn_imbalance]
+      properties:
+        white:
+          type: object
+          additionalProperties: false
+          required: [pawn, knight, bishop, rook, queen]
+          properties:
+            pawn: { type: integer, minimum: 0 }
+            knight: { type: integer, minimum: 0 }
+            bishop: { type: integer, minimum: 0 }
+            rook: { type: integer, minimum: 0 }
+            queen: { type: integer, minimum: 0 }
+        black:
+          type: object
+          additionalProperties: false
+          required: [pawn, knight, bishop, rook, queen]
+          properties:
+            pawn: { type: integer, minimum: 0 }
+            knight: { type: integer, minimum: 0 }
+            bishop: { type: integer, minimum: 0 }
+            rook: { type: integer, minimum: 0 }
+            queen: { type: integer, minimum: 0 }
+        balance_cp: { type: integer }
+        summary: { type: string }
+        pure_pawn_imbalance: { type: boolean }
     ClaimResult:
       type: object
       additionalProperties: false
@@ -735,6 +821,9 @@ components:
           type: array
           description: Facts that back the verdict, when there are any.
           items: { $ref: "#/components/schemas/ChessFact" }
+        material:
+          description: Present for material claim types; piece inventory used to decide the verdict.
+          $ref: "#/components/schemas/MaterialClaimEvidence"
 
     # ---------- games ----------
     GameNode:
@@ -895,6 +984,121 @@ components:
           type: array
           description: One per requested move, in request order.
           items: { $ref: "#/components/schemas/ComparedLine" }
+
+    # ---------- review-move (v0.3 additive) ----------
+    ReviewMoveRequest:
+      type: object
+      additionalProperties: false
+      required: [position, move]
+      properties:
+        position: { $ref: "#/components/schemas/PositionRef" }
+        move: { $ref: "#/components/schemas/UciMove" }
+    ReviewMoveVerdict:
+      type: string
+      enum: [BEST, EFFECTIVELY_EQUAL, SLIGHTLY_WORSE, MEANINGFULLY_WORSE]
+    ReviewExplanationMode:
+      type: string
+      enum: [NONE, SLIGHT_ONLY, CONCRETE, GRADUAL]
+    ReviewAnchorKind:
+      type: string
+      enum: [MATE, MATERIAL_LOSS, FORCED_DRAW]
+    ReviewForcedness:
+      type: string
+      enum: [UNIQUE_OR_NEAR_UNIQUE, MULTIPLE_STRONG_REPLIES, UNKNOWN]
+    ReviewGap:
+      type: object
+      additionalProperties: false
+      required: [expected_delta, epsilon, delta, best_score, reviewed_score]
+      properties:
+        expected_delta:
+          type: number
+          description: Advantage of best over reviewed in expected-score units (mover POV).
+        epsilon: { type: number }
+        delta: { type: number }
+        best_score: { $ref: "#/components/schemas/Score" }
+        reviewed_score: { $ref: "#/components/schemas/Score" }
+    ReviewAnchor:
+      type: object
+      additionalProperties: false
+      required: [id, kind, at_ply, summary]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/ReviewAnchorKind" }
+        at_ply: { type: integer, minimum: 1 }
+        summary: { type: string }
+    ReviewExplanation:
+      type: object
+      additionalProperties: false
+      required: [mode, anchor]
+      properties:
+        mode: { $ref: "#/components/schemas/ReviewExplanationMode" }
+        anchor:
+          oneOf:
+            - { $ref: "#/components/schemas/ReviewAnchor" }
+            - { type: "null" }
+    ReviewSearchMeta:
+      type: object
+      additionalProperties: false
+      required: [id, role, engine, budget_name, nodes, depth, time_ms, multipv, truncated, from_cache]
+      properties:
+        id: { type: string }
+        role: { type: string, enum: [discovery, comparison, refutation, forcedness] }
+        engine: { $ref: "#/components/schemas/EngineInfo" }
+        budget_name: { type: string }
+        nodes: { type: integer, minimum: 0 }
+        depth: { type: integer, minimum: 0 }
+        time_ms: { type: integer, minimum: 0 }
+        multipv: { type: integer, minimum: 1 }
+        root_moves:
+          type: array
+          items: { $ref: "#/components/schemas/UciMove" }
+        truncated: { type: boolean }
+        from_cache: { type: boolean }
+    ReviewMoveResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - position
+        - status
+        - reviewed_move
+        - best_move
+        - verdict
+        - gap
+        - explanation
+        - refutation_line
+        - forcedness
+        - searches
+        - policy
+      properties:
+        schema_version: { $ref: "#/components/schemas/SchemaVersion" }
+        position: { $ref: "#/components/schemas/Position" }
+        status: { $ref: "#/components/schemas/GameStatus" }
+        reviewed_move: { $ref: "#/components/schemas/Move" }
+        best_move: { $ref: "#/components/schemas/Move" }
+        verdict: { $ref: "#/components/schemas/ReviewMoveVerdict" }
+        gap: { $ref: "#/components/schemas/ReviewGap" }
+        explanation: { $ref: "#/components/schemas/ReviewExplanation" }
+        refutation_line:
+          oneOf:
+            - type: array
+              items: { $ref: "#/components/schemas/Move" }
+            - { type: "null" }
+        forcedness: { $ref: "#/components/schemas/ReviewForcedness" }
+        searches:
+          type: array
+          items: { $ref: "#/components/schemas/ReviewSearchMeta" }
+        policy:
+          type: object
+          additionalProperties: false
+          required: [budget_name, nodes, epsilon, delta, severity]
+          properties:
+            budget_name: { type: string }
+            nodes: { type: integer }
+            epsilon: { type: number }
+            delta: { type: number }
+            severity: { type: string, enum: [lichess_logistic] }
+
     VerifyRequest:
       type: object
       additionalProperties: false

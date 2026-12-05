@@ -94,8 +94,30 @@ def in_check(board: chess.Board, color: chess.Color) -> ClaimCheck:
 # ---------------------------------------------------------------- material and structure
 
 def material_balance(board: chess.Board, balance_cp: int) -> ClaimCheck:
+    """Nominal material balance (White−Black cp). Reason includes piece-language summary.
+
+    `balance_cp` uses the counting convention (pawn 100, minor 300, rook 500, queen 900).
+    It is not a claim that the side is 'N pawns up' in chess-teaching language.
+    """
     actual = material.balance(board)
-    return ClaimCheck(actual == balance_cp, f"material balance is {actual} cp (White minus Black)")
+    summary = material.imbalance_summary(board)
+    return ClaimCheck(
+        actual == balance_cp,
+        f"material balance is {actual} cp (White minus Black); {summary}",
+    )
+
+
+def material_piece_delta(
+    board: chess.Board, color: chess.Color, piece_type: chess.PieceType, delta: int
+) -> ClaimCheck:
+    """`color` has `delta` more pieces of `piece_type` than the opponent (White−Black signed for white)."""
+    deltas = material.count_deltas(board)
+    actual = deltas[piece_type] if color == chess.WHITE else -deltas[piece_type]
+    word = chess.piece_name(piece_type)
+    return ClaimCheck(
+        actual == delta,
+        f"{_COLOR_NAME[color]} piece-count delta for {word} is {actual} (claimed {delta})",
+    )
 
 
 def open_file(board: chess.Board, file: int, open_for: chess.Color | None) -> ClaimCheck:

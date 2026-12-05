@@ -24,7 +24,9 @@ EXAMPLE_IDS = [example["name"] for example in EXAMPLES]
 
 # Fixtures that need a real engine. Phase 1 has none, so these cannot match yet.
 ENGINE_FIXTURES = {"start-analyze", "mate-in-one-analyze", "checkmate-analyze", "compare-italian",
-                   "verify-mate-claims"}
+                   "verify-mate-claims",
+                   "review-move-best", "review-move-effectively-equal", "review-move-slightly-worse",
+                   "review-move-concrete", "review-move-gradual"}
 
 
 def schema_errors(schema_name: str, instance) -> list[str]:

@@ -33,7 +33,8 @@ except ImportError:  # validation is optional; the mock still runs without it
 
 MOCK_ENGINE = {"name": "mock", "version": ref.SCHEMA_VERSION}
 REQUEST_SCHEMA = {"/v1/position": "PositionRequest", "/v1/move": "MoveRequest", "/v1/analyze": "AnalyzeRequest",
-                  "/v1/compare": "CompareRequest", "/v1/verify": "VerifyRequest", "/v1/game": "GameRequest"}
+                  "/v1/compare": "CompareRequest", "/v1/review-move": "ReviewMoveRequest",
+                  "/v1/verify": "VerifyRequest", "/v1/game": "GameRequest"}
 
 
 def key(path: str, body: dict | None) -> str:
@@ -51,7 +52,7 @@ def key(path: str, body: dict | None) -> str:
 FIXTURES = {}
 for f in sorted((ROOT / "examples").glob("*.json")):
     ex = json.loads(f.read_text())
-    if ex["status"] == 200 and ex["path"] in ("/v1/analyze", "/v1/compare", "/v1/verify"):
+    if ex["status"] == 200 and ex["path"] in ("/v1/analyze", "/v1/compare", "/v1/verify", "/v1/review-move"):
         FIXTURES[key(ex["path"], ex["request"])] = ex["response"]
 
 
@@ -99,10 +100,63 @@ def fake_verify(req):
     return ref.verify(req, None)  # rules claims are real, engine claims come back unverifiable
 
 
+def fake_review_move(req):
+    board = ref.build_board(req["position"])
+    if board.is_game_over():
+        raise ref.ContractError("invalid_request", "Cannot review a move: the game is over.")
+    uci = req["move"]
+    mv = ref.chess.Move.from_uci(uci)
+    if mv not in board.legal_moves:
+        raise ref.ContractError("invalid_request", f"{uci} is not legal here", details={"move": uci})
+    zero = {"type": "cp", "value": 0, "pov": "white"}
+    order = _fake_order(board)
+    best = ref.move_obj(board, order[0])
+    reviewed = ref.move_obj(board, mv)
+    is_best = uci == best["uci"]
+    return {
+        "schema_version": ref.SCHEMA_VERSION,
+        "position": ref.position(board),
+        "status": ref.status(board),
+        "reviewed_move": reviewed,
+        "best_move": best,
+        "verdict": "BEST" if is_best else "EFFECTIVELY_EQUAL",
+        "gap": {
+            "expected_delta": 0.0,
+            "epsilon": 0.015,
+            "delta": 0.10,
+            "best_score": zero,
+            "reviewed_score": zero,
+        },
+        "explanation": {"mode": "NONE", "anchor": None},
+        "refutation_line": None,
+        "forcedness": "UNKNOWN",
+        "searches": [{
+            "id": "mock_discovery",
+            "role": "discovery",
+            "engine": MOCK_ENGINE,
+            "budget_name": "review_move",
+            "nodes": 0,
+            "depth": 1,
+            "time_ms": 0,
+            "multipv": 1,
+            "truncated": False,
+            "from_cache": False,
+        }],
+        "policy": {
+            "budget_name": "review_move",
+            "nodes": 150000,
+            "epsilon": 0.015,
+            "delta": 0.10,
+            "severity": "lichess_logistic",
+        },
+    }
+
+
 # ---------------------------------------------------------------- routing
 
 LIVE = {"/v1/position": ref.describe, "/v1/move": ref.play, "/v1/game": ref.game}
-ENGINE = {"/v1/analyze": fake_analyze, "/v1/compare": fake_compare, "/v1/verify": fake_verify}
+ENGINE = {"/v1/analyze": fake_analyze, "/v1/compare": fake_compare, "/v1/verify": fake_verify,
+          "/v1/review-move": fake_review_move}
 
 
 def handle(path: str, body: dict) -> tuple[int, dict, str]:

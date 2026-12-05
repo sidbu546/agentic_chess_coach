@@ -8,13 +8,16 @@ from .types import LimitSpec
 # Contract default when the caller sets no depth / movetime / nodes.
 DEFAULT_DEPTH = 16
 
-# Named node budgets for Phase 3 experiments. Not used as the public default yet.
+# Named node budgets. Public analyze/compare still honour caller Limits by default.
 STANDARD_NODES = 250_000
 DEEP_NODES = 1_000_000
+# Frozen Phase 4 review_move experimental budget (server policy; not caller-tunable).
+REVIEW_MOVE_NODES = 150_000
 
 NAMED = {
     "standard": LimitSpec(nodes=STANDARD_NODES, name="standard"),
     "deep": LimitSpec(nodes=DEEP_NODES, name="deep"),
+    "review_move": LimitSpec(nodes=REVIEW_MOVE_NODES, name="review_move"),
 }
 
 

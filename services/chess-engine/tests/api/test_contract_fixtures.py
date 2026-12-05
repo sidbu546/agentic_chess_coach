@@ -24,7 +24,7 @@ def call(client, example: dict):
 
 
 def test_fixture_inventory():
-    assert len(EXAMPLES) == 25 and len(DETERMINISTIC) == 20 and len(NEEDS_ENGINE) == 5
+    assert len(EXAMPLES) == 30 and len(DETERMINISTIC) == 20 and len(NEEDS_ENGINE) == 10
     assert shared.RULES_PATHS == RULES_PATHS
 
 
@@ -58,7 +58,7 @@ def test_engine_fixture(client, example):
         # Without Stockfish: analyze/compare are 503; verify engine claims unverifiable.
         response = call(client, example)
         body = response.json()
-        if example["path"] in ("/v1/analyze", "/v1/compare"):
+        if example["path"] in ("/v1/analyze", "/v1/compare", "/v1/review-move"):
             assert response.status_code == 503
             assert body["error"]["code"] == "engine_unavailable"
             return
@@ -86,6 +86,11 @@ def test_engine_fixture(client, example):
         top = body["analysis"]["candidates"][0]
         assert top["move"]["uci"] == "h5f7" and top["score"] == {"type": "mate", "value": 1, "pov": "white"}
         assert body["analysis"]["engine"] == {"name": "Stockfish", "version": "17.1"}
+    if example["path"] == "/v1/review-move":
+        assert body["verdict"] == expected["verdict"]
+        assert body["explanation"]["mode"] == expected["explanation"]["mode"]
+        if expected["explanation"]["anchor"] is not None:
+            assert body["explanation"]["anchor"]["kind"] == expected["explanation"]["anchor"]["kind"]
 
 
 def test_every_fixture_is_accounted_for():

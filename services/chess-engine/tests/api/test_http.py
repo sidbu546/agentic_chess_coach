@@ -43,7 +43,7 @@ def error(response, status: int, code: str) -> dict:
 def test_health_reports_degraded_when_there_is_no_engine(client_no_engine):
     response = client_no_engine.get("/v1/health")
     assert response.status_code == 200
-    assert response.json() == {"schema_version": "0.2.0", "status": "degraded", "engine": None}
+    assert response.json() == {"schema_version": "0.3.0", "status": "degraded", "engine": None}
     assert not schema_errors("HealthResponse", response.json())
 
 
@@ -51,7 +51,7 @@ def test_health_reports_ok_when_stockfish_is_running(client):
     body = client.get("/v1/health").json()
     assert not schema_errors("HealthResponse", body)
     if client.app.state.pool is None:
-        assert body == {"schema_version": "0.2.0", "status": "degraded", "engine": None}
+        assert body == {"schema_version": "0.3.0", "status": "degraded", "engine": None}
     else:
         assert body["status"] == "ok"
         assert body["engine"] == {"name": "Stockfish", "version": "17.1"}
@@ -66,7 +66,7 @@ def test_rules_endpoints_answer_200_with_a_schema_valid_body(client, path):
     assert response.headers["content-type"] == "application/json"
     body = response.json()
     assert not schema_errors(RESPONSE_SCHEMA[path], body)
-    assert body["schema_version"] == "0.2.0"
+    assert body["schema_version"] == "0.3.0"
 
 
 def test_http_responses_equal_the_handler_output(client):
@@ -338,13 +338,13 @@ def test_settings_from_environment(monkeypatch):
 def test_service_version_matches_the_contract_file(client):
     from chess_service import SCHEMA_VERSION
     from tests.support import contract_schema
-    assert SCHEMA_VERSION == contract_schema.SPEC["info"]["version"] == "0.2.0"
+    assert SCHEMA_VERSION == contract_schema.SPEC["info"]["version"] == "0.3.0"
 
 
 def test_startup_fails_if_the_contract_file_has_another_version(tmp_path):
     from tests.support import CONTRACT_DIR
     other = tmp_path / "openapi.yaml"
-    other.write_text((CONTRACT_DIR / "openapi.yaml").read_text().replace("version: 0.2.0", "version: 0.3.0", 1))
+    other.write_text((CONTRACT_DIR / "openapi.yaml").read_text().replace("version: 0.3.0", "version: 0.4.0", 1))
     with pytest.raises(RuntimeError, match="0.3.0"):
         create_app(Settings(contract_path=other))
 

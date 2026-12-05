@@ -34,6 +34,7 @@ from ..handlers.game import game
 from ..handlers.health import health
 from ..handlers.move import play
 from ..handlers.position import describe
+from ..handlers.review_move import review_move
 from ..handlers.verify import verify
 from .validation import Contract
 
@@ -47,6 +48,7 @@ POST_ROUTES: dict[str, tuple[str, Handler]] = {
     "/v1/game": ("GameRequest", lambda body, pool: game(body)),
     "/v1/analyze": ("AnalyzeRequest", analyze),
     "/v1/compare": ("CompareRequest", compare),
+    "/v1/review-move": ("ReviewMoveRequest", review_move),
     "/v1/verify": ("VerifyRequest", verify),
 }
 

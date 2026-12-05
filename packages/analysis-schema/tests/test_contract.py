@@ -93,6 +93,22 @@ def check_semantics(example: dict, body: dict):
                 assert line["loss_cp"] == 0
     if path == "/v1/verify":
         assert [r["id"] for r in body["results"]] == [c["id"] for c in req["claims"]]
+    if path == "/v1/review-move":
+        assert body["reviewed_move"]["uci"] == req["move"]
+        assert body["policy"]["nodes"] == 150_000
+        assert body["policy"]["epsilon"] == 0.015
+        assert body["policy"]["delta"] == 0.10
+        mode = body["explanation"]["mode"]
+        verdict = body["verdict"]
+        if verdict in ("BEST", "EFFECTIVELY_EQUAL"):
+            assert mode == "NONE" and body["explanation"]["anchor"] is None
+        if verdict == "SLIGHTLY_WORSE":
+            assert mode == "SLIGHT_ONLY" and body["explanation"]["anchor"] is None
+        if mode == "CONCRETE":
+            assert verdict == "MEANINGFULLY_WORSE" and body["explanation"]["anchor"] is not None
+        if mode == "GRADUAL":
+            assert verdict == "MEANINGFULLY_WORSE" and body["explanation"]["anchor"] is None
+        assert body["searches"], "searches provenance required"
     if path == "/v1/game":
         ids = {n["id"] for n in body["nodes"]}
         for n in body["nodes"]:

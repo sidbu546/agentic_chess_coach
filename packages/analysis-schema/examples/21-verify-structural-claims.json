@@ -65,12 +65,31 @@
   },
   "status": 200,
   "response": {
-    "schema_version": "0.2.0",
+    "schema_version": "0.3.0",
     "results": [
       {
         "id": "s1",
         "verdict": "supported",
-        "reason": "material balance is 0 cp (White minus Black)"
+        "reason": "material balance is 0 cp (White minus Black); material is equal",
+        "material": {
+          "white": {
+            "pawn": 8,
+            "knight": 1,
+            "bishop": 2,
+            "rook": 2,
+            "queen": 1
+          },
+          "black": {
+            "pawn": 8,
+            "knight": 2,
+            "bishop": 1,
+            "rook": 2,
+            "queen": 1
+          },
+          "balance_cp": 0,
+          "summary": "material is equal",
+          "pure_pawn_imbalance": false
+        }
       },
       {
         "id": "s2",

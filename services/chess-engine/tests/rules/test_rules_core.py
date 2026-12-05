@@ -217,7 +217,8 @@ def test_hanging_and_check_claims():
 
 def test_structure_claims():
     board = build_board(EDGE_FENS["doubled and isolated pawns"])
-    assert claims.material_balance(board, 200) == claims.ClaimCheck(True, "material balance is 200 cp (White minus Black)")
+    check = claims.material_balance(board, 200)
+    assert check.holds and "200 cp" in check.reason and "2 pawns" in check.reason
     assert claims.material_balance(board, 0).holds is False
     assert claims.open_file(board, 2, None) == claims.ClaimCheck(True, "c-file is open (no pawns on it)")
     assert claims.open_file(board, 3, None) == claims.ClaimCheck(False, "d-file is not open (white pawns on it)")
