@@ -72,3 +72,6 @@ python -m evaluation.puzzles.run --systems think64,claude-image      # ≈ $16; 
 ```
 
 Run on 2026-11-24. Model answers vary between runs, so expect a few points of difference on a re-run.
+
+**Raw results:** [results-104.md](results-104.md) (the generated report) and [results-104.json](results-104.json)
+(all 208 answers: each system's full reply, its FINAL line, the grade and the cost per puzzle).
