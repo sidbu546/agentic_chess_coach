@@ -8,13 +8,24 @@ from chess_service.rules.board import build_board
 
 
 def test_imbalance_summary_rook_up_not_pawn_metaphor():
-    # White rook + 3 pawns vs Black nothing on queenside leftovers → up a rook (and pawns).
+    # White rook + 3 pawns vs Black nothing → up a rook and 3 pawns.
     board = build_board("4k3/8/8/8/8/8/PPP5/R3K3 w - - 0 1")
     assert material.balance(board) == 500 + 300
     assert material.pure_pawn_imbalance(board) is False
     summary = material.imbalance_summary(board)
     assert "rook" in summary
     assert "pawns up" not in summary
+
+
+def test_imbalance_summary_rook_up_pawn_down_not_rook_and_pawn_up():
+    """L003-style inventory: White R+P vs Black 2P → up a rook but a pawn down (net +400)."""
+    board = build_board("R7/4k3/6p1/4p3/8/P7/4K3/8 b - - 0 37")
+    assert material.balance(board) == 400
+    assert material.count_deltas(board)[chess.ROOK] == 1
+    assert material.count_deltas(board)[chess.PAWN] == -1
+    summary = material.imbalance_summary(board)
+    assert summary == "White is up a rook but a pawn down"
+    assert "up a rook and a pawn" not in summary
 
 
 def test_pure_pawn_imbalance_allows_pawn_language():

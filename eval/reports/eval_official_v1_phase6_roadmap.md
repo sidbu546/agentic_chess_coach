@@ -2,6 +2,7 @@
 
 **Status:** Revised after Stage 1 qualitative analysis (`eval/reports/eval_official_v1_qualitative_reasoning_analysis.md`).  
 **Phase 6A:** Implemented on `jitarth/phase6a-verification-reliability` — see `eval/reports/phase6a_verification_reliability.md`.  
+**Phase 6B:** Implemented on `jitarth/phase6b-hypothesis-investigation-policy` — see `eval/reports/phase6b_hypothesis_investigation_policy.md` (hypothesis investigation, orchestration, teaching policy; material summary up/down fix).  
 **Inputs:** Official baseline FAIL on EG gate but PASS on CE/unsupported-proxy/efficiency; DEV learning proposals L001–L007; confirmed verifier material gap (L003).  
 **Constraint:** Do **not** train on FINAL_TEST Ideal Reasoning / corrections. Motivate from DEV; validate on DEV + fresh cases.
 

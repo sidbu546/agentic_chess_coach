@@ -12,6 +12,7 @@ from typing import Any
 from .memory import THEMES, detect_patterns, material_given_away, opening_habits
 from .board_text import describe_fact, fmt_score, position_brief
 from .chess_client import ChessApiError, ChessClient
+from .investigation import InvestigationState, relationship_digest, sufficiency_checklist
 
 SAN_LIST = {"type": "array", "items": {"type": "string"}}
 
@@ -96,9 +97,11 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "Review a played or proposed move in the CURRENT position and determine whether it is best, effectively "
             "equal, slightly worse, or meaningfully worse than Stockfish's best move, and whether a concrete "
             "explanation has actually been established. Returns verdict, explanation_mode (evidence license: NONE, "
-            "SLIGHT_ONLY, CONCRETE, GRADUAL), gap, optional concrete anchor, a short refutation line, and forcedness. "
-            "Prefer this for 'why was my move bad?', 'was this a mistake?', 'why is X better than Y?', or "
-            "'what was wrong with Nf5?'. Do not invent a causal story beyond the returned explanation_mode."
+            "SLIGHT_ONLY, CONCRETE, GRADUAL), gap, optional concrete anchor, a short refutation line, forcedness, "
+            "and investigation_hints (what evidence may still be needed). Prefer this for move-review questions. "
+            "Call once per candidate; results are cached for this request. A verdict is not by itself a full "
+            "explanation — use inspect_relationships / explore_line when the player asks why. Do not invent a "
+            "causal story beyond what evidence supports under the returned license."
         ),
         "parameters": {
             "type": "object",
@@ -106,6 +109,37 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
                 "move": {"type": "string", "description": "The move to review, in SAN (e.g. \"Nf5\") or UCI."}
             },
             "required": ["move"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "inspect_relationships",
+        "description": (
+            "List deterministic board relationships already known to the rules engine in the CURRENT position "
+            "(or after an optional SAN line): pins, hanging pieces, checks, x-rays, open/semi-open files. "
+            "Use to form explanatory hypotheses (e.g. pressure on a pin, take a hanging piece) before or after "
+            "review_move. Relationships are facts, not proof that exploiting them is best — verify with "
+            "review_move / explore_line / compare_moves. Optional focus_squares filters to nearby facts."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "after": {
+                    "type": ["array", "null"],
+                    "items": {"type": "string"},
+                    "description": "Optional SAN moves from the current position before inspecting (max 8).",
+                },
+                "focus_squares": {
+                    "type": ["array", "null"],
+                    "items": {"type": "string"},
+                    "description": "Optional squares of interest (e.g. [\"c6\", \"e5\"]). Null = all relationships.",
+                },
+                "hypothesis": {
+                    "type": ["string", "null"],
+                    "description": "Optional short operational hypothesis being investigated (for audit; not shown to the player).",
+                },
+            },
+            "required": ["after", "focus_squares", "hypothesis"],
             "additionalProperties": False,
         },
     },
@@ -160,6 +194,7 @@ class ChessTools:
         engine_real: bool = True,
         player_color: str | None = None,
         game_sans: list[str] | None = None,
+        question: str = "",
     ):
         self.client = client
         self.position = position
@@ -173,6 +208,8 @@ class ChessTools:
         self.game_sans = game_sans or []
         # Mistakes found in the player's moves by review_last_move / review_game; player memory stores them.
         self.mistakes: list[dict[str, Any]] = []
+        self.question = question or ""
+        self.investigation = InvestigationState(question=self.question, fen=fen)
 
     def _note(self, endpoint: str) -> None:
         if endpoint not in self.used:
@@ -202,11 +239,21 @@ class ChessTools:
 
     async def _tool_analyze_position(self, multipv: int = 3) -> dict[str, Any]:
         multipv = max(1, min(5, int(multipv)))
+        self.investigation.analyzes += 1
+        if self.investigation.analyzes > 1 and self.investigation.reviews:
+            note = (
+                "You already have review_move evidence for "
+                f"{', '.join(self.investigation.reviews)}; prefer inspect_relationships / explore_line "
+                "instead of another full analyze unless candidates are still unknown."
+            )
+            self.investigation.reuse_notes.append(note)
+        else:
+            note = None
         self._note("analyze")
         data = await self.client.analyze(self.position, {**self.limits, "multipv": multipv})
         a = data["analysis"]
         self.engine_is_mock |= a["engine"]["name"] == "mock"
-        return {
+        out = {
             "engine": a["engine"]["name"],
             "engine_note": _mock_note(a["engine"]["name"]),
             "depth": a["depth"],
@@ -221,9 +268,13 @@ class ChessTools:
             ],
             "game_over": not a["candidates"],
         }
+        if note:
+            out["orchestration_note"] = note
+        return out
 
     async def _tool_compare_moves(self, moves: list[str]) -> dict[str, Any]:
         moves = list(moves)[:5]
+        self.investigation.compares += 1
         self._note("move")
         ucis, illegal = [], []
         for san in moves:
@@ -232,6 +283,15 @@ class ChessTools:
         result: dict[str, Any] = {"illegal": illegal}
         if not ucis:
             return result
+        # Prefer pointing at cached reviews when comparing the same SANs.
+        reused = [m for m in moves if m in self.investigation.reviews]
+        if reused and len(reused) == len(moves):
+            self.investigation.reuse_notes.append(f"compare_moves overlaps cached reviews: {reused}")
+            result["orchestration_note"] = (
+                "review_move results are already cached for these moves; reuse those verdicts/licenses "
+                "and investigate mechanisms with inspect_relationships / explore_line unless you need "
+                "structured difference facts from compare."
+            )
         self._note("compare")
         data = await self.client.compare(self.position, ucis, self.limits)
         best = data["best"]
@@ -254,6 +314,7 @@ class ChessTools:
         return result
 
     async def _tool_explore_line(self, moves: list[str]) -> dict[str, Any]:
+        self.investigation.explores += 1
         self._note("move")
         pos = {**self.position, "moves": list(self.position["moves"])}
         played: list[str] = []
@@ -296,18 +357,27 @@ class ChessTools:
         uci, reason = await self.client.to_uci(self.position, move)
         if not uci:
             return {"error": reason or f"{move} is not legal here"}
+        san_key = move.strip()
+        # Cache by UCI so SAN aliases reuse the same search.
+        for cached in self.investigation.reviews.values():
+            if cached.get("_uci") == uci:
+                note = f"Reusing prior review_move for {cached.get('reviewed_move') or san_key}; do not search again."
+                self.investigation.reuse_notes.append(note)
+                return {**{k: v for k, v in cached.items() if not k.startswith("_")}, "reused": True, "orchestration_note": note}
         self._note("review-move")
         data = await self.client.review_move(self.position, uci)
         mode = (data.get("explanation") or {}).get("mode")
         anchor = (data.get("explanation") or {}).get("anchor")
         gap = data.get("gap") or {}
         ref = data.get("refutation_line") or []
-        return {
-            "reviewed_move": (data.get("reviewed_move") or {}).get("san"),
+        verdict = data.get("verdict")
+        reviewed_san = (data.get("reviewed_move") or {}).get("san") or san_key
+        payload = {
+            "reviewed_move": reviewed_san,
             "best_move": (data.get("best_move") or {}).get("san"),
-            "verdict": data.get("verdict"),
+            "verdict": verdict,
             "explanation_mode": mode,
-            "explanation_license": _license_text(mode),
+            "explanation_license": _license_text(mode, verdict),
             "expected_delta": gap.get("expected_delta"),
             "best_score": fmt_score(gap.get("best_score")) if gap.get("best_score") else None,
             "reviewed_score": fmt_score(gap.get("reviewed_score")) if gap.get("reviewed_score") else None,
@@ -332,6 +402,67 @@ class ChessTools:
                 "anchor_id": (anchor or {}).get("id") if anchor else None,
                 "search_ids": [s.get("id") for s in (data.get("searches") or []) if s.get("id")],
             },
+            "investigation_hints": sufficiency_checklist(verdict, mode, self.question),
+            "_uci": uci,
+        }
+        self.investigation.reviews[reviewed_san] = payload
+        return {k: v for k, v in payload.items() if not k.startswith("_")}
+
+    async def _tool_inspect_relationships(
+        self,
+        after: list[str] | None = None,
+        focus_squares: list[str] | None = None,
+        hypothesis: str | None = None,
+    ) -> dict[str, Any]:
+        """Deterministic relationship scan — composes /v1/position facts (no new Core skill)."""
+        self.investigation.relationship_inspects += 1
+        pos = {**self.position, "moves": list(self.position["moves"])}
+        played: list[str] = []
+        for san in list(after or [])[:8]:
+            self._note("move")
+            data = await self.client.move(pos, san, "san")
+            if not data["legal"]:
+                return {
+                    "legal": False,
+                    "illegal_move": san,
+                    "played": played,
+                    "reason": (data.get("reason") or {}).get("message", "illegal"),
+                }
+            played.append(data["move"]["san"])
+            pos = data["next"]
+        self._note("position")
+        after_pos = await self.client.position(pos)
+        facts = after_pos.get("facts") or []
+        focus = {s.lower() for s in (focus_squares or []) if isinstance(s, str)}
+        if focus:
+            filtered = []
+            for f in facts:
+                blob = json.dumps(f).lower()
+                if any(sq in blob for sq in focus):
+                    filtered.append(f)
+            facts = filtered
+        relationships = relationship_digest(facts)
+        status = "proposed"
+        if hypothesis:
+            # Presence of related facts does not support the mechanism by itself.
+            status = "investigating" if relationships else "unresolved"
+            self.investigation.note_hypothesis(
+                hypothesis,
+                status=status,
+                evidence_refs=[r.split(":")[0] for r in relationships[:6]],
+                note="inspect_relationships only lists facts; verify consequences with explore_line/review_move",
+            )
+        return {
+            "legal": True,
+            "after": played or None,
+            "relationships": relationships,
+            "relationship_count": len(relationships),
+            "hypothesis_recorded": hypothesis,
+            "hypothesis_status": status if hypothesis else None,
+            "caution": (
+                "These are observed board relationships, not proof that exploiting them is beneficial. "
+                "Verify candidate moves and opponent resources before asserting a mechanism."
+            ),
         }
 
     async def _tool_review_last_move(self) -> dict[str, Any]:
@@ -432,11 +563,22 @@ def _mock_note(engine_name: str) -> str | None:
     return None
 
 
-def _license_text(mode: str | None) -> str:
+def _license_text(mode: str | None, verdict: str | None = None) -> str:
+    if mode == "NONE" and verdict == "BEST":
+        return (
+            "License NONE with BEST: the move is preferred under the search policy, but this does not "
+            "explain the mechanism. Do not invent superiority over uncompared alternatives. You may "
+            "investigate and describe verified relationships/continuations when the player asks why."
+        )
+    if mode == "NONE" and verdict == "EFFECTIVELY_EQUAL":
+        return (
+            "License NONE with EFFECTIVELY_EQUAL: do not invent objective superiority. You may still "
+            "investigate and explain practical differences (structure, development, complexity, king safety)."
+        )
     return {
         "NONE": (
-            "License NONE: do not invent a causal superiority story. You may say the moves are "
-            "essentially equivalent or that there is no meaningful engine difference."
+            "License NONE: do not invent a causal superiority story. You may describe verified board "
+            "relationships and practical differences without claiming unsupported superiority."
         ),
         "SLIGHT_ONLY": (
             "License SLIGHT_ONLY: you may state a small engine preference. Do not present a concrete "
@@ -444,11 +586,14 @@ def _license_text(mode: str | None) -> str:
         ),
         "CONCRETE": (
             "License CONCRETE: explain using the returned anchor, refutation line, and forcedness. "
-            "Stay grounded in that evidence."
+            "Stay grounded in that evidence; investigate only enough to make the consequence clear. "
+            "Do not call a PV forced unless forcedness supports it."
         ),
         "GRADUAL": (
             "License GRADUAL: the preference is meaningful, but no single verified tactical event was "
-            "established. Say so explicitly; treat further strategic comments as interpretation."
+            "established. You may investigate a plausible mechanism; if it does not verify, say so. "
+            "Do not invent a forcing tactic or claim material loss without evidence. Absence of a "
+            "concrete anchor does not prove the reason is positional."
         ),
     }.get(mode or "", "Unknown explanation mode — do not invent a mechanism.")
 

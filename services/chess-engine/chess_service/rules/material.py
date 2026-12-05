@@ -76,29 +76,33 @@ def imbalance_summary(board: chess.Board) -> str:
         return "material is equal"
 
     # Prefer describing the side that is ahead in nominal value.
+    # Include both positive and negative piece-count deltas from that side's view
+    # (e.g. rook up / pawn down → "up a rook but a pawn down", not "up a rook and a pawn").
     ahead = chess.WHITE if bal > 0 else chess.BLACK
     sign = 1 if ahead == chess.WHITE else -1
-    parts: list[str] = []
-    # Non-pawns first (queen, rook, minor), then pawns.
+    ups: list[str] = []
+    downs: list[str] = []
     order = (chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT, chess.PAWN)
     for pt in order:
         d = sign * deltas[pt]
         if d == 0:
             continue
         word = _PIECE_WORD[pt]
-        if pt == chess.ROOK and d == 1:
-            # Common coaching phrase when exactly one rook up (exchange often needs context).
-            parts.append("a rook")
-        elif abs(d) == 1:
-            parts.append(f"a {word}")
+        phrase = f"a {word}" if abs(d) == 1 else f"{abs(d)} {word}s"
+        if d > 0:
+            ups.append(phrase)
         else:
-            parts.append(f"{abs(d)} {word}s")
-    if not parts:
+            downs.append(phrase)
+    if not ups and not downs:
         return "material is equal"
     side = "White" if ahead == chess.WHITE else "Black"
-    if len(parts) == 1:
-        return f"{side} is up {parts[0]}"
-    return f"{side} is up {' and '.join(parts)}"
+    if ups and not downs:
+        return f"{side} is up {ups[0]}" if len(ups) == 1 else f"{side} is up {' and '.join(ups)}"
+    if downs and not ups:
+        return f"{side} is down {downs[0]}" if len(downs) == 1 else f"{side} is down {' and '.join(downs)}"
+    up_part = ups[0] if len(ups) == 1 else " and ".join(ups)
+    down_part = downs[0] if len(downs) == 1 else " and ".join(downs)
+    return f"{side} is up {up_part} but {down_part} down"
 
 
 def delta_between(before: chess.Board, after: chess.Board) -> dict[str, int]:

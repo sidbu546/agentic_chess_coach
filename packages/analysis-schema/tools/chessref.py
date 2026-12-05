@@ -131,17 +131,25 @@ def imbalance_summary(board: chess.Board) -> str:
         return "material is equal"
     ahead = chess.WHITE if bal > 0 else chess.BLACK
     sign = 1 if ahead == chess.WHITE else -1
-    parts: list[str] = []
+    ups: list[str] = []
+    downs: list[str] = []
     for pt in (chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT, chess.PAWN):
         d = sign * deltas[pt]
         if d == 0:
             continue
         word = PTYPE[pt]
-        parts.append(f"a {word}" if abs(d) == 1 else f"{abs(d)} {word}s")
-    if not parts:
+        phrase = f"a {word}" if abs(d) == 1 else f"{abs(d)} {word}s"
+        (ups if d > 0 else downs).append(phrase)
+    if not ups and not downs:
         return "material is equal"
     side = "White" if ahead == chess.WHITE else "Black"
-    return f"{side} is up {parts[0]}" if len(parts) == 1 else f"{side} is up {' and '.join(parts)}"
+    if ups and not downs:
+        return f"{side} is up {ups[0]}" if len(ups) == 1 else f"{side} is up {' and '.join(ups)}"
+    if downs and not ups:
+        return f"{side} is down {downs[0]}" if len(downs) == 1 else f"{side} is down {' and '.join(downs)}"
+    up_part = ups[0] if len(ups) == 1 else " and ".join(ups)
+    down_part = downs[0] if len(downs) == 1 else " and ".join(downs)
+    return f"{side} is up {up_part} but {down_part} down"
 
 
 def material_claim_evidence(board: chess.Board) -> dict:

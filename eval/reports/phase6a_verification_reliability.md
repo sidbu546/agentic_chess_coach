@@ -101,7 +101,8 @@ Compatibility: `test_structure_claims` reason assertion updated for summary suff
 ## G. Targeted before/after comparisons
 
 **Case:** DEV L003 after `Rh8+ Ke7 Rxa8`  
-Inventory: White R+P vs Black 2P → balance 400 cp; summary **“White is up a rook and a pawn”**; `pure_pawn_imbalance=false`.
+Inventory: White R+P vs Black 2P → balance 400 cp; deltas rook +1 / pawn −1.
+Correct piece-language summary: **“White is up a rook but a pawn down”** (Phase 6B corrected an earlier buggy “up a rook and a pawn” summary that ignored the negative pawn delta). `pure_pawn_imbalance=false`.
 
 | | Frozen System C | Phase 6A |
 |---|---|---|

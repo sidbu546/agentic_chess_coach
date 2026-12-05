@@ -1,0 +1,149 @@
+"""Phase 6B: lightweight per-request investigation state and policy helpers.
+
+Operational only — no private chain-of-thought. Distinguishes observed relationships,
+proposed mechanisms, required evidence, and supported vs unresolved conclusions.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+from .board_text import describe_fact
+
+MOVE_REVIEW = re.compile(
+    r"\b(why|better|worse|compare|versus|\bvs\b|instead|mistake|blunder|inaccuracy|"
+    r"strongest|best move|should i play|between .+ and|what was wrong|how does it compare|"
+    r"meaningful difference|preference)\b",
+    re.I,
+)
+
+# Relationship fact kinds already available from /v1/position (deterministic Core).
+RELATIONSHIP_KINDS = frozenset({"pin", "hanging", "check", "xray", "open_file", "semi_open_file"})
+
+
+@dataclass
+class HypothesisRecord:
+    """Concise operational hypothesis for auditing — not player-facing CoT."""
+
+    id: str
+    mechanism: str
+    status: str  # proposed | investigating | supported | rejected | unresolved
+    evidence_refs: list[str] = field(default_factory=list)
+    note: str = ""
+
+
+@dataclass
+class InvestigationState:
+    question: str
+    fen: str
+    hypotheses: list[HypothesisRecord] = field(default_factory=list)
+    reviews: dict[str, dict[str, Any]] = field(default_factory=dict)  # san/uci → payload
+    analyzes: int = 0
+    compares: int = 0
+    explores: int = 0
+    relationship_inspects: int = 0
+    reuse_notes: list[str] = field(default_factory=list)
+
+    def note_hypothesis(self, mechanism: str, status: str = "proposed", evidence_refs: list[str] | None = None, note: str = "") -> HypothesisRecord:
+        hid = f"h{len(self.hypotheses)}"
+        rec = HypothesisRecord(id=hid, mechanism=mechanism[:200], status=status, evidence_refs=evidence_refs or [], note=note[:300])
+        self.hypotheses.append(rec)
+        return rec
+
+    def snapshot(self) -> dict[str, Any]:
+        return {
+            "reviews_cached": list(self.reviews.keys()),
+            "tool_counts": {
+                "analyze_position": self.analyzes,
+                "compare_moves": self.compares,
+                "explore_line": self.explores,
+                "inspect_relationships": self.relationship_inspects,
+                "review_move": len(self.reviews),
+            },
+            "hypotheses": [
+                {"id": h.id, "mechanism": h.mechanism, "status": h.status, "evidence_refs": h.evidence_refs, "note": h.note}
+                for h in self.hypotheses
+            ],
+            "reuse_notes": list(self.reuse_notes),
+        }
+
+
+def is_move_review_question(question: str) -> bool:
+    return bool(MOVE_REVIEW.search(question or ""))
+
+
+def relationship_digest(facts: list[dict[str, Any]], *, limit: int = 12) -> list[str]:
+    """Human-readable deterministic relationships already present in position facts."""
+    out: list[str] = []
+    for f in facts:
+        if f.get("kind") not in RELATIONSHIP_KINDS:
+            continue
+        text = describe_fact(f)
+        if text:
+            out.append(text)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def sufficiency_checklist(verdict: str | None, explanation_mode: str | None, question: str) -> list[str]:
+    """Bounded guidance: what evidence may still be needed after review_move."""
+    q = (question or "").lower()
+    wants_why = any(w in q for w in ("why", "explain", "reason", "how does", "what makes"))
+    wants_compare = any(w in q for w in ("between", "compare", "versus", " vs ", "or ", "difference"))
+    mode = explanation_mode or ""
+    verdict = verdict or ""
+    tips: list[str] = []
+
+    if verdict == "BEST":
+        tips.append("Verdict BEST recommends the move under the search policy; it does not by itself explain the mechanism.")
+        if wants_why:
+            tips.append("Player asked why: inspect_relationships and/or explore_line on 1–2 short defensive replies before answering.")
+    elif verdict == "EFFECTIVELY_EQUAL":
+        tips.append("Do not invent objective superiority. Investigate practical differences (structure, development, complexity, king safety) with explore_line if useful.")
+        if wants_compare:
+            tips.append("Name a practical preference only when supported by position facts or verified lines; otherwise say both are fine and describe tradeoffs.")
+    elif verdict == "SLIGHTLY_WORSE":
+        tips.append("Keep the difference small; identify a concrete practical distinction without escalating to a blunder story.")
+    elif verdict == "MEANINGFULLY_WORSE":
+        if mode == "CONCRETE":
+            tips.append("Use the returned anchor/refutation; explore the mechanism only enough to make the consequence understandable.")
+        elif mode == "GRADUAL":
+            tips.append("No concrete tactical event was established. You may investigate a plausible mechanism; if none verifies, say so and avoid inventing one.")
+        else:
+            tips.append("Meaningful gap: gather mechanism evidence before a causal claim.")
+
+    if mode == "NONE" and verdict in ("BEST", "EFFECTIVELY_EQUAL"):
+        tips.append("License NONE blocks unsupported causal superiority stories; it does not forbid describing verified board relationships or practical differences.")
+
+    tips.append("Featured opponent replies must be legal and practically relevant (prefer PV/refutation or compare); do not showcase weak speculative counters as proof.")
+    tips.append("Stop when the player's question is answered with verified facts — do not repeat review_move/analyze/compare for the same candidates.")
+    return tips
+
+
+def teaching_policy_block() -> str:
+    """DEV-motivated teaching guidance (L001–L007). Patterns, not rigid templates."""
+    return """Investigation and teaching (Phase 6B)
+- Hypotheses: when explaining a move, form a short operational hypothesis (e.g. "exploit hanging Nd4", "add pressure to pinned Nc6", "clear the 8th rank then take Ra8"). Treat it as a proposal — verify with tools before asserting it as fact. Distinguish: observed relationship → proposed mechanism → evidence → conclusion or unresolved.
+- Engine-guided path: after review_move/analyze identifies candidates, ask which board relationship or short continuation explains them. Relationship-guided path: start from inspect_relationships / position facts, propose a candidate, then verify with review_move or explore_line. A visible relationship does not prove exploiting it is best; an engine preference does not prove a specific mechanism.
+- Evidence sufficiency: having enough evidence to recommend a move is not always enough to explain why, reject an alternative, or teach a mechanism. Continue only when the unanswered part of the question needs it; stop when verified evidence answers the question.
+- review_move licenses constrain unsupported claims; they do not forbid further investigation. BEST≠explained; EFFECTIVELY_EQUAL≠"no differences worth discussing"; GRADUAL≠"must invent a positional story"; CONCRETE≠"PV is forced" unless forcedness supports it.
+- Opponent resources (L006): if a featured reply is central to your argument, establish legality and practical relevance (explore_line / compare / review evidence). Do not use weak speculative counters as the reason a move is good.
+- Teaching shape (adapt to the question; do not force one template): answer directly; name the significant relationship when it matters; explain the mechanism with a short verified line; contrast alternatives when asked; give a local transferable lesson only if it adds value (L005). Prefer relationship-before-move when it clarifies tactics; skip it for ultra-short mate/game-over answers.
+- Practical equal moves (L001): when EFFECTIVELY_EQUAL, still discuss meaningful practical differences and may recommend based on complexity/level/preferences — without inventing engine superiority.
+- No false universal maxims (L007): state the local reason (e.g. the queen was hanging) — do not generalize to "never capture while your queen is attacked."
+- Player language (L002): prefer ordinary chess words; show raw engine units only if the player asked for them or their preferences call for it.
+- Negative control: do not mention unrelated pins/hanging pieces just because they appear in the fact list.
+"""
+
+
+def license_policy_block() -> str:
+    return """Evidence licenses from review_move (constraints on claims, not a ban on investigation):
+- NONE with BEST: do not invent why it is better than an uncompared alternative. You may still explain the move via verified relationships/continuations when the player asks why.
+- NONE with EFFECTIVELY_EQUAL: do not claim objective superiority. Investigate and explain practical differences when useful.
+- SLIGHT_ONLY: small preference only; no established concrete tactical cause; do not escalate.
+- CONCRETE: ground the explanation in the returned anchor, verified/refuting line, and forcedness. Investigate the mechanism if needed for clarity. Do not call a PV forced unless forcedness supports it.
+- GRADUAL: meaningful preference without a verified single tactical event. You may investigate a plausible mechanism; if it does not verify, communicate uncertainty — do not invent a forcing tactic or claim material loss without evidence. Absence of a concrete anchor does not prove the reason is "positional."
+- Forcedness: UNIQUE_OR_NEAR_UNIQUE → may highlight a strong reply (not automatically "forced"). MULTIPLE_STRONG_REPLIES → several strong replies. UNKNOWN → no forcedness claim.
+"""

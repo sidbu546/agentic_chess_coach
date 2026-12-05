@@ -22,6 +22,7 @@ from .llm.base import LLMAdapter, LLMResult, LLMUsage
 from .game import GameReplay, numbered_game
 from .memory import ANONYMOUS, DEFAULT_DEPTH, DEFAULT_LEVEL, PlayerMemory
 from .pricing import cost_usd
+from .investigation import is_move_review_question, relationship_digest
 from .prompts import ANSWER_SCHEMA, revision_request, system_prompt
 from .schemas import BoardAnnotations, BoardArrow, BoardHighlight, CheckedClaim, CoachLine, CoachRequest, CoachResponse, Usage
 from .tools import TOOL_DEFINITIONS, ChessTools
@@ -147,6 +148,7 @@ class CoachAgent:
         tools = ChessTools(
             self.chess, position, fen, limits,
             engine_real=await self._engine_is_real(), player_color=req.player_color, game_sans=game_sans,
+            question=req.question,
         )
         tools.used.append("position")
 
@@ -247,12 +249,29 @@ class CoachAgent:
             if req.player_color
             else ""
         )
+        relationships = relationship_digest(pos.get("facts") or [], limit=8)
+        rel_block = ""
+        if relationships:
+            rel_block = (
+                "\nNotable board relationships already known to the rules engine "
+                "(facts, not proof they should be exploited):\n"
+                + "\n".join(f"- {r}" for r in relationships)
+                + "\n"
+            )
+        review_hint = ""
+        if is_move_review_question(req.question):
+            review_hint = (
+                "\nOrchestration hint: this looks like a move-review question — prefer review_move "
+                "(once per candidate), then inspect_relationships / explore_line if you still need a mechanism.\n"
+            )
         return (
             (f"{memory_note}\n\n" if memory_note else "")
             + side
             + f"Game so far ({len(req.position.moves)} plies, from the rules engine): {game}\n\n"
             "Current position (ground truth from the rules engine):\n"
-            f"{position_brief(pos, last)}\n\n"
+            f"{position_brief(pos, last)}\n"
+            f"{rel_block}"
+            f"{review_hint}\n"
             f"Question: {req.question.strip()}"
         )
 
