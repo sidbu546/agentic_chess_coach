@@ -207,4 +207,4 @@ Coach already exposes escalation + TB overlay hooks without a parallel agent.
 
 Primary files under `services/coach/coach/` (`endgame_intent.py`, `endgame_factual.py`, `agent.py`, `tools.py`, `investigation.py`, `verification.py`, `prompts.py`, `config.py`, `chess_client.py`), tests, `eval/framework/experiments/phase8c/`, this report.
 
-**Commit:** *(recorded after commit)*
+**Commit:** `4683715` — Add Phase 8C integrated endgame coach intelligence.
