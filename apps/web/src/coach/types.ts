@@ -27,6 +27,36 @@ export interface ChatTurn {
   fen?: string;
 }
 
+/** Client board/workspace snapshot for stale-action rejection (Phase 9). */
+export interface WorkspaceContext {
+  game_version: number;
+  current_node_id?: string | null;
+  current_ply: number;
+  path_length: number;
+}
+
+export type WorkspaceActionType =
+  | "go_start"
+  | "go_end"
+  | "go_relative"
+  | "go_ply"
+  | "go_move"
+  | "show_line"
+  | "close_line";
+
+/** Typed UI action from the coach; the frontend validates and executes it. */
+export interface WorkspaceAction {
+  type: WorkspaceActionType;
+  delta?: number | null;
+  ply?: number | null;
+  move_number?: number | null;
+  color?: "white" | "black" | null;
+  when?: "after" | "before";
+  line_index?: number | null;
+  expected_game_version?: number | null;
+  label?: string | null;
+}
+
 export interface CoachRequest {
   question: string;
   /** The position on the board when the question was asked (start FEN + full history). */
@@ -42,6 +72,8 @@ export interface CoachRequest {
   session_id?: string;
   /** The side the player plays; the web app sends the board orientation. */
   player_color?: "white" | "black";
+  /** Displayed-board workspace (not investigation roots). */
+  workspace?: WorkspaceContext;
 }
 
 export interface CoachUsage {
@@ -77,6 +109,8 @@ export interface CoachResponse {
   /** What player memory told the coach about who it is answering. */
   level?: Level;
   explanation_depth?: ExplanationDepth;
+  /** Explicit board/workspace actions (validated by the frontend). */
+  workspace_actions?: WorkspaceAction[];
 }
 
 // ---------------------------------------------------------------- player memory

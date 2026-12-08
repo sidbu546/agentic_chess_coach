@@ -74,8 +74,8 @@ function Rail() {
   return (
     <nav className="rail" aria-label="App">
       <Stack gap="md" align="center">
-        <Tooltip label="Think64" position="right">
-          <Box className="rail-logo" aria-label="Think64">
+        <Tooltip label="KnightLife · Think64" position="right">
+          <Box className="rail-logo" aria-label="KnightLife">
             <IconChess size={22} />
           </Box>
         </Tooltip>

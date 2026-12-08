@@ -34,6 +34,37 @@ Level = Literal["beginner", "intermediate", "advanced"]
 ExplanationDepth = Literal["short", "normal", "detailed"]
 
 
+class WorkspaceContext(BaseModel):
+    """Client board/workspace snapshot for stale-action rejection (Phase 9)."""
+
+    game_version: int = 0
+    current_node_id: str | None = None
+    current_ply: int = 0
+    path_length: int = 0
+
+
+class WorkspaceAction(BaseModel):
+    """Typed UI action the frontend validates and executes. Not executable code."""
+
+    type: Literal[
+        "go_start",
+        "go_end",
+        "go_relative",
+        "go_ply",
+        "go_move",
+        "show_line",
+        "close_line",
+    ]
+    delta: int | None = None
+    ply: int | None = None
+    move_number: int | None = Field(default=None, ge=1, le=300)
+    color: Literal["white", "black"] | None = None
+    when: Literal["after", "before"] = "after"
+    line_index: int | None = Field(default=None, ge=0, le=20)
+    expected_game_version: int | None = None
+    label: str | None = None
+
+
 class CoachRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
     position: PositionRef
@@ -46,6 +77,8 @@ class CoachRequest(BaseModel):
     session_id: str | None = Field(default=None, max_length=64)
     # The side the player plays (the web app sends the board orientation). None = unknown.
     player_color: Literal["white", "black"] | None = None
+    # Phase 9: displayed-board workspace (not investigation roots).
+    workspace: WorkspaceContext | None = None
 
 
 class BoardArrow(BaseModel):
@@ -118,6 +151,8 @@ class CoachResponse(BaseModel):
     # What player memory told the coach, so the UI can show who it answered for.
     level: Level = "intermediate"
     explanation_depth: ExplanationDepth = "normal"
+    # Phase 9: explicit board/workspace actions (validated by the frontend).
+    workspace_actions: list[WorkspaceAction] = Field(default_factory=list)
 
     def to_json(self) -> dict[str, Any]:
         return self.model_dump(by_alias=True)

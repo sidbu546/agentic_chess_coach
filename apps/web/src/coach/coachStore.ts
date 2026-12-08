@@ -19,6 +19,8 @@ export interface ChatMessage {
   model?: string;
   tier?: CoachResponse["tier"];
   usage?: CoachResponse["usage"];
+  /** Result of applying coach workspace_actions on the board (Phase 9). */
+  workspaceFeedback?: { ok: boolean; message: string }[];
 }
 
 interface CoachState {

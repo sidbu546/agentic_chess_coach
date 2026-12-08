@@ -32,6 +32,7 @@ from .prompts import ANSWER_SCHEMA, revision_request, system_prompt
 from .schemas import BoardAnnotations, BoardArrow, BoardHighlight, CheckedClaim, CoachLine, CoachRequest, CoachResponse, Usage
 from .tools import TOOL_DEFINITIONS, ChessTools
 from .verification import ClaimChecker
+from .workspace import resolve_navigation_intent, workspace_policy_note
 from .working_context import WORKING_CONTEXT, game_key_for
 
 log = logging.getLogger("coach.agent")
@@ -215,7 +216,7 @@ class CoachAgent:
                     "answer tier=fast model=deterministic-opening calls=0 opening_path=direct_lookup %.1fs",
                     time.monotonic() - started,
                 )
-                return response
+                return self._with_workspace_actions(req, response)
 
         endgame_payload: dict[str, Any] | None = None
         tablebase_payload: dict[str, Any] | None = None
@@ -257,7 +258,7 @@ class CoachAgent:
                         active_domain,
                         time.monotonic() - started,
                     )
-                    return response
+                    return self._with_workspace_actions(req, response)
                 # Incomplete factual — fall through to prefetch + synthesis / investigation.
 
             endgame_payload = await self._fetch_endgame_context(req, position, endgame_route)
@@ -398,6 +399,7 @@ class CoachAgent:
         )
         if task:
             context += f"\n\nTask: give a line that ends in {task.text()}."
+        context += f"\n\n{workspace_policy_note()}"
         messages.append({"role": "user", "content": context})
         tool_defs = TOOL_DEFINITIONS
         disabled = set()
@@ -578,11 +580,13 @@ class CoachAgent:
             work.last_variation_summary = response.answer[:240]
         work.investigated_ids = [p["id"] for p in tools.registry.list()][-8:]
         WORKING_CONTEXT.save(req.player_id, req.session_id, gkey, work)
+        response = self._with_workspace_actions(req, response)
         verdicts = [c.result["verdict"] for c in response.claims]
         log.info(
-            "answer tier=%s model=%s calls=%d in=%d cached=%d out=%d reasoning=%d cost=$%.4f claims=%s tools=%s %.1fs",
+            "answer tier=%s model=%s calls=%d in=%d cached=%d out=%d reasoning=%d cost=$%.4f claims=%s tools=%s workspace=%s %.1fs",
             response.tier, response.model, usage.calls, usage.input_tokens, usage.cached_tokens, usage.output_tokens,
-            usage.reasoning_tokens, response.usage.cost_usd, verdicts, tools.used, time.monotonic() - started,
+            usage.reasoning_tokens, response.usage.cost_usd, verdicts, tools.used,
+            [a.type for a in response.workspace_actions], time.monotonic() - started,
         )
         return response
 
@@ -890,6 +894,26 @@ class CoachAgent:
             if SQUARE.match(h.get("square") or "")
         ]
         return BoardAnnotations(arrows=arrows, highlights=highlights)
+
+    # ---------------------------------------------------------------- workspace (Phase 9)
+
+    def _with_workspace_actions(self, req: CoachRequest, response: CoachResponse) -> CoachResponse:
+        """Attach deterministic board-navigation actions for explicit player requests."""
+        from .schemas import WorkspaceContext
+
+        ws = req.workspace or WorkspaceContext()
+        actions = resolve_navigation_intent(
+            req.question,
+            workspace=ws,
+            has_lines=bool(response.lines),
+        )
+        response.workspace_actions = actions
+        if actions and actions[0].label:
+            # Confirm destination in the visible answer without claiming success before the UI runs.
+            note = f"\n\nI'll move the board to {actions[0].label}."
+            if note.strip() not in response.answer:
+                response.answer = (response.answer or "").rstrip() + note
+        return response
 
     # ---------------------------------------------------------------- fallback
 

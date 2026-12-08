@@ -16,16 +16,17 @@ import { askCoach, CoachApiError, COACH_API_URL } from "@/coach/coachApi";
 import { playerId, sessionId, useCoach, type ChatMessage } from "@/coach/coachStore";
 import { usePlayer } from "@/coach/playerStore";
 import type { CheckedClaim, CoachLine } from "@/coach/types";
-import { moveNumber, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
+import { moveNumber, pathTo, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
 import { lineText, useLinePlayer } from "@/state/linePlayer";
 import { useSettings } from "@/state/settings";
+import { applyWorkspaceActions } from "@/state/workspaceActions";
 import { PlayerModal } from "./PlayerModal";
 
 const SUGGESTIONS = [
   "What's the best move here, and why?",
-  "What was wrong with the last move?",
-  "What is my opponent threatening?",
-  "What mistakes did I make this game?",
+  "Go back to the first move",
+  "What other variations are possible?",
+  "Show that variation on the board",
 ];
 
 let msgCounter = 0;
@@ -63,6 +64,7 @@ export function CoachPanel() {
     const q = question.trim();
     if (!q || busy) return;
     setDraft("");
+    const tree = useGameTree.getState();
     const key = positionKey(node.position);
     const history = messages
       .filter((m) => m.status === "ok")
@@ -82,7 +84,14 @@ export function CoachPanel() {
         session_id: sessionId(),
         // The side at the bottom of the board is the player's side.
         player_color: useSettings.getState().orientation,
+        workspace: {
+          game_version: tree.gameVersion,
+          current_node_id: node.id,
+          current_ply: node.ply,
+          path_length: Math.max(0, pathTo(tree.nodes, node.id).length - 1),
+        },
       });
+      const applied = applyWorkspaceActions(res.workspace_actions, res.lines ?? []);
       update(id, {
         status: "ok",
         text: res.answer,
@@ -93,6 +102,7 @@ export function CoachPanel() {
         model: res.model,
         tier: res.tier,
         usage: res.usage,
+        workspaceFeedback: applied.map((r) => ({ ok: r.ok, message: r.message })),
       });
       if (res.annotations.arrows.length || res.annotations.highlights.length) show(id);
       loadProfile(); // the answer may have added a mistake or a session
@@ -267,6 +277,16 @@ function Message({
       <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
         {m.text}
       </Text>
+      {m.workspaceFeedback && m.workspaceFeedback.length > 0 && (
+        <Stack gap={4} mt={6}>
+          {m.workspaceFeedback.map((f, i) => (
+            <Text key={i} size="xs" c={f.ok ? "teal" : "orange"} className="workspace-feedback">
+              {f.ok ? "Board: " : "Board action failed: "}
+              {f.message}
+            </Text>
+          ))}
+        </Stack>
+      )}
       {m.lines && m.lines.length > 0 && <Lines lines={m.lines} onPlay={onPlay} />}
       {m.claims && m.claims.length > 0 && <Claims claims={m.claims} />}
       <Group gap={6} mt={6} justify="space-between">
