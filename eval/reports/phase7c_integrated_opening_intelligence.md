@@ -1,6 +1,7 @@
 # Phase 7C — Integrated Opening Intelligence and Efficient Coaching
 
 **Branch:** `jitarth/phase7c-opening-coach-integration`  
+**Commit:** `d5a2aeb`  
 **Base:** Phase 7B `jitarth/phase7b-opening-conceptual` (`5eaa866` / `6ce241a`)  
 **Status:** Validated implementation checkpoint (no Phase 7D; no formal eval restart; LLM unchanged)
 
@@ -227,4 +228,4 @@ Primary changes:
 - `services/coach/coach/{opening_intent,agent,tools,prompts,config,chess_client,investigation}.py`
 - Tests under engine/coach; `eval/reports/phase7c_*.md`, `_phase7c_diagnostics.json`, `eval/framework/experiments/phase7c/`
 
-Commit hash recorded at commit time.
+**Commit:** `d5a2aeb606e2278d35626ea3d777afd5099fec44`
