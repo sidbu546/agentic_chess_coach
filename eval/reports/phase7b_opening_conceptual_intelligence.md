@@ -1,6 +1,7 @@
 # Phase 7B — Opening Conceptual Intelligence
 
 **Branch:** `jitarth/phase7b-opening-conceptual`  
+**Commit:** `5eaa866`  
 **Base:** Phase 7A `fbc9dd5` on `jitarth/phase7a-opening-foundation`  
 **Status:** Validated implementation checkpoint (no Phase 7C routing; no LLM change; no deferred-eval restart)
 
@@ -224,4 +225,4 @@ Primary additions/changes under `services/chess-engine/chess_service/openings/`:
 - `eval/reports/phase7b_opening_conceptual_intelligence.md`  
 - `eval/reports/_phase7b_diagnostics.json`
 
-Commit hash recorded at commit time on this branch.
+**Commit:** `5eaa8663b8f0a3fe1482861e3aa6565e2847cd6e`
