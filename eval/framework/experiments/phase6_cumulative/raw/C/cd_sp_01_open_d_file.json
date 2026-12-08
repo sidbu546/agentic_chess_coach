@@ -1,0 +1,94 @@
+{
+  "id": "cd_sp_01_open_d_file",
+  "system": "C",
+  "category": "strategic_plan",
+  "control": "positive",
+  "level": "intermediate",
+  "question": "I am White. What should my plan be regarding the open d-file?",
+  "position": {
+    "start_fen": "3r2k1/pp3ppp/2p5/8/3P4/2P2P2/PP4PP/3R2K1 w - - 0 1",
+    "moves": []
+  },
+  "latency_s": 22.833,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "The d-file isn\u2019t open for you: it\u2019s semi-open for Black, with your d4-pawn blocking it and relatively pinned to your rook on d1. I\u2019d start with 1. Re1, moving the rook off that x-ray and onto the genuinely open e-file; then improve your king and pieces while keeping d4 secure. Don\u2019t rush d5: after 1. Re1 Kf8 2. d5? Rxd5, Black takes the pawn and your extra pawn is gone.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The d-file is semi-open for Black.",
+      "checked": "the d-file is semi-open for black",
+      "verdict": "supported"
+    },
+    {
+      "text": "Your d4-pawn is relatively pinned to your rook on d1.",
+      "checked": "the piece on d4 is pinned",
+      "verdict": "supported"
+    },
+    {
+      "text": "1. Re1 is the best move.",
+      "checked": "Re1 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "The e-file is open.",
+      "checked": "the e-file is open",
+      "verdict": "supported"
+    },
+    {
+      "text": "1. Re1 Kf8 2. d5 Rxd5 is a legal line.",
+      "checked": "the moves Re1 Kf8 d5 Rxd5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 1. Re1 Kf8 2. d5 Rxd5, the material balance is equal.",
+      "checked": "after Re1 Kf8 d5 Rxd5: material is equal",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "1. Re1 Kf8 2. d5 Rxd5 is a legal line.",
+      "sans": [
+        "Re1",
+        "Kf8",
+        "d5",
+        "Rxd5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 18240,
+    "cached_tokens": 14822,
+    "output_tokens": 3376,
+    "reasoning_tokens": 2589,
+    "llm_calls": 4,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.003473,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 23.542
+}

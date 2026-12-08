@@ -1,0 +1,64 @@
+{
+  "id": "cd_ne_02_bc4_bb5",
+  "system": "C",
+  "category": "near_equal",
+  "control": "positive",
+  "level": "intermediate",
+  "question": "Should I prefer Bc4 or Bb5 here, and what are the practical differences?",
+  "position": {
+    "start_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+    "moves": []
+  },
+  "latency_s": 17.708,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Neither deserves a strong preference; they\u2019re effectively equal. After Bc4, the bishop aims at f7 for a more direct kingside setup; after Bb5, it puts pressure on the c6-knight. Choose Bc4 if you prefer Italian-style plans, or Bb5 if you like that pressure\u2014neither choice commits you to a forced attack.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "After Bc4, the bishop attacks f7.",
+      "checked": "after Bc4: the piece on c4 attacks f7",
+      "verdict": "supported"
+    },
+    {
+      "text": "After Bb5, the bishop attacks the knight on c6.",
+      "checked": "after Bb5: the piece on b5 attacks c6",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 17324,
+    "cached_tokens": 14189,
+    "output_tokens": 2503,
+    "reasoning_tokens": 1920,
+    "llm_calls": 4,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.002667,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 18.433
+}

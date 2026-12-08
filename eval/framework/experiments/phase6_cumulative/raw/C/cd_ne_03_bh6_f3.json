@@ -1,0 +1,118 @@
+{
+  "id": "cd_ne_03_bh6_f3",
+  "system": "C",
+  "category": "near_equal",
+  "control": "positive",
+  "level": "advanced",
+  "question": "Between Bh6 and f3, which fits a practical attacking plan better, and what do I give up with each?",
+  "position": {
+    "start_fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1B3/PPP1BPPP/R2Q1RK1 w - - 2 10",
+    "moves": []
+  },
+  "latency_s": 54.355,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Between the two, f3 is the practical choice. Bh6 simply drops a bishop to ...Bxh6: 10. Bh6 Bxh6. f3 supports e4 for a possible e5 and keeps your bishop pair, but commits the f-pawn, takes f3 away from a knight, and slightly loosens your king shelter; Black can counter in the center with ...d5. I\u2019d still prefer h3 as the more flexible choice here.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "f3 is preferable to Bh6.",
+      "checked": "f3 scores better than Bh6 for the side to move",
+      "verdict": "supported"
+    },
+    {
+      "text": "10. Bh6 Bxh6 is a legal line.",
+      "checked": "the moves Bh6 Bxh6 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After ...Bxh6, White is a bishop down.",
+      "checked": "after Bh6 Bxh6: Black is 3 pawns up in material",
+      "verdict": "supported"
+    },
+    {
+      "text": "After f3, the pawn on f3 defends the pawn on e4.",
+      "checked": "after f3: the piece on f3 defends e4",
+      "verdict": "supported"
+    },
+    {
+      "text": "White retains the bishop pair after f3.",
+      "checked": "after f3: white has the bishop pair",
+      "verdict": "supported"
+    },
+    {
+      "text": "Black can respond to f3 with ...d5.",
+      "checked": "the moves f3 d5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "h3 is preferable to f3.",
+      "checked": "h3 scores better than f3 for the side to move",
+      "verdict": "supported"
+    },
+    {
+      "text": "h3 is the top move in the position.",
+      "checked": "h3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "10. Bh6 Bxh6 is a legal line.",
+      "sans": [
+        "Bh6",
+        "Bxh6"
+      ]
+    },
+    {
+      "title": "Black can respond to f3 with ...d5.",
+      "sans": [
+        "f3",
+        "d5"
+      ]
+    },
+    {
+      "title": "h3 is the top move in the position.",
+      "sans": [
+        "h3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 25307,
+    "cached_tokens": 17781,
+    "output_tokens": 8365,
+    "reasoning_tokens": 7357,
+    "llm_calls": 4,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.008791,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 55.077
+}

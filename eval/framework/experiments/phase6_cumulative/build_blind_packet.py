@@ -60,16 +60,38 @@ def main():
         if (BLIND / "vendor").exists():
             shutil.rmtree(BLIND / "vendor")
         shutil.copytree(UI / "vendor", BLIND / "vendor")
-    # Launch instructions
+
+    # Clarify qualitative prompts for Phase 6E-oriented feedback (packet-local copy only).
+    rater = (BLIND / "rater.html").read_text()
+    rater = rater.replace(
+        "<h2 style=\"margin-top:1rem\">Qualitative (optional)</h2>",
+        "<h2 style=\"margin-top:1rem\">Qualitative (important for Phase 6E)</h2>",
+    )
+    rater = rater.replace(
+        "<label>A · incorrect / unsupported / missing / correction</label>",
+        "<label>A · wrong / unsupported / missed relationships / insufficient investigation / better reasoning / correction</label>",
+    )
+    rater = rater.replace(
+        "<label>B · incorrect / unsupported / missing / correction</label>",
+        "<label>B · wrong / unsupported / missed relationships / insufficient investigation / better reasoning / correction</label>",
+    )
+    rater = rater.replace(
+        '<label style="display:block;margin:0.7rem 0 0.3rem;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)">Ideal reasoning</label>',
+        '<label style="display:block;margin:0.7rem 0 0.3rem;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)">Ideal reasoning / ideal coaching answer</label>',
+    )
+    (BLIND / "rater.html").write_text(rater)
+
     (BLIND / "README_LAUNCH.md").write_text(
         f"""# Blind human evaluation — Phase 6 cumulative C vs D
 
-**Systems are blinded.** Do not open `sealed_key.json` until ratings are locked.
+**Systems are blinded.** Do **not** open `sealed_key.json` until ratings are locked.
+Do **not** inspect `raw/C` or `raw/D` during rating.
 
 ## Prerequisites
 
-1. Chess truth service on `http://127.0.0.1:8064` (Stockfish for live analysis in the UI).
-2. Do **not** inspect `eval/framework/experiments/phase6_cumulative/raw/` during rating.
+1. Chess truth service: `curl -s http://127.0.0.1:8064/v1/health`
+2. Sole rater: Jeet
+3. Rubric: `eval/framework/human/annotation_handbook.md` (CC, EG, CIC, QR, PV, PLA)
 
 ## Launch
 
@@ -80,18 +102,22 @@ python3 -m http.server 8770
 
 Open:
 
-http://127.0.0.1:8770/rater.html?data=blind_packet.json&rater=jeet
+**http://127.0.0.1:8770/rater.html?data=blind_packet.json&rater=jeet**
 
-## Rubric
+## What to record
 
-Six metrics (CC, EG, CIC, QR, PV, PLA), critical_error, acceptable, preference, confidence,
-qualitative comments, Ideal Reasoning — see `eval/framework/human/annotation_handbook.md`.
+- Six metrics per answer + critical_error + acceptable
+- Preference + confidence
+- Qualitative notes (wrong / unsupported / missed chess ideas / insufficient investigation / better alternative reasoning)
+- Ideal Reasoning / ideal coaching answer (verbatim preserved for Phase 6E analysis)
 
-## After locking scores
+Autosave is local to the browser. Export/download scores when done (e.g. `blind_scores_jeet.json` in this folder).
 
-Save scores JSON in this folder (e.g. `blind_scores_jeet.json`). Only then unblind with `sealed_key.json`.
+## After locking
 
-n_items={len(cases_ok)} rater_seed={RATER_SEED}
+Only then open `sealed_key.json` to map A/B → C/D.
+
+n_items={len(cases_ok)} rater_seed={RATER_SEED} experiment_id=phase6_cumulative_cd_v1
 """
     )
     print(json.dumps({"n": len(cases_ok), "blind_dir": str(BLIND), "packet_items": len(packet["items"])}, indent=2))

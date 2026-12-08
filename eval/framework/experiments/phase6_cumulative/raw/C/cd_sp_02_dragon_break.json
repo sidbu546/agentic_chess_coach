@@ -1,0 +1,130 @@
+{
+  "id": "cd_sp_02_dragon_break",
+  "system": "C",
+  "category": "strategic_plan",
+  "control": "positive",
+  "level": "advanced",
+  "question": "What pawn break or attacking plan should White prepare in this Dragon-like structure, and what does it achieve?",
+  "position": {
+    "start_fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1B3/PPP1BPPP/R2Q1RK1 w - - 0 9",
+    "moves": []
+  },
+  "latency_s": 53.273,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "The thematic lever is f4\u2013f5, targeting g6 and gaining kingside space. Re1 is the best first move; a direct 9. f4 is also a sound plan: 9. f4 Bd7 10. Qd2 Rc8 11. f5 Ne5 gives White space, while Black contests with ...Ne5 rather than allowing a forced attack. If Black takes with ...gxf5, 12. exf5 leaves White with a pawn on f5 and a semi-open e-file. Avoid 9. e5?\u20149...Nxe5 leaves White a pawn down.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Re1 is the best first move.",
+      "checked": "Re1 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "The sequence 9. f4 Bd7 10. Qd2 Rc8 11. f5 Ne5 is legal.",
+      "checked": "the moves f4 Bd7 Qd2 Rc8 f5 Ne5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 9. f4 Bd7 10. Qd2 Rc8 11. f5, White's pawn on f5 attacks g6.",
+      "checked": "after f4 Bd7 Qd2 Rc8 f5: the piece on f5 attacks g6",
+      "verdict": "supported"
+    },
+    {
+      "text": "The sequence 9. f4 Bd7 10. Qd2 Rc8 11. f5 gxf5 12. exf5 is legal.",
+      "checked": "the moves f4 Bd7 Qd2 Rc8 f5 gxf5 exf5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 9. f4 Bd7 10. Qd2 Rc8 11. f5 gxf5 12. exf5, White has a pawn on f5.",
+      "checked": "after f4 Bd7 Qd2 Rc8 f5 gxf5 exf5: a white pawn is on f5",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 9. f4 Bd7 10. Qd2 Rc8 11. f5 gxf5 12. exf5, the e-file is semi-open for White.",
+      "checked": "after f4 Bd7 Qd2 Rc8 f5 gxf5 exf5: the e-file is semi-open for white",
+      "verdict": "supported"
+    },
+    {
+      "text": "The sequence 9. e5 Nxe5 is legal.",
+      "checked": "the moves e5 Nxe5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 9. e5 Nxe5, White is a pawn down.",
+      "checked": "after e5 Nxe5: Black is 1 pawns up in material",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "The sequence 9. f4 Bd7 10. Qd2 Rc8 11. f5 gxf5 12. exf5 is legal.",
+      "sans": [
+        "f4",
+        "Bd7",
+        "Qd2",
+        "Rc8",
+        "f5",
+        "gxf5",
+        "exf5"
+      ]
+    },
+    {
+      "title": "The sequence 9. f4 Bd7 10. Qd2 Rc8 11. f5 Ne5 is legal.",
+      "sans": [
+        "f4",
+        "Bd7",
+        "Qd2",
+        "Rc8",
+        "f5",
+        "Ne5"
+      ]
+    },
+    {
+      "title": "The sequence 9. e5 Nxe5 is legal.",
+      "sans": [
+        "e5",
+        "Nxe5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 62354,
+    "cached_tokens": 51688,
+    "output_tokens": 8315,
+    "reasoning_tokens": 6043,
+    "llm_calls": 8,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.008762,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 54.087
+}

@@ -1,0 +1,129 @@
+{
+  "id": "cd_sp_03_isolani_plan",
+  "system": "D",
+  "category": "strategic_plan",
+  "control": "positive",
+  "level": "advanced",
+  "question": "How should White play against Black's central pawn structure here? What is the long-term plan?",
+  "position": {
+    "start_fen": "r1bq1rk1/pp3ppp/2n1pn2/3p4/2PP4/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 9",
+    "moves": []
+  },
+  "latency_s": 75.691,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Keep the central tension rather than making cxd5 your default: White\u2019s c4\u2013d4 pair faces Black\u2019s d5\u2013e6 chain. A practical scheme is b3, reinforcing c4 and clearing b2 for the bishop, then improve with Re1. c5 is another possible space-gaining plan, but it\u2019s conditional rather than automatic; if you choose it, be ready to assess Black\u2019s ...e5 counterbreak\u2014for example, 9. c5 e5. The long-term aim is to improve your pieces and constrain Black\u2019s center before deciding how to advance, not simply to exchange pawns and hope the chain becomes weak.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_strategy",
+    "analyze_strategy",
+    "analyze_strategy",
+    "analyze_strategy",
+    "analyze_strategy",
+    "explore_line",
+    "analyze_strategy",
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_strategy",
+    "explore_line",
+    "inspect_relationships"
+  ],
+  "tools_used": [
+    "position",
+    "analyze-strategy",
+    "move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "White\u2019s c4\u2013d4 pair faces Black\u2019s d5\u2013e6 chain.",
+      "checked": "a white pawn is on c4",
+      "verdict": "supported"
+    },
+    {
+      "text": "White\u2019s c4\u2013d4 pair faces Black\u2019s d5\u2013e6 chain.",
+      "checked": "a white pawn is on d4",
+      "verdict": "supported"
+    },
+    {
+      "text": "White\u2019s c4\u2013d4 pair faces Black\u2019s d5\u2013e6 chain.",
+      "checked": "a black pawn is on d5",
+      "verdict": "supported"
+    },
+    {
+      "text": "White\u2019s c4\u2013d4 pair faces Black\u2019s d5\u2013e6 chain.",
+      "checked": "a black pawn is on e6",
+      "verdict": "supported"
+    },
+    {
+      "text": "A practical scheme is b3.",
+      "checked": "b3 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "b3 reinforces c4.",
+      "checked": "after b3: the piece on b3 defends c4",
+      "verdict": "supported"
+    },
+    {
+      "text": "then improve with Re1.",
+      "checked": "Re1 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "if you choose it, be ready to assess Black\u2019s ...e5 counterbreak\u2014for example, 9. c5 e5.",
+      "checked": "the moves c5 e5 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "if you choose it, be ready to assess Black\u2019s ...e5 counterbreak\u2014for example, 9. c5 e5.",
+      "sans": [
+        "c5",
+        "e5"
+      ]
+    },
+    {
+      "title": "A practical scheme is b3.",
+      "sans": [
+        "b3"
+      ]
+    },
+    {
+      "title": "then improve with Re1.",
+      "sans": [
+        "Re1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 137993,
+    "cached_tokens": 118328,
+    "output_tokens": 13054,
+    "reasoning_tokens": 10184,
+    "llm_calls": 9,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.014769,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 76.537
+}

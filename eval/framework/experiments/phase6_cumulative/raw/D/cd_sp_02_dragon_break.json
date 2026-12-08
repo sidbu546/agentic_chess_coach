@@ -1,0 +1,127 @@
+{
+  "id": "cd_sp_02_dragon_break",
+  "system": "D",
+  "category": "strategic_plan",
+  "control": "positive",
+  "level": "advanced",
+  "question": "What pawn break or attacking plan should White prepare in this Dragon-like structure, and what does it achieve?",
+  "position": {
+    "start_fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1B3/PPP1BPPP/R2Q1RK1 w - - 0 9",
+    "moves": []
+  },
+  "latency_s": 68.386,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Prepare f4, with f5 as a conditional lever rather than an automatic pawn storm: f5 attacks g6, and if White later takes there, it can clear the f-file so Rf1 pressures Nf6. The sample 9. f4 Bd7 10. f5 Qb6 11. fxg6 hxg6 shows both the idea and the caution\u2014...Qb6 hits b2 and d4, while Bg7 still defends Nf6, so 12. Rxf6? Bxf6 wins no piece. The aim is to provoke a kingside concession and create pressure, not to force a breakthrough; immediate e5 is loose, so prepare before pushing it.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_strategy",
+    "analyze_strategy",
+    "analyze_strategy",
+    "analyze_strategy",
+    "analyze_strategy",
+    "analyze_position",
+    "explore_line",
+    "inspect_relationships",
+    "analyze_strategy",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze-strategy",
+    "move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Prepare f4",
+      "checked": "f4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "f5 attacks g6",
+      "checked": "after f4 Bd7 f5: the piece on f5 attacks g6",
+      "verdict": "supported"
+    },
+    {
+      "text": "9. f4 Bd7 10. f5 Qb6 11. fxg6 hxg6 12. Rxf6? Bxf6",
+      "checked": "the moves f4 Bd7 f5 Qb6 fxg6 hxg6 Rxf6 Bxf6 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "...Qb6 hits b2 and d4",
+      "checked": "after f4 Bd7 f5 Qb6: the piece on b6 attacks b2",
+      "verdict": "supported"
+    },
+    {
+      "text": "...Qb6 hits b2 and d4",
+      "checked": "after f4 Bd7 f5 Qb6: the piece on b6 attacks d4",
+      "verdict": "supported"
+    },
+    {
+      "text": "it can clear the f-file so Rf1 pressures Nf6",
+      "checked": "after f4 Bd7 f5 Qb6 fxg6 hxg6: the f-file is semi-open for white",
+      "verdict": "supported"
+    },
+    {
+      "text": "Rf1 pressures Nf6",
+      "checked": "after f4 Bd7 f5 Qb6 fxg6 hxg6: the piece on f1 attacks f6",
+      "verdict": "supported"
+    },
+    {
+      "text": "Bg7 still defends Nf6",
+      "checked": "after f4 Bd7 f5 Qb6 fxg6 hxg6: the piece on g7 defends f6",
+      "verdict": "supported"
+    },
+    {
+      "text": "immediate e5 is loose",
+      "checked": "after e5: the piece on e5 is attacked and undefended",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "9. f4 Bd7 10. f5 Qb6 11. fxg6 hxg6 12. Rxf6? Bxf6",
+      "sans": [
+        "f4",
+        "Bd7",
+        "f5",
+        "Qb6",
+        "fxg6",
+        "hxg6",
+        "Rxf6",
+        "Bxf6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 78665,
+    "cached_tokens": 66888,
+    "output_tokens": 10889,
+    "reasoning_tokens": 9055,
+    "llm_calls": 7,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.011819,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 69.227
+}

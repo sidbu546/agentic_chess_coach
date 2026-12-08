@@ -1,0 +1,136 @@
+{
+  "id": "cd_ne_04_nd2_c3",
+  "system": "C",
+  "category": "near_equal",
+  "control": "positive",
+  "level": "intermediate",
+  "question": "What are the practical differences between Nd2 and c3 here?",
+  "position": {
+    "start_fen": "r1bqk2r/ppp2ppp/2n2n2/2bpp3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 7",
+    "moves": []
+  },
+  "latency_s": 36.891,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Strictly, \u201cNd2\u201d is ambiguous here: both Nbd2 (the b1-knight) and Nfd2 (the f3-knight) are legal. Nbd2 develops a knight and keeps the c-pawn available for a later c3; c3 is the more direct preparation for d4, but it leaves the immediate problem untouched: Black\u2019s d5-pawn attacks Bc4. After 7.Nbd2 dxc4 8.Nxc4, White has lost the bishop for a pawn; after 7.c3 dxc4, Black simply wins the bishop. The practical choice is 7.exd5, removing that attacking pawn; for example, 7...Nxd5 8.Re1 leaves your bishop on c4.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "review_move",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nbd2 is legal.",
+      "checked": "Nbd2 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "Nfd2 is legal.",
+      "checked": "Nfd2 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "Black\u2019s d5-pawn attacks Bc4.",
+      "checked": "the piece on d5 attacks c4",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 7.Nbd2 dxc4 8.Nxc4, White has lost the bishop for a pawn.",
+      "checked": "after Nbd2 dxc4 Nxc4: Black is 2 pawns up in material",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 7.Nbd2 dxc4 8.Nxc4.",
+      "checked": "the moves Nbd2 dxc4 Nxc4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 7.c3 dxc4, Black wins the bishop.",
+      "checked": "after c3 dxc4: Black is 3 pawns up in material",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 7.c3 dxc4.",
+      "checked": "the moves c3 dxc4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "7.exd5 is the best move.",
+      "checked": "exd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 7.exd5 Nxd5 8.Re1, the bishop remains on c4.",
+      "checked": "after exd5 Nxd5 Re1: a white bishop is on c4",
+      "verdict": "supported"
+    },
+    {
+      "text": "7.exd5 Nxd5 8.Re1.",
+      "checked": "the moves exd5 Nxd5 Re1 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 7.Nbd2 dxc4 8.Nxc4.",
+      "sans": [
+        "Nbd2",
+        "dxc4",
+        "Nxc4"
+      ]
+    },
+    {
+      "title": "7.exd5 Nxd5 8.Re1.",
+      "sans": [
+        "exd5",
+        "Nxd5",
+        "Re1"
+      ]
+    },
+    {
+      "title": "After 7.c3 dxc4.",
+      "sans": [
+        "c3",
+        "dxc4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 22929,
+    "cached_tokens": 16593,
+    "output_tokens": 6040,
+    "reasoning_tokens": 4609,
+    "llm_calls": 4,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.006124,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 37.602
+}

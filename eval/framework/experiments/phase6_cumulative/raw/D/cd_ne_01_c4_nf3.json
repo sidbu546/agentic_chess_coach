@@ -1,0 +1,98 @@
+{
+  "id": "cd_ne_01_c4_nf3",
+  "system": "D",
+  "category": "near_equal",
+  "control": "positive",
+  "level": "beginner",
+  "question": "After 1.d4 Nf6, what are the practical differences between 2.c4 and 2.Nf3 for me as a club player?",
+  "position": {
+    "start_fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+    "moves": []
+  },
+  "latency_s": 29.056,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "2.c4 (pawn to c4) is the more direct, space-grabbing choice: it commits to the familiar d4+c4 center, and I\u2019d use it as my default. 2.Nf3 (knight to f3) develops a piece first and leaves the c-pawn flexible; for example, 2.Nf3 d5 3.c4 e6 reaches the same position as 2.c4 e6 3.Nf3 d5. As a club player, choose c4 if you want that central setup right away, or Nf3 if you prefer to see Black\u2019s reply before deciding\u2014playing Nf3 doesn\u2019t rule out the same setup later.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move",
+    "analyze_strategy",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze-strategy",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "I\u2019d use 2.c4 as my default.",
+      "checked": "c4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "2.Nf3 d5 3.c4 e6 is a legal line.",
+      "checked": "the moves Nf3 d5 c4 e6 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "2.c4 e6 3.Nf3 d5 is a legal line.",
+      "checked": "the moves c4 e6 Nf3 d5 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "2.Nf3 d5 3.c4 e6 is a legal line.",
+      "sans": [
+        "Nf3",
+        "d5",
+        "c4",
+        "e6"
+      ]
+    },
+    {
+      "title": "2.c4 e6 3.Nf3 d5 is a legal line.",
+      "sans": [
+        "c4",
+        "e6",
+        "Nf3",
+        "d5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 31727,
+    "cached_tokens": 26861,
+    "output_tokens": 4420,
+    "reasoning_tokens": 3679,
+    "llm_calls": 4,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.004805,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 29.775
+}

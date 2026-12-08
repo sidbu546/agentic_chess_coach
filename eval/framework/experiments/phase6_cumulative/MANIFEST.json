@@ -12,6 +12,9 @@
   "cases_sha256": "bfea0bda17d7de16e5a27660caaeaf46cbf0589a32c4e68322276c48f0dcafa0",
   "failures": [],
   "leak_ids": [],
-  "status": "FROZEN",
-  "note": "Locked before System C/D answer generation. learning_eligible=false."
+  "status": "HUMAN_EVALUATION_DEFERRED",
+  "dataset_lock": "FROZEN",
+  "system_d_feature_commit": "79b5621",
+  "system_c_coach_commit": "50bc438",
+  "note": "Dataset locked before C/D generation (learning_eligible=false). Human blind evaluation deferred 2026-12-08 in favor of Phase 7 Opening Intelligence. Answers not regenerated. See STATUS.md."
 }

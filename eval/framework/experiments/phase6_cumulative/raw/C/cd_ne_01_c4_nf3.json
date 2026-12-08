@@ -1,0 +1,93 @@
+{
+  "id": "cd_ne_01_c4_nf3",
+  "system": "C",
+  "category": "near_equal",
+  "control": "positive",
+  "level": "beginner",
+  "question": "After 1.d4 Nf6, what are the practical differences between 2.c4 and 2.Nf3 for me as a club player?",
+  "position": {
+    "start_fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+    "moves": []
+  },
+  "latency_s": 19.558,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "2.c4 (pawn to c4) is the more direct choice: you claim central space right away and commit to a setup where Black can choose an Indian-style defense. 2.Nf3 (knight to f3) develops first and keeps your c-pawn uncommitted; if you plan to play c4 anyway, it may just delay that decision. For example, 2.c4 e6 3.Nf3 d5 and 2.Nf3 d5 3.c4 e6 reach the same position. As a club player, choose c4 if you want the classic central setup; choose Nf3 if you prefer to develop first and decide on c4 later\u2014both are perfectly practical.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "2.c4 is a legal move.",
+      "checked": "c4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "2.Nf3 is a legal move.",
+      "checked": "Nf3 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "The line 2.c4 e6 3.Nf3 d5 is legal.",
+      "checked": "the moves c4 e6 Nf3 d5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "The line 2.Nf3 d5 3.c4 e6 is legal.",
+      "checked": "the moves Nf3 d5 c4 e6 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 2.c4 e6 3.Nf3 d5 is legal.",
+      "sans": [
+        "c4",
+        "e6",
+        "Nf3",
+        "d5"
+      ]
+    },
+    {
+      "title": "The line 2.Nf3 d5 3.c4 e6 is legal.",
+      "sans": [
+        "Nf3",
+        "d5",
+        "c4",
+        "e6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 17370,
+    "cached_tokens": 15116,
+    "output_tokens": 2777,
+    "reasoning_tokens": 2152,
+    "llm_calls": 4,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.002841,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 20.272
+}
