@@ -251,4 +251,4 @@ Primary additions:
 - `eval/framework/experiments/phase8b/*`
 - `eval/reports/phase8b_endgame_conceptual_and_technique_intelligence.md`
 
-**Commit:** *(recorded after commit)*
+**Commit:** `8f44d14` — Add Phase 8B endgame conceptual and technique intelligence.
