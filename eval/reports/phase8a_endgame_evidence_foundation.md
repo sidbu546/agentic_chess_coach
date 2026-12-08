@@ -227,4 +227,4 @@ Primary paths:
 - Tests under `services/chess-engine/tests/endgames/`, contract fixture updates
 - This report
 
-**Commit:** _(filled after commit)_
+**Commit:** `b4f016272878d61eea32fa5e406f74329bff8076`
