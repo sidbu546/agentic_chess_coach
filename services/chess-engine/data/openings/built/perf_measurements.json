@@ -1,0 +1,34 @@
+{
+  "graph_reload_seconds": 1.1978,
+  "identify_ms": {
+    "mean": 0.268,
+    "p50": 0.265,
+    "p95": 0.283
+  },
+  "dve_entry_ms": {
+    "mean": 1.365,
+    "p50": 1.318
+  },
+  "fingerprint_uncached_ms": {
+    "mean": 0.896,
+    "p50": 0.895
+  },
+  "contrast_ms": {
+    "mean": 4.204,
+    "p50": 4.06
+  },
+  "context_serialized_bytes": 19642,
+  "cache": {
+    "size": 4,
+    "max_items": 512,
+    "hits": 108,
+    "misses": 4
+  },
+  "graph": {
+    "catalog_entries": 3865,
+    "unique_position_keys": 8059,
+    "named_position_keys": 3865,
+    "intermediate_or_start_keys": 4194,
+    "edge_count": 8243
+  }
+}
