@@ -52,10 +52,10 @@ python -m evaluation.puzzles.run --systems think64,claude-image --only 1fx8b,0Kt
 
 | System | What it gets |
 | --- | --- |
-| `think64` | The coach as the web app calls it: GPT-6.1 Sol deep tier, chess tools, claim checking |
+| `think64` | The coach as the web app calls it: deep tier (`--sol-model`, e.g. `gpt-6.2-sol`), chess tools, claim checking, on the chess service given by `--chess-url` |
 | `claude-image` | Claude Opus 5.5 (high effort) and a picture of the board, as a player would upload it |
 | `claude-fen` | Claude Opus 5.5 and the position as FEN text (so misreading the picture is not the only reason it fails) |
-| `sol-fen`, `sol-image` | GPT-6.1 Sol alone, same effort: the same model as Think64 without the system around it |
+| `sol-fen`, `sol-image` | The same Sol model alone, same effort: Think64's model without the system around it |
 
 Every system gets the same question and must end with `FINAL: <moves in SAN>`. **python-chess grades
 it against the stored solution** — neither system nor any model judges:
@@ -67,12 +67,12 @@ it against the stored solution** — neither system nor any model judges:
 The report gives accuracy with a 95% confidence interval, the results by rating band and by type,
 $/answer and $/solved, and a **head-to-head** for every pair of systems: the puzzles only one of the
 two solved, with an exact McNemar test (p < 0.05 = the difference is unlikely to be luck).
-Default run ≈ $25–30 (Claude ~$0.10, Think64 and Sol ~$0.03–0.04 per puzzle); `--limit` runs fewer.
+Default run ≈ $25–30 (Claude ~$0.12, Think64 ~$0.06, Sol ~$0.04 per puzzle); `--limit` runs fewer.
 Needs `OPENAI_API_KEY` (Think64, Sol) and `ANTHROPIC_API_KEY` (Claude) in your terminal.
 
-Without Stockfish (today), Think64 can prove a line is legal and that a mate is a mate, but not that
-a move is the best: expect the clearest gains on mate puzzles and on illegal / fake-mate answers.
-Re-run with `--chess-url` once the real chess service is up to measure the full system.
+**Measure the full system with `--chess-url http://127.0.0.1:8064 --sol-model gpt-6.2-sol`** (chess
+service with Stockfish running). Without `--chess-url`, Think64 runs on the in-process mock: the rules
+are real but there is no engine, so "best move" can't be checked and its scores are lower.
 
 ## Notes
 
