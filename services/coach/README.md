@@ -6,13 +6,17 @@ by `/v1/verify` before the player sees it.
 
 ## Run it
 
+Full stack (engine + coach + UI): see the root [README.md](../../README.md).
+
+Coach only (chess API already on `:8064`):
+
 ```bash
-# from the repo root, with the mock chess API already running on :8064
-source .venv/bin/activate
-pip install -r services/coach/requirements.txt
 cd services/coach
-export OPENAI_API_KEY=...            # optional: without it the coach runs in scripted mode
-uvicorn coach.app:app --port 8065
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env.local           # set OPENAI_API_KEY for live Sol; optional → scripted mode
+set -a && source .env.local && set +a
+.venv/bin/uvicorn coach.app:app --host 127.0.0.1 --port 8065
 ```
 
 The web app (`apps/web`) talks to it at `http://localhost:8065`. Settings are environment variables;

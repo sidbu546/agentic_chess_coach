@@ -6,18 +6,20 @@ eval bar beside the board, player bars with material, and a notation panel with 
 
 ## Run it
 
-```bash
-# 1. the chess API (mock until Person 1's service is ready)
-cd packages/analysis-schema && pip install -r requirements.txt && python mock/server.py   # :8064
+For the full product (real chess engine + coach + this UI), follow the root
+[README.md](../../README.md) — Stockfish, three services, and env files are documented there.
 
-# 2. the web app
+Web-only against an already-running backend:
+
+```bash
 cd apps/web
+cp .env.example .env   # VITE_CHESS_API_URL=:8064, VITE_COACH_API_URL=:8065
 npm install
-npm run dev            # http://localhost:5173
+npm run dev -- --host 127.0.0.1 --port 5173    # http://127.0.0.1:5173
 ```
 
-Copy `.env.example` to `.env.local` to point at other services. Switching from the mock to the real
-chess service is only `VITE_CHESS_API_URL`.
+Copy `.env.example` to `.env` (or `.env.local`) to point at other hosts. Switching chess
+backends is only `VITE_CHESS_API_URL` (real engine preferred over the schema mock).
 
 ```bash
 npm test               # unit tests (tree, move numbers, editor, scores)

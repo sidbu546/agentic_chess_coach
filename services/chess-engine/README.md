@@ -49,11 +49,16 @@ Ubuntu CI uses `stockfish-ubuntu-x86-64-avx2` from the same release. Binaries un
 
 ## Getting started
 
+Full stack (engine + coach + UI): see the root [README.md](../../README.md).
+
+Engine only:
+
 ```bash
 cd services/chess-engine
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 export STOCKFISH_PATH=...   # see above
+export CHESS_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 .venv/bin/python -m chess_service          # http://127.0.0.1:8064
 ```
 
