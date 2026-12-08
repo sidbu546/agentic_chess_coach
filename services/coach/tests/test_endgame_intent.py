@@ -77,3 +77,39 @@ def test_domain_precedence_opening():
 def test_move_review_not_forced_endgame():
     r = route_endgame_intent("Why was Nf5 a mistake?", fen="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3")
     assert r.path == "none"
+
+
+def test_complex_conversion_routes_engine_assisted():
+    r = route_endgame_intent(
+        "How do I convert this rook endgame?",
+        fen="8/5k2/8/8/8/4R3/5PK1/8 w - - 0 1",
+    )
+    assert r.path == "engine_assisted"
+    assert "complex_endgame_investigation" in r.reasons
+    assert r.allow_engine_tools is True
+
+
+def test_fortress_question_routes_investigation():
+    r = route_endgame_intent(
+        "How do I hold this fortress-like endgame?",
+        fen="8/8/5k2/5p2/5P2/5K2/8/4B3 w - - 0 1",
+    )
+    assert r.path == "engine_assisted"
+    assert r.projection == "defensive_technique"
+    assert "complex_endgame_investigation" in r.reasons
+
+
+def test_should_i_exchange_routes_transition():
+    r = route_endgame_intent(
+        "Should I exchange queens into this endgame?",
+        fen="4k3/8/8/8/8/8/4Q3/4K2q w - - 0 1",
+    )
+    assert r.path == "engine_assisted"
+    assert r.projection == "endgame_transition"
+
+
+def test_ordinary_endgame_fact_not_auto_investigation():
+    """Do not invoke complex investigation for every endgame mention."""
+    r = route_endgame_intent("What is a passed pawn in the endgame?")
+    assert r.path == "conceptual_technique"
+    assert "complex_endgame_investigation" not in r.reasons

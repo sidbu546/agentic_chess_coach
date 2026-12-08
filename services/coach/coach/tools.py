@@ -321,6 +321,69 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
         },
     },
     {
+        "name": "analyze_endgame",
+        "description": (
+            "Investigate complex endgames: conversion plans, competing objectives, defensive resources, "
+            "fortress hypotheses, liquidation/transitions, and unresolved technique milestones. "
+            "Use when tablebase/endgame_context is insufficient — e.g. conversion outside TB coverage, "
+            "uncertain defense, proposed queen/rook exchange into an ending, or Lucena/Philidor milestone "
+            "resolution. Do NOT call automatically merely because the position is an endgame. "
+            "Returns structured evidence (hypotheses/plans/resources) — not coaching prose. "
+            "Engine viability ≠ strategic proof; fortress is never an unconditional classifier; "
+            "do not transfer tablebase outcomes through unproven sequences."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "objective": {
+                    "type": "string",
+                    "enum": [
+                        "assess_conversion",
+                        "investigate_conversion_plan",
+                        "compare_conversion_plans",
+                        "investigate_defensive_resources",
+                        "investigate_drawing_mechanism",
+                        "evaluate_exchange",
+                        "compare_liquidation",
+                        "investigate_transition",
+                        "resolve_technique_milestone",
+                        "explain_endgame_decision",
+                        "investigate_fortress_hypothesis",
+                    ],
+                },
+                "candidate_move": {
+                    "type": ["string", "null"],
+                    "description": "SAN/UCI for plan/exchange/transition objectives.",
+                },
+                "comparison_move": {
+                    "type": ["string", "null"],
+                    "description": "SAN/UCI alternative for compare_* objectives.",
+                },
+                "technique_id": {
+                    "type": ["string", "null"],
+                    "description": "Optional technique id (lucena, philidor, wrong_bishop_rook_pawn, ...).",
+                },
+                "strategic_hypothesis": {
+                    "type": ["string", "null"],
+                    "description": "Optional conversion/defense hypothesis to investigate.",
+                },
+                "include_tablebase": {
+                    "type": ["boolean", "null"],
+                    "description": "Allow nested tablebase probes when eligible (default true).",
+                },
+            },
+            "required": [
+                "objective",
+                "candidate_move",
+                "comparison_move",
+                "technique_id",
+                "strategic_hypothesis",
+                "include_tablebase",
+            ],
+            "additionalProperties": False,
+        },
+    },
+    {
         "name": "opening_context",
         "description": (
             "Fetch deterministic opening identity, conceptual knowledge, structures, and short illustrative "
@@ -1071,6 +1134,9 @@ class ChessTools:
             "_uci": uci,
         }
         payload = await self._attach_tablebase_review(uci, payload)
+        from .evidence_precedence import reconcile_review_move_evidence
+
+        payload = reconcile_review_move_evidence(payload)
         self.investigation.reviews[reviewed_san] = payload
         return {k: v for k, v in payload.items() if not k.startswith("_")}
 
@@ -1369,6 +1435,113 @@ class ChessTools:
             "caution": (
                 "Mechanism evidence only. Do not treat geometric motifs or engine preference as proof. "
                 "supported_in_scope is vs sampled defenses — not exhaustive force. Name motifs only when useful."
+            ),
+        }
+
+    async def _tool_analyze_endgame(
+        self,
+        objective: str = "assess_conversion",
+        candidate_move: str | None = None,
+        comparison_move: str | None = None,
+        technique_id: str | None = None,
+        strategic_hypothesis: str | None = None,
+        include_tablebase: bool | None = True,
+    ) -> dict[str, Any]:
+        blocked = self._skill_gate("analyze_endgame")
+        if blocked:
+            return blocked
+        self._record_domain_skill("analyze_endgame")
+        cand_uci = None
+        cmp_uci = None
+        if candidate_move:
+            self._note("move")
+            cand_uci, reason = await self.client.to_uci(self.position, candidate_move)
+            if not cand_uci:
+                return {"error": reason or f"{candidate_move} is not legal here"}
+        if comparison_move:
+            self._note("move")
+            cmp_uci, reason = await self.client.to_uci(self.position, comparison_move)
+            if not cmp_uci:
+                return {"error": reason or f"{comparison_move} is not legal here"}
+        self._note("analyze-endgame")
+        try:
+            data = await self.client.analyze_endgame(
+                self.position,
+                objective=objective,
+                candidate_move=cand_uci,
+                comparison_move=cmp_uci,
+                technique_id=technique_id,
+                strategic_hypothesis=strategic_hypothesis,
+                include_tablebase=True if include_tablebase is None else bool(include_tablebase),
+            )
+        except ChessApiError as exc:
+            return {"error": f"{exc.code}: {exc}"}
+        if strategic_hypothesis:
+            self.investigation.note_hypothesis(
+                strategic_hypothesis,
+                status=data.get("support_status") or "investigation_pending",
+                evidence_refs=[p.get("id") for p in (data.get("plans") or []) if p.get("id")][:6],
+                note="analyze_endgame evidence; engine viability ≠ strategic mechanism proof",
+            )
+        return {
+            "objective": data.get("objective"),
+            "support_status": data.get("support_status"),
+            "hypotheses": [
+                {
+                    "id": h.get("id"),
+                    "objective": h.get("strategic_objective"),
+                    "status": h.get("investigation_status"),
+                    "note": h.get("note"),
+                }
+                for h in (data.get("hypotheses") or [])[:4]
+            ],
+            "plans": [
+                {
+                    "id": p.get("id"),
+                    "move": (p.get("move") or {}).get("san") or (p.get("move") or {}).get("uci"),
+                    "objective": p.get("objective"),
+                    "status": p.get("investigation_status"),
+                    "engine": p.get("engine_viability"),
+                }
+                for p in (data.get("plans") or [])[:4]
+            ],
+            "competing_objectives": (data.get("competing_objectives") or [])[:2],
+            "defensive_resources": {
+                "kinds": [r.get("kind") for r in ((data.get("defensive_resources") or {}).get("resources") or [])[:6]],
+                "distinctions": ((data.get("defensive_resources") or {}).get("distinctions") or [])[:4],
+            }
+            if data.get("defensive_resources")
+            else None,
+            "fortress_hypothesis": {
+                "label": (data.get("fortress_hypothesis") or {}).get("label"),
+                "status": (data.get("fortress_hypothesis") or {}).get("investigation_status"),
+                "terminology": (data.get("fortress_hypothesis") or {}).get("terminology"),
+            }
+            if data.get("fortress_hypothesis")
+            else None,
+            "transition": {
+                "guaranteed": (data.get("transition") or {}).get("transition_guaranteed"),
+                "resulting_fen": ((data.get("transition") or {}).get("resulting_position") or {}).get("fen"),
+                "opponent_can_decline": ((data.get("transition") or {}).get("resulting_position") or {}).get(
+                    "opponent_can_decline_recapture"
+                ),
+                "tablebase_descendant_note": (
+                    ((data.get("transition") or {}).get("resulting_position") or {}).get("tablebase") or {}
+                ).get("note"),
+            }
+            if data.get("transition")
+            else None,
+            "milestones": data.get("milestones"),
+            "tablebase_root_wdl": ((data.get("tablebase_evidence") or {}).get("root") or {}).get("wdl"),
+            "unresolved_questions": (data.get("unresolved_questions") or [])[:4],
+            "budget": data.get("budget"),
+            "computational": data.get("computational"),
+            "notes": (data.get("notes") or [])[:6],
+            "limitations": (data.get("search_scope_limitations") or [])[:4],
+            "orchestration_note": (
+                "Teach objectives and relationships. Keep theoretical outcome, engine quality, "
+                "technique alignment, and pedagogy as separate channels. "
+                "Do not claim a unique plan when multiple viable approaches remain."
             ),
         }
 

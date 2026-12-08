@@ -17,6 +17,7 @@ REVIEW_MOVE_NODES = 150_000
 THREAT_ANALYSIS_NODES = 80_000
 TACTICAL_MECHANISM_NODES = 80_000
 STRATEGIC_REASONING_NODES = 80_000
+ENDGAME_INVESTIGATION_NODES = 80_000
 
 NAMED = {
     "standard": LimitSpec(nodes=STANDARD_NODES, name="standard"),
@@ -25,6 +26,7 @@ NAMED = {
     "threat_analysis": LimitSpec(nodes=THREAT_ANALYSIS_NODES, name="threat_analysis"),
     "tactical_mechanism": LimitSpec(nodes=TACTICAL_MECHANISM_NODES, name="tactical_mechanism"),
     "strategic_reasoning": LimitSpec(nodes=STRATEGIC_REASONING_NODES, name="strategic_reasoning"),
+    "endgame_investigation": LimitSpec(nodes=ENDGAME_INVESTIGATION_NODES, name="endgame_investigation"),
 }
 
 

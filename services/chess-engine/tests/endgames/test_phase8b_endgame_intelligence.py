@@ -168,7 +168,7 @@ def test_context_zero_llm_stockfish():
             "technique_ids": ["kq_mate"],
         }
     )
-    assert resp["schema_version"] == "0.6.0"
+    assert resp["schema_version"] == "0.7.0"
     assert resp["meta"]["llm_calls"] == 0
     assert resp["meta"]["stockfish_searches"] == 0
     assert resp["meta"]["serialized_prompt_bytes"] < resp["meta"]["serialized_package_bytes"]

@@ -42,6 +42,7 @@ ENDPOINTS = {
     ("POST", "/v1/analyze-threats"): ("AnalyzeThreatsRequest", "AnalyzeThreatsResponse"),
     ("POST", "/v1/analyze-tactics"): ("AnalyzeTacticsRequest", "AnalyzeTacticsResponse"),
     ("POST", "/v1/analyze-strategy"): ("AnalyzeStrategyRequest", "AnalyzeStrategyResponse"),
+    ("POST", "/v1/analyze-endgame"): ("AnalyzeEndgameRequest", "AnalyzeEndgameResponse"),
     ("POST", "/v1/opening-context"): ("OpeningContextRequest", "OpeningContextResponse"),
     ("POST", "/v1/endgame-context"): ("EndgameContextRequest", "EndgameContextResponse"),
     ("POST", "/v1/tablebase-probe"): ("TablebaseProbeRequest", "TablebaseProbeResponse"),

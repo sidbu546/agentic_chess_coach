@@ -117,5 +117,5 @@ def test_http_analyze_threats(client):
     r = client.post("/v1/analyze-threats", json=body)
     assert r.status_code == 200, r.text
     data = r.json()
-    assert data["schema_version"] == "0.6.0"
+    assert data["schema_version"] == "0.7.0"
     assert any((t.get("candidate") or {}).get("uci") == "a3b4" for t in data["threats"])

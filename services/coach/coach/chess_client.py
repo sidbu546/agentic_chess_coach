@@ -136,6 +136,31 @@ class ChessClient:
         """POST /v1/endgame-context. Deterministic technique/recognition package; optional TB."""
         return await self._post("/v1/endgame-context", body)
 
+    async def analyze_endgame(
+        self,
+        position: dict[str, Any],
+        *,
+        objective: str,
+        candidate_move: str | None = None,
+        comparison_move: str | None = None,
+        technique_id: str | None = None,
+        strategic_hypothesis: str | None = None,
+        include_tablebase: bool = True,
+    ) -> dict[str, Any]:
+        """POST /v1/analyze-endgame. Complex conversion/defense/transition investigation."""
+        return await self._post(
+            "/v1/analyze-endgame",
+            {
+                "position": position,
+                "objective": objective,
+                "candidate_move": candidate_move,
+                "comparison_move": comparison_move,
+                "technique_id": technique_id,
+                "strategic_hypothesis": strategic_hypothesis,
+                "include_tablebase": include_tablebase,
+            },
+        )
+
     async def tablebase_probe(self, body: dict[str, Any]) -> dict[str, Any]:
         """POST /v1/tablebase-probe. Optional exact endgame evidence; no Stockfish."""
         return await self._post("/v1/tablebase-probe", body)

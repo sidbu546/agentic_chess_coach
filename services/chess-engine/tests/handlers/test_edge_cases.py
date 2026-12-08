@@ -111,7 +111,7 @@ def test_move_in_san_and_uci_agree():
 
 def test_illegal_move_is_a_normal_response():
     r = move(None, "e2e5")
-    assert r == {"schema_version": "0.6.0", "legal": False, "move": None, "next": None, "position": None,
+    assert r == {"schema_version": "0.7.0", "legal": False, "move": None, "next": None, "position": None,
                  "status": None, "reason": {"code": "illegal_move", "message": "e2e5 is not legal in this position."}}
     assert move(None, "e7e5")["reason"]["code"] == "illegal_move"  # not White's piece
     assert move(None, "e3e4")["reason"]["code"] == "illegal_move"  # empty square

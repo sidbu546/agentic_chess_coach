@@ -14,7 +14,7 @@
     "include_tablebase": false
   },
   "response": {
-    "schema_version": "0.6.0",
+    "schema_version": "0.7.0",
     "package": {
       "schema": "endgame_context_v8b",
       "projection": "position_technique",

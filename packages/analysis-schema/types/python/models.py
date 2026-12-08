@@ -14,7 +14,7 @@ class SchemaVersion(RootModel[str]):
         str,
         Field(
             description='Contract version. Minor bumps may add fields; anything else is a breaking change.',
-            pattern='^0\\.[456]\\.\\d+$',
+            pattern='^0\\.[4567]\\.\\d+$',
         ),
     ]
 
@@ -1088,6 +1088,67 @@ class EndgameContextResponse(BaseModel):
     ]
     prompt_text: str
     meta: dict[str, Any]
+
+
+class EndgameInvestigationObjective(Enum):
+    assess_conversion = 'assess_conversion'
+    investigate_conversion_plan = 'investigate_conversion_plan'
+    compare_conversion_plans = 'compare_conversion_plans'
+    investigate_defensive_resources = 'investigate_defensive_resources'
+    investigate_drawing_mechanism = 'investigate_drawing_mechanism'
+    evaluate_exchange = 'evaluate_exchange'
+    compare_liquidation = 'compare_liquidation'
+    investigate_transition = 'investigate_transition'
+    resolve_technique_milestone = 'resolve_technique_milestone'
+    explain_endgame_decision = 'explain_endgame_decision'
+    investigate_fortress_hypothesis = 'investigate_fortress_hypothesis'
+
+
+class StrategicHypothesis(RootModel[str]):
+    root: Annotated[str, Field(max_length=2000)]
+
+
+class AnalyzeEndgameRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    position: PositionRef
+    objective: EndgameInvestigationObjective
+    candidate_move: UciMove | None = None
+    comparison_move: UciMove | None = None
+    technique_id: TechniqueId | None = None
+    strategic_hypothesis: StrategicHypothesis | None = None
+    include_tablebase: bool | None = None
+
+
+class AnalyzeEndgameResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: SchemaVersion
+    objective: EndgameInvestigationObjective
+    position: Position
+    status: GameStatus
+    endgame_configuration: dict[str, Any] | None = None
+    applicable_concepts: list[str] | None = None
+    hypotheses: list[dict[str, Any]] | None = None
+    plans: list[dict[str, Any]] | None = None
+    competing_objectives: list[dict[str, Any]] | None = None
+    milestones: dict[str, Any] | None = None
+    defensive_resources: dict[str, Any] | None = None
+    fortress_hypothesis: dict[str, Any] | None = None
+    transition: dict[str, Any] | None = None
+    tablebase_evidence: dict[str, Any] | None = None
+    engine_viability_summary: dict[str, Any] | None = None
+    support_status: str
+    disconfirming_observations: list[str] | None = None
+    unresolved_questions: list[str] | None = None
+    budget: dict[str, Any]
+    computational: dict[str, Any] | None = None
+    provenance: dict[str, Any]
+    search_scope_limitations: list[str] | None = None
+    notes: list[str]
+    semantics: dict[str, Any]
 
 
 class TablebaseProbeRequest(BaseModel):

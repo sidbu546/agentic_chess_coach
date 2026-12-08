@@ -24,7 +24,7 @@ def call(client, example: dict):
 
 
 def test_fixture_inventory():
-    assert len(EXAMPLES) == 36 and len(DETERMINISTIC) == 23 and len(NEEDS_ENGINE) == 13
+    assert len(EXAMPLES) == 37 and len(DETERMINISTIC) == 23 and len(NEEDS_ENGINE) == 14
     assert shared.RULES_PATHS == RULES_PATHS
 
 
@@ -96,6 +96,7 @@ def test_engine_fixture(client, example):
         if example["path"] in (
             "/v1/analyze", "/v1/compare", "/v1/review-move",
             "/v1/analyze-threats", "/v1/analyze-tactics", "/v1/analyze-strategy",
+            "/v1/analyze-endgame",
         ):
             assert response.status_code == 503
             assert body["error"]["code"] == "engine_unavailable"
@@ -145,6 +146,11 @@ def test_engine_fixture(client, example):
         assert body["budget"]["name"] == "strategic_reasoning"
         assert body["positional_facts"] is not None
         assert isinstance(body["plans"], list)
+    if example["path"] == "/v1/analyze-endgame":
+        assert body["objective"] == expected["objective"]
+        assert body["budget"]["name"] == "endgame_investigation"
+        assert body["support_status"] is not None
+        assert body["provenance"]["skill"] == "endgame_investigation"
 
 
 def test_every_fixture_is_accounted_for():

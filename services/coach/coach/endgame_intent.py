@@ -105,6 +105,19 @@ TEACH_GENERAL = re.compile(
     r"show\s+me\s+(?:how|the)|ideas?\s+behind)\b",
     re.I,
 )
+COMPLEX_INVESTIGATION = re.compile(
+    r"\b("
+    r"convert(?:ing|sion)?|how\s+(?:do\s+i|to)\s+win|"
+    r"competing\s+plans?|which\s+plan|king\s+activit|"
+    r"should\s+i\s+(?:exchange|trade|simplify|swap)|"
+    r"liquidat(?:e|ion)|transition\s+(?:to|into)|"
+    r"fortress|blockade|breakthrough|"
+    r"defensive\s+resource|how\s+(?:do\s+i|to)\s+hold|"
+    r"pawn\s+race|passed\s+pawn\s+plan|"
+    r"bridge[- ]?build|checking\s+resource"
+    r")\b",
+    re.I,
+)
 IS_THIS_PATTERN = re.compile(
     r"\b(is\s+(?:this|my\s+position|the\s+position)\s+(?:a\s+)?|"
     r"are\s+we\s+in\s+(?:a\s+)?|do\s+i\s+have\s+(?:a\s+)?)\b",
@@ -207,6 +220,26 @@ def route_endgame_intent(
                 reasons=("factual_material_or_terminal",),
                 factual_complete=True,
             )
+
+    # Complex conversion / defense / transition / fortress — before generic teaching routes.
+    # Do not auto-route every endgame here; require an investigation signal.
+    if COMPLEX_INVESTIGATION.search(q) and (has_endgame or low_material or tech):
+        if re.search(r"\b(exchange|trade|simplify|swap|liquidat)\b", q, re.I):
+            proj_c: EndgameProjection = "endgame_transition"
+        elif DEFENSE.search(q) or re.search(r"\b(hold|fortress|blockade)\b", q, re.I):
+            proj_c = "defensive_technique"
+        else:
+            proj_c = "position_technique"
+        return EndgameRoute(
+            "engine_assisted",
+            proj_c,
+            technique_query=tech,
+            reasons=("complex_endgame_investigation",),
+            include_tablebase=bool(low_material),
+            include_candidates=True,
+            max_skill_calls=2,
+            allow_engine_tools=True,
+        )
 
     # "Is this Lucena?" → position-specific, not unconditional teaching swap.
     if tech and IS_THIS_PATTERN.search(q) and not TEACH_GENERAL.search(q):

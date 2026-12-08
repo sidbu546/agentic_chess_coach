@@ -12,10 +12,12 @@ from typing import Any
 import chess
 
 from ..recognition.geometry import (
+    checking_distance,
     defending_king_edge_metrics,
     key_squares_kp,
     opposition_geometry,
     pawn_promotion_square,
+    rook_checking_lanes,
     rook_cuts_king,
     square_rule,
     wrong_bishop_rook_pawn_geometry,
@@ -352,11 +354,101 @@ def _pred_luc_cutoff(board: chess.Board, roles, spec: SubgoalSpec) -> MilestoneA
 
 
 def _pred_luc_shelter(board: chess.Board, roles, spec: SubgoalSpec) -> MilestoneAssessment:
-    return _unk(spec, "Bridge shelter requires line-specific investigation (Phase 8C).")
+    """Bridge-building shelter: attacking rook interposed on a checking file/rank vs defending rook.
+
+    Geometric sampling only — does not prove the bridge works against all checks.
+    """
+    if roles.attacker is None or roles.defender is None:
+        return _na(spec, "no roles")
+    m = assess_lucena(board, roles)
+    if m.tier == "no_match":
+        return _na(spec, "not Lucena material/pattern")
+    att, defn = roles.attacker, roles.defender
+    rooks_a = list(board.pieces(chess.ROOK, att))
+    rooks_d = list(board.pieces(chess.ROOK, defn))
+    pawns = list(board.pieces(chess.PAWN, att))
+    ak = board.king(att)
+    if not rooks_a or not rooks_d or not pawns or ak is None:
+        return _na(spec, "missing pieces")
+    ar, dr, pawn = rooks_a[0], rooks_d[0], pawns[0]
+    # Classic bridge: attacking rook on 4th rank (White) / 5th (Black) shielding king from lateral checks
+    ar_rank = chess.square_rank(ar)
+    if att == chess.WHITE:
+        bridge_rank = ar_rank == 3  # 4th rank
+    else:
+        bridge_rank = ar_rank == 4  # 5th rank
+    # Defending rook aligned with attacking king for a lateral check candidate
+    lane = rook_checking_lanes(board, dr, ak)
+    # Shelter sample: after a check along the king's rank/file, does the attacking rook
+    # share that rank (interposition geometry)?
+    shared_rank_with_king = chess.square_rank(ar) == chess.square_rank(ak)
+    shared_file_with_king = chess.square_file(ar) == chess.square_file(ak)
+    evidence = {
+        **(m.evidence or {}),
+        "attacking_rook_rank": ar_rank + 1,
+        "bridge_rank_geometry": bridge_rank,
+        "defending_rook_check_lane": lane,
+        "rook_shares_king_rank": shared_rank_with_king,
+        "rook_shares_king_file": shared_file_with_king,
+        "checking_distance_sample": checking_distance(dr, ak),
+    }
+    if bridge_rank and lane.get("aligned"):
+        return _status(
+            spec,
+            "pending",
+            "Bridge-rank geometry present with aligned defending-rook check lane — "
+            "shelter effectiveness needs candidate investigation (not proven).",
+            **evidence,
+        )
+    if bridge_rank:
+        return _status(
+            spec,
+            "pending",
+            "Attacking rook on classic bridge rank; check-lane alignment not established.",
+            **evidence,
+        )
+    return _status(
+        spec,
+        "pending",
+        "Bridge shelter not yet formed (rook not on classic bridging rank).",
+        **evidence,
+    )
 
 
 def _pred_luc_coordinate(board: chess.Board, roles, spec: SubgoalSpec) -> MilestoneAssessment:
-    return _unk(spec, "Coordination milestone needs candidate maneuver assessment.")
+    """King+rook coordination for Lucena: king near pawn and rook free to check/shield."""
+    if roles.attacker is None or roles.defender is None:
+        return _na(spec, "no roles")
+    m = assess_lucena(board, roles)
+    if m.tier == "no_match":
+        return _na(spec, "not Lucena material/pattern")
+    att = roles.attacker
+    pawns = list(board.pieces(chess.PAWN, att))
+    rooks_a = list(board.pieces(chess.ROOK, att))
+    ak = board.king(att)
+    if not pawns or not rooks_a or ak is None:
+        return _na(spec, "missing")
+    pawn, ar = pawns[0], rooks_a[0]
+    king_near = chess.square_distance(ak, pawn) <= 2
+    # Rook not stuck behind own king on the pawn file (crude mobility sample)
+    rook_moves = [mv for mv in board.legal_moves if mv.from_square == ar]
+    mobility = len(rook_moves)
+    evidence = {
+        **(m.evidence or {}),
+        "king_near_pawn": king_near,
+        "attacking_rook_legal_moves_sampled": mobility,
+        "notes": "Coordination geometry sample — not a forced conversion proof.",
+    }
+    if king_near and mobility >= 2:
+        return _status(
+            spec,
+            "pending",
+            "King near pawn with non-trivial rook mobility — coordination candidate, not proven.",
+            **evidence,
+        )
+    if not king_near:
+        return _status(spec, "blocked", "Attacking king too far for coordinated bridge advance.", **evidence)
+    return _status(spec, "pending", "Limited rook mobility may delay bridge coordination.", **evidence)
 
 
 def _pred_luc_advance(board: chess.Board, roles, spec: SubgoalSpec) -> MilestoneAssessment:
@@ -406,7 +498,79 @@ def _pred_phi_transition(board: chess.Board, roles, spec: SubgoalSpec) -> Milest
 
 
 def _pred_phi_checks(board: chess.Board, roles, spec: SubgoalSpec) -> MilestoneAssessment:
-    return _unk(spec, "Checking resources need bounded candidate generation / TB.")
+    """Philidor rear-check resources: after pawn advances, defending rook may check from behind.
+
+    Samples legal checks by the defending rook — does not prove a draw or perpetual.
+    """
+    if roles.attacker is None or roles.defender is None:
+        return _na(spec, "no roles")
+    m = assess_philidor(board, roles)
+    if m.tier == "no_match":
+        return _na(spec, "not Philidor material")
+    defn = roles.defender
+    att = roles.attacker
+    rooks_d = list(board.pieces(chess.ROOK, defn))
+    ak = board.king(att)
+    if not rooks_d or ak is None:
+        return _na(spec, "missing")
+    rook = rooks_d[0]
+    # If it is not the defender to move, sample after null — only legal checks when defender STM
+    checking_moves: list[str] = []
+    if board.turn == defn:
+        for mv in board.legal_moves:
+            if mv.from_square != rook:
+                continue
+            if board.gives_check(mv):
+                checking_moves.append(mv.uci())
+                if len(checking_moves) >= 6:
+                    break
+    lane = rook_checking_lanes(board, rook, ak)
+    behind = False
+    pawns = list(board.pieces(chess.PAWN, att))
+    if pawns:
+        pr = chess.square_rank(pawns[0])
+        rr = chess.square_rank(rook)
+        # "Behind" relative to pawn advance direction
+        if att == chess.WHITE:
+            behind = rr < pr
+        else:
+            behind = rr > pr
+    evidence = {
+        **(m.evidence or {}),
+        "defending_rook_check_lane": lane,
+        "rook_behind_pawn": behind,
+        "legal_checking_moves_sampled": checking_moves,
+        "defender_to_move": board.turn == defn,
+        "notes": "Sampled checks ≠ proven drawing mechanism; TB/engine investigation may still be required.",
+    }
+    if checking_moves:
+        return _status(
+            spec,
+            "pending",
+            f"Sampled {len(checking_moves)} legal checking move(s) for the defending rook — "
+            "resource available, draw not established.",
+            **evidence,
+        )
+    if behind and lane.get("aligned"):
+        return _status(
+            spec,
+            "pending",
+            "Rook behind pawn with check-lane geometry; no legal check from current STM sample.",
+            **evidence,
+        )
+    if not m.evidence.get("on_defensive_third_rank") and not behind:
+        return _status(
+            spec,
+            "pending",
+            "Neither classic third-rank barrier nor rear-check geometry confirmed.",
+            **evidence,
+        )
+    return _status(
+        spec,
+        "pending",
+        "Checking resources not confirmed from current legal-move sample.",
+        **evidence,
+    )
 
 
 def _pred_wb_color(board: chess.Board, roles, spec: SubgoalSpec) -> MilestoneAssessment:

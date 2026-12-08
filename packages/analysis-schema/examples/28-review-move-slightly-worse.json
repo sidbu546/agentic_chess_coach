@@ -11,7 +11,7 @@
   },
   "status": 200,
   "response": {
-    "schema_version": "0.6.0",
+    "schema_version": "0.7.0",
     "reviewed_move": {
       "uci": "a2a3",
       "san": "a3"

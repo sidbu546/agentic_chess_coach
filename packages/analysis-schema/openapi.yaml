@@ -1,12 +1,16 @@
 openapi: 3.1.0
 info:
   title: Think64 chess truth API
-  version: 0.6.0
+  version: 0.7.0
   summary: The contract between the chess truth service (Person 1) and the coach and product (Person 2).
   description: |
     Everything that crosses the boundary between the two halves of Think64 is defined here.
     This file is the single source of truth: the TypeScript and Python types, the mock server
     and the contract tests are all derived from it.
+
+    v0.7.0 is additive: existing v0.6 endpoints keep their shapes. Adds `POST /v1/analyze-endgame`
+    (Phase 8D complex endgame investigation: conversion, defense, fortress hypotheses, transitions;
+    composes Core / Phase 6 / tablebase / recognition under a shared budget; no nested LLM).
 
     v0.6.0 is additive: existing v0.5 endpoints keep their shapes. Adds `POST /v1/endgame-context`
     (Phase 8B deterministic endgame recognition, technique knowledge, milestones; optional tablebase;
@@ -289,6 +293,29 @@ paths:
               schema: { $ref: "#/components/schemas/EndgameContextResponse" }
         "422": { $ref: "#/components/responses/Unprocessable" }
 
+  /v1/analyze-endgame:
+    post:
+      operationId: analyzeEndgame
+      tags: [engine]
+      summary: |
+        Complex endgame investigation (Phase 8D): conversion hypotheses/plans, defensive resources,
+        fortress hypotheses, transitions/liquidation, technique milestone resolution.
+        Composes Core, recognition, optional tablebase, and bounded Stockfish under a shared budget.
+        No nested LLM. Engine viability ≠ strategic proof; fortress is never an unconditional classifier.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnalyzeEndgameRequest" }
+      responses:
+        "200":
+          description: Endgame investigation evidence package
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnalyzeEndgameResponse" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "503": { $ref: "#/components/responses/EngineUnavailable" }
+
   /v1/verify:
     post:
       operationId: verifyClaims
@@ -343,7 +370,7 @@ components:
     # ---------- primitives ----------
     SchemaVersion:
       type: string
-      pattern: "^0\\.[456]\\.\\d+$"
+      pattern: "^0\\.[4567]\\.\\d+$"
       description: Contract version. Minor bumps may add fields; anything else is a breaking change.
     Square:
       type: string
@@ -1671,6 +1698,118 @@ components:
         meta:
           type: object
           additionalProperties: true
+
+    # ---------- analyze-endgame (v0.7 additive, Phase 8D) ----------
+    EndgameInvestigationObjective:
+      type: string
+      enum:
+        - assess_conversion
+        - investigate_conversion_plan
+        - compare_conversion_plans
+        - investigate_defensive_resources
+        - investigate_drawing_mechanism
+        - evaluate_exchange
+        - compare_liquidation
+        - investigate_transition
+        - resolve_technique_milestone
+        - explain_endgame_decision
+        - investigate_fortress_hypothesis
+    AnalyzeEndgameRequest:
+      type: object
+      additionalProperties: false
+      required: [position, objective]
+      properties:
+        position: { $ref: "#/components/schemas/PositionRef" }
+        objective: { $ref: "#/components/schemas/EndgameInvestigationObjective" }
+        candidate_move:
+          oneOf:
+            - { $ref: "#/components/schemas/UciMove" }
+            - { type: "null" }
+        comparison_move:
+          oneOf:
+            - { $ref: "#/components/schemas/UciMove" }
+            - { type: "null" }
+        technique_id:
+          oneOf:
+            - { type: string, maxLength: 64 }
+            - { type: "null" }
+        strategic_hypothesis:
+          oneOf:
+            - { type: string, maxLength: 2000 }
+            - { type: "null" }
+        include_tablebase: { type: boolean }
+    AnalyzeEndgameResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - objective
+        - position
+        - status
+        - support_status
+        - budget
+        - notes
+        - semantics
+        - provenance
+      properties:
+        schema_version: { $ref: "#/components/schemas/SchemaVersion" }
+        objective: { $ref: "#/components/schemas/EndgameInvestigationObjective" }
+        position: { $ref: "#/components/schemas/Position" }
+        status: { $ref: "#/components/schemas/GameStatus" }
+        endgame_configuration:
+          type: object
+          additionalProperties: true
+        applicable_concepts:
+          type: array
+          items: { type: string }
+        hypotheses:
+          type: array
+          items: { type: object, additionalProperties: true }
+        plans:
+          type: array
+          items: { type: object, additionalProperties: true }
+        competing_objectives:
+          type: array
+          items: { type: object, additionalProperties: true }
+        milestones:
+          oneOf:
+            - { type: object, additionalProperties: true }
+            - { type: "null" }
+        defensive_resources:
+          oneOf:
+            - { type: object, additionalProperties: true }
+            - { type: "null" }
+        fortress_hypothesis:
+          oneOf:
+            - { type: object, additionalProperties: true }
+            - { type: "null" }
+        transition:
+          oneOf:
+            - { type: object, additionalProperties: true }
+            - { type: "null" }
+        tablebase_evidence:
+          type: object
+          additionalProperties: true
+        engine_viability_summary:
+          type: object
+          additionalProperties: true
+        support_status: { type: string }
+        disconfirming_observations:
+          type: array
+          items: { type: string }
+        unresolved_questions:
+          type: array
+          items: { type: string }
+        budget: { type: object, additionalProperties: true }
+        computational: { type: object, additionalProperties: true }
+        provenance: { type: object, additionalProperties: true }
+        search_scope_limitations:
+          type: array
+          items: { type: string }
+        notes:
+          type: array
+          items: { type: string }
+        semantics: { type: object, additionalProperties: true }
 
     TablebaseProbeRequest:
       type: object

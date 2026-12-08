@@ -243,6 +243,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/analyze-endgame": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Complex endgame investigation (Phase 8D): conversion hypotheses/plans, defensive resources,
+         *     fortress hypotheses, transitions/liquidation, technique milestone resolution.
+         *     Composes Core, recognition, optional tablebase, and bounded Stockfish under a shared budget.
+         *     No nested LLM. Engine viability ≠ strategic proof; fortress is never an unconditional classifier.
+         */
+        post: operations["analyzeEndgame"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/verify": {
         parameters: {
             query?: never;
@@ -1138,6 +1160,71 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** @enum {string} */
+        EndgameInvestigationObjective: "assess_conversion" | "investigate_conversion_plan" | "compare_conversion_plans" | "investigate_defensive_resources" | "investigate_drawing_mechanism" | "evaluate_exchange" | "compare_liquidation" | "investigate_transition" | "resolve_technique_milestone" | "explain_endgame_decision" | "investigate_fortress_hypothesis";
+        AnalyzeEndgameRequest: {
+            position: components["schemas"]["PositionRef"];
+            objective: components["schemas"]["EndgameInvestigationObjective"];
+            candidate_move?: components["schemas"]["UciMove"] | null;
+            comparison_move?: components["schemas"]["UciMove"] | null;
+            technique_id?: string | null;
+            strategic_hypothesis?: string | null;
+            include_tablebase?: boolean;
+        };
+        AnalyzeEndgameResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            objective: components["schemas"]["EndgameInvestigationObjective"];
+            position: components["schemas"]["Position"];
+            status: components["schemas"]["GameStatus"];
+            endgame_configuration?: {
+                [key: string]: unknown;
+            };
+            applicable_concepts?: string[];
+            hypotheses?: {
+                [key: string]: unknown;
+            }[];
+            plans?: {
+                [key: string]: unknown;
+            }[];
+            competing_objectives?: {
+                [key: string]: unknown;
+            }[];
+            milestones?: {
+                [key: string]: unknown;
+            } | null;
+            defensive_resources?: {
+                [key: string]: unknown;
+            } | null;
+            fortress_hypothesis?: {
+                [key: string]: unknown;
+            } | null;
+            transition?: {
+                [key: string]: unknown;
+            } | null;
+            tablebase_evidence?: {
+                [key: string]: unknown;
+            };
+            engine_viability_summary?: {
+                [key: string]: unknown;
+            };
+            support_status: string;
+            disconfirming_observations?: string[];
+            unresolved_questions?: string[];
+            budget: {
+                [key: string]: unknown;
+            };
+            computational?: {
+                [key: string]: unknown;
+            };
+            provenance: {
+                [key: string]: unknown;
+            };
+            search_scope_limitations?: string[];
+            notes: string[];
+            semantics: {
+                [key: string]: unknown;
+            };
+        };
         TablebaseProbeRequest: {
             position: components["schemas"]["PositionRef"];
             /** @description Include candidate move evidence when possible. */
@@ -1546,6 +1633,32 @@ export interface operations {
                 };
             };
             422: components["responses"]["Unprocessable"];
+        };
+    };
+    analyzeEndgame: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeEndgameRequest"];
+            };
+        };
+        responses: {
+            /** @description Endgame investigation evidence package */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyzeEndgameResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+            503: components["responses"]["EngineUnavailable"];
         };
     };
     verifyClaims: {

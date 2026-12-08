@@ -67,7 +67,7 @@ def sampled_refs(seed: int, games: int) -> list[dict]:
 
 def test_position_matches_reference_on_fixture_positions():
     refs = [e["request"]["position"] for e in EXAMPLES if e["request"] and "position" in e["request"]]
-    assert len(refs) == 32  # includes review-move + skills + opening-context + endgame-context + tablebase-probe fixtures
+    assert len(refs) == 33  # includes review-move + skills + opening/endgame-context + tablebase + analyze-endgame
     for ref in refs:
         for include in INCLUDES:
             request = {"position": ref} if include is None else {"position": ref, "include": include}

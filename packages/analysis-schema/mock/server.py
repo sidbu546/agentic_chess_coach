@@ -37,6 +37,7 @@ REQUEST_SCHEMA = {"/v1/position": "PositionRequest", "/v1/move": "MoveRequest", 
                   "/v1/analyze-threats": "AnalyzeThreatsRequest",
                   "/v1/analyze-tactics": "AnalyzeTacticsRequest",
                   "/v1/analyze-strategy": "AnalyzeStrategyRequest",
+                  "/v1/analyze-endgame": "AnalyzeEndgameRequest",
                   "/v1/opening-context": "OpeningContextRequest",
                   "/v1/endgame-context": "EndgameContextRequest",
                   "/v1/tablebase-probe": "TablebaseProbeRequest",
@@ -61,6 +62,7 @@ for f in sorted((ROOT / "examples").glob("*.json")):
     if ex["status"] == 200 and ex["path"] in (
         "/v1/analyze", "/v1/compare", "/v1/verify", "/v1/review-move",
         "/v1/analyze-threats", "/v1/analyze-tactics", "/v1/analyze-strategy",
+        "/v1/analyze-endgame",
         "/v1/opening-context", "/v1/endgame-context", "/v1/tablebase-probe",
     ):
         FIXTURES[key(ex["path"], ex["request"])] = ex["response"]
@@ -308,9 +310,62 @@ def fake_analyze_strategy(req):
     }
 
 
+def fake_analyze_endgame(req):
+    board = ref.build_board(req["position"])
+    if board.is_game_over():
+        raise ref.ContractError("invalid_request", "Cannot investigate endgame: the game is over.")
+    objective = req.get("objective") or "assess_conversion"
+    return {
+        "schema_version": ref.SCHEMA_VERSION,
+        "objective": objective,
+        "position": ref.position(board),
+        "status": ref.status(board),
+        "endgame_configuration": {"piece_count": len(board.piece_map()), "note": "mock"},
+        "applicable_concepts": [],
+        "hypotheses": [{
+            "id": "mock-hyp",
+            "strategic_objective": "improve_king_activity",
+            "investigation_status": "unresolved",
+            "note": "Mock hypothesis placeholder",
+        }],
+        "plans": [],
+        "competing_objectives": [],
+        "milestones": None,
+        "defensive_resources": None,
+        "fortress_hypothesis": None,
+        "transition": None,
+        "tablebase_evidence": {"root": None, "note": "mock: no tablebase"},
+        "engine_viability_summary": {"note": "mock"},
+        "support_status": "unresolved",
+        "disconfirming_observations": [],
+        "unresolved_questions": ["Mock engine: use the real chess-engine for investigation."],
+        "budget": {
+            "name": "endgame_investigation",
+            "nodes_budget": 80000,
+            "nodes_used": 0,
+            "engine_calls": 0,
+            "max_engine_calls": 10,
+            "max_candidates": 5,
+            "max_defenses": 4,
+            "max_hypotheses": 4,
+            "exhausted": False,
+            "notes": ["mock"],
+        },
+        "computational": {"skill_invocations": 0, "tablebase_probes": 0},
+        "provenance": {"skill": "endgame_investigation", "phase": "8D"},
+        "search_scope_limitations": ["mock"],
+        "notes": ["Mock engine: endgame investigation findings are placeholders."],
+        "semantics": {
+            "fortress": "hypothesis_only",
+            "transition": "resulting_position_independent",
+        },
+    }
+
+
 ENGINE = {"/v1/analyze": fake_analyze, "/v1/compare": fake_compare, "/v1/verify": fake_verify,
           "/v1/review-move": fake_review_move, "/v1/analyze-threats": fake_analyze_threats,
-          "/v1/analyze-tactics": fake_analyze_tactics, "/v1/analyze-strategy": fake_analyze_strategy}
+          "/v1/analyze-tactics": fake_analyze_tactics, "/v1/analyze-strategy": fake_analyze_strategy,
+          "/v1/analyze-endgame": fake_analyze_endgame}
 
 
 def fake_tablebase_probe(req: dict) -> dict:

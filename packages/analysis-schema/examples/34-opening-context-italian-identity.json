@@ -18,7 +18,7 @@
     "include_trajectories": false
   },
   "response": {
-    "schema_version": "0.6.0",
+    "schema_version": "0.7.0",
     "package": {
       "schema": "conceptual_opening_context_v7b",
       "projection": "opening_identification",

@@ -249,6 +249,77 @@ def defending_king_edge_metrics(king_sq: chess.Square) -> dict[str, Any]:
     }
 
 
+def checking_distance(checker_sq: chess.Square, king_sq: chess.Square) -> dict[str, Any]:
+    """Chebyshev/file/rank distances for checking geometry — not proven perpetual."""
+    return {
+        "from": chess.square_name(checker_sq),
+        "to_king": chess.square_name(king_sq),
+        "chebyshev": king_distance(checker_sq, king_sq),
+        "file_distance": abs(chess.square_file(checker_sq) - chess.square_file(king_sq)),
+        "rank_distance": abs(chess.square_rank(checker_sq) - chess.square_rank(king_sq)),
+        "notes": "Geometric checking distance only; effectiveness requires investigation.",
+    }
+
+
+def promotion_race_tempi(
+    pawn_sq: chess.Square,
+    pawn_color: chess.Color,
+    defending_king: chess.Square,
+    *,
+    side_to_move: chess.Color,
+) -> dict[str, Any]:
+    """Rough tempi-to-promo vs king catch — geometric, not a race winner proof."""
+    promo = pawn_promotion_square(pawn_sq, pawn_color)
+    pr = chess.square_rank(pawn_sq)
+    if pawn_color == chess.WHITE:
+        pawn_steps = 7 - pr
+        if pr == 1:
+            pawn_steps = max(pawn_steps - 1, 0)
+    else:
+        pawn_steps = pr
+        if pr == 6:
+            pawn_steps = max(pawn_steps - 1, 0)
+    king_steps = king_distance(defending_king, promo)
+    stm_adjust = 0 if side_to_move == pawn_color else 1
+    return {
+        "pawn": chess.square_name(pawn_sq),
+        "promotion": chess.square_name(promo),
+        "pawn_tempi": pawn_steps,
+        "king_tempi_to_promo": king_steps,
+        "side_to_move": "white" if side_to_move == chess.WHITE else "black",
+        "pawn_side_to_move": side_to_move == pawn_color,
+        "geometric_margin": king_steps - pawn_steps - stm_adjust,
+        "notes": "Static distances ignore interpositions, checks, and other pieces.",
+    }
+
+
+def rook_checking_lanes(
+    board: chess.Board,
+    rook_sq: chess.Square,
+    king_sq: chess.Square,
+) -> dict[str, Any]:
+    """Whether rook shares file/rank with king (check lane candidate) and open path sample."""
+    same_file = chess.square_file(rook_sq) == chess.square_file(king_sq)
+    same_rank = chess.square_rank(rook_sq) == chess.square_rank(king_sq)
+    aligned = same_file or same_rank
+    blocked = False
+    if aligned:
+        for sq in chess.SquareSet(chess.between(rook_sq, king_sq)):
+            if board.piece_at(sq) is not None:
+                blocked = True
+                break
+    return {
+        "rook": chess.square_name(rook_sq),
+        "king": chess.square_name(king_sq),
+        "same_file": same_file,
+        "same_rank": same_rank,
+        "aligned": aligned,
+        "path_blocked": blocked,
+        "direct_check_geometry": aligned and not blocked,
+        "notes": "Lane geometry only; pins, interpositions, and discovered checks need investigation.",
+    }
+
+
 def wrong_bishop_rook_pawn_geometry(board: chess.Board) -> dict[str, Any] | None:
     """Detect K+B+RP vs K geometry: rook pawn + bishop that does not control promotion square color.
 

@@ -125,6 +125,11 @@ def check_semantics(example: dict, body: dict):
         assert body["budget"]["name"] == "strategic_reasoning"
         assert isinstance(body["plans"], list)
         assert isinstance(body["opportunities"], list)
+    if path == "/v1/analyze-endgame":
+        assert body["objective"] == req["objective"]
+        assert body["budget"]["name"] == "endgame_investigation"
+        assert body.get("support_status") is not None
+        assert (body.get("provenance") or {}).get("skill") == "endgame_investigation"
     if path == "/v1/opening-context":
         assert body.get("prompt_text")
         assert isinstance(body.get("package"), dict)

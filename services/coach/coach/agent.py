@@ -363,7 +363,9 @@ class CoachAgent:
         if not self.settings.opening_context_enabled:
             disabled.add("opening_context")
         if not self.settings.endgame_context_enabled:
-            disabled.update({"endgame_context", "tablebase_probe", "request_endgame_escalation"})
+            disabled.update(
+                {"endgame_context", "tablebase_probe", "request_endgame_escalation", "analyze_endgame"}
+            )
         # Path A: strip engine-heavy tools. Path B: strip unless escalated (budget > 0).
         engine_heavy = {
             "analyze_position",
@@ -373,6 +375,7 @@ class CoachAgent:
             "analyze_threats",
             "analyze_tactics",
             "analyze_strategy",
+            "analyze_endgame",
         }
         if opening_route.path == "direct_lookup":
             disabled.update(engine_heavy | {"review_game"})
@@ -652,6 +655,8 @@ class CoachAgent:
                     "\nOrchestration hint: Endgame Path D (engine-assisted). "
                     f"At most {endgame_route.max_skill_calls} engine skill call(s). "
                     "Prefer review_move for move questions; attach tablebase overlay when present. "
+                    "Call analyze_endgame only for complex conversion, competing plans, defensive "
+                    "mechanisms, fortress hypotheses, or transitions — not for every endgame. "
                     "Keep theoretical outcome, engine quality, milestone evidence, and teaching preference separate.\n"
                 )
             elif endgame_route.path == "factual_direct":
