@@ -12,7 +12,9 @@ _spec = importlib.util.spec_from_file_location("shared_contract_tests", CONTRACT
 shared = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(shared)
 
-RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game", "/v1/opening-context", "/v1/endgame-context", "/v1/tablebase-probe"}
+# Keep in sync with packages/analysis-schema/tests/test_contract.py RULES_PATHS.
+# Opening/endgame/tablebase use semantic checks above, not byte-exact equality.
+RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game"}
 DETERMINISTIC = [e for e in EXAMPLES if e["name"] not in ENGINE_FIXTURES]
 NEEDS_ENGINE = [e for e in EXAMPLES if e["name"] in ENGINE_FIXTURES]
 
