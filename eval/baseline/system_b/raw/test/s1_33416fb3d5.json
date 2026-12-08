@@ -1,0 +1,291 @@
+{
+  "id": "s1_33416fb3d5",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxb2+.",
+  "position": {
+    "moves": [],
+    "start_fen": "3r1rk1/ppp3pp/8/4Q1N1/1q6/2P1P1P1/bP3P1P/2KR1BNR b - - 0 15"
+  },
+  "ground_truth": {
+    "contrast_uci": "b4b2",
+    "expected_san": "Rxd1+",
+    "expected_uci": "d8d1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d8d1",
+      "c1d1",
+      "b4b2"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 40987.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.65
+    },
+    {
+      "kind": "analyze",
+      "ms": 115.95,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 211778,
+      "engine_time_ms": 110,
+      "best_uci": "d8d1"
+    },
+    {
+      "kind": "compare",
+      "ms": 62.29,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 12.16
+    },
+    {
+      "kind": "move",
+      "ms": 11.52
+    },
+    {
+      "kind": "move",
+      "ms": 3.98
+    },
+    {
+      "kind": "move",
+      "ms": 4.68
+    },
+    {
+      "kind": "move",
+      "ms": 3.02
+    },
+    {
+      "kind": "move",
+      "ms": 3.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "position",
+      "ms": 3.1
+    },
+    {
+      "kind": "move",
+      "ms": 2.85
+    },
+    {
+      "kind": "position",
+      "ms": 2.88
+    },
+    {
+      "kind": "analyze",
+      "ms": 19.84,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 34461,
+      "engine_time_ms": 16,
+      "best_uci": "d1f1"
+    },
+    {
+      "kind": "analyze",
+      "ms": 28.99,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 22564,
+      "engine_time_ms": 13,
+      "best_uci": "b2b1"
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 2.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "verify",
+      "ms": 42.77,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 227.1,
+  "error": null,
+  "answer": "Play 15...Rxd1+! The check lets you take White\u2019s rook on d1 before collecting b2: 16.Kxd1 Qxb2. If White tries 17.Qe6+ to complicate matters, 17...Bxe6 18.Nxe6 trades their queen for your bishop, and Black has a decisive advantage. By contrast, 15...Qxb2+?? allows 16.Kxb2\u2014the king simply captures your queen.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "15...Rxd1+ is the strongest move.",
+      "checked": "Rxd1+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 609 cp, d8d1 609 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 15...Rxd1+ 16.Kxd1 Qxb2 17.Qe6+ Bxe6 18.Nxe6 is legal.",
+      "checked": "the moves Rxd1+ Kxd1 Qxb2 Qe6+ Bxe6 Nxe6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    },
+    {
+      "text": "15...Rxd1+ is much better than 15...Qxb2+.",
+      "checked": "Rxd1+ scores better than Qxb2+ for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "d8d1: 560 cp, b4b2: -361 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 15...Qxb2+ 16.Kxb2 Rxd1 17.Kxa2, White has captured Black\u2019s queen and bishop.",
+      "checked": "the moves Qxb2+ Kxb2 Rxd1 Kxa2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 15...Rxd1+ 16.Kxd1 Qxb2 17.Qe6+ Bxe6 18.Nxe6 is legal.",
+      "sans": [
+        "Rxd1+",
+        "Kxd1",
+        "Qxb2",
+        "Qe6+",
+        "Bxe6",
+        "Nxe6"
+      ],
+      "ucis": [
+        "d8d1",
+        "c1d1",
+        "b4b2",
+        "e5e6",
+        "a2e6",
+        "g5e6"
+      ]
+    },
+    {
+      "title": "After 15...Qxb2+ 16.Kxb2 Rxd1 17.Kxa2, White has captured Black\u2019s queen and bishop.",
+      "sans": [
+        "Qxb2+",
+        "Kxb2",
+        "Rxd1",
+        "Kxa2"
+      ],
+      "ucis": [
+        "b4b2",
+        "c1b2",
+        "d8d1",
+        "b2a2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 17600,
+    "cached_tokens": 12976,
+    "output_tokens": 4306,
+    "reasoning_tokens": 3572,
+    "llm_calls": 4,
+    "cost_usd": 0.002745
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 347.3,
+  "approx_model_ms": 40639.8
+}

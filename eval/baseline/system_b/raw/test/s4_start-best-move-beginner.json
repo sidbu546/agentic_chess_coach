@@ -1,0 +1,107 @@
+{
+  "id": "s4_start-best-move-beginner",
+  "stratum": "S4",
+  "split": "test",
+  "question": "What's the best move here, and why?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "e4",
+          "d4",
+          "Nf3",
+          "c4"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "start-best-move-beginner"
+  },
+  "level": "beginner",
+  "total_ms": 8629.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.13
+    },
+    {
+      "kind": "analyze",
+      "ms": 72.19,
+      "limits": {
+        "depth": 12,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 12,
+      "nodes": 66212,
+      "engine_time_ms": 67,
+      "best_uci": "e2e4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.85
+    },
+    {
+      "kind": "verify",
+      "ms": 36.17,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 72.2,
+  "error": null,
+  "answer": "e4 (pawn to e4) is the best move. It claims space in the center and gives your pieces room to develop; bringing out the knight to f3 next is a natural follow-up.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "e4 (pawn to e4) is the best move.",
+      "checked": "e4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 45 cp, e2e4 45 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "e4 (pawn to e4) is the best move.",
+      "sans": [
+        "e4"
+      ],
+      "ucis": [
+        "e2e4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 5914,
+    "cached_tokens": 5280,
+    "output_tokens": 664,
+    "reasoning_tokens": 474,
+    "llm_calls": 2,
+    "cost_usd": 0.000448
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 113.3,
+  "approx_model_ms": 8516.1
+}

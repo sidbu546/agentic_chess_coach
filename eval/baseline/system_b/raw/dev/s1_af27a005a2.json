@@ -1,0 +1,337 @@
+{
+  "id": "s1_af27a005a2",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxa1.",
+  "position": {
+    "moves": [],
+    "start_fen": "r2q1rk1/2b2ppp/5nn1/1Qp5/4P3/2PP1N1P/1B1N1PP1/R4RK1 b - - 0 18"
+  },
+  "ground_truth": {
+    "contrast_uci": "a8a1",
+    "expected_san": "Rb8",
+    "expected_uci": "a8b8",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "a8b8",
+      "b5c5",
+      "b8b2"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 54644.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.6
+    },
+    {
+      "kind": "analyze",
+      "ms": 188.77,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 248516,
+      "engine_time_ms": 185,
+      "best_uci": "a8b8"
+    },
+    {
+      "kind": "compare",
+      "ms": 211.89,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.77
+    },
+    {
+      "kind": "move",
+      "ms": 3.03
+    },
+    {
+      "kind": "position",
+      "ms": 3.08
+    },
+    {
+      "kind": "analyze",
+      "ms": 60.89,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 64909,
+      "engine_time_ms": 57,
+      "best_uci": "f8e8"
+    },
+    {
+      "kind": "move",
+      "ms": 8.14
+    },
+    {
+      "kind": "move",
+      "ms": 3.42
+    },
+    {
+      "kind": "move",
+      "ms": 3.09
+    },
+    {
+      "kind": "position",
+      "ms": 3.25
+    },
+    {
+      "kind": "analyze",
+      "ms": 160.66,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 187682,
+      "engine_time_ms": 157,
+      "best_uci": "c5a3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.8
+    },
+    {
+      "kind": "move",
+      "ms": 2.16
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 2.09
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "verify",
+      "ms": 103.42,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.67,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 3.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 2.14
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "verify",
+      "ms": 3.28,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.77,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.66,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 622.2,
+  "error": null,
+  "answer": "18...Rb8! is strongest: after it, the rook attacks the queen on b5 down the b-file. If White takes the loose pawn with 19.Qxc5, then 19...Rxb2 takes the bishop. By contrast, 18...Rxa1? 19.Rxa1 simply lets White recapture, leaving White two pawns ahead; ...Rb8 is much stronger.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "18...Rb8 is the best move.",
+      "checked": "Rb8 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 129 cp, a8b8 129 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 18...Rb8, the rook on b8 attacks the queen on b5.",
+      "checked": "after Rb8: the piece on b8 attacks b5",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b8 attacks b5"
+      }
+    },
+    {
+      "text": "18...Rb8 19.Qxc5 Rxb2 is a legal line.",
+      "checked": "the moves Rb8 Qxc5 Rxb2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "18...Rxa1 19.Rxa1 is a legal line.",
+      "checked": "the moves Rxa1 Rxa1 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "White remains two pawns ahead after 18...Rxa1 19.Rxa1.",
+      "checked": "after Rxa1 Rxa1: White is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is 200 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "Rb8 is much stronger than Rxa1.",
+      "checked": "Rb8 scores better than Rxa1 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "a8b8: 138 cp, a8a1: -206 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "18...Rb8 19.Qxc5 Rxb2 is a legal line.",
+      "sans": [
+        "Rb8",
+        "Qxc5",
+        "Rxb2"
+      ],
+      "ucis": [
+        "a8b8",
+        "b5c5",
+        "b8b2"
+      ]
+    },
+    {
+      "title": "18...Rxa1 19.Rxa1 is a legal line.",
+      "sans": [
+        "Rxa1",
+        "Rxa1"
+      ],
+      "ucis": [
+        "a8a1",
+        "f1a1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 31543,
+    "cached_tokens": 25072,
+    "output_tokens": 5484,
+    "reasoning_tokens": 3870,
+    "llm_calls": 6,
+    "cost_usd": 0.00364
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 809.4,
+  "approx_model_ms": 53834.7
+}

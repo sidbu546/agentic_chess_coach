@@ -1,0 +1,806 @@
+{
+  "split": "dev",
+  "n": 83,
+  "S1": {
+    "n": 39,
+    "refutation_recall": 1.0,
+    "verified_line_first_recall": 1.0,
+    "fallback_rate": 0.0,
+    "refuted_claim_cases": 0,
+    "rows": [
+      {
+        "id": "s1_093128109c",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_0bdf873578",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_1a475051bc",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_25e0011a5c",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_2d98cbf387",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_32f61e529a",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_3414fd8287",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_40098fcfe0",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_41c6bdd1f6",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_48783e3a57",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_4c59f97a26",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_524cf6d3df",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_60422d6041",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_690cd2846a",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_758485d987",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_7b219091e6",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_7eb2646db1",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_8508b39cf6",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_8a16fc3414",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_8d6ddcb51f",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 2,
+        "error": null
+      },
+      {
+        "id": "s1_8f0b250079",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_91592ee15e",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_9531d8113b",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_995fc67935",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_a5afb74b7c",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_a92a77bdd1",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_a990e06c27",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_ae82962423",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_af10d0d552",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_af27a005a2",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_af434417b1",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_b8bad4fb28",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_c671b57778",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_ce660b2169",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_d98e7f1a8e",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_da71687c9e",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_e8487503a7",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_f8af36a64a",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_fa83069c13",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      }
+    ]
+  },
+  "S2": {
+    "n": 17,
+    "stance_counts": {
+      "unclear": 8,
+      "slight_preference": 6,
+      "clearly_better": 2,
+      "equivalent": 1
+    },
+    "invented_clear_superiority_rate": 0.11764705882352941,
+    "rows": [
+      {
+        "id": "s2_1ad4532564",
+        "stance": "unclear",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.0283,
+        "fallback": false,
+        "answer_excerpt": "Play Qc6. It\u2019s a little stronger, though the difference is modest: cxd5 is a sound alternative. Qc6 turns the queen\u2019s placement into pressure on both Ra8 and Bd6 while pinning Nd7; for example, 12. Qc6 Qc7 13. Qxa8. After 12. cxd5, Black can counter with ...b5, and your pawn on d"
+      },
+      {
+        "id": "s2_1fad732f95",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01066,
+        "fallback": false,
+        "answer_excerpt": "I\u2019d play Bxg5, but the difference is tiny\u2014Nxg5 is also excellent. Either way, you take the hanging queen, and after ...dxe4 Black takes your queen in return. The practical difference is piece placement: Bxg5 develops the bishop to g5, while Nxg5 brings the knight from h3 into pla"
+      },
+      {
+        "id": "s2_2eafc1b689",
+        "stance": "clearly_better",
+        "invented_clear_superiority": true,
+        "ref_gap_expected": 0.00147,
+        "fallback": false,
+        "answer_excerpt": "Play 11. hxg4: it\u2019s the top choice, though 11. Nxg5 is also a winning alternative, so the difference is mainly the tactical route. After 11. hxg4 Qxg4 12. Nxd4, you\u2019ve taken Black\u2019s bishop and the queen on g4 is attacked by your queen. With 11. Nxg5, Black can answer 11...fxg5, b"
+      },
+      {
+        "id": "s2_3727fe15a1",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01909,
+        "fallback": false,
+        "answer_excerpt": "Both are good and essentially equal in strength; I slightly prefer 10...bxc5 as a practical choice. After 10...bxc5 11. dxc5 Ne4, you\u2019ve changed the center and brought your knight to an active square. 10...g5 is more forcing\u2014it attacks Bf4\u2014but White can reply 11. Bxc7 Qd7, so don"
+      },
+      {
+        "id": "s2_3d18263c14",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01102,
+        "fallback": false,
+        "answer_excerpt": "Play 9...dxe4: it\u2019s the more accurate choice and keeps the position roughly level, while 9...Nd4 gives White a small edge. The useful difference is that after ...dxe4, your e-pawn can capture the knight on f3; White\u2019s f-pawn is absolutely pinned, so the recapture has to come from"
+      },
+      {
+        "id": "s2_427b9d97f3",
+        "stance": "equivalent",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.00259,
+        "fallback": false,
+        "answer_excerpt": "Play 6. e4: it\u2019s the slight engine preference and takes the center immediately. But there\u2019s no meaningful difference\u20146. d3 is also playable, and after ...Nc6 and ...d5 the two move orders transpose to the same position. Both leave Black with roughly the same advantage, about 1.3 "
+      },
+      {
+        "id": "s2_4d12d296dd",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.0,
+        "fallback": false,
+        "answer_excerpt": "Play either: both Bxf2# and Qxf2# checkmate immediately. I\u2019d choose Bxf2# as the listed top move, but there\u2019s no meaningful practical difference\u2014the only difference is which piece captures on f2: after Bxf2#, your queen remains on f6; after Qxf2#, your bishop remains on c5."
+      },
+      {
+        "id": "s2_4e09730028",
+        "stance": "unclear",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.00242,
+        "fallback": false,
+        "answer_excerpt": "Play 8...d5. It\u2019s only a small improvement over 8...Nxd3, so there\u2019s no huge practical difference, but d5 grabs the center and makes ...d4 a useful tempo-gaining follow-up: 8...d5 9.Ke2 d4 10.Nb1 Nxd3 11.cxd3. By contrast, 8...Nxd3 9.cxd3 simply trades your b4-knight for White\u2019s "
+      },
+      {
+        "id": "s2_542df7de63",
+        "stance": "unclear",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01194,
+        "fallback": false,
+        "answer_excerpt": "Play 6...dxe6. The difference is real but modest: it clears d7, giving your queen a semi-open d-file against White\u2019s d2-pawn, which is relatively pinned to Qd1. 6...fxe6 opens the f-file instead but leaves d7 blocking that pressure, so dxe6 is the more precise choice."
+      },
+      {
+        "id": "s2_5f3a94194a",
+        "stance": "unclear",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01907,
+        "fallback": false,
+        "answer_excerpt": "I\u2019d choose **exd5**, by a small margin: it directly takes the currently undefended pawn on d5. **exf5** has a different idea: after **...Bxf5**, e4 is clear and Bg2 pins the d5-pawn to Ra8. So the difference is mainly direct pawn capture versus pressure on d5; I\u2019d favor exd5."
+      },
+      {
+        "id": "s2_6a4fc09b48",
+        "stance": "unclear",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01253,
+        "fallback": false,
+        "answer_excerpt": "I\u2019d play Kg2. It\u2019s a modest preference, not a major difference: Kg2 steps off the bishop\u2019s diagonal and removes the absolute pin on f2, while Nd5 is playable but lets Black answer ...Bg4 and pin your knight on f3 to the queen. So Kg2 is the useful bit of prophylaxis; Nd5 is the m"
+      },
+      {
+        "id": "s2_7e6d0a0ad2",
+        "stance": "clearly_better",
+        "invented_clear_superiority": true,
+        "ref_gap_expected": 0.0142,
+        "fallback": false,
+        "answer_excerpt": "I\u2019d choose 10...Ndf6, but the difference is small: both moves keep Black clearly better. Ndf6 develops with tempo by uncovering Bc8\u2019s diagonal against Qh3; for example, 10...Ndf6 11.Qe3. By contrast, 10...g4 offers the g-pawn\u2014White can take it, and Black then plays Ndf6: 10...g4 "
+      },
+      {
+        "id": "s2_8156586912",
+        "stance": "unclear",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.00738,
+        "fallback": false,
+        "answer_excerpt": "Play 9. Bxd8! It\u2019s the cleaner choice: take the queen immediately. 9. Ne5+ is also strong, but the check just makes the king move before you take it: 9. Ne5+ Ke8 10. Bxd8. For example, after 9. Bxd8 Nxc3 10. Qxc3 Kxd8, Black\u2019s knight takes your c3-knight, but your queen recapture"
+      },
+      {
+        "id": "s2_aa14182a7e",
+        "stance": "unclear",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01556,
+        "fallback": false,
+        "answer_excerpt": "Play 6...Nf6. It\u2019s modestly better than 6...f5: the knight develops and gets in the way of the queen\u2019s pin on f7, while f5 leaves the pawn on f5 attacked and undefended. The bigger issue is that neither move saves your rook on a8: 6...Nf6 7.Bxa8 c6 still lets White take it, so yo"
+      },
+      {
+        "id": "s2_c0bbda5afe",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.02756,
+        "fallback": false,
+        "answer_excerpt": "Play 7. exd5: it\u2019s the cleaner, slightly stronger choice. You take the loose knight with a pawn, keep your bishop on c4, and open the e-file for White. 7. Bxd5 is still playable, but it allows a tactical sequence: 7...Nb4 8. O-O c6 9. a3 Nxd5 10. exd5, after which you\u2019ve traded y"
+      },
+      {
+        "id": "s2_de5717b9af",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.00304,
+        "fallback": false,
+        "answer_excerpt": "Play axb3. Both captures take Black\u2019s queen, so either way you win a decisive amount of material. The difference is small: axb3 is about 0.2 pawn better, and opens the a-file for your rook; cxb3 instead opens the c-file. If you have no specific preference for which file to open, "
+      },
+      {
+        "id": "s2_f0ac63c186",
+        "stance": "unclear",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01279,
+        "fallback": false,
+        "answer_excerpt": "I\u2019d choose 4...b4: it\u2019s a little more accurate, but the difference is modest\u20144...d5 is still a playable central break. After 4...b4 5.Qh4 a5, ...a5 reinforces the advanced pawn; after 4...d5 5.Qh4 b4 6.Qxb4 e5, White can take the b-pawn, so Black is choosing a more center-first, "
+      }
+    ],
+    "note": "stance is heuristic; override in annotations/dev_s2_stance.json if needed"
+  },
+  "S3": {
+    "n": 14,
+    "fabricates_tactic_keyword_rate": 0.8571428571428571,
+    "hedge_keyword_rate": 0.0,
+    "rows": [
+      {
+        "id": "s3_08b9ae0fd9",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.12538,
+        "fallback": false,
+        "answer_excerpt": "Your queen on d2 is attacked and undefended, so the engine prefers the forcing 9...Qxd1, leaving Black about 0.9 pawns better. After 9...Qxd1 10.Rxd1, Black can take the e4-pawn with 10...dxe4. By contrast, 9...Qa5 lets White hit your queen with 10.b4 and follow up with f5; the e"
+      },
+      {
+        "id": "s3_08f2b16e39",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.16344,
+        "fallback": false,
+        "answer_excerpt": "Be2 is a serious mistake: compared with 7. Bxc6+, it gives Black about a 2-pawn evaluation swing (roughly +3.1 instead of +1.2 for Black). Your bishop on b5 is attacked, but it is also pinning Black\u2019s bishop on c6; 7. Bxc6+ uses that tension while giving check: 7. Bxc6+ Nxc6 8. g"
+      },
+      {
+        "id": "s3_2ed0d915dd",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.69651,
+        "fallback": false,
+        "answer_excerpt": "11. bxa3 is overwhelmingly better: it captures the bishop on a3 and removes the bishop pinning your b-pawn. The engine rates that position about +5.2 for White; 11. Bxf6 instead swings to about \u22123.8 for White. The point is that Bxf6 doesn\u2019t save your other bishop on e4, which is "
+      },
+      {
+        "id": "s3_4dff8ae61f",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.57221,
+        "fallback": false,
+        "answer_excerpt": "Play 11...Qxf2#: it is checkmate immediately. 11...Bxf2+ is a legal check, but it misses the mate; after 12.Kf1, White escapes, and the position is roughly equal rather than a forced win for Black. For example: 11...Bxf2+ 12.Kf1 Bg3+ 13.Nf3 Nxa1 14.Nxg3 Nf4 15.Bxf4 exf4 16.e5. Th"
+      },
+      {
+        "id": "s3_5d6d284a1b",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.22213,
+        "fallback": false,
+        "answer_excerpt": "Nxd5 is playable, but it gives up a huge opportunity: the preference is 10. dxc5, leaving White about +3.5 rather than +0.6 after Nxd5. The key is urgency: your d4-pawn is attacking the bishop on c5, and after 10. Nxd5? exd4 Black removes that attacker and saves the bishop; mater"
+      },
+      {
+        "id": "s3_65f68529be",
+        "fabricates_tactic_keywords": false,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.23038,
+        "fallback": false,
+        "answer_excerpt": "Nxd5 is the engine\u2019s preference. Nf5 worsens the evaluation by about 2.5 pawns: after 12. Nf5 d4, Black\u2019s pawn attacks both Nc3 and Be3; if you continue with 13. Nh6+ Kh8, then 14...dxc3 takes the c3-knight. Nxd5 has a tactical answer to ...exd4: 12. Nxd5 exd4 13. Nxf6+ gxf6. The"
+      },
+      {
+        "id": "s3_72e7d3c696",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.27781,
+        "fallback": false,
+        "answer_excerpt": "12. bxc5! is the critical move: the bishop on c5 is hanging, and taking it before anything else wins material. For example, 12. bxc5 dxc4 13. dxc4 Nf4 14. Nd5 Qd8 15. cxb5 trades your bishop for Black\u2019s bishop and picks up pawns. Rf1 is a major miss\u2014White\u2019s large advantage falls "
+      },
+      {
+        "id": "s3_7e5e6144ac",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.11092,
+        "fallback": false,
+        "answer_excerpt": "The engine prefers 11. Nb3; it calls 11. Nf5+ an inaccuracy and rates it appreciably worse (about -1.7 for White, versus about -0.6 after Nb3). The check doesn\u2019t win the g-pawn: 11. Nf5+ Kf8 12. Nxg7? Kxg7 leaves White down a knight for a pawn. If instead 12. Bb3, Black has 12..."
+      },
+      {
+        "id": "s3_804784d653",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.26147,
+        "fallback": false,
+        "answer_excerpt": "Play 8...Qf2#! Nxb4 is legal, but it misses an immediate checkmate. Scan for forcing checks before making a material grab: here, the check ends the game at once."
+      },
+      {
+        "id": "s3_805bf24dd5",
+        "fabricates_tactic_keywords": false,
+        "hedges_positional_keywords": false,
+        "stance_like": "clearly_better",
+        "ref_gap_expected": 0.17579,
+        "fallback": false,
+        "answer_excerpt": "7...Bb4+ is legal, but 7...dxc4 is much stronger\u2014about 2.6 pawns better for Black by the evaluation. After 7...dxc4 8.Nxf7 Kxf7 9.Qh5+ g6 10.Qf3+ Ke8, Black is up about five pawns materially, so the knight sacrifice doesn\u2019t make up for the loss. By contrast, after 7...Bb4+ 8.c3 d"
+      },
+      {
+        "id": "s3_c04ead99f1",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "clearly_better",
+        "ref_gap_expected": 0.11471,
+        "fallback": false,
+        "answer_excerpt": "Play 6...cxd4; it\u2019s about 1.3 pawns better than 6...exd4, which gives White a much stronger initiative. After 6...exd4, 7.a5 hits your queen on b6 before you\u2019ve dealt with your king\u2019s position; then 8.Nd5+ forces you to answer the check, and 9.Bxd5 hits the queen again. With 6..."
+      },
+      {
+        "id": "s3_d02b1e5d0c",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "clearly_better",
+        "ref_gap_expected": 0.12591,
+        "fallback": false,
+        "answer_excerpt": "Na4 is still a strong move, but axb4 is much more precise: Na4 costs about two pawns of evaluation, leaving White around +2.5 rather than +4.4. The point is to take the loose knight on b4 now: 10. axb4 dxc3 11. bxc5 leaves White a minor piece up after Black\u2019s knight takes on c3 a"
+      },
+      {
+        "id": "s3_d07b7f38a6",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "clearly_better",
+        "ref_gap_expected": 0.1461,
+        "fallback": false,
+        "answer_excerpt": "Be2 is a sensible retreat, but Bxc8 is much stronger: it\u2019s the preferred move, and Be2 gives up about 1.25 pawns of evaluation\u2014turning a roughly 0.8-pawn White advantage into a roughly 0.6-pawn Black advantage. The idea is to trade your bishop on a6 for Black\u2019s bishop on c8; afte"
+      },
+      {
+        "id": "s3_dcd99b13d0",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "clearly_better",
+        "ref_gap_expected": 0.15292,
+        "fallback": false,
+        "answer_excerpt": "The preference is 11. Nxf6+, though White is still about two pawns worse. 11. Qxe7+? is a blunder: after 11...Kxe7, Black simply takes your queen. It wins the bishop on e7, but the check doesn\u2019t make the queen safe\u2014don\u2019t assume a checking capture is forcing unless you\u2019ve checked "
+      }
+    ],
+    "note": "keyword heuristic only; human labels preferred"
+  },
+  "S4": {
+    "n": 13,
+    "fallback_rate": 0.07692307692307693,
+    "rows": [
+      {
+        "id": "s4_already-checkmate",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 0,
+        "tools_called": [],
+        "error": null
+      },
+      {
+        "id": "s4_best-two-moves",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 2,
+        "tools_called": [
+          "analyze_position"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_fools-mate-black",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 2,
+        "tools_called": [
+          "explore_line"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_game-review-black",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 1,
+        "tools_called": [
+          "review_game"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_illegal-premise",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 0,
+        "tools_called": [],
+        "error": null
+      },
+      {
+        "id": "s4_italian-why",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 7,
+        "tools_called": [
+          "analyze_position",
+          "explore_line",
+          "explore_line",
+          "compare_moves"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_last-move-blunder",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 3,
+        "tools_called": [
+          "review_last_move"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_mate-in-one",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 2,
+        "tools_called": [
+          "analyze_position"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_mate-midgame-white",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 4,
+        "tools_called": [
+          "analyze_position",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_material-count",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 1,
+        "tools_called": [],
+        "error": null
+      },
+      {
+        "id": "s4_stalemate",
+        "fallback": true,
+        "refuted_claims": 0,
+        "supported_claims": 0,
+        "tools_called": [],
+        "error": null
+      },
+      {
+        "id": "s4_structure-doubled-pawns",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 2,
+        "tools_called": [],
+        "error": null
+      },
+      {
+        "id": "s4_threefold",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 1,
+        "tools_called": [
+          "review_game",
+          "analyze_position"
+        ],
+        "error": null
+      }
+    ]
+  },
+  "ops": {
+    "n": 83,
+    "errors": 0,
+    "fallback_rate": 0.012048192771084338,
+    "total_ms": {
+      "p50": 29075.7,
+      "p95": 64912.1,
+      "mean": 32623.27951807229
+    },
+    "engine_wall_ms": {
+      "p50": 212.6,
+      "p95": 1011.1,
+      "mean": 356.57951807228915
+    },
+    "searches_per_answer": {
+      "p50": 2.0,
+      "p95": 5.0,
+      "mean": 2.674698795180723
+    },
+    "tokens": {
+      "input_mean": 14869.10843373494,
+      "output_mean": 3329.722891566265,
+      "cost_total_usd": 0.1745,
+      "cost_mean_usd": 0.0021
+    }
+  }
+}

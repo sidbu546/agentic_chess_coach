@@ -1,0 +1,244 @@
+{
+  "id": "s1_76c7ae7f27",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with a5.",
+  "position": {
+    "moves": [],
+    "start_fen": "1R3b2/5k1p/pp4p1/2p2p2/P1P1p3/7P/1P4PK/8 b - - 2 37"
+  },
+  "ground_truth": {
+    "contrast_uci": "a6a5",
+    "expected_san": "Bd6+",
+    "expected_uci": "f8d6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f8d6",
+      "h2h1",
+      "d6b8"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 19404.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.2
+    },
+    {
+      "kind": "analyze",
+      "ms": 59.67,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 70697,
+      "engine_time_ms": 53,
+      "best_uci": "f8d6"
+    },
+    {
+      "kind": "compare",
+      "ms": 32.6,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "verify",
+      "ms": 16.18,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 2.01,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 92.3,
+  "error": null,
+  "answer": "Play 37...Bd6+! The bishop checks along the diagonal to h2 and, at the same time, attacks the rook on b8; after the king moves, 38...Bxb8 wins it. By contrast, 37...a5? is too slow: White can move the king and keep the rook, then later take the b6-pawn. The takeaway: when an enemy piece is hanging, look for a forcing move that captures it with check or attacks it with check.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "37...Bd6+ is Black\u2019s strongest move.",
+      "checked": "Bd6+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 668 cp, f8d6 668 cp (mover's view)"
+      }
+    },
+    {
+      "text": "37...Bd6+ is much better than 37...a5.",
+      "checked": "Bd6+ scores better than a5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f8d6: 685 cp, a6a5: -220 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The bishop gives check after 37...Bd6+.",
+      "checked": "after Bd6+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "After 37...Bd6+, the bishop on d6 attacks the rook on b8.",
+      "checked": "after Bd6+: the piece on d6 attacks b8",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d6 attacks b8"
+      }
+    },
+    {
+      "text": "After the king moves, 38...Bxb8 wins the rook.",
+      "checked": "the moves Bd6+ Kg1 Bxb8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 37...a5, White can keep the rook and later capture the b6-pawn in this line.",
+      "checked": "the moves a5 Kg1 h5 Kf1 Bh6 Rb7+ Ke6 Rxb6+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 37...a5, White can keep the rook and later capture the b6-pawn in this line.",
+      "sans": [
+        "a5",
+        "Kg1",
+        "h5",
+        "Kf1",
+        "Bh6",
+        "Rb7+",
+        "Ke6",
+        "Rxb6+"
+      ],
+      "ucis": [
+        "a6a5",
+        "h2g1",
+        "h7h5",
+        "g1f1",
+        "f8h6",
+        "b8b7",
+        "f7e6",
+        "b7b6"
+      ]
+    },
+    {
+      "title": "After the king moves, 38...Bxb8 wins the rook.",
+      "sans": [
+        "Bd6+",
+        "Kg1",
+        "Bxb8"
+      ],
+      "ucis": [
+        "f8d6",
+        "h2g1",
+        "d6b8"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 9389,
+    "cached_tokens": 8293,
+    "output_tokens": 1848,
+    "reasoning_tokens": 1065,
+    "llm_calls": 3,
+    "cost_usd": 0.001117
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 134.8,
+  "approx_model_ms": 19270.0
+}

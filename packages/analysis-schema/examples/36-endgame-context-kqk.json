@@ -1,0 +1,49 @@
+{
+  "name": "endgame-context-kqk",
+  "method": "POST",
+  "path": "/v1/endgame-context",
+  "status": 200,
+  "request": {
+    "position": {
+      "start_fen": "4k3/8/8/8/8/4K3/8/7Q w - - 0 1",
+      "moves": []
+    },
+    "projection": "position_technique",
+    "question": "How do I mate with king and queen?",
+    "include_trajectories": true,
+    "include_tablebase": false
+  },
+  "response": {
+    "schema_version": "0.7.0",
+    "package": {
+      "schema": "endgame_context_v8b",
+      "projection": "position_technique",
+      "fixture": true
+    },
+    "prompt_context": {
+      "schema": "endgame_context_prompt_v8b",
+      "projection": "position_technique",
+      "displayed_position": {
+        "fen": "4k3/8/8/8/8/4K3/8/7Q w - - 0 1",
+        "piece_count": 3,
+        "side_to_move": "white"
+      },
+      "signature": {
+        "relative_key": "KQvK",
+        "piece_count": 3
+      },
+      "uncertainty": [
+        "Recognition ≠ theoretical outcome.",
+        "Named pattern ≠ tablebase WDL."
+      ]
+    },
+    "prompt_text": "Endgame context projection: position_technique\nFEN: 4k3/8/8/8/8/4K3/8/7Q w - - 0 1\nMaterial: KQvK",
+    "meta": {
+      "stockfish_searches": 0,
+      "llm_calls": 0,
+      "timing_ms": 0,
+      "projection": "position_technique",
+      "fixture": true
+    }
+  }
+}

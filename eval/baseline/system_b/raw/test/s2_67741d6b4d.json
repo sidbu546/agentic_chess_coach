@@ -1,0 +1,222 @@
+{
+  "id": "s2_67741d6b4d",
+  "stratum": "S2",
+  "split": "test",
+  "question": "I am Black. Between g4 and e5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/ppp1pp1p/3p4/6p1/P6P/5P2/1PPPP1P1/RNBQKBNR b KQkq - 0 3"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "g4",
+    "move_a_uci": "g5g4",
+    "move_b_san": "e5",
+    "move_b_uci": "e7e5",
+    "ref_cp": [
+      36,
+      37
+    ],
+    "ref_gap_expected": 0.00092,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 27961.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.95
+    },
+    {
+      "kind": "compare",
+      "ms": 225.07,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.59
+    },
+    {
+      "kind": "move",
+      "ms": 3.05
+    },
+    {
+      "kind": "move",
+      "ms": 2.35
+    },
+    {
+      "kind": "position",
+      "ms": 3.4
+    },
+    {
+      "kind": "analyze",
+      "ms": 61.65,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 57539,
+      "engine_time_ms": 58,
+      "best_uci": "g1h3"
+    },
+    {
+      "kind": "move",
+      "ms": 5.32
+    },
+    {
+      "kind": "position",
+      "ms": 3.42
+    },
+    {
+      "kind": "analyze",
+      "ms": 112.94,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 136181,
+      "engine_time_ms": 110,
+      "best_uci": "d2d4"
+    },
+    {
+      "kind": "move",
+      "ms": 3.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 2.39
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 2.08
+    },
+    {
+      "kind": "verify",
+      "ms": 130.63,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.36,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.22,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 399.7,
+  "error": null,
+  "answer": "I\u2019d slightly prefer 3...e5: it challenges the center and vacates e7, opening the queen\u2019s diagonal to g5. If White takes with 4.hxg5, you can recapture with 4...Qxg5. 3...g4 is also sound; it gains kingside space and attacks f3, but commits that pawn forward. The difference is mainly the plan, not that one move is a mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "I\u2019d slightly prefer 3...e5",
+      "checked": "e5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -31 cp, e7e5 -31 cp (mover's view)"
+      }
+    },
+    {
+      "text": "If White takes with 4.hxg5, you can recapture with 4...Qxg5.",
+      "checked": "the moves e5 hxg5 Qxg5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "vacates e7, opening the queen\u2019s diagonal to g5",
+      "checked": "after e5: the piece on d8 defends g5",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "d8 defends g5"
+      }
+    },
+    {
+      "text": "3...g4 is also sound; it gains kingside space and attacks f3",
+      "checked": "after g4: the piece on g4 attacks f3",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "g4 attacks f3"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "If White takes with 4.hxg5, you can recapture with 4...Qxg5.",
+      "sans": [
+        "e5",
+        "hxg5",
+        "Qxg5"
+      ],
+      "ucis": [
+        "e7e5",
+        "h4g5",
+        "d8g5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 15827,
+    "cached_tokens": 12903,
+    "output_tokens": 2762,
+    "reasoning_tokens": 2174,
+    "llm_calls": 4,
+    "cost_usd": 0.001802
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 574.0,
+  "approx_model_ms": 27387.6
+}

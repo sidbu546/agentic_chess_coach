@@ -1,0 +1,246 @@
+{
+  "id": "s1_f8605f490d",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxc1.",
+  "position": {
+    "moves": [],
+    "start_fen": "6k1/pp4bp/4b1p1/3p2q1/1P6/2r2B1P/1Q3PP1/2R2RK1 b - - 1 24"
+  },
+  "ground_truth": {
+    "contrast_uci": "c3c1",
+    "expected_san": "Rxf3",
+    "expected_uci": "c3f3",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "c3f3",
+      "b2e2",
+      "f3f6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 31031.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.39
+    },
+    {
+      "kind": "analyze",
+      "ms": 120.79,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 168513,
+      "engine_time_ms": 117,
+      "best_uci": "c3f3"
+    },
+    {
+      "kind": "compare",
+      "ms": 166.24,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 3.44
+    },
+    {
+      "kind": "move",
+      "ms": 2.48
+    },
+    {
+      "kind": "move",
+      "ms": 2.61
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "verify",
+      "ms": 65.96,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.78,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 287.0,
+  "error": null,
+  "answer": "24...Rxf3! is strongest: Black wins the bishop on f3, and White\u2019s f-pawn can\u2019t take the rook because it\u2019s directly in front of it; moving that pawn would expose White\u2019s rook on f1. A sample continuation is 24...Rxf3 25.Qe2 Rf6 26.Rc7 Bxh3, keeping pressure and picking up the loose h-pawn. By contrast, 24...Rxc1 25.Qxc1 just trades rooks while leaving White\u2019s bishop alive, giving White a large advantage.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "24...Rxf3 is the strongest move.",
+      "checked": "Rxf3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 344 cp, c3f3 344 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Black wins the bishop on f3, leaving White two points down in material after 24...Rxf3.",
+      "checked": "after Rxf3: Black is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "material balance is -200 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "After 24...Rxf3, the f2-pawn is relatively pinned to White\u2019s rook on f1.",
+      "checked": "after Rxf3: the piece on f2 is pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "f2 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "f2",
+              "type": "pawn",
+              "color": "white"
+            },
+            "pinner": {
+              "square": "f3",
+              "type": "rook",
+              "color": "black"
+            },
+            "shielded": {
+              "square": "f1",
+              "type": "rook",
+              "color": "white"
+            },
+            "absolute": false,
+            "ray": [
+              "f3",
+              "f2",
+              "f1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "24...Rxf3 is better than 24...Rxc1.",
+      "checked": "Rxf3 scores better than Rxc1 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "c3f3: 347 cp, c3c1: -307 cp (mover's view)"
+      }
+    },
+    {
+      "text": "A sample continuation is 24...Rxf3 25.Qe2 Rf6 26.Rc7 Bxh3.",
+      "checked": "the moves Rxf3 Qe2 Rf6 Rc7 Bxh3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 5 moves are legal"
+      }
+    },
+    {
+      "text": "The line 24...Rxc1 25.Qxc1 is legal.",
+      "checked": "the moves Rxc1 Qxc1 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "A sample continuation is 24...Rxf3 25.Qe2 Rf6 26.Rc7 Bxh3.",
+      "sans": [
+        "Rxf3",
+        "Qe2",
+        "Rf6",
+        "Rc7",
+        "Bxh3"
+      ],
+      "ucis": [
+        "c3f3",
+        "b2e2",
+        "f3f6",
+        "c1c7",
+        "e6h3"
+      ]
+    },
+    {
+      "title": "The line 24...Rxc1 25.Qxc1 is legal.",
+      "sans": [
+        "Rxc1",
+        "Qxc1"
+      ],
+      "ucis": [
+        "c3c1",
+        "b2c1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 10422,
+    "cached_tokens": 8783,
+    "output_tokens": 3380,
+    "reasoning_tokens": 2588,
+    "llm_calls": 3,
+    "cost_usd": 0.001942
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 377.0,
+  "approx_model_ms": 30654.1
+}

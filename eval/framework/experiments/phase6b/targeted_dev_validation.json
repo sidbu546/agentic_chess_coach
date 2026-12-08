@@ -1,0 +1,97 @@
+{
+  "schema": "phase6b_targeted_dev_validation_v0",
+  "note": "Deterministic policy/routing/material checks only \u2014 no manufactured human rubric scores. Blind human compare pending if desired.",
+  "phase6a_material_correction": {
+    "inventory": {
+      "white": {
+        "pawn": 1,
+        "knight": 0,
+        "bishop": 0,
+        "rook": 1,
+        "queen": 0
+      },
+      "black": {
+        "pawn": 2,
+        "knight": 0,
+        "bishop": 0,
+        "rook": 0,
+        "queen": 0
+      },
+      "balance_cp": 400
+    },
+    "deltas": {
+      "1": -1,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 0
+    },
+    "balance_cp": 400,
+    "summary": "White is up a rook but a pawn down",
+    "expected": "White is up a rook but a pawn down",
+    "pass": true
+  },
+  "prompt_contains_inspect_relationships": true,
+  "prompt_contains_l007": true,
+  "dev_cases": [
+    {
+      "id": "s2_1ad4532564",
+      "stratum": "S2",
+      "is_move_review": true,
+      "human_pref": "C",
+      "ideal_mentions_relationship": true,
+      "phase6b_policy_covers_equal": true,
+      "phase6b_policy_covers_why": true
+    },
+    {
+      "id": "s3_08b9ae0fd9",
+      "stratum": "S3",
+      "is_move_review": true,
+      "human_pref": "C",
+      "ideal_mentions_relationship": true,
+      "phase6b_policy_covers_equal": true,
+      "phase6b_policy_covers_why": true
+    },
+    {
+      "id": "s1_093128109c",
+      "stratum": "S1",
+      "is_move_review": true,
+      "human_pref": "C",
+      "ideal_mentions_relationship": true,
+      "phase6b_policy_covers_equal": true,
+      "phase6b_policy_covers_why": true
+    },
+    {
+      "id": "s4_already-checkmate",
+      "stratum": "S4",
+      "is_move_review": false,
+      "human_pref": "tie",
+      "ideal_mentions_relationship": false,
+      "phase6b_policy_covers_equal": true,
+      "phase6b_policy_covers_why": true
+    },
+    {
+      "id": "s1_0bdf873578",
+      "stratum": "S1",
+      "is_move_review": true,
+      "human_pref": "B",
+      "ideal_mentions_relationship": true,
+      "phase6b_policy_covers_equal": true,
+      "phase6b_policy_covers_why": true
+    },
+    {
+      "id": "s1_1a475051bc",
+      "stratum": "S1",
+      "is_move_review": true,
+      "human_pref": "B",
+      "ideal_mentions_relationship": true,
+      "phase6b_policy_covers_equal": true,
+      "phase6b_policy_covers_why": true
+    }
+  ],
+  "summary": {
+    "dev_n": 6,
+    "move_review_detected": 5,
+    "material_summary_pass": true
+  }
+}

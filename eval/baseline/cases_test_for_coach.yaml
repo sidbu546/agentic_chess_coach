@@ -1,0 +1,386 @@
+- id: s1_0e11ceb383
+  question: I am White. What is the strongest move here, and why? If helpful, contrast
+    it with Qxe5.
+  position:
+    moves: []
+    start_fen: 4r2k/1p5p/p1pp1qb1/4n3/5Qp1/1B5P/PPP5/5RK1 w - - 0 35
+  level: intermediate
+  player_color: white
+  checks:
+  - mentions_any:
+    - Qxf6#
+- id: s1_30ecaade11
+  question: I am White. What is the strongest move here, and why? If helpful, contrast
+    it with Nxc5.
+  position:
+    moves: []
+    start_fen: rn1q1bnr/3p1kpp/p3p3/2p5/Np1Pb3/5N2/PPP2PPP/R1BQK2R w KQ - 0 10
+  level: intermediate
+  player_color: white
+  checks:
+  - mentions_any:
+    - Ng5+
+- id: s1_33416fb3d5
+  question: I am Black. What is the strongest move here, and why? If helpful, contrast
+    it with Qxb2+.
+  position:
+    moves: []
+    start_fen: 3r1rk1/ppp3pp/8/4Q1N1/1q6/2P1P1P1/bP3P1P/2KR1BNR b - - 0 15
+  level: intermediate
+  player_color: black
+  checks:
+  - mentions_any:
+    - Rxd1+
+- id: s1_38b9f5f55f
+  question: I am White. What is the strongest move here, and why? If helpful, contrast
+    it with Nxb6.
+  position:
+    moves: []
+    start_fen: 1k1r4/2p2p2/1p4p1/PP5p/2N5/2bq3P/Q2BrPP1/5RK1 w - - 1 37
+  level: intermediate
+  player_color: white
+  checks:
+  - mentions_any:
+    - axb6
+- id: s1_502b28032b
+  question: I am White. What is the strongest move here, and why? If helpful, contrast
+    it with Rxd6.
+  position:
+    moves: []
+    start_fen: r3kb1r/pp1nppp1/3p2n1/1B2P3/6Q1/2N3pq/PP3P1N/R2R2K1 w kq - 0 18
+  level: intermediate
+  player_color: white
+  checks:
+  - mentions_any:
+    - Bxd7+
+- id: s1_6e86fb2c76
+  question: I am Black. What is the strongest move here, and why? If helpful, contrast
+    it with Bxb4.
+  position:
+    moves: []
+    start_fen: r4k2/8/p2bp1Q1/Pp1p2pR/1PpP4/2P1q3/8/R2K4 b - - 1 32
+  level: intermediate
+  player_color: black
+  checks:
+  - mentions_any:
+    - Qf3+
+- id: s1_76c7ae7f27
+  question: I am Black. What is the strongest move here, and why? If helpful, contrast
+    it with a5.
+  position:
+    moves: []
+    start_fen: 1R3b2/5k1p/pp4p1/2p2p2/P1P1p3/7P/1P4PK/8 b - - 2 37
+  level: intermediate
+  player_color: black
+  checks:
+  - mentions_any:
+    - Bd6+
+- id: s1_7dc25a8cd6
+  question: I am White. What is the strongest move here, and why? If helpful, contrast
+    it with Ra1.
+  position:
+    moves: []
+    start_fen: 3r2k1/1R1P1pp1/2r1p2p/p2p4/6P1/8/5PP1/1R4K1 w - - 0 35
+  level: intermediate
+  player_color: white
+  checks:
+  - mentions_any:
+    - Rb8
+- id: s1_80110496f1
+  question: I am Black. What is the strongest move here, and why? If helpful, contrast
+    it with Kf7.
+  position:
+    moves: []
+    start_fen: 2r3k1/7p/4p1Rn/3b4/pp1PNP1q/2pQP3/P5R1/5NK1 b - - 0 35
+  level: intermediate
+  player_color: black
+  checks:
+  - mentions_any:
+    - hxg6
+- id: s1_83b164bcdc
+  question: I am White. What is the strongest move here, and why? If helpful, contrast
+    it with Qxd4.
+  position:
+    moves: []
+    start_fen: 5r1k/pp1bqPb1/3p1n1p/8/3pN1P1/1B3P2/PPPQ4/2K4R w - - 1 25
+  level: intermediate
+  player_color: white
+  checks:
+  - mentions_any:
+    - Rxh6+
+- id: s1_8702ac9ea1
+  question: I am White. What is the strongest move here, and why? If helpful, contrast
+    it with Rxa2.
+  position:
+    moves: []
+    start_fen: 5k2/bb3ppp/p3pn2/qp1pN3/5P2/1P1PP1R1/r5PP/R3Q1K1 w - - 0 20
+  level: intermediate
+  player_color: white
+  checks:
+  - mentions_any:
+    - Qxa5
+- id: s1_98d38e487a
+  question: I am Black. What is the strongest move here, and why? If helpful, contrast
+    it with Qxh3.
+  position:
+    moves: []
+    start_fen: r4rk1/pppqnpp1/3p1n1p/4p3/3PP2Q/2P3NP/PPB2PP1/2R1R1K1 b - - 0 18
+  level: intermediate
+  player_color: black
+  checks:
+  - mentions_any:
+    - Ng6
+- id: s1_9c5eeed4a3
+  question: I am Black. What is the strongest move here, and why? If helpful, contrast
+    it with Bxh3.
+  position:
+    moves: []
+    start_fen: r1b2r1k/pp2bpqp/2n2p2/4p3/4N3/P1PB1Q1P/1P3PPN/R4RK1 b - - 1 17
+  level: intermediate
+  player_color: black
+  checks:
+  - mentions_any:
+    - f5
+- id: s1_af8fa59b43
+  question: I am Black. What is the strongest move here, and why? If helpful, contrast
+    it with Qxc4.
+  position:
+    moves: []
+    start_fen: r7/pk3N2/1pqp2p1/3N4/1QP3P1/7P/PP6/4K3 b - - 3 32
+  level: intermediate
+  player_color: black
+  checks:
+  - mentions_any:
+    - Qe8+
+- id: s1_c89bebafb4
+  question: I am White. What is the strongest move here, and why? If helpful, contrast
+    it with Rxb4+.
+  position:
+    moves: []
+    start_fen: 8/6N1/5p2/3np1p1/1p3kP1/2r2P2/PR2K3/8 w - - 0 48
+  level: intermediate
+  player_color: white
+  checks:
+  - mentions_any:
+    - Nh5#
+- id: s1_f8522c60a2
+  question: I am White. What is the strongest move here, and why? If helpful, contrast
+    it with Nxd8.
+  position:
+    moves: []
+    start_fen: r2r3k/p6p/1p2Npp1/3q4/PP6/7P/1Q4P1/4R1K1 w - - 4 31
+  level: intermediate
+  player_color: white
+  checks:
+  - mentions_any:
+    - Qxf6+
+- id: s1_f8605f490d
+  question: I am Black. What is the strongest move here, and why? If helpful, contrast
+    it with Rxc1.
+  position:
+    moves: []
+    start_fen: 6k1/pp4bp/4b1p1/3p2q1/1P6/2r2B1P/1Q3PP1/2R2RK1 b - - 1 24
+  level: intermediate
+  player_color: black
+  checks:
+  - mentions_any:
+    - Rxf3
+- id: s2_0bd008a392
+  question: I am White. Between cxd5 and e3, which should I play, and is there a meaningful
+    difference?
+  position:
+    moves: []
+    start_fen: r1bqk2r/ppp1bppp/n3pn2/3p2B1/2PP4/8/PP2PPPP/RN1QKBNR w KQkq - 4 6
+  level: intermediate
+  player_color: white
+- id: s2_4e3df12aec
+  question: I am White. Between Bd2 and Ng3, which should I play, and is there a meaningful
+    difference?
+  position:
+    moves: []
+    start_fen: rnb1kb1r/pp2pppp/2p4n/q2p4/3PP3/2N2P2/PPP1N1PP/R1BQKB1R w KQkq - 1
+      6
+  level: intermediate
+  player_color: white
+- id: s2_56c80296ab
+  question: I am Black. Between dxe4 and Nxe4, which should I play, and is there a
+    meaningful difference?
+  position:
+    moves: []
+    start_fen: rnbqk1r1/1pp1bpp1/p3pn1p/3p2B1/2PPN1P1/5N2/PP2PP1P/R2QKB1R b KQq -
+      2 10
+  level: intermediate
+  player_color: black
+- id: s2_67741d6b4d
+  question: I am Black. Between g4 and e5, which should I play, and is there a meaningful
+    difference?
+  position:
+    moves: []
+    start_fen: rnbqkbnr/ppp1pp1p/3p4/6p1/P6P/5P2/1PPPP1P1/RNBQKBNR b KQkq - 0 3
+  level: intermediate
+  player_color: black
+- id: s2_91151ff735
+  question: I am White. Between Nxd5 and exd5, which should I play, and is there a
+    meaningful difference?
+  position:
+    moves: []
+    start_fen: r1b2rk1/pppqnppp/8/3pp1N1/1bBPP1n1/2N5/PPP2PPP/R1BQ1RK1 w - - 1 11
+  level: intermediate
+  player_color: white
+- id: s2_a50aa4d0eb
+  question: I am Black. Between Nxh3+ and Bxd1, which should I play, and is there
+    a meaningful difference?
+  position:
+    moves: []
+    start_fen: rn1q1k1r/ppp2ppp/3p4/1B2p3/4Pnb1/b1NP3N/PPPB1PPP/R2QR1K1 b - - 5 9
+  level: intermediate
+  player_color: black
+- id: s2_e6d44f2908
+  question: I am Black. Between Nxa6 and bxa6, which should I play, and is there a
+    meaningful difference?
+  position:
+    moves: []
+    start_fen: r1bqk2r/pppp1ppp/B4n2/4p3/1n1bP3/2NP4/PPP2PPP/R1BQK1NR b KQkq - 4 7
+  level: intermediate
+  player_color: black
+- id: s3_0b0ae9a98c
+  question: I am White and I am considering Bb3. How does it compare to the engine's
+    preference, and what should I understand?
+  position:
+    moves: []
+    start_fen: r1bqk2r/pppp1pp1/2n1Bn2/2b1p2p/4P3/5NPP/PPPP1P2/RNBQ1K1R w kq - 3 8
+  level: intermediate
+  player_color: white
+- id: s3_0fd8041bec
+  question: I am White and I am considering Bxf7+. How does it compare to the engine's
+    preference, and what should I understand?
+  position:
+    moves: []
+    start_fen: r1bqk2r/pppp1p1p/5npb/n3p3/2B1P3/2PP4/PPN2PPP/RNBQ1K1R w kq - 5 9
+  level: intermediate
+  player_color: white
+- id: s3_3ebaae9299
+  question: I am White and I am considering Bf4. How does it compare to the engine's
+    preference, and what should I understand?
+  position:
+    moves: []
+    start_fen: rn1qk2r/pp1b1ppp/1bp1pn1B/3p4/PPPP3P/2N4R/4PPP1/2RQKBN1 w kq - 1 10
+  level: intermediate
+  player_color: white
+- id: s3_60fa57c60c
+  question: I am White and I am considering Nxc5. How does it compare to the engine's
+    preference, and what should I understand?
+  position:
+    moves: []
+    start_fen: 1rb2rk1/ppp3pp/B1n2p1q/2b1p1N1/N2pP1nP/3P1PP1/PPPQ4/R1B2RK1 w - - 1
+      14
+  level: intermediate
+  player_color: white
+- id: s3_dc59d33e2f
+  question: I am White and I am considering Bh6. How does it compare to the engine's
+    preference, and what should I understand?
+  position:
+    moves: []
+    start_fen: 1rb2rk1/p1p4p/1p1q1pp1/n1bpp1Bn/B2NP3/P1NP4/1PP1QPPP/R3R1K1 w - - 1
+      14
+  level: intermediate
+  player_color: white
+- id: s3_f3e5996c9a
+  question: I am White and I am considering b4. How does it compare to the engine's
+    preference, and what should I understand?
+  position:
+    moves: []
+    start_fen: r1bqk2r/pppp1ppp/5n2/2b1p3/2BnP1P1/2P4P/PP1P1P1N/RNBQK2R w KQq - 1
+      8
+  level: intermediate
+  player_color: white
+- id: s4_nimzo-pin
+  question: Is my knight on c3 pinned? Can I move it?
+  position:
+    moves:
+    - d2d4
+    - g8f6
+    - c2c4
+    - e7e6
+    - b1c3
+    - f8b4
+    start_fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+  level: intermediate
+  player_color: white
+  depth: normal
+  checks:
+  - mentions_any:
+    - pin
+    - pinned
+  - claim_checked: c3 is
+  min_supported: 1
+- id: s4_relative-pin-bg4
+  question: What is Black's bishop on g4 doing?
+  position:
+    moves:
+    - e2e4
+    - e7e5
+    - g1f3
+    - d7d6
+    - d2d4
+    - c8g4
+    start_fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+  level: intermediate
+  player_color: white
+  depth: normal
+  checks:
+  - mentions_any:
+    - pin
+    - pinned
+  - mentions_any:
+    - f3
+    - knight
+  min_supported: 1
+- id: s4_scholar-win-white
+  question: How can White checkmate in 4-5 moves?
+  position:
+    moves: []
+    start_fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+  level: beginner
+  player_color: white
+  depth: normal
+  checks:
+  - mentions_any:
+    - I can see a win for White
+  - not_mentions:
+    - can't verify
+    - not connected
+    - engine isn't
+  - mate_line:
+      hi: 5
+      lo: 4
+      side: white
+  min_supported: 1
+- id: s4_start-best-move-advanced
+  question: What's the best move here, and why?
+  position:
+    moves: []
+    start_fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+  level: advanced
+  depth: short
+  checks:
+  - mentions_any:
+    - e4
+    - d4
+    - Nf3
+    - c4
+  min_supported: 1
+- id: s4_start-best-move-beginner
+  question: What's the best move here, and why?
+  position:
+    moves: []
+    start_fen: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+  level: beginner
+  depth: normal
+  checks:
+  - mentions_any:
+    - e4
+    - d4
+    - Nf3
+    - c4
+  min_supported: 1

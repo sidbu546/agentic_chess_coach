@@ -1,0 +1,82 @@
+{
+  "id": "cd_tm_02_absolute_pin",
+  "system": "C",
+  "category": "tactical_mechanism",
+  "control": "positive",
+  "level": "intermediate",
+  "question": "My knight on e2 is lined up with my king against Black\u2019s bishop. How can Black exploit that, and why does it work?",
+  "position": {
+    "start_fen": "4k3/8/8/8/8/3b4/4N3/4K3 w - - 0 1",
+    "moves": []
+  },
+  "latency_s": 46.063,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Black has no winning tactic here: the bishop attacks your knight on e2, but your king on e1 guards that square, so ...Bxe2 would not win a free piece. This is not a pin\u2014the bishop\u2019s diagonal runs d3\u2013e2\u2013f1, not through your king. A simple fix is 1. Nd4, moving the knight out of the bishop\u2019s attack.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black\u2019s bishop on d3 attacks the knight\u2019s square e2.",
+      "checked": "the piece on d3 attacks e2",
+      "verdict": "supported"
+    },
+    {
+      "text": "The king on e1 guards e2.",
+      "checked": "the piece on e1 defends e2",
+      "verdict": "supported"
+    },
+    {
+      "text": "1. Nd4 is the best move.",
+      "checked": "Nd4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "Nd4 is a legal move now.",
+      "checked": "Nd4 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "1. Nd4 is the best move.",
+      "sans": [
+        "Nd4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 26827,
+    "cached_tokens": 21629,
+    "output_tokens": 6805,
+    "reasoning_tokens": 6231,
+    "llm_calls": 5,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.007254,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 46.789
+}

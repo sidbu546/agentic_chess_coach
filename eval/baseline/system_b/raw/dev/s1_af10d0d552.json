@@ -1,0 +1,554 @@
+{
+  "id": "s1_af10d0d552",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Kg3.",
+  "position": {
+    "moves": [],
+    "start_fen": "8/8/6p1/6Pp/5P1k/4K3/8/8 b - - 0 56"
+  },
+  "ground_truth": {
+    "contrast_uci": "h4g3",
+    "expected_san": "Kg4",
+    "expected_uci": "h4g4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h4g4",
+      "e3e4",
+      "h5h4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 58812.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.25
+    },
+    {
+      "kind": "analyze",
+      "ms": 67.48,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 236084,
+      "engine_time_ms": 65,
+      "best_uci": "h4g4"
+    },
+    {
+      "kind": "move",
+      "ms": 8.57
+    },
+    {
+      "kind": "move",
+      "ms": 10.89
+    },
+    {
+      "kind": "move",
+      "ms": 3.76
+    },
+    {
+      "kind": "move",
+      "ms": 3.53
+    },
+    {
+      "kind": "move",
+      "ms": 2.53
+    },
+    {
+      "kind": "move",
+      "ms": 2.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 2.16
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "move",
+      "ms": 2.09
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "position",
+      "ms": 1.98
+    },
+    {
+      "kind": "position",
+      "ms": 2.34
+    },
+    {
+      "kind": "analyze",
+      "ms": 16.46,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 29406,
+      "engine_time_ms": 13,
+      "best_uci": "g3g4"
+    },
+    {
+      "kind": "analyze",
+      "ms": 23.11,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 23758,
+      "engine_time_ms": 8,
+      "best_uci": "h1a1"
+    },
+    {
+      "kind": "move",
+      "ms": 7.71
+    },
+    {
+      "kind": "move",
+      "ms": 3.41
+    },
+    {
+      "kind": "position",
+      "ms": 2.79
+    },
+    {
+      "kind": "analyze",
+      "ms": 21.41,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 24466,
+      "engine_time_ms": 18,
+      "best_uci": "g4f5"
+    },
+    {
+      "kind": "move",
+      "ms": 6.56
+    },
+    {
+      "kind": "move",
+      "ms": 2.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "position",
+      "ms": 2.42
+    },
+    {
+      "kind": "analyze",
+      "ms": 25.67,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 43290,
+      "engine_time_ms": 23,
+      "best_uci": "e3d3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 0.94
+    },
+    {
+      "kind": "move",
+      "ms": 0.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.06
+    },
+    {
+      "kind": "move",
+      "ms": 3.28
+    },
+    {
+      "kind": "move",
+      "ms": 2.16
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "verify",
+      "ms": 89.68,
+      "n_claims": 5
+    },
+    {
+      "kind": "verify",
+      "ms": 1.49,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.35,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 154.1,
+  "error": null,
+  "answer": "56...Kg4! is strongest: if White tries 57.f5?, 57...Kxf5 wins the f-pawn and leaves Black a pawn up. If White instead spends a tempo with 57.Ke4, Black\u2019s h-pawn races through: 57...h4 58.Ke5 h3 59.f5 h2 60.fxg6 h1=Q, promoting first. By contrast, 56...Kg3? allows the drawing race 57.f5 h4 58.fxg6 h3 59.g7 h2 60.g8=Q h1=Q 61.Qb8+; White queens with check and the position is roughly equal.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "56...Kg4 is strongest.",
+      "checked": "Kg4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 539 cp, h4g4 539 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Kg4 is better than Kg3.",
+      "checked": "Kg4 scores better than Kg3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "h4g4: 520 cp, h4g3: 0 cp (mover's view)"
+      }
+    },
+    {
+      "text": "If White tries 57.f5, 57...Kxf5 wins the f-pawn.",
+      "checked": "the moves Kg4 f5 Kxf5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 57...Kxf5, Black is a pawn up.",
+      "checked": "after Kg4 f5 Kxf5: Black is 1 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is -100 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "After 57.Ke4, Black can promote first in this line.",
+      "checked": "the moves Kg4 Ke4 h4 Ke5 h3 f5 h2 fxg6 h1=Q can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 9 moves are legal"
+      }
+    },
+    {
+      "text": "The line after Kg3 reaches 61.Qb8+.",
+      "checked": "the moves Kg3 f5 h4 fxg6 h3 g7 h2 g8=Q h1=Q Qb8+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 10 moves are legal"
+      }
+    },
+    {
+      "text": "After the Kg3 line, Black is in check.",
+      "checked": "after Kg3 f5 h4 fxg6 h3 g7 h2 g8=Q h1=Q Qb8+: black is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "black is in check"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line after Kg3 reaches 61.Qb8+.",
+      "sans": [
+        "Kg3",
+        "f5",
+        "h4",
+        "fxg6",
+        "h3",
+        "g7",
+        "h2",
+        "g8=Q",
+        "h1=Q",
+        "Qb8+"
+      ],
+      "ucis": [
+        "h4g3",
+        "f4f5",
+        "h5h4",
+        "f5g6",
+        "h4h3",
+        "g6g7",
+        "h3h2",
+        "g7g8q",
+        "h2h1q",
+        "g8b8"
+      ]
+    },
+    {
+      "title": "After 57.Ke4, Black can promote first in this line.",
+      "sans": [
+        "Kg4",
+        "Ke4",
+        "h4",
+        "Ke5",
+        "h3",
+        "f5",
+        "h2",
+        "fxg6",
+        "h1=Q"
+      ],
+      "ucis": [
+        "h4g4",
+        "e3e4",
+        "h5h4",
+        "e4e5",
+        "h4h3",
+        "f4f5",
+        "h3h2",
+        "f5g6",
+        "h2h1q"
+      ]
+    },
+    {
+      "title": "If White tries 57.f5, 57...Kxf5 wins the f-pawn.",
+      "sans": [
+        "Kg4",
+        "f5",
+        "Kxf5"
+      ],
+      "ucis": [
+        "h4g4",
+        "f4f5",
+        "g4f5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 24458,
+    "cached_tokens": 19500,
+    "output_tokens": 6071,
+    "reasoning_tokens": 4957,
+    "llm_calls": 5,
+    "cost_usd": 0.003726
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 396.4,
+  "approx_model_ms": 58415.7
+}

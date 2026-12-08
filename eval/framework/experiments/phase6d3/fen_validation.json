@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "id": "d3_open_file_useful",
+      "legal_moves": 16
+    },
+    {
+      "id": "d3_open_file_no_entry",
+      "legal_moves": 19
+    },
+    {
+      "id": "d3_piece_improve",
+      "legal_moves": 19
+    },
+    {
+      "id": "d3_piece_duty",
+      "legal_moves": 5
+    },
+    {
+      "id": "d3_pawn_break_ok",
+      "legal_moves": 28
+    },
+    {
+      "id": "d3_pawn_break_fail",
+      "legal_moves": 31
+    },
+    {
+      "id": "d3_isolani_target",
+      "legal_moves": 7
+    },
+    {
+      "id": "d3_isolani_activity",
+      "legal_moves": 35
+    },
+    {
+      "id": "d3_outpost",
+      "legal_moves": 13
+    },
+    {
+      "id": "d3_fake_outpost",
+      "legal_moves": 6
+    },
+    {
+      "id": "d3_dev_advantage",
+      "legal_moves": 27
+    },
+    {
+      "id": "d3_dev_aggression_unsound",
+      "legal_moves": 30
+    },
+    {
+      "id": "d3_exchange",
+      "legal_moves": 33
+    },
+    {
+      "id": "d3_near_equal",
+      "legal_moves": 20
+    },
+    {
+      "id": "d3_quiet_multiplan",
+      "legal_moves": 38
+    }
+  ]
+}

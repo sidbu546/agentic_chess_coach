@@ -1,0 +1,115 @@
+{
+  "id": "cd_qp_03_center_take",
+  "system": "C",
+  "category": "quiet_positional",
+  "control": "negative",
+  "level": "intermediate",
+  "question": "Should White take on d5 or e5 right now? Why or why not?",
+  "position": {
+    "start_fen": "rnbqkbnr/ppp2ppp/8/3pp3/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+    "moves": []
+  },
+  "latency_s": 39.892,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Take e5: 3. dxe5! is clearly stronger. Taking d5 allows 3. exd5 Qxd5, so Black\u2019s queen simply recaptures the pawn. After 3. dxe5 Ne7 4. Nc3 dxe4 5. Qxd8+ Kxd8 6. Be3 Bf5 7. f3 Kc8 8. fxe4, White is a pawn ahead; if 8...Bxe4, 9. Nxe4 wins the bishop because the knight on c3 recaptures it. The key distinction: Black can\u2019t recapture your pawn on e5, but can recapture on d5 with the queen.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "3. dxe5 is the best move.",
+      "checked": "dxe5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "Taking e5 is better than taking d5.",
+      "checked": "dxe5 scores better than exd5 for the side to move",
+      "verdict": "supported"
+    },
+    {
+      "text": "3. exd5 Qxd5 is a legal line.",
+      "checked": "the moves exd5 Qxd5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "3. dxe5 Ne7 4. Nc3 dxe4 5. Qxd8+ Kxd8 6. Be3 Bf5 7. f3 Kc8 8. fxe4 is a legal line.",
+      "checked": "the moves dxe5 Ne7 Nc3 dxe4 Qxd8+ Kxd8 Be3 Bf5 f3 Kc8 fxe4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 8. fxe4, White is a pawn ahead.",
+      "checked": "after dxe5 Ne7 Nc3 dxe4 Qxd8+ Kxd8 Be3 Bf5 f3 Kc8 fxe4: White is 1 pawns up in material",
+      "verdict": "supported"
+    },
+    {
+      "text": "3. dxe5 Ne7 4. Nc3 dxe4 5. Qxd8+ Kxd8 6. Be3 Bf5 7. f3 Kc8 8. fxe4 Bxe4 9. Nxe4 is a legal line.",
+      "checked": "the moves dxe5 Ne7 Nc3 dxe4 Qxd8+ Kxd8 Be3 Bf5 f3 Kc8 fxe4 Bxe4 Nxe4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 9. Nxe4 in that line, White is three pawns ahead in material.",
+      "checked": "after dxe5 Ne7 Nc3 dxe4 Qxd8+ Kxd8 Be3 Bf5 f3 Kc8 fxe4 Bxe4 Nxe4: White is 3 pawns up in material",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "3. dxe5 Ne7 4. Nc3 dxe4 5. Qxd8+ Kxd8 6. Be3 Bf5 7. f3 Kc8 8. fxe4 Bxe4 9. Nxe4 is a legal line.",
+      "sans": [
+        "dxe5",
+        "Ne7",
+        "Nc3",
+        "dxe4",
+        "Qxd8+",
+        "Kxd8",
+        "Be3",
+        "Bf5",
+        "f3",
+        "Kc8",
+        "fxe4",
+        "Bxe4",
+        "Nxe4"
+      ]
+    },
+    {
+      "title": "3. exd5 Qxd5 is a legal line.",
+      "sans": [
+        "exd5",
+        "Qxd5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 20595,
+    "cached_tokens": 16440,
+    "output_tokens": 6600,
+    "reasoning_tokens": 5364,
+    "llm_calls": 4,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.006562,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 40.602
+}

@@ -1,0 +1,126 @@
+{
+  "id": "cd_ne_03_bh6_f3",
+  "system": "D",
+  "category": "near_equal",
+  "control": "positive",
+  "level": "advanced",
+  "question": "Between Bh6 and f3, which fits a practical attacking plan better, and what do I give up with each?",
+  "position": {
+    "start_fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1B3/PPP1BPPP/R2Q1RK1 w - - 2 10",
+    "moves": []
+  },
+  "latency_s": 53.578,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Between the two, f3 is the practical attacking try; Bh6 is just a blunder, not a useful bishop sacrifice: 10. Bh6 Bxh6 leaves Black a bishop up, and after 11. e5 Ne8 your e-pawn is hanging too. f3 keeps material and commits to a kingside pawn expansion, but it vacates f2 and its pawn on f3 screens Rf1 from Nf6; Black can challenge the center with ...d5, so it isn\u2019t an automatic kingside attack. If you\u2019re choosing only between these, f3 by a mile\u2014but h3 is a little more accurate overall.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move",
+    "analyze_strategy",
+    "explore_line",
+    "explore_line",
+    "analyze_strategy",
+    "inspect_relationships",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze-strategy",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "f3 is much better than Bh6 between the two candidates.",
+      "checked": "f3 scores better than Bh6 for the side to move",
+      "verdict": "supported"
+    },
+    {
+      "text": "10. Bh6 Bxh6 11. e5 Ne8 is a legal line.",
+      "checked": "the moves Bh6 Bxh6 e5 Ne8 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After Bh6 Bxh6, Black has one more bishop than White.",
+      "checked": "after Bh6 Bxh6: Black is up a bishop",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 10. Bh6 Bxh6 11. e5 Ne8, the white pawn on e5 is hanging.",
+      "checked": "after Bh6 Bxh6 e5 Ne8: the piece on e5 is attacked and undefended",
+      "verdict": "supported"
+    },
+    {
+      "text": "10. f3 d5 11. Nxd5 Nxd5 12. exd5 Qxd5 13. Nxc6 Qxc6 14. c3 is a legal line showing Black\u2019s central ...d5 challenge.",
+      "checked": "the moves f3 d5 Nxd5 Nxd5 exd5 Qxd5 Nxc6 Qxc6 c3 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "f3 leaves material level.",
+      "checked": "after f3: material is equal",
+      "verdict": "supported"
+    },
+    {
+      "text": "h3 is a little more accurate than f3.",
+      "checked": "h3 scores better than f3 for the side to move",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "10. f3 d5 11. Nxd5 Nxd5 12. exd5 Qxd5 13. Nxc6 Qxc6 14. c3 is a legal line showing Black\u2019s central ...d5 challenge.",
+      "sans": [
+        "f3",
+        "d5",
+        "Nxd5",
+        "Nxd5",
+        "exd5",
+        "Qxd5",
+        "Nxc6",
+        "Qxc6",
+        "c3"
+      ]
+    },
+    {
+      "title": "10. Bh6 Bxh6 11. e5 Ne8 is a legal line.",
+      "sans": [
+        "Bh6",
+        "Bxh6",
+        "e5",
+        "Ne8"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 82725,
+    "cached_tokens": 70707,
+    "output_tokens": 9187,
+    "reasoning_tokens": 7813,
+    "llm_calls": 7,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.010409,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 54.295
+}

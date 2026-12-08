@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "id": "d2_abs_pin_exploit",
+      "legal_moves": 32
+    },
+    {
+      "id": "d2_irrelevant_pin",
+      "legal_moves": 36
+    },
+    {
+      "id": "d2_relative_pin_not_loss",
+      "legal_moves": 31
+    },
+    {
+      "id": "d2_winning_fork",
+      "legal_moves": 38
+    },
+    {
+      "id": "d2_geo_fork_fails",
+      "legal_moves": 27
+    },
+    {
+      "id": "d2_clearance",
+      "legal_moves": 37
+    },
+    {
+      "id": "d2_open_line_no_consequence",
+      "legal_moves": 20
+    },
+    {
+      "id": "d2_trapped_in_scope",
+      "legal_moves": 8
+    },
+    {
+      "id": "d2_safe_escape",
+      "legal_moves": 13
+    },
+    {
+      "id": "d2_hanging_bishop",
+      "legal_moves": 26
+    },
+    {
+      "id": "d2_unresolved_mechanism",
+      "legal_moves": 35
+    },
+    {
+      "id": "d2_defended_not_hanging",
+      "legal_moves": 27
+    }
+  ]
+}

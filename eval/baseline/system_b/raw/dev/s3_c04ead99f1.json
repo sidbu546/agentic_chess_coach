@@ -1,0 +1,458 @@
+{
+  "id": "s3_c04ead99f1",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am Black and I am considering exd4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnb2b1r/pp1pkppp/1q3n2/2p1p3/P1BPP3/2N2P2/1PP3PP/R1BQK1NR b KQ - 0 6"
+  },
+  "ground_truth": {
+    "best_san": "cxd4",
+    "best_uci": "c5d4",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "exd4",
+    "played_uci": "e5d4",
+    "ref_cp": [
+      76,
+      210
+    ],
+    "ref_gap_expected": 0.11471,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 51550.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.13
+    },
+    {
+      "kind": "analyze",
+      "ms": 205.08,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 245335,
+      "engine_time_ms": 197,
+      "best_uci": "c5d4"
+    },
+    {
+      "kind": "compare",
+      "ms": 519.16,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 4.46
+    },
+    {
+      "kind": "move",
+      "ms": 2.29
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 2.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "position",
+      "ms": 2.06
+    },
+    {
+      "kind": "analyze",
+      "ms": 107.03,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 116062,
+      "engine_time_ms": 104,
+      "best_uci": "b8c6"
+    },
+    {
+      "kind": "move",
+      "ms": 8.1
+    },
+    {
+      "kind": "move",
+      "ms": 4.11
+    },
+    {
+      "kind": "move",
+      "ms": 3.17
+    },
+    {
+      "kind": "move",
+      "ms": 2.56
+    },
+    {
+      "kind": "position",
+      "ms": 2.97
+    },
+    {
+      "kind": "analyze",
+      "ms": 30.71,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 44268,
+      "engine_time_ms": 27,
+      "best_uci": "f6d5"
+    },
+    {
+      "kind": "move",
+      "ms": 8.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.88
+    },
+    {
+      "kind": "move",
+      "ms": 3.03
+    },
+    {
+      "kind": "move",
+      "ms": 2.6
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 2.37
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "position",
+      "ms": 2.39
+    },
+    {
+      "kind": "analyze",
+      "ms": 105.33,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 125211,
+      "engine_time_ms": 102,
+      "best_uci": "g1e2"
+    },
+    {
+      "kind": "move",
+      "ms": 3.4
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "verify",
+      "ms": 196.93,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.41,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.17,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 967.3,
+  "error": null,
+  "answer": "Play 6...cxd4; it\u2019s about 1.3 pawns better than 6...exd4, which gives White a much stronger initiative. After 6...exd4, 7.a5 hits your queen on b6 before you\u2019ve dealt with your king\u2019s position; then 8.Nd5+ forces you to answer the check, and 9.Bxd5 hits the queen again. With 6...cxd4, White can check first, letting you play ...Ke8 before the queen chase: 6...cxd4 7.Nd5+ Nxd5 8.Bxd5 Ke8 9.a5. Takeaway: when both pawns can capture, consider which capture leaves you time to answer checks and threats\u2014not just which wins the pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "6...cxd4 is the best move.",
+      "checked": "cxd4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -77 cp, c5d4 -77 cp (mover's view)"
+      }
+    },
+    {
+      "text": "6...cxd4 is better than 6...exd4.",
+      "checked": "cxd4 scores better than exd4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c5d4: -90 cp, e5d4: -221 cp (mover's view)"
+      }
+    },
+    {
+      "text": "6...exd4 7.a5 Qc6 8.Nd5+ Nxd5 9.Bxd5 Qa6 10.Ne2 Ke8 11.O-O is a legal line.",
+      "checked": "the moves exd4 a5 Qc6 Nd5+ Nxd5 Bxd5 Qa6 Ne2 Ke8 O-O can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 10 moves are legal"
+      }
+    },
+    {
+      "text": "After 6...exd4 7.a5, the pawn on a5 attacks b6.",
+      "checked": "after exd4 a5: the piece on a5 attacks b6",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "a5 attacks b6"
+      }
+    },
+    {
+      "text": "After 6...exd4 7.a5 Qc6 8.Nd5+ Nxd5 9.Bxd5, the bishop on d5 attacks c6.",
+      "checked": "after exd4 a5 Qc6 Nd5+ Nxd5 Bxd5: the piece on d5 attacks c6",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "d5 attacks c6"
+      }
+    },
+    {
+      "text": "6...cxd4 7.Nd5+ Nxd5 8.Bxd5 Ke8 9.a5 is a legal line.",
+      "checked": "the moves cxd4 Nd5+ Nxd5 Bxd5 Ke8 a5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "6...exd4 7.a5 Qc6 8.Nd5+ Nxd5 9.Bxd5 Qa6 10.Ne2 Ke8 11.O-O is a legal line.",
+      "sans": [
+        "exd4",
+        "a5",
+        "Qc6",
+        "Nd5+",
+        "Nxd5",
+        "Bxd5",
+        "Qa6",
+        "Ne2",
+        "Ke8",
+        "O-O"
+      ],
+      "ucis": [
+        "e5d4",
+        "a4a5",
+        "b6c6",
+        "c3d5",
+        "f6d5",
+        "c4d5",
+        "c6a6",
+        "g1e2",
+        "e7e8",
+        "e1g1"
+      ]
+    },
+    {
+      "title": "6...cxd4 7.Nd5+ Nxd5 8.Bxd5 Ke8 9.a5 is a legal line.",
+      "sans": [
+        "cxd4",
+        "Nd5+",
+        "Nxd5",
+        "Bxd5",
+        "Ke8",
+        "a5"
+      ],
+      "ucis": [
+        "c5d4",
+        "c3d5",
+        "f6d5",
+        "c4d5",
+        "e7e8",
+        "a4a5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 28099,
+    "cached_tokens": 22955,
+    "output_tokens": 5016,
+    "reasoning_tokens": 3929,
+    "llm_calls": 6,
+    "cost_usd": 0.003252
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1283.9,
+  "approx_model_ms": 50266.6
+}

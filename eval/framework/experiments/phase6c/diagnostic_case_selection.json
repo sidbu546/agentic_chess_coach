@@ -1,0 +1,106 @@
+{
+  "schema": "phase6c_diagnostic_case_selection_v0",
+  "locked_before_answers": true,
+  "locked_at": "2026-12-05",
+  "note": "Case list fixed before inspecting Phase 6C answers. No FINAL_TEST Ideal text used as production knowledge.",
+  "cases": [
+    {
+      "id": "dev_pin_ne5",
+      "source": "DEV_PILOT",
+      "source_id": "s1_1a475051bc",
+      "category": "relevant_pin_exploitation",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxc6+.",
+      "start_fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5"
+    },
+    {
+      "id": "dev_hanging_fork_qg1",
+      "source": "DEV_PILOT",
+      "source_id": "s1_093128109c",
+      "category": "hanging_or_undefended",
+      "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxb2.",
+      "start_fen": null,
+      "resolve_from_corpus": true
+    },
+    {
+      "id": "dev_clearance_rh8",
+      "source": "DEV_PILOT",
+      "source_id": "s1_0bdf873578",
+      "category": "clearance_forcing",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with a4.",
+      "start_fen": "r4k2/7R/6p1/4p3/8/P7/4K3/8 w - - 1 36"
+    },
+    {
+      "id": "dev_equal_qc6_cxd5",
+      "source": "DEV_PILOT",
+      "source_id": "s2_1ad4532564",
+      "category": "near_equal_practical",
+      "question": "I am White. Between Qc6 and cxd5, which should I play, and is there a meaningful difference?",
+      "start_fen": "r1bqk2r/p2n1ppp/1p1bpn2/2pp4/Q1PP4/5N2/PP1BPPPP/RN2KB1R w KQkq - 2 12"
+    },
+    {
+      "id": "dev_contrast_qa5",
+      "source": "DEV_PILOT",
+      "source_id": "s3_08b9ae0fd9",
+      "category": "concrete_contrast",
+      "question": null,
+      "resolve_from_corpus": true
+    },
+    {
+      "id": "dev_checkmate_done",
+      "source": "DEV_PILOT",
+      "source_id": "s4_already-checkmate",
+      "category": "no_mechanism_needed",
+      "question": "What should Black play now?",
+      "resolve_from_corpus": true
+    },
+    {
+      "id": "fresh_irrelevant_pin",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "visible_but_irrelevant_relationship",
+      "question": "I am White. What is the strongest move here, and why?",
+      "start_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "note": "Italian with Nf6 developing; Bb4 pin not yet present. Absolute pin on c3 is NOT on the board — use a position where a pin exists but best is unrelated: see fen_resolved."
+    },
+    {
+      "id": "fresh_hanging_bishop",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "hanging_or_undefended",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Nf3.",
+      "start_fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "note": "Placeholder — resolved fen will hang Black bishop on a3 style free piece."
+    },
+    {
+      "id": "fresh_open_file_unexploitable",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "visible_but_irrelevant_relationship",
+      "question": "Should I put a rook on the open e-file right now?",
+      "start_fen": "4k3/8/8/8/4P3/8/8/4K2R w - - 0 1",
+      "note": "Open-ish e-file concept; king/rook endgame where immediate Re1 may not be the point — use verified fen."
+    },
+    {
+      "id": "fresh_limited_mobility_not_trapped",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "restricted_mobility_not_trapped",
+      "question": "Is Black's knight trapped? What should White play?",
+      "start_fen": "4k3/8/8/3n4/8/8/8/4K3 w - - 0 1",
+      "note": "Knight has limited central squares but is not trapped — negative control for mobility language."
+    },
+    {
+      "id": "fresh_equal_recapture",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "near_equal_practical",
+      "question": "I am White. Between Bxe3 and fxe3, which should I play, and is there a meaningful difference?",
+      "start_fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
+      "note": "Will resolve to a position with ...Bxe3 available for White to recapture two ways — independent of FINAL_TEST."
+    },
+    {
+      "id": "fresh_unresolved_gradual",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "no_clear_explanatory_mechanism",
+      "question": "I am White. Between Ne5 and cxd5, which should I play, and is there a meaningful difference?",
+      "start_fen": null,
+      "resolve_from_corpus": false,
+      "note": "Quiet positional choice where GRADUAL/NONE is likely; use independent quiet middlegame fen."
+    }
+  ]
+}

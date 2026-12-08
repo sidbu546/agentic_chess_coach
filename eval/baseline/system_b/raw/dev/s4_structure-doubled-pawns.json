@@ -1,0 +1,130 @@
+{
+  "id": "s4_structure-doubled-pawns",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "What happened to White's pawn structure after bxc3?",
+  "position": {
+    "moves": [
+      "d2d4",
+      "g8f6",
+      "c2c4",
+      "e7e6",
+      "b1c3",
+      "f8b4",
+      "a2a3",
+      "b4c3",
+      "b2c3"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "doubled"
+        ]
+      },
+      {
+        "claim_checked": "doubled c-pawns"
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "structure-doubled-pawns"
+  },
+  "level": "intermediate",
+  "total_ms": 6271.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 3.57
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "verify",
+      "ms": 9.41,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "error": null,
+  "answer": "White\u2019s b-pawn recaptured on c3, leaving doubled pawns on c3 and c4. In return, White has a semi-open b-file; the doubled c-pawns are the main structural drawback.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [],
+  "tools_used": [
+    "position",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "White has doubled pawns on the c-file.",
+      "checked": "white has doubled c-pawns",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "white has 2 pawn(s) on the c-file"
+      }
+    },
+    {
+      "text": "The b-file is semi-open for White.",
+      "checked": "the b-file is semi-open for white",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b-file is semi-open for white (black pawns on it)"
+      }
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 2857,
+    "cached_tokens": 2406,
+    "output_tokens": 747,
+    "reasoning_tokens": 512,
+    "llm_calls": 1,
+    "cost_usd": 0.000443
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 28.7,
+  "approx_model_ms": 6242.7
+}

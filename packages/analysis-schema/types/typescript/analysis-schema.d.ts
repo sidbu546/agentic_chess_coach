@@ -89,6 +89,182 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/review-move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Review one legal move with server-side node budget and epsilon/delta gates.
+         *     Returns a verdict and explanation mode (NONE / SLIGHT_ONLY / CONCRETE / GRADUAL).
+         *     Callers must not pass search limits; policy is server-owned.
+         * @description Explanation licenses for coach integration (Phase 5):
+         *     - BEST / EFFECTIVELY_EQUAL (mode NONE): do not invent a superiority explanation.
+         *     - SLIGHTLY_WORSE (mode SLIGHT_ONLY): may state a small engine preference; do not present
+         *       a concrete causal reason as established unless separately verified.
+         *     - CONCRETE: may cite the verified refutation line, anchor, and forcedness-qualified language.
+         *     - GRADUAL: may state that the engine preference is meaningful and that no single verified
+         *       tactical event explains it in the searched horizon. Further strategic wording is LLM
+         *       interpretation and must be hedged accordingly.
+         *     GRADUAL is a first-class success (not a failure): the service must not force a mechanism.
+         */
+        post: operations["reviewMove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analyze-threats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bounded threat investigation: candidate generation, consequence checks, and
+         *     defensive-resource sampling. Returns structured evidence, not coaching prose.
+         *     Search policy is server-owned; callers do not pass Stockfish limits.
+         */
+        post: operations["analyzeThreats"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analyze-tactics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bounded tactical mechanism investigation: relationship facts, hypotheses,
+         *     sampled defenses, and consequence linkage. Returns structured evidence.
+         *     Search policy is server-owned.
+         */
+        post: operations["analyzeTactics"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analyze-strategy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Bounded strategic/positional investigation: structure facts, opportunities,
+         *     conditional plans, and engine viability screens. Returns structured evidence.
+         *     Search policy is server-owned.
+         */
+        post: operations["analyzeStrategy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/opening-context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deterministic opening intelligence (Phase 7A/7B/7C): catalog identity, conceptual
+         *     knowledge, compact prompt context, optional contrast. No Stockfish. No LLM.
+         */
+        post: operations["openingContext"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tablebase-probe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Optional exact endgame tablebase evidence (Phase 8A). Local Syzygy and/or remote
+         *     Lichess when configured. No Stockfish. No LLM. Graceful unavailable results.
+         */
+        post: operations["tablebaseProbe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/endgame-context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deterministic endgame conceptual and technique intelligence (Phase 8B): recognition,
+         *     technique retrieval, milestone progress, optional tablebase-backed candidate comparison.
+         *     No LLM. No Stockfish for conceptual projections.
+         */
+        post: operations["endgameContext"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analyze-endgame": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Complex endgame investigation (Phase 8D): conversion hypotheses/plans, defensive resources,
+         *     fortress hypotheses, transitions/liquidation, technique milestone resolution.
+         *     Composes Core, recognition, optional tablebase, and bounded Stockfish under a shared budget.
+         *     No nested LLM. Engine viability ≠ strategic proof; fortress is never an unconditional classifier.
+         */
+        post: operations["analyzeEndgame"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/verify": {
         parameters: {
             query?: never;
@@ -372,7 +548,7 @@ export interface components {
             differences: components["schemas"]["Difference"][];
         };
         /** @description A checkable statement the coach wants to make. `id` is chosen by the caller and echoed back. */
-        Claim: components["schemas"]["LegalMoveClaim"] | components["schemas"]["LegalLineClaim"] | components["schemas"]["PieceOnClaim"] | components["schemas"]["AttacksClaim"] | components["schemas"]["DefendsClaim"] | components["schemas"]["PinnedClaim"] | components["schemas"]["HangingClaim"] | components["schemas"]["InCheckClaim"] | components["schemas"]["MateInClaim"] | components["schemas"]["BestMoveClaim"] | components["schemas"]["BetterThanClaim"] | components["schemas"]["MaterialBalanceClaim"] | components["schemas"]["OpenFileClaim"] | components["schemas"]["BishopPairClaim"] | components["schemas"]["DoubledPawnsClaim"] | components["schemas"]["IsolatedPawnClaim"] | components["schemas"]["PassedPawnClaim"];
+        Claim: components["schemas"]["LegalMoveClaim"] | components["schemas"]["LegalLineClaim"] | components["schemas"]["PieceOnClaim"] | components["schemas"]["AttacksClaim"] | components["schemas"]["DefendsClaim"] | components["schemas"]["PinnedClaim"] | components["schemas"]["HangingClaim"] | components["schemas"]["InCheckClaim"] | components["schemas"]["MateInClaim"] | components["schemas"]["BestMoveClaim"] | components["schemas"]["BetterThanClaim"] | components["schemas"]["MaterialBalanceClaim"] | components["schemas"]["MaterialPieceDeltaClaim"] | components["schemas"]["OpenFileClaim"] | components["schemas"]["BishopPairClaim"] | components["schemas"]["DoubledPawnsClaim"] | components["schemas"]["IsolatedPawnClaim"] | components["schemas"]["PassedPawnClaim"] | components["schemas"]["TablebaseWdlClaim"] | components["schemas"]["OutcomePreservingMoveClaim"] | components["schemas"]["OutcomeWorseningMoveClaim"] | components["schemas"]["TablebaseUniqueWinningMoveClaim"];
         LegalMoveClaim: {
             id: string;
             /**
@@ -487,7 +663,7 @@ export interface components {
             move: components["schemas"]["UciMove"];
             than: components["schemas"]["UciMove"];
         };
-        /** @description Material balance (White minus Black, pawn 100 / minor 300 / rook 500 / queen 900, as in Material.balance_cp) equals `balance_cp`. 0 means material is equal. */
+        /** @description Nominal material balance (White minus Black, pawn 100 / minor 300 / rook 500 / queen 900, as in Material.balance_cp) equals `balance_cp`. 0 means material is equal. This is a counting convention, not permission to describe the imbalance as 'N pawns up' when non-pawn pieces differ. */
         MaterialBalanceClaim: {
             id: string;
             /**
@@ -496,6 +672,18 @@ export interface components {
              */
             type: "material_balance";
             balance_cp: number;
+        };
+        /** @description `color` has exactly `delta` more pieces of `piece_type` than the opponent (positive means that colour is ahead in that piece type). */
+        MaterialPieceDeltaClaim: {
+            id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "material_piece_delta";
+            color: components["schemas"]["Color"];
+            piece_type: components["schemas"]["PieceType"];
+            delta: number;
         };
         /** @description `open_for` null: the file has no pawns at all (an open file). `open_for` a colour: the file has no pawns of that colour but has pawns of the other (semi-open for that side), as in SemiOpenFileFact. */
         OpenFileClaim: {
@@ -549,6 +737,72 @@ export interface components {
             type: "passed_pawn";
             square: components["schemas"]["Square"];
         };
+        /** @description Exact tablebase WDL under provider conventions for the side to move (+2 win, +1 cursed win, 0 draw, -1 blessed loss, -2 loss). Not an engine estimate. */
+        TablebaseWdlClaim: {
+            id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "tablebase_wdl";
+            /** @enum {integer} */
+            wdl: -2 | -1 | 0 | 1 | 2;
+            /**
+             * @default side_to_move
+             * @enum {string}
+             */
+            perspective: "side_to_move";
+        };
+        /** @description A legal UCI move that preserves the root side-to-move theoretical outcome bucket. */
+        OutcomePreservingMoveClaim: {
+            id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "outcome_preserving_move";
+            move: components["schemas"]["UciMove"];
+        };
+        /** @description A legal UCI move that worsens the root side-to-move theoretical outcome bucket. */
+        OutcomeWorseningMoveClaim: {
+            id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "outcome_worsening_move";
+            move: components["schemas"]["UciMove"];
+        };
+        /** @description Assert that `move` is the unique outcome-preserving win among all legal moves. Only verifiable when move classification completeness is all_legal. */
+        TablebaseUniqueWinningMoveClaim: {
+            id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "tablebase_unique_winning_move";
+            move: components["schemas"]["UciMove"];
+        };
+        /** @description Piece-count provenance attached to material_balance / material_piece_delta results. `balance_cp` is the nominal counting convention; `summary` is piece-language coaching text; `pure_pawn_imbalance` is true only when non-pawn piece counts are equal. */
+        MaterialClaimEvidence: {
+            white: {
+                pawn: number;
+                knight: number;
+                bishop: number;
+                rook: number;
+                queen: number;
+            };
+            black: {
+                pawn: number;
+                knight: number;
+                bishop: number;
+                rook: number;
+                queen: number;
+            };
+            balance_cp: number;
+            summary: string;
+            pure_pawn_imbalance: boolean;
+        };
         ClaimResult: {
             id: string;
             /**
@@ -560,6 +814,8 @@ export interface components {
             reason: string;
             /** @description Facts that back the verdict, when there are any. */
             facts?: components["schemas"]["ChessFact"][];
+            /** @description Present for material claim types; piece inventory used to decide the verdict. */
+            material?: components["schemas"]["MaterialClaimEvidence"];
         };
         GameNode: {
             id: string;
@@ -653,6 +909,184 @@ export interface components {
             /** @description One per requested move, in request order. */
             lines: components["schemas"]["ComparedLine"][];
         };
+        ReviewMoveRequest: {
+            position: components["schemas"]["PositionRef"];
+            move: components["schemas"]["UciMove"];
+        };
+        /** @enum {string} */
+        ReviewMoveVerdict: "BEST" | "EFFECTIVELY_EQUAL" | "SLIGHTLY_WORSE" | "MEANINGFULLY_WORSE";
+        /** @enum {string} */
+        ReviewExplanationMode: "NONE" | "SLIGHT_ONLY" | "CONCRETE" | "GRADUAL";
+        /** @enum {string} */
+        ReviewAnchorKind: "MATE" | "MATERIAL_LOSS" | "FORCED_DRAW";
+        /** @enum {string} */
+        ReviewForcedness: "UNIQUE_OR_NEAR_UNIQUE" | "MULTIPLE_STRONG_REPLIES" | "UNKNOWN";
+        ReviewGap: {
+            /** @description Advantage of best over reviewed in expected-score units (mover POV). */
+            expected_delta: number;
+            epsilon: number;
+            delta: number;
+            best_score: components["schemas"]["Score"];
+            reviewed_score: components["schemas"]["Score"];
+        };
+        ReviewAnchor: {
+            id: string;
+            kind: components["schemas"]["ReviewAnchorKind"];
+            at_ply: number;
+            summary: string;
+        };
+        ReviewExplanation: {
+            mode: components["schemas"]["ReviewExplanationMode"];
+            anchor: components["schemas"]["ReviewAnchor"] | null;
+        };
+        ReviewSearchMeta: {
+            id: string;
+            /** @enum {string} */
+            role: "discovery" | "comparison" | "refutation" | "forcedness";
+            engine: components["schemas"]["EngineInfo"];
+            budget_name: string;
+            nodes: number;
+            depth: number;
+            time_ms: number;
+            multipv: number;
+            root_moves?: components["schemas"]["UciMove"][];
+            truncated: boolean;
+            from_cache: boolean;
+        };
+        ReviewMoveResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            position: components["schemas"]["Position"];
+            status: components["schemas"]["GameStatus"];
+            reviewed_move: components["schemas"]["Move"];
+            best_move: components["schemas"]["Move"];
+            verdict: components["schemas"]["ReviewMoveVerdict"];
+            gap: components["schemas"]["ReviewGap"];
+            explanation: components["schemas"]["ReviewExplanation"];
+            refutation_line: components["schemas"]["Move"][] | null;
+            forcedness: components["schemas"]["ReviewForcedness"];
+            searches: components["schemas"]["ReviewSearchMeta"][];
+            policy: {
+                budget_name: string;
+                nodes: number;
+                epsilon: number;
+                delta: number;
+                /** @enum {string} */
+                severity: "lichess_logistic";
+            };
+        };
+        /** @enum {string} */
+        ThreatObjective: "immediate_opportunities" | "opponent_pressure" | "after_move" | "investigate_candidate";
+        AnalyzeThreatsRequest: {
+            position: components["schemas"]["PositionRef"];
+            objective: components["schemas"]["ThreatObjective"];
+            /** @description Required for after_move (UCI of a legal move from position). */
+            proposed_move?: components["schemas"]["UciMove"] | null;
+            /** @description Required for investigate_candidate (UCI). */
+            candidate_move?: components["schemas"]["UciMove"] | null;
+            focus_squares?: components["schemas"]["Square"][] | null;
+        };
+        ThreatBudget: {
+            name: string;
+            nodes_budget: number;
+            nodes_used: number;
+            engine_calls: number;
+            max_engine_calls: number;
+            max_candidates: number;
+            max_defenses: number;
+            /** @description Optional; used by composed tactical-mechanism budgets. */
+            max_hypotheses?: number;
+            exhausted: boolean;
+            notes: string[];
+        };
+        AnalyzeThreatsResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            objective: components["schemas"]["ThreatObjective"];
+            position: components["schemas"]["Position"];
+            status: components["schemas"]["GameStatus"];
+            analysis_position_prefix: components["schemas"]["Move"][];
+            /** @description Structured threat findings (shape varies by objective; inspectable evidence). */
+            threats: {
+                [key: string]: unknown;
+            }[];
+            budget: components["schemas"]["ThreatBudget"];
+            notes: string[];
+            semantics: {
+                [key: string]: string;
+            };
+            /** @description Optional search provenance (Phase 6D.1+). */
+            searches?: {
+                [key: string]: unknown;
+            }[];
+        };
+        /** @enum {string} */
+        TacticObjective: "explain_move" | "investigate_hypothesis" | "identify_mechanisms" | "contrast_moves" | "investigate_trapped";
+        AnalyzeTacticsRequest: {
+            position: components["schemas"]["PositionRef"];
+            objective: components["schemas"]["TacticObjective"];
+            candidate_move?: components["schemas"]["UciMove"] | null;
+            comparison_move?: components["schemas"]["UciMove"] | null;
+            mechanism_hypothesis?: string | null;
+            focus_squares?: components["schemas"]["Square"][] | null;
+        };
+        AnalyzeTacticsResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            objective: components["schemas"]["TacticObjective"];
+            position: components["schemas"]["Position"];
+            status: components["schemas"]["GameStatus"];
+            candidate_move?: components["schemas"]["Move"] | null;
+            comparison_move?: components["schemas"]["Move"] | null;
+            mechanism_hypothesis?: string | null;
+            mechanisms: {
+                [key: string]: unknown;
+            }[];
+            contrast?: {
+                [key: string]: unknown;
+            } | null;
+            budget: components["schemas"]["ThreatBudget"];
+            searches?: {
+                [key: string]: unknown;
+            }[];
+            notes: string[];
+            semantics: {
+                [key: string]: unknown;
+            };
+        };
+        /** @enum {string} */
+        StrategyObjective: "assess_opportunities" | "investigate_plan" | "explain_quiet_move" | "compare_alternatives" | "investigate_piece_improvement" | "investigate_pawn_break" | "investigate_exchange";
+        AnalyzeStrategyRequest: {
+            position: components["schemas"]["PositionRef"];
+            objective: components["schemas"]["StrategyObjective"];
+            candidate_move?: components["schemas"]["UciMove"] | null;
+            comparison_move?: components["schemas"]["UciMove"] | null;
+            strategic_hypothesis?: string | null;
+            focus_squares?: components["schemas"]["Square"][] | null;
+        };
+        AnalyzeStrategyResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            objective: components["schemas"]["StrategyObjective"];
+            position: components["schemas"]["Position"];
+            status: components["schemas"]["GameStatus"];
+            candidate_move?: components["schemas"]["Move"] | null;
+            comparison_move?: components["schemas"]["Move"] | null;
+            strategic_hypothesis?: string | null;
+            positional_facts: {
+                [key: string]: unknown;
+            };
+            opportunities: {
+                [key: string]: unknown;
+            }[];
+            plans: {
+                [key: string]: unknown;
+            }[];
+            budget: components["schemas"]["ThreatBudget"];
+            searches?: {
+                [key: string]: unknown;
+            }[];
+            notes: string[];
+            semantics: {
+                [key: string]: unknown;
+            };
+        };
         VerifyRequest: {
             position: components["schemas"]["PositionRef"];
             claims: components["schemas"]["Claim"][];
@@ -662,6 +1096,192 @@ export interface components {
             schema_version: components["schemas"]["SchemaVersion"];
             /** @description One per claim, in request order. */
             results: components["schemas"]["ClaimResult"][];
+        };
+        /** @enum {string} */
+        OpeningProjection: "opening_identification" | "general_opening_explanation" | "variation_explanation" | "variation_comparison" | "structure_and_plan" | "opening_recommendation" | "position_specific_investigation";
+        /** @enum {string} */
+        OpeningExecutionPath: "direct_lookup" | "conceptual_synthesis" | "active_investigation";
+        OpeningContextRequest: {
+            position?: components["schemas"]["PositionRef"];
+            sans?: string[] | null;
+            question?: string | null;
+            projection?: components["schemas"]["OpeningProjection"];
+            execution_path?: components["schemas"]["OpeningExecutionPath"];
+            opening_query?: string | null;
+            contrast_with?: string | null;
+            entry_id?: string | null;
+            contrast_entry_id?: string | null;
+            include_trajectories?: boolean;
+        };
+        OpeningContextResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            /** @description Internal conceptual opening package (rich). */
+            package: {
+                [key: string]: unknown;
+            };
+            /** @description Compact prompt-facing projection. */
+            prompt_context: {
+                [key: string]: unknown;
+            };
+            prompt_text: string;
+            direct_answer?: string | null;
+            name_resolution?: {
+                [key: string]: unknown;
+            } | null;
+            meta: {
+                [key: string]: unknown;
+            };
+        };
+        /** @enum {string} */
+        EndgameProjection: "material_factual" | "general_technique" | "named_theoretical" | "position_technique" | "outcome_inquiry" | "candidate_comparison" | "defensive_technique" | "endgame_transition";
+        EndgameContextRequest: {
+            position?: components["schemas"]["PositionRef"];
+            question?: string | null;
+            projection?: components["schemas"]["EndgameProjection"];
+            technique_ids?: string[];
+            position_id?: string | null;
+            include_tablebase?: boolean;
+            include_candidates?: boolean;
+            include_trajectories?: boolean;
+            max_probes?: number;
+        };
+        EndgameContextResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            /** @description Rich internal endgame context package. */
+            package: {
+                [key: string]: unknown;
+            };
+            /** @description Compact prompt-facing projection. */
+            prompt_context: {
+                [key: string]: unknown;
+            };
+            prompt_text: string;
+            meta: {
+                [key: string]: unknown;
+            };
+        };
+        /** @enum {string} */
+        EndgameInvestigationObjective: "assess_conversion" | "investigate_conversion_plan" | "compare_conversion_plans" | "investigate_defensive_resources" | "investigate_drawing_mechanism" | "evaluate_exchange" | "compare_liquidation" | "investigate_transition" | "resolve_technique_milestone" | "explain_endgame_decision" | "investigate_fortress_hypothesis";
+        AnalyzeEndgameRequest: {
+            position: components["schemas"]["PositionRef"];
+            objective: components["schemas"]["EndgameInvestigationObjective"];
+            candidate_move?: components["schemas"]["UciMove"] | null;
+            comparison_move?: components["schemas"]["UciMove"] | null;
+            technique_id?: string | null;
+            strategic_hypothesis?: string | null;
+            include_tablebase?: boolean;
+        };
+        AnalyzeEndgameResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            objective: components["schemas"]["EndgameInvestigationObjective"];
+            position: components["schemas"]["Position"];
+            status: components["schemas"]["GameStatus"];
+            endgame_configuration?: {
+                [key: string]: unknown;
+            };
+            applicable_concepts?: string[];
+            hypotheses?: {
+                [key: string]: unknown;
+            }[];
+            plans?: {
+                [key: string]: unknown;
+            }[];
+            competing_objectives?: {
+                [key: string]: unknown;
+            }[];
+            milestones?: {
+                [key: string]: unknown;
+            } | null;
+            defensive_resources?: {
+                [key: string]: unknown;
+            } | null;
+            fortress_hypothesis?: {
+                [key: string]: unknown;
+            } | null;
+            transition?: {
+                [key: string]: unknown;
+            } | null;
+            tablebase_evidence?: {
+                [key: string]: unknown;
+            };
+            engine_viability_summary?: {
+                [key: string]: unknown;
+            };
+            support_status: string;
+            disconfirming_observations?: string[];
+            unresolved_questions?: string[];
+            budget: {
+                [key: string]: unknown;
+            };
+            computational?: {
+                [key: string]: unknown;
+            };
+            provenance: {
+                [key: string]: unknown;
+            };
+            search_scope_limitations?: string[];
+            notes: string[];
+            semantics: {
+                [key: string]: unknown;
+            };
+        };
+        TablebaseProbeRequest: {
+            position: components["schemas"]["PositionRef"];
+            /** @description Include candidate move evidence when possible. */
+            include_moves?: boolean;
+            /** @description Prefer comparing requested moves only. */
+            compare_only?: boolean;
+            /** @description Optional UCI candidates to classify (subset). */
+            moves?: components["schemas"]["UciMove"][];
+            max_probes?: number;
+        };
+        TablebaseProbeResponse: {
+            schema_version: components["schemas"]["SchemaVersion"];
+            position: {
+                [key: string]: unknown;
+            };
+            game_status: {
+                [key: string]: unknown;
+            };
+            history: {
+                [key: string]: unknown;
+            };
+            eligibility: {
+                [key: string]: unknown;
+            };
+            coverage: {
+                [key: string]: unknown;
+            };
+            probe_status: string;
+            provider: string;
+            raw_outcome: {
+                [key: string]: unknown;
+            };
+            normalized_outcome: {
+                [key: string]: unknown;
+            };
+            perspective: {
+                [key: string]: unknown;
+            };
+            metrics_available: {
+                [key: string]: unknown;
+            };
+            clock: {
+                [key: string]: unknown;
+            };
+            moves: {
+                [key: string]: unknown;
+            }[];
+            completeness: string;
+            unique_winning_move?: boolean | null;
+            provenance: {
+                [key: string]: unknown;
+            };
+            limitations: string[];
+            failure?: string | null;
+            meta: {
+                [key: string]: unknown;
+            };
         };
         GameRequest: {
             pgn: string;
@@ -830,6 +1450,211 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompareResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+            503: components["responses"]["EngineUnavailable"];
+        };
+    };
+    reviewMove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewMoveRequest"];
+            };
+        };
+        responses: {
+            /** @description Move reviewed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewMoveResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+            503: components["responses"]["EngineUnavailable"];
+        };
+    };
+    analyzeThreats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeThreatsRequest"];
+            };
+        };
+        responses: {
+            /** @description Threat analysis finished */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyzeThreatsResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+            503: components["responses"]["EngineUnavailable"];
+        };
+    };
+    analyzeTactics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeTacticsRequest"];
+            };
+        };
+        responses: {
+            /** @description Tactical mechanism analysis finished */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyzeTacticsResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+            503: components["responses"]["EngineUnavailable"];
+        };
+    };
+    analyzeStrategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeStrategyRequest"];
+            };
+        };
+        responses: {
+            /** @description Strategy analysis finished */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyzeStrategyResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+            503: components["responses"]["EngineUnavailable"];
+        };
+    };
+    openingContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpeningContextRequest"];
+            };
+        };
+        responses: {
+            /** @description Opening context assembled */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpeningContextResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    tablebaseProbe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TablebaseProbeRequest"];
+            };
+        };
+        responses: {
+            /** @description Tablebase probe finished (may be unavailable/unsupported) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TablebaseProbeResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    endgameContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EndgameContextRequest"];
+            };
+        };
+        responses: {
+            /** @description Endgame context assembled */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EndgameContextResponse"];
+                };
+            };
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    analyzeEndgame: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeEndgameRequest"];
+            };
+        };
+        responses: {
+            /** @description Endgame investigation evidence package */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyzeEndgameResponse"];
                 };
             };
             422: components["responses"]["Unprocessable"];

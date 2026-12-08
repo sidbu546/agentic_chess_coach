@@ -1,0 +1,357 @@
+{
+  "id": "s1_f8af36a64a",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qf2.",
+  "position": {
+    "moves": [],
+    "start_fen": "1r6/3k1p2/pp1p3p/2pn1p2/1PP5/P1NPq2P/2Q3P1/4B1K1 w - - 1 26"
+  },
+  "ground_truth": {
+    "contrast_uci": "c2f2",
+    "expected_san": "Bf2",
+    "expected_uci": "e1f2",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e1f2",
+      "d5b4",
+      "a3b4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 41532.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.44
+    },
+    {
+      "kind": "analyze",
+      "ms": 119.4,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 124888,
+      "engine_time_ms": 114,
+      "best_uci": "e1f2"
+    },
+    {
+      "kind": "compare",
+      "ms": 151.13,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 3.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "verify",
+      "ms": 69.22,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.61,
+      "n_claims": 2
+    },
+    {
+      "kind": "move",
+      "ms": 8.19
+    },
+    {
+      "kind": "position",
+      "ms": 4.24
+    },
+    {
+      "kind": "analyze",
+      "ms": 95.46,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 100169,
+      "engine_time_ms": 92,
+      "best_uci": "d5b4"
+    },
+    {
+      "kind": "move",
+      "ms": 3.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 2.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "verify",
+      "ms": 3.07,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.64,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 366.0,
+  "error": null,
+  "answer": "Bf2 is the strongest move: it interposes on the e3\u2013g1 diagonal, and the bishop on f2 is absolutely pinned. If Black takes on b4, White can answer 26. Bf2 Nxb4 27. axb4. By contrast, 26. Qf2? allows 26...Qxf2+ 27. Kxf2 Nf4 28. g3 Nxd3+ 29. Ke2 Nxe1 30. Kxe1, when Black\u2019s knight takes the d3-pawn and trades itself for your bishop.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bf2 is the strongest move.",
+      "checked": "Bf2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 263 cp, e1f2 263 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The bishop on f2 is absolutely pinned.",
+      "checked": "after Bf2: the piece on f2 is absolutely pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f2 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "f2",
+              "type": "bishop",
+              "color": "white"
+            },
+            "pinner": {
+              "square": "e3",
+              "type": "queen",
+              "color": "black"
+            },
+            "shielded": {
+              "square": "g1",
+              "type": "king",
+              "color": "white"
+            },
+            "absolute": true,
+            "ray": [
+              "e3",
+              "f2",
+              "g1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "If Black takes on b4, White can answer with axb4.",
+      "checked": "the moves Bf2 Nxb4 axb4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "Bf2 is better than Qf2.",
+      "checked": "Bf2 scores better than Qf2 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "e1f2: 291 cp, c2f2: -493 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Qf2, Black can play Qxf2+ and follow with Nf4, Nxd3+, and Nxe1.",
+      "checked": "the moves Qf2 Qxf2+ Kxf2 Nf4 g3 Nxd3+ Ke2 Nxe1 Kxe1 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 9 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After Qf2, Black can play Qxf2+ and follow with Nf4, Nxd3+, and Nxe1.",
+      "sans": [
+        "Qf2",
+        "Qxf2+",
+        "Kxf2",
+        "Nf4",
+        "g3",
+        "Nxd3+",
+        "Ke2",
+        "Nxe1",
+        "Kxe1"
+      ],
+      "ucis": [
+        "c2f2",
+        "e3f2",
+        "g1f2",
+        "d5f4",
+        "g2g3",
+        "f4d3",
+        "f2e2",
+        "d3e1",
+        "e2e1"
+      ]
+    },
+    {
+      "title": "If Black takes on b4, White can answer with axb4.",
+      "sans": [
+        "Bf2",
+        "Nxb4",
+        "axb4"
+      ],
+      "ucis": [
+        "e1f2",
+        "d5b4",
+        "a3b4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 24155,
+    "cached_tokens": 18784,
+    "output_tokens": 4327,
+    "reasoning_tokens": 2840,
+    "llm_calls": 5,
+    "cost_usd": 0.002888
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 509.0,
+  "approx_model_ms": 41023.4
+}

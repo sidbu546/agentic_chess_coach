@@ -1,0 +1,49 @@
+{
+  "id": "cd_th_03_defended_knights",
+  "system": "C",
+  "category": "threat_understanding",
+  "control": "negative",
+  "level": "beginner",
+  "question": "Is Black's knight on d5 hanging, and can I safely take it?",
+  "position": {
+    "start_fen": "4k3/8/8/3n4/8/3N4/8/4K3 w - - 0 1",
+    "moves": []
+  },
+  "latency_s": 5.62,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "No\u2014not right now. Your knight on d3 cannot capture the knight on d5, and you have no legal capture of it this move. Even if Black\u2019s knight is undefended, it isn\u2019t \u201changing\u201d unless you can actually take it.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze"
+  ],
+  "claims": [],
+  "lines": [],
+  "usage": {
+    "input_tokens": 7024,
+    "cached_tokens": 6459,
+    "output_tokens": 785,
+    "reasoning_tokens": 689,
+    "llm_calls": 2,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.000858,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 6.353
+}

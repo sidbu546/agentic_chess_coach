@@ -1,0 +1,291 @@
+{
+  "id": "s1_af8fa59b43",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxc4.",
+  "position": {
+    "moves": [],
+    "start_fen": "r7/pk3N2/1pqp2p1/3N4/1QP3P1/7P/PP6/4K3 b - - 3 32"
+  },
+  "ground_truth": {
+    "contrast_uci": "c6c4",
+    "expected_san": "Qe8+",
+    "expected_uci": "c6e8",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "c6e8",
+      "e1d2",
+      "e8f7"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 25134.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.48
+    },
+    {
+      "kind": "analyze",
+      "ms": 154.16,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 181144,
+      "engine_time_ms": 148,
+      "best_uci": "c6e8"
+    },
+    {
+      "kind": "compare",
+      "ms": 247.77,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 4.1
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "position",
+      "ms": 2.94
+    },
+    {
+      "kind": "analyze",
+      "ms": 123.05,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 155118,
+      "engine_time_ms": 120,
+      "best_uci": "b4d6"
+    },
+    {
+      "kind": "move",
+      "ms": 4.91
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "position",
+      "ms": 2.35
+    },
+    {
+      "kind": "analyze",
+      "ms": 12.45,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 5001,
+      "engine_time_ms": 8,
+      "best_uci": "a8e8"
+    },
+    {
+      "kind": "move",
+      "ms": 3.32
+    },
+    {
+      "kind": "move",
+      "ms": 2.41
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 2.53
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 2.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "verify",
+      "ms": 109.38,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.43,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.25,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 537.4,
+  "error": null,
+  "answer": "32...Qe8+! is strongest: the check forces White to respond, and after 33.Kd2 you can take the knight with 33...Qxf7. White can still attack your d6-pawn, but the exchange leaves Black about a pawn ahead. By contrast, 32...Qxc4? 33.Qxc4 loses your queen for a pawn\u2014the queen on b4 simply recaptures it. Look for the forcing check before grabbing material.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "32...Qe8+ is the strongest move.",
+      "checked": "Qe8+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 66 cp, c6e8 66 cp (mover's view)"
+      }
+    },
+    {
+      "text": "32...Qe8+ 33.Kd2 Qxf7 is a legal line.",
+      "checked": "the moves Qe8+ Kd2 Qxf7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 32...Qe8+ 33.Kd2 Qxf7, Black is about a pawn ahead materially.",
+      "checked": "after Qe8+ Kd2 Qxf7: Black is 1 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is -100 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "32...Qxc4 is much worse than 32...Qe8+.",
+      "checked": "Qe8+ scores better than Qxc4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "c6e8: 67 cp, c6c4: -10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "32...Qxc4 33.Qxc4 is a legal line.",
+      "checked": "the moves Qxc4 Qxc4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 32...Qxc4 33.Qxc4, White is ten pawns ahead in material.",
+      "checked": "after Qxc4 Qxc4: White is 10 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is 1000 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "32...Qe8+ 33.Kd2 Qxf7 is a legal line.",
+      "sans": [
+        "Qe8+",
+        "Kd2",
+        "Qxf7"
+      ],
+      "ucis": [
+        "c6e8",
+        "e1d2",
+        "e8f7"
+      ]
+    },
+    {
+      "title": "32...Qxc4 33.Qxc4 is a legal line.",
+      "sans": [
+        "Qxc4",
+        "Qxc4"
+      ],
+      "ucis": [
+        "c6c4",
+        "b4c4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 19437,
+    "cached_tokens": 16788,
+    "output_tokens": 2385,
+    "reasoning_tokens": 1523,
+    "llm_calls": 5,
+    "cost_usd": 0.001625
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 696.2,
+  "approx_model_ms": 24438.8
+}

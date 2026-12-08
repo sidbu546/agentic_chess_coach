@@ -1,0 +1,70 @@
+{
+  "id": "cd_mr_02_rook_blunder",
+  "system": "C",
+  "category": "move_review",
+  "control": "positive",
+  "level": "beginner",
+  "question": "I played Ra8+ checking the king. How bad is that mistake, and what should I have done instead?",
+  "position": {
+    "start_fen": "4k3/8/8/8/8/8/4P3/R3K3 w Q - 0 1",
+    "moves": [
+      "a1a8"
+    ]
+  },
+  "latency_s": 17.74,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "It wasn\u2019t a serious mistake: Ra8+ (rook to a8, check) is still good, and the review puts the loss at about half a pawn. Ra7 (rook to a7) was the better choice before that move: the check doesn\u2019t win anything immediately, since Black can simply play Kf7 (king to f7). White still has a huge advantage, so take away that this was a small improvement to find\u2014not a blunder.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_last_move"
+  ],
+  "tools_used": [
+    "position",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black is in check in the current position.",
+      "checked": "black is in check",
+      "verdict": "supported"
+    },
+    {
+      "text": "Kf7 is a legal reply in the current position.",
+      "checked": "Kf7 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "Kf7 is a legal reply in the current position.",
+      "sans": [
+        "Kf7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7013,
+    "cached_tokens": 7007,
+    "output_tokens": 2391,
+    "reasoning_tokens": 2070,
+    "llm_calls": 2,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.002301,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 18.524
+}

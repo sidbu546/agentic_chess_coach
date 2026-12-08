@@ -1,0 +1,416 @@
+{
+  "id": "s1_2d98cbf387",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Kg2.",
+  "position": {
+    "moves": [],
+    "start_fen": "4k3/4Pq1p/6p1/rr1p2Q1/2p3P1/6nP/PP6/4RR1K w - - 1 32"
+  },
+  "ground_truth": {
+    "contrast_uci": "h1g2",
+    "expected_san": "Kg1",
+    "expected_uci": "h1g1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h1g1",
+      "f7f1",
+      "e1f1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 42129.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.92
+    },
+    {
+      "kind": "analyze",
+      "ms": 2.94,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 271219,
+      "engine_time_ms": 157,
+      "best_uci": "h1g1"
+    },
+    {
+      "kind": "compare",
+      "ms": 93.62,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 3.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "position",
+      "ms": 1.85
+    },
+    {
+      "kind": "analyze",
+      "ms": 21.29,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 38445,
+      "engine_time_ms": 18,
+      "best_uci": "e8f7"
+    },
+    {
+      "kind": "move",
+      "ms": 6.19
+    },
+    {
+      "kind": "move",
+      "ms": 2.96
+    },
+    {
+      "kind": "move",
+      "ms": 2.74
+    },
+    {
+      "kind": "move",
+      "ms": 2.38
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "position",
+      "ms": 2.51
+    },
+    {
+      "kind": "analyze",
+      "ms": 23.33,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 40921,
+      "engine_time_ms": 20,
+      "best_uci": "g5c1"
+    },
+    {
+      "kind": "move",
+      "ms": 2.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.28
+    },
+    {
+      "kind": "verify",
+      "ms": 2.97,
+      "n_claims": 5
+    },
+    {
+      "kind": "verify",
+      "ms": 1.54,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 141.2,
+  "error": null,
+  "answer": "Kg1 is strongest by a wide margin: it gets your king out of the knight\u2019s check while keeping the advanced e-pawn\u2019s promotion threat alive. If Black grabs the rook with 32...Nxf1, the line 32.Kg1 Nxf1 33.Qe5 Nd2 34.Qh8+ Kd7 35.e8=Q+ Qxe8 36.Qxe8+ Kc7 leaves White a pawn up after the queen trade. Kg2 looks active because it attacks the knight, but allows 32...Rxb2+ with check first; after 33.Kg1 Nxf1 34.Rxf1 Qxe7, Black has also taken your dangerous passer. The practical lesson: when choosing a king move out of check, watch for forcing checks that let your opponent deal with a promotion threat afterward.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "White is in check.",
+      "checked": "white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "Kg1 is strongest.",
+      "checked": "Kg1 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "best 452 cp, h1g1 452 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Kg1 is much better than Kg2.",
+      "checked": "Kg1 scores better than Kg2 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "h1g1: 422 cp, h1g2: -450 cp (mover's view)"
+      }
+    },
+    {
+      "text": "If Black takes the rook, this promotion-and-queen-trade line is legal.",
+      "checked": "the moves Kg1 Nxf1 Qe5 Nd2 Qh8+ Kd7 e8=Q+ Qxe8 Qxe8+ Kc7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 10 moves are legal"
+      }
+    },
+    {
+      "text": "After that line, White is a pawn up in material.",
+      "checked": "after Kg1 Nxf1 Qe5 Nd2 Qh8+ Kd7 e8=Q+ Qxe8 Qxe8+ Kc7: White is 1 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is 100 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "After Kg2, Black can use this checking rook capture before taking the rook and the e-pawn.",
+      "checked": "the moves Kg2 Rxb2+ Kg1 Nxf1 Rxf1 Qxe7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "If Black takes the rook, this promotion-and-queen-trade line is legal.",
+      "sans": [
+        "Kg1",
+        "Nxf1",
+        "Qe5",
+        "Nd2",
+        "Qh8+",
+        "Kd7",
+        "e8=Q+",
+        "Qxe8",
+        "Qxe8+",
+        "Kc7"
+      ],
+      "ucis": [
+        "h1g1",
+        "g3f1",
+        "g5e5",
+        "f1d2",
+        "e5h8",
+        "e8d7",
+        "e7e8q",
+        "f7e8",
+        "h8e8",
+        "d7c7"
+      ]
+    },
+    {
+      "title": "After Kg2, Black can use this checking rook capture before taking the rook and the e-pawn.",
+      "sans": [
+        "Kg2",
+        "Rxb2+",
+        "Kg1",
+        "Nxf1",
+        "Rxf1",
+        "Qxe7"
+      ],
+      "ucis": [
+        "h1g2",
+        "b5b2",
+        "g2g1",
+        "g3f1",
+        "e1f1",
+        "f7e7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 20738,
+    "cached_tokens": 18022,
+    "output_tokens": 3760,
+    "reasoning_tokens": 2771,
+    "llm_calls": 5,
+    "cost_usd": 0.002332
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 232.7,
+  "approx_model_ms": 41896.6
+}

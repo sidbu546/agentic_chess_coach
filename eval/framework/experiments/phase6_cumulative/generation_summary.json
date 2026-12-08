@@ -1,0 +1,37 @@
+{
+  "schema": "phase6_cumulative_generation_v1",
+  "generated_at_utc": "2026-12-05T20:41:42.591495+00:00",
+  "dataset_version": "phase6_cumulative_cd_v1",
+  "cases_sha256": "bfea0bda17d7de16e5a27660caaeaf46cbf0589a32c4e68322276c48f0dcafa0",
+  "health": {
+    "schema_version": "0.3.0",
+    "status": "ok",
+    "engine": {
+      "name": "Stockfish",
+      "version": "17.1"
+    }
+  },
+  "n_cases": 24,
+  "systems": {
+    "C": {
+      "n": 24,
+      "errors": 0,
+      "missing_answer": 0,
+      "error_ids": [],
+      "mean_latency_s": 24.921,
+      "mean_llm_calls": 3.792,
+      "sum_cost_usd_repaired": 0.093174,
+      "sum_cost_usd_raw": 0
+    },
+    "D": {
+      "n": 24,
+      "errors": 0,
+      "missing_answer": 0,
+      "error_ids": [],
+      "mean_latency_s": 38.666,
+      "mean_llm_calls": 5.125,
+      "sum_cost_usd_repaired": 0.161263,
+      "sum_cost_usd_raw": 0
+    }
+  }
+}

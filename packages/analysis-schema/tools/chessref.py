@@ -14,7 +14,7 @@ import chess
 import chess.engine
 import chess.pgn
 
-SCHEMA_VERSION = "0.2.0"
+SCHEMA_VERSION = "0.7.0"
 STARTPOS = chess.STARTING_FEN
 DEFAULT_DEPTH = 16
 
@@ -107,6 +107,58 @@ def material(board: chess.Board) -> dict:
     bal = sum(VALUE[p] * (len(board.pieces(p, chess.WHITE)) - len(board.pieces(p, chess.BLACK)))
               for p in VALUE)
     return {"white": count(chess.WHITE), "black": count(chess.BLACK), "balance_cp": bal}
+
+
+def _count_deltas(board: chess.Board) -> dict[int, int]:
+    return {
+        p: len(board.pieces(p, chess.WHITE)) - len(board.pieces(p, chess.BLACK))
+        for p in (chess.PAWN, chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN)
+    }
+
+
+def pure_pawn_imbalance(board: chess.Board) -> bool:
+    deltas = _count_deltas(board)
+    return all(deltas[p] == 0 for p in (chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN))
+
+
+def imbalance_summary(board: chess.Board) -> str:
+    """Piece-language imbalance; never 'N pawns up' for a rook/minor/queen win."""
+    deltas = _count_deltas(board)
+    if all(v == 0 for v in deltas.values()):
+        return "material is equal"
+    bal = material(board)["balance_cp"]
+    if bal == 0:
+        return "material is equal"
+    ahead = chess.WHITE if bal > 0 else chess.BLACK
+    sign = 1 if ahead == chess.WHITE else -1
+    ups: list[str] = []
+    downs: list[str] = []
+    for pt in (chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT, chess.PAWN):
+        d = sign * deltas[pt]
+        if d == 0:
+            continue
+        word = PTYPE[pt]
+        phrase = f"a {word}" if abs(d) == 1 else f"{abs(d)} {word}s"
+        (ups if d > 0 else downs).append(phrase)
+    if not ups and not downs:
+        return "material is equal"
+    side = "White" if ahead == chess.WHITE else "Black"
+    if ups and not downs:
+        return f"{side} is up {ups[0]}" if len(ups) == 1 else f"{side} is up {' and '.join(ups)}"
+    if downs and not ups:
+        return f"{side} is down {downs[0]}" if len(downs) == 1 else f"{side} is down {' and '.join(downs)}"
+    up_part = ups[0] if len(ups) == 1 else " and ".join(ups)
+    down_part = downs[0] if len(downs) == 1 else " and ".join(downs)
+    return f"{side} is up {up_part} but {down_part} down"
+
+
+def material_claim_evidence(board: chess.Board) -> dict:
+    inv = material(board)
+    return {
+        **inv,
+        "summary": imbalance_summary(board),
+        "pure_pawn_imbalance": pure_pawn_imbalance(board),
+    }
 
 
 # ---------------------------------------------------------------- facts
@@ -456,6 +508,201 @@ def compare(req: dict, eng: Engine) -> dict:
     return {"schema_version": SCHEMA_VERSION, "position": position(board), "best": best, "lines": lines}
 
 
+# ---------------------------------------------------------------- review-move (v0.3)
+
+REVIEW_MOVE_NODES = 150_000
+REVIEW_EPSILON = 0.015
+REVIEW_DELTA = 0.10
+REVIEW_BOUNDARY_SLACK = 0.002
+LICHESS_K = 0.00368208
+
+
+def _expected_score(cp: int) -> float:
+    import math
+    return 1.0 / (1.0 + math.exp(-LICHESS_K * cp))
+
+
+def _expected_gap(best_s: dict, reviewed_s: dict, mover_white: bool) -> float:
+    return _expected_score(mover_cp(best_s, mover_white)) - _expected_score(mover_cp(reviewed_s, mover_white))
+
+
+def _search_meta(eng: Engine, role: str, infos, ms: int, multipv: int, root_moves=None) -> dict:
+    out = {
+        "id": f"ref_{role}_{ms}",
+        "role": role,
+        "engine": eng.info,
+        "budget_name": "review_move",
+        "nodes": max((i.get("nodes", 0) for i in infos), default=0),
+        "depth": max((i.get("depth", 0) for i in infos), default=0),
+        "time_ms": ms,
+        "multipv": multipv,
+        "truncated": False,
+        "from_cache": False,
+    }
+    if root_moves is not None:
+        out["root_moves"] = root_moves
+    return out
+
+
+def _classify_review_gap(gap: float, reviewed_is_best: bool) -> tuple[str, str]:
+    if reviewed_is_best:
+        return "BEST", "NONE"
+    if gap < REVIEW_EPSILON + REVIEW_BOUNDARY_SLACK:
+        return "EFFECTIVELY_EQUAL", "NONE"
+    if gap < REVIEW_DELTA - REVIEW_BOUNDARY_SLACK:
+        return "SLIGHTLY_WORSE", "SLIGHT_ONLY"
+    return "MEANINGFULLY_WORSE", "GRADUAL"
+
+
+def _find_v1_anchor(root: chess.Board, pv: list[chess.Move], best_s: dict, reviewed_s: dict):
+    mover_white = root.turn == chess.WHITE
+    if reviewed_s["type"] == "mate":
+        mate_val = reviewed_s["value"]
+        mover_mated = (mate_val < 0) if mover_white else (mate_val > 0)
+        if mover_mated:
+            return {"id": "anc_mate", "kind": "MATE", "at_ply": max(1, abs(mate_val)),
+                    "summary": f"Reviewed line allows forced mate (mate in {abs(mate_val)})."}
+    root_mat = material(root)["balance_cp"]
+    cursor = root.copy()
+    for ply, mv in enumerate(pv[:8], start=1):
+        if mv not in cursor.legal_moves:
+            break
+        cursor.push(mv)
+        if cursor.is_checkmate():
+            winner_white = cursor.turn != chess.WHITE
+            mover_lost = (not winner_white) if mover_white else winner_white
+            if mover_lost:
+                return {"id": "anc_mate", "kind": "MATE", "at_ply": ply,
+                        "summary": f"Reviewed line ends in checkmate at ply {ply}."}
+            return None
+        if ply >= 2 and not cursor.is_check():
+            swing = material(cursor)["balance_cp"] - root_mat
+            mover_swing = swing if mover_white else -swing
+            if mover_swing <= -100:
+                return {"id": "anc_mat", "kind": "MATERIAL_LOSS", "at_ply": ply,
+                        "summary": f"Reviewed line loses about {abs(mover_swing)/100:.1f} pawns by ply {ply}."}
+    if _expected_score(mover_cp(best_s, mover_white)) - 0.5 >= REVIEW_DELTA:
+        cursor = root.copy()
+        for ply, mv in enumerate(pv[:8], start=1):
+            if mv not in cursor.legal_moves:
+                break
+            cursor.push(mv)
+            if cursor.is_stalemate() or cursor.is_insufficient_material() or cursor.can_claim_draw():
+                return {"id": "anc_draw", "kind": "FORCED_DRAW", "at_ply": ply,
+                        "summary": f"Reviewed line reaches a draw by ply {ply}."}
+    return None
+
+
+def review_move(req: dict, eng: Engine) -> dict:
+    """Reference /v1/review-move: same-search compare + ε/δ gates + conservative V1 anchors."""
+    board = build_board(req["position"])
+    if board.is_game_over():
+        raise ContractError("invalid_request", "Cannot review a move: the game is over.")
+    move_uci = req["move"]
+    mv = chess.Move.from_uci(move_uci)
+    if mv not in board.legal_moves:
+        raise ContractError("invalid_request", f"{move_uci} is not legal here; use /v1/move to check legality first.",
+                            details={"move": move_uci})
+    limits = {"nodes": REVIEW_MOVE_NODES}
+    searches = []
+    infos, ms = eng.search(board, limits, 1)
+    searches.append(_search_meta(eng, "discovery", infos, ms, 1))
+    best_cands = candidates(board, infos)
+    if not best_cands:
+        raise ContractError("engine_unavailable", "engine returned no lines", status=503)
+    best = best_cands[0]
+    best_uci = best["move"]["uci"]
+    reviewed_is_best = best_uci == move_uci
+    anchor = None
+    refutation = None
+    forcedness = "UNKNOWN"
+    gap = 0.0
+    best_score = best["score"]
+    reviewed_score = best_score
+
+    if reviewed_is_best:
+        verdict, mode = "BEST", "NONE"
+    else:
+        # Root-restricted same-search comparison.
+        t0 = time.monotonic()
+        root_moves = [chess.Move.from_uci(best_uci), mv]
+        infos2 = eng.sf.analyse(board, eng.limit(limits), multipv=2, root_moves=root_moves, game=object())
+        ms2 = int((time.monotonic() - t0) * 1000)
+        searches.append(_search_meta(eng, "comparison", infos2, ms2, 2, root_moves=[best_uci, move_uci]))
+        by_uci = {}
+        for info in infos2:
+            if info.get("pv"):
+                by_uci[info["pv"][0].uci()] = info
+        best_info = by_uci.get(best_uci)
+        rev_info = by_uci.get(move_uci)
+        if best_info is not None:
+            best_score = score(best_info["score"])
+        after = board.copy()
+        after.push(mv)
+        if rev_info is not None:
+            reviewed_score = score(rev_info["score"])
+            reviewed_pv = list(rev_info["pv"])
+        elif after.is_game_over():
+            reviewed_score = ({"type": "mate", "value": 1 if board.turn == chess.WHITE else -1, "pov": "white"}
+                              if after.is_checkmate() else {"type": "cp", "value": 0, "pov": "white"})
+            reviewed_pv = [mv]
+        else:
+            sub, ms3 = eng.search(after, limits, 1)
+            searches.append(_search_meta(eng, "refutation", sub, ms3, 1))
+            reviewed_score = score(sub[0]["score"])
+            reviewed_pv = [mv] + list(sub[0].get("pv", []))
+        gap = max(0.0, _expected_gap(best_score, reviewed_score, board.turn == chess.WHITE))
+        verdict, mode = _classify_review_gap(gap, False)
+        if verdict == "MEANINGFULLY_WORSE":
+            hit = _find_v1_anchor(board, reviewed_pv, best_score, reviewed_score)
+            if hit is not None:
+                mode, anchor = "CONCRETE", hit
+            else:
+                mode = "GRADUAL"
+            refutation = pv_moves(board, reviewed_pv[:8])
+            if not after.is_game_over() and len(list(after.legal_moves)) > 1:
+                t1 = time.monotonic()
+                finfos = eng.sf.analyse(after, eng.limit(limits), multipv=2, game=object())
+                ms4 = int((time.monotonic() - t1) * 1000)
+                searches.append(_search_meta(eng, "forcedness", finfos, ms4, 2))
+                if len(finfos) >= 2 and finfos[0].get("pv") and finfos[1].get("pv"):
+                    opp_gap = _expected_gap(score(finfos[0]["score"]), score(finfos[1]["score"]),
+                                            after.turn == chess.WHITE)
+                    if opp_gap >= REVIEW_DELTA:
+                        forcedness = "UNIQUE_OR_NEAR_UNIQUE"
+                    elif opp_gap < REVIEW_EPSILON:
+                        forcedness = "MULTIPLE_STRONG_REPLIES"
+            elif after.is_game_over() or len(list(after.legal_moves)) <= 1:
+                forcedness = "UNIQUE_OR_NEAR_UNIQUE"
+
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "position": position(board),
+        "status": status(board),
+        "reviewed_move": move_obj(board, mv),
+        "best_move": best["move"],
+        "verdict": verdict,
+        "gap": {
+            "expected_delta": round(gap, 6),
+            "epsilon": REVIEW_EPSILON,
+            "delta": REVIEW_DELTA,
+            "best_score": best_score,
+            "reviewed_score": reviewed_score,
+        },
+        "explanation": {"mode": mode, "anchor": anchor},
+        "refutation_line": refutation,
+        "forcedness": forcedness,
+        "searches": searches,
+        "policy": {
+            "budget_name": "review_move",
+            "nodes": REVIEW_MOVE_NODES,
+            "epsilon": REVIEW_EPSILON,
+            "delta": REVIEW_DELTA,
+            "severity": "lichess_logistic",
+        },
+    }
+
+
 def verify(req: dict, eng: Engine | None) -> dict:
     board = build_board(req["position"])
     limits = req.get("limits") or {}
@@ -559,8 +806,26 @@ def _verify_structural(board: chess.Board, c: dict) -> dict | None:
     """Claims about material and pawn structure. Returns None for other claim types."""
     t = c["type"]
     if t == "material_balance":
-        bal = material(board)["balance_cp"]
-        return _verdict(bal == c["balance_cp"], f"material balance is {bal} cp (White minus Black)")
+        evidence = material_claim_evidence(board)
+        bal = evidence["balance_cp"]
+        out = _verdict(
+            bal == c["balance_cp"],
+            f"material balance is {bal} cp (White minus Black); {evidence['summary']}",
+        )
+        out["material"] = evidence
+        return out
+    if t == "material_piece_delta":
+        color = chess.WHITE if c["color"] == "white" else chess.BLACK
+        pt = {"pawn": chess.PAWN, "knight": chess.KNIGHT, "bishop": chess.BISHOP, "rook": chess.ROOK, "queen": chess.QUEEN}[
+            c["piece_type"]
+        ]
+        actual = len(board.pieces(pt, color)) - len(board.pieces(pt, not color))
+        out = _verdict(
+            actual == int(c["delta"]),
+            f"{c['color']} piece-count delta for {c['piece_type']} is {actual} (claimed {c['delta']})",
+        )
+        out["material"] = material_claim_evidence(board)
+        return out
     if t == "open_file":
         f = chess.FILE_NAMES.index(c["file"])
         w = f in _pawn_files(board, chess.WHITE)

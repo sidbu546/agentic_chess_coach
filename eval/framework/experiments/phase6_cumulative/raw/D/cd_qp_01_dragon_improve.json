@@ -1,0 +1,99 @@
+{
+  "id": "cd_qp_01_dragon_improve",
+  "system": "D",
+  "category": "quiet_positional",
+  "control": "positive",
+  "level": "intermediate",
+  "question": "I am White in this Sicilian-type setup. Which piece most needs improvement, and how should I go about it?",
+  "position": {
+    "start_fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10",
+    "moves": []
+  },
+  "latency_s": 31.254,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Your bishop on f1 is the piece most in need of development. The straightforward route is 10. Bc4: after 10. Bc4 Nxd4 11. Bxd4, it pins f7 to the king on g8, giving the bishop an active diagonal and restraining Black\u2019s kingside. If you\u2019d rather start the kingside pawn advance, 10. h4 is also a strong choice; Bc4 is the more direct way to improve the bishop.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_strategy",
+    "analyze_position",
+    "analyze_strategy",
+    "review_move",
+    "analyze_strategy",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze-strategy",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Your bishop on f1",
+      "checked": "a white bishop is on f1",
+      "verdict": "supported"
+    },
+    {
+      "text": "10. Bc4 Nxd4 11. Bxd4",
+      "checked": "the moves Bc4 Nxd4 Bxd4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "it pins f7 to the king on g8",
+      "checked": "after Bc4 Nxd4 Bxd4: the piece on f7 is absolutely pinned",
+      "verdict": "supported"
+    },
+    {
+      "text": "10. h4 is also a strong choice",
+      "checked": "h4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "10. Bc4 Nxd4 11. Bxd4",
+      "sans": [
+        "Bc4",
+        "Nxd4",
+        "Bxd4"
+      ]
+    },
+    {
+      "title": "10. h4 is also a strong choice",
+      "sans": [
+        "h4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 61891,
+    "cached_tokens": 55652,
+    "output_tokens": 4735,
+    "reasoning_tokens": 3884,
+    "llm_calls": 7,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.00549,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 31.979
+}

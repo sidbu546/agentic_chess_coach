@@ -1,0 +1,424 @@
+{
+  "name": "opening-context-italian-identity",
+  "method": "POST",
+  "path": "/v1/opening-context",
+  "status": 200,
+  "request": {
+    "sans": [
+      "e4",
+      "e5",
+      "Nf3",
+      "Nc6",
+      "Bc4",
+      "Bc5"
+    ],
+    "question": "What opening is this?",
+    "projection": "opening_identification",
+    "execution_path": "direct_lookup",
+    "include_trajectories": false
+  },
+  "response": {
+    "schema_version": "0.7.0",
+    "package": {
+      "schema": "conceptual_opening_context_v7b",
+      "projection": "opening_identification",
+      "question": "What opening is this?",
+      "identity": {
+        "status": "exact_named",
+        "mode": "history",
+        "exact": [
+          {
+            "name": "Italian Game: Giuoco Piano",
+            "eco": "C50",
+            "entry_id": "lo_db1db53fb4597e48",
+            "family_text": "Italian Game"
+          }
+        ],
+        "last_historical": {
+          "name": "Italian Game: Giuoco Piano",
+          "eco": "C50",
+          "entry_id": "lo_db1db53fb4597e48"
+        },
+        "coverage": {
+          "kind": "represented",
+          "represented": true,
+          "recorded_continuation_available": true
+        },
+        "position_key": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+        "caution": "Catalog identity is not equivalent to established opening theory coverage. Absence from this dataset does not prove a position is outside theory. Historical popularity (when present) does not establish move quality."
+      },
+      "family_ids": [
+        "fam_italian"
+      ],
+      "structure_matches": [
+        {
+          "structure_id": "struct_italian_center",
+          "title": "Open-game e4/e5 center",
+          "match_kind": "related",
+          "facts": [
+            "e4 vs e5"
+          ],
+          "missing_for_exact": [],
+          "disconfirming": [],
+          "caution": "Structure match describes pawn/feature configuration only; associated plans require separate applicability checks."
+        }
+      ],
+      "concepts": [
+        {
+          "status": "applicable",
+          "reasons": [
+            "family association",
+            "variation name match"
+          ],
+          "concept": {
+            "id": "var_italian_quiet_vs_sharp",
+            "scope": "variation",
+            "title": "Quiet vs sharp Italian",
+            "summary": "Giuoco Pianissimo (d3) seeks slow maneuvering; sharper lines with early d4/Evans seek initiative and open tactics.",
+            "applicability_band": "opening_description",
+            "objectives": [],
+            "plans_white": [],
+            "plans_black": [],
+            "tradeoffs": [
+              "Strategic maneuvering vs gambit initiative"
+            ],
+            "exceptions": [],
+            "candidate_breaks": [],
+            "needs_live_investigation": true,
+            "validation_status": "SOURCE_SUPPORTED_DRAFT",
+            "provenance_type": "established_opening_concept"
+          }
+        },
+        {
+          "status": "applicable",
+          "reasons": [
+            "family association"
+          ],
+          "concept": {
+            "id": "fam_italian_ideas",
+            "scope": "opening_family",
+            "title": "Italian Game ideas",
+            "summary": "Fight for the center with pieces and timely c3\u2013d4 or d3 setups; pressure f7 and control the a2\u2013g8 diagonal.",
+            "applicability_band": "opening_description",
+            "objectives": [
+              "Occupy/contest e4/e5",
+              "Develop Bc4 toward f7",
+              "Prepare c3/d4 or quiet d3"
+            ],
+            "plans_white": [
+              "Bc4, Nf3, c3 and d4 break",
+              "Quiet Giuoco with d3 and piece play",
+              "Evans gambit initiative after b4"
+            ],
+            "plans_black": [
+              "...Bc5 or ...Nf6 solid development",
+              "Challenge center with ...d5 or ...d6",
+              "Neutralize Bc4 with ...a6/...Be6 ideas"
+            ],
+            "tradeoffs": [
+              "Evans sharpness vs quieter Italian solidity"
+            ],
+            "exceptions": [
+              "Lines that transpose to Two Knights or Spanish structures"
+            ],
+            "candidate_breaks": [],
+            "needs_live_investigation": false,
+            "validation_status": "SOURCE_SUPPORTED_DRAFT",
+            "provenance_type": "established_opening_concept"
+          }
+        }
+      ],
+      "suppressed_concepts": [
+        {
+          "status": "suppressed",
+          "reasons": [
+            "hard required structures missing: ['struct_iqp']"
+          ],
+          "concept": {
+            "id": "struct_iqp_plans",
+            "scope": "structure",
+            "title": "IQP plans",
+            "summary": "Side with isolated d-pawn seeks activity and breaks; opponent blockades and targets the pawn.",
+            "applicability_band": "current_board",
+            "objectives": [
+              "Activity vs blockade"
+            ],
+            "plans_white": [
+              "Push d5 when ready",
+              "Piece pressure"
+            ],
+            "plans_black": [
+              "Blockade d5/d4",
+              "Trade into favorable endings"
+            ],
+            "tradeoffs": [],
+            "exceptions": [],
+            "candidate_breaks": [
+              "d5",
+              "...d5"
+            ],
+            "needs_live_investigation": false,
+            "validation_status": "SOURCE_SUPPORTED_DRAFT",
+            "provenance_type": "established_opening_concept"
+          }
+        },
+        {
+          "status": "suppressed",
+          "reasons": [
+            "hard required structures missing: ['struct_carlsbad']"
+          ],
+          "concept": {
+            "id": "struct_carlsbad_plans",
+            "scope": "structure",
+            "title": "Carlsbad minority attack",
+            "summary": "With c3/d4 vs c6/d5, the minority attack (...b5-b4 or b4-b5) creates queenside weaknesses.",
+            "applicability_band": "current_board",
+            "objectives": [
+              "Create c-pawn weakness",
+              "Outpost on c5/c4"
+            ],
+            "plans_white": [
+              "b4\u2013b5 minority",
+              "Central e4 at times"
+            ],
+            "plans_black": [
+              "Kingside play",
+              "Prevent b5 / piece blockade"
+            ],
+            "tradeoffs": [],
+            "exceptions": [],
+            "candidate_breaks": [
+              "b4",
+              "b5",
+              "e4",
+              "...e5"
+            ],
+            "needs_live_investigation": false,
+            "validation_status": "SOURCE_SUPPORTED_DRAFT",
+            "provenance_type": "established_opening_concept"
+          }
+        },
+        {
+          "status": "suppressed",
+          "reasons": [
+            "hard required structures missing: ['struct_maroczy']"
+          ],
+          "concept": {
+            "id": "struct_maroczy_plans",
+            "scope": "structure",
+            "title": "Mar\u00f3czy restriction and liberation",
+            "summary": "c4+e4 clamp restrains ...d5/...b5; Black seeks breaks and piece pressure to liberate.",
+            "applicability_band": "current_board",
+            "objectives": [
+              "Restrain Black breaks",
+              "Space conversion"
+            ],
+            "plans_white": [
+              "Maintain clamp",
+              "Exploit space"
+            ],
+            "plans_black": [
+              "...b5/...d5 liberation",
+              "Piece pressure on c4/e4"
+            ],
+            "tradeoffs": [],
+            "exceptions": [],
+            "candidate_breaks": [
+              "...b5",
+              "...d5"
+            ],
+            "needs_live_investigation": false,
+            "validation_status": "SOURCE_SUPPORTED_DRAFT",
+            "provenance_type": "established_opening_concept"
+          }
+        },
+        {
+          "status": "suppressed",
+          "reasons": [
+            "hard required structures missing: ['struct_scheveningen']"
+          ],
+          "concept": {
+            "id": "struct_scheveningen_plans",
+            "scope": "structure",
+            "title": "Scheveningen central breaks",
+            "summary": "With ...d6/...e6, Black prepares ...d5 or ...e5; White uses space and kingside attacking setups.",
+            "applicability_band": "current_board",
+            "objectives": [
+              "Timely ...d5/...e5",
+              "White space attack"
+            ],
+            "plans_white": [
+              "f4\u2013f5 / English Attack setups",
+              "Central control"
+            ],
+            "plans_black": [
+              "...d5 break",
+              "...a6/...b5",
+              "c-file pressure"
+            ],
+            "tradeoffs": [],
+            "exceptions": [],
+            "candidate_breaks": [
+              "...d5",
+              "...e5",
+              "f4"
+            ],
+            "needs_live_investigation": false,
+            "validation_status": "SOURCE_SUPPORTED_DRAFT",
+            "provenance_type": "established_opening_concept"
+          }
+        }
+      ],
+      "dve_compact": {
+        "position_key": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+        "turn": "white",
+        "structure_lite": {
+          "pawn_islands_white": null,
+          "pawn_islands_black": null
+        },
+        "kings": {
+          "white_king": "e1",
+          "black_king": "e8",
+          "castling": "KQkq"
+        },
+        "material_summary": "material is equal",
+        "legal_pawn_advances_sample": [
+          {
+            "san": "h3",
+            "uci": "h2h3"
+          },
+          {
+            "san": "g3",
+            "uci": "g2g3"
+          },
+          {
+            "san": "d3",
+            "uci": "d2d3"
+          },
+          {
+            "san": "c3",
+            "uci": "c2c3"
+          },
+          {
+            "san": "b3",
+            "uci": "b2b3"
+          },
+          {
+            "san": "a3",
+            "uci": "a2a3"
+          }
+        ],
+        "hanging_count": 0,
+        "epistemic_caution": "Derived Variation Evidence records mechanically observable consequences only. Feature differences do not establish strategic purpose, plan quality, or engine preference. Geometric attacks are not necessarily legal actions; undeveloped-minor lists are development proxies, not development-quality judgments; legal pawn advances are not validated pawn breaks."
+      },
+      "trajectories": null,
+      "disconfirming_notes": [
+        "hard required structures missing: ['struct_iqp']",
+        "hard required structures missing: ['struct_carlsbad']",
+        "hard required structures missing: ['struct_maroczy']",
+        "hard required structures missing: ['struct_scheveningen']"
+      ],
+      "evidence_provenance": {
+        "catalog": "lichess_chess_openings_cc0_pinned",
+        "dve": "core_structure_and_relationships",
+        "concepts": "phase7b_library_v1",
+        "trajectories": "catalog_graph_and_curated_illustrative"
+      },
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "applicability_notes": [
+        "Hard required_structure_ids cannot be overridden by tags/family.",
+        "future_typical concepts describe possible later structures/plans, not current facts."
+      ],
+      "llm_calls": 0,
+      "stockfish_searches": 0,
+      "timing_ms": 1.98,
+      "fingerprint_cache": {
+        "size": 1,
+        "max_items": 512,
+        "hits": 0,
+        "misses": 1
+      },
+      "phase_7a_available": false,
+      "serialized_bytes": 7736,
+      "board_opening": {
+        "status": "exact_named",
+        "exact": [
+          {
+            "name": "Italian Game: Giuoco Piano",
+            "eco": "C50",
+            "entry_id": "lo_db1db53fb4597e48"
+          }
+        ],
+        "last_historical": {
+          "name": "Italian Game: Giuoco Piano",
+          "eco": "C50",
+          "entry_id": "lo_db1db53fb4597e48"
+        },
+        "position_key": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -",
+        "coverage": "represented"
+      }
+    },
+    "prompt_context": {
+      "schema": "opening_prompt_context_v7c",
+      "path": "direct_lookup",
+      "projection": "opening_identification",
+      "identity": {
+        "status": "exact_named",
+        "coverage": "represented",
+        "exact": [
+          {
+            "name": "Italian Game: Giuoco Piano",
+            "eco": "C50",
+            "entry_id": "lo_db1db53fb4597e48"
+          }
+        ],
+        "last_historical": {
+          "name": "Italian Game: Giuoco Piano",
+          "eco": "C50",
+          "entry_id": "lo_db1db53fb4597e48"
+        },
+        "caution": "Catalog identity is not equivalent to established opening theory coverage. Absence from this dataset does not prove a position is outside theory. Historical popularity (when present) does not establish move quality."
+      },
+      "family_ids": [
+        "fam_italian"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "evidence_kinds": {
+        "catalog_supported_identity": true,
+        "mechanical_dve": true,
+        "source_supported_concepts": true,
+        "llm_interpretation": "allowed_with_uncertainty",
+        "engine_supported": false,
+        "historical_statistics": false
+      },
+      "notes": [
+        "Distinguish current board facts from future typical plans.",
+        "Concept cards are conditional guidance, not move prescriptions.",
+        "Catalog descendants are illustrative, not frequency claims.",
+        "SOURCE_SUPPORTED_DRAFT concepts are not expert-certified."
+      ],
+      "serialized_bytes": 1304
+    },
+    "prompt_text": "Opening evidence (deterministic catalog + concepts; not engine analysis):\n- Identity: Italian Game: Giuoco Piano (C50)\n- Catalog coverage: represented\n- Family associations: fam_italian\n- Uncertainty: Some selected concepts require live investigation before strong claims.\n- Uncertainty: Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified).\n- Note: Distinguish current board facts from future typical plans.\n- Note: Concept cards are conditional guidance, not move prescriptions.\n- Note: Catalog descendants are illustrative, not frequency claims.",
+    "direct_answer": "The position matches Italian Game: Giuoco Piano (ECO C50).",
+    "name_resolution": null,
+    "meta": {
+      "llm_calls": 0,
+      "stockfish_searches": 0,
+      "timing_ms": 1227.86,
+      "package_bytes": 7736,
+      "prompt_context_bytes": 1304,
+      "projection": "opening_identification",
+      "execution_path": "direct_lookup",
+      "needs_live_investigation": true,
+      "explorer_used": false,
+      "explorer_deferred": true
+    }
+  }
+}

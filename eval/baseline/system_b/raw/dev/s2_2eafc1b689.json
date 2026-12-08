@@ -1,0 +1,345 @@
+{
+  "id": "s2_2eafc1b689",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between hxg4 and Nxg5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1b1k2r/pppp2pp/2n2p1B/4p1q1/P1BbP1n1/3P1NNP/1PP2PP1/R2QK2R w KQkq - 0 11"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "hxg4",
+    "move_a_uci": "h3g4",
+    "move_b_san": "Nxg5",
+    "move_b_uci": "f3g5",
+    "ref_cp": [
+      563,
+      559
+    ],
+    "ref_gap_expected": 0.00147,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 40807.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 7.52
+    },
+    {
+      "kind": "move",
+      "ms": 9.72
+    },
+    {
+      "kind": "position",
+      "ms": 5.33
+    },
+    {
+      "kind": "position",
+      "ms": 4.66
+    },
+    {
+      "kind": "analyze",
+      "ms": 42.34,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 21167,
+      "engine_time_ms": 13,
+      "best_uci": "g5g4"
+    },
+    {
+      "kind": "analyze",
+      "ms": 53.4,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 25487,
+      "engine_time_ms": 12,
+      "best_uci": "d4f2"
+    },
+    {
+      "kind": "compare",
+      "ms": 91.16,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 9.42
+    },
+    {
+      "kind": "move",
+      "ms": 11.08
+    },
+    {
+      "kind": "move",
+      "ms": 4.32
+    },
+    {
+      "kind": "move",
+      "ms": 4.4
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "move",
+      "ms": 2.79
+    },
+    {
+      "kind": "position",
+      "ms": 3.19
+    },
+    {
+      "kind": "position",
+      "ms": 4.03
+    },
+    {
+      "kind": "analyze",
+      "ms": 15.05,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 17336,
+      "engine_time_ms": 10,
+      "best_uci": "g7h6"
+    },
+    {
+      "kind": "analyze",
+      "ms": 26.4,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 18024,
+      "engine_time_ms": 13,
+      "best_uci": "g4d1"
+    },
+    {
+      "kind": "move",
+      "ms": 2.92
+    },
+    {
+      "kind": "move",
+      "ms": 2.36
+    },
+    {
+      "kind": "move",
+      "ms": 2.35
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 2.16
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "verify",
+      "ms": 17.35,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.71,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.56,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 228.3,
+  "error": null,
+  "answer": "Play 11. hxg4: it\u2019s the top choice, though 11. Nxg5 is also a winning alternative, so the difference is mainly the tactical route. After 11. hxg4 Qxg4 12. Nxd4, you\u2019ve taken Black\u2019s bishop and the queen on g4 is attacked by your queen. With 11. Nxg5, Black can answer 11...fxg5, but 12. hxg4 takes the other knight\u2014so you\u2019ve traded a knight for Black\u2019s queen and knight.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "compare_moves",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Play 11. hxg4: it\u2019s the top choice.",
+      "checked": "hxg4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 594 cp, h3g4 594 cp (mover's view)"
+      }
+    },
+    {
+      "text": "11. Nxg5 is also a winning alternative.",
+      "checked": "Nxg5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "best 569 cp, f3g5 589 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 11. hxg4 Qxg4 12. Nxd4, White has taken Black\u2019s bishop.",
+      "checked": "the moves hxg4 Qxg4 Nxd4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 11. hxg4 Qxg4 12. Nxd4, the material balance is +5 pawns for White.",
+      "checked": "after hxg4 Qxg4 Nxd4: White is 5 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is 500 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "After 11. Nxg5 fxg5 12. hxg4, White has traded a knight for Black\u2019s queen and knight.",
+      "checked": "the moves Nxg5 fxg5 hxg4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 11. Nxg5 fxg5 12. hxg4, the material balance is +9 pawns for White.",
+      "checked": "after Nxg5 fxg5 hxg4: White is 9 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is 900 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 11. hxg4 Qxg4 12. Nxd4, White has taken Black\u2019s bishop.",
+      "sans": [
+        "hxg4",
+        "Qxg4",
+        "Nxd4"
+      ],
+      "ucis": [
+        "h3g4",
+        "g5g4",
+        "f3d4"
+      ]
+    },
+    {
+      "title": "After 11. Nxg5 fxg5 12. hxg4, White has traded a knight for Black\u2019s queen and knight.",
+      "sans": [
+        "Nxg5",
+        "fxg5",
+        "hxg4"
+      ],
+      "ucis": [
+        "f3g5",
+        "f6g5",
+        "h3g4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 16487,
+    "cached_tokens": 10789,
+    "output_tokens": 4134,
+    "reasoning_tokens": 3205,
+    "llm_calls": 3,
+    "cost_usd": 0.002745
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 346.6,
+  "approx_model_ms": 40461.1
+}

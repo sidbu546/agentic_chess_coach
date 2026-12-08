@@ -1,0 +1,290 @@
+{
+  "schema": "phase7c_live_functionality_v1",
+  "provider": {
+    "openai_api_key_present": false,
+    "openai_api_key_looks_openrouter": false,
+    "openai_base_url_set": false,
+    "openai_base_url_is_openrouter": false,
+    "coach_llm": null,
+    "coach_model_fast": null,
+    "coach_model_deep": null,
+    "reuse_pattern": "Existing authorized OpenRouter setup uses OPENAI_API_KEY=sk-or-v1-\u2026 with OPENAI_BASE_URL=https://openrouter.ai/api/v1 and frozen COACH_MODEL_*=~openai/gpt-luna-latest. No key is present in this environment.",
+    "credentials_available": false
+  },
+  "all_positions_valid": true,
+  "path_match_rate": 1.0,
+  "live_answers_completed": 0,
+  "n": 6,
+  "rows": [
+    {
+      "id": "live01_italian_general",
+      "source": "q02_italian_idea",
+      "notes": "General Italian Game explanation",
+      "question": "What is the idea of the Italian Game?",
+      "position_validation": {
+        "ok": true,
+        "replayed": [
+          "e4",
+          "e5",
+          "Nf3",
+          "Nc6",
+          "Bc4",
+          "Bc5"
+        ],
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "ply": 6,
+        "requested_move_legal": null
+      },
+      "routed_path": "conceptual_synthesis",
+      "expect_path": "conceptual_synthesis",
+      "path_match": true,
+      "allow_engine_tools": false,
+      "max_skill_calls": 0,
+      "reasons": [
+        "explain"
+      ],
+      "context_construction_ms": 1243.49,
+      "prompt_bytes": 4508,
+      "package_bytes": 10414,
+      "stockfish_searches": 0,
+      "llm_calls_in_context": 0,
+      "needs_live_investigation": true,
+      "requested_opening": null,
+      "board_opening": null,
+      "concept_ids": [
+        "var_italian_quiet_vs_sharp",
+        "struct_italian_center_future",
+        "fam_italian_ideas",
+        "gen_development_vs_greed"
+      ],
+      "direct_answer": null,
+      "prompt_text_excerpt": "Opening evidence (deterministic catalog + concepts; not engine analysis):\n- Identity: Italian Game (C50)\n- Catalog coverage: represented\n- Requested opening reference: Italian Game\n- Other name matches: Italian Game: Anti-Fried Liver Defense, Italian Game: Blackburne-Kosti\u0107 Gambit, Italian Game: Classical Variation, Albin Gambit, Italian Game: Deutz Gambit\n- Family associations: fam_italian\n- Structure (related): Open-game e4/e5 center \u2014 e4 vs e5\n- Concept [applicable/opening_description] Quiet vs sharp Italian: Giuoco Pianissimo (d3) seeks slow maneuvering; sharper lines with early d4/Evans seek initiative and open tactics.\n  Trade-offs: Strategic maneuvering vs gambit initiative\n- Concept [future_typical/future_typical] Italian/Spanish e4-e5 tension (future plans): While e4/e5 remain, both sides prepare d4/...d5 or piece pressure; structure may later become IQP or open.\n- Concept [applicable/opening_description] Italian Game ideas: Fight for the center with pieces and timely c3\u2013d4 or d3 setups; pressure f7 and control the a2\u2013g8 diagonal.\n  Trade-offs: Evans sharpness vs quieter Italian solidity\n- Concept [applicable/opening_description] Development before greed in the opening: Ea",
+      "live_coach": {
+        "ok": false,
+        "skipped": true,
+        "reason": "OPENAI_API_KEY absent \u2014 cannot produce live Path B/C coaching answers"
+      }
+    },
+    {
+      "id": "live02_dragon_vs_accel",
+      "source": "q06_dragon_accel",
+      "notes": "Dragon versus Accelerated Dragon",
+      "question": "How does the Dragon differ from the Accelerated Dragon?",
+      "position_validation": {
+        "ok": true,
+        "replayed": [],
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "ply": 0,
+        "requested_move_legal": null
+      },
+      "routed_path": "conceptual_synthesis",
+      "expect_path": "conceptual_synthesis",
+      "path_match": true,
+      "allow_engine_tools": false,
+      "max_skill_calls": 0,
+      "reasons": [
+        "compare"
+      ],
+      "context_construction_ms": 8.17,
+      "prompt_bytes": 6168,
+      "package_bytes": 10017,
+      "stockfish_searches": 0,
+      "llm_calls_in_context": 0,
+      "needs_live_investigation": true,
+      "requested_opening": null,
+      "board_opening": null,
+      "concept_ids": [
+        "var_dragon_vs_accel",
+        "fam_sicilian_ideas",
+        "gen_development_vs_greed"
+      ],
+      "direct_answer": null,
+      "prompt_text_excerpt": "Opening evidence (deterministic catalog + concepts; not engine analysis):\n- Identity: Sicilian Defense: Dragon Variation (B70)\n- Catalog coverage: represented\n- Requested opening reference: Sicilian Defense: Dragon Variation\n- Other name matches: Sicilian Defense: Dragon Variation, Accelerated Dragon, Sicilian Defense: Dragon Variation, Sicilian Defense: Dragon Variation, Classical Variation, Sicilian Defense: Dragon Variation, Fianchetto Variation\n- Family associations: fam_sicilian\n- Structure (exact): Open Sicilian structure \u2014 White e4; Black without c-pawn; c/d files open or semi-open\n- Concept [applicable/opening_description] Dragon vs Accelerated Dragon: Accelerated omits early ...d6 to allow ...d5 in one move and dodge some Yugoslav setups; Dragon commits ...d6 and invites sharper opposite-side races.\n  Trade-offs: ...d5-in-one and Mar\u00f3czy risk vs classical Dragon attacks\n- Concept [applicable/opening_description] Sicilian Defence ideas: Asymmetrical fight: Black trades a wing pawn for central influence and counterplay on the c-file.\n  Trade-offs: Dynamic chances vs White's attacking space\n- Concept [applicable/opening_description] Development before greed in the opening: Ea",
+      "live_coach": {
+        "ok": false,
+        "skipped": true,
+        "reason": "OPENAI_API_KEY absent \u2014 cannot produce live Path B/C coaching answers"
+      }
+    },
+    {
+      "id": "live03_carlsbad",
+      "source": "q08_carlsbad",
+      "notes": "QGD Exchange / Carlsbad structure and plans",
+      "question": "Explain Carlsbad plans after the QGD Exchange.",
+      "position_validation": {
+        "ok": true,
+        "replayed": [
+          "d4",
+          "d5",
+          "c4",
+          "e6",
+          "Nc3",
+          "Nf6",
+          "cxd5",
+          "exd5"
+        ],
+        "fen": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+        "ply": 8,
+        "requested_move_legal": null
+      },
+      "routed_path": "conceptual_synthesis",
+      "expect_path": "conceptual_synthesis",
+      "path_match": true,
+      "allow_engine_tools": false,
+      "max_skill_calls": 0,
+      "reasons": [
+        "structure_plan"
+      ],
+      "context_construction_ms": 2.9,
+      "prompt_bytes": 4501,
+      "package_bytes": 9264,
+      "stockfish_searches": 0,
+      "llm_calls_in_context": 0,
+      "needs_live_investigation": false,
+      "requested_opening": null,
+      "board_opening": null,
+      "concept_ids": [
+        "var_qgd_exchange",
+        "fam_qgd_ideas",
+        "gen_development_vs_greed"
+      ],
+      "direct_answer": null,
+      "prompt_text_excerpt": "Opening evidence (deterministic catalog + concepts; not engine analysis):\n- Identity: Queen's Gambit Declined: Exchange Variation (D35)\n- Catalog coverage: represented\n- Requested opening reference: Queen's Gambit Declined: Exchange Variation\n- Other name matches: Queen's Gambit Declined: Exchange Variation, Queen's Gambit Declined: Exchange Variation, Queen's Gambit Declined: Exchange Variation, Queen's Gambit Declined: Exchange Variation, Carlsen Variation\n- Family associations: fam_qgd\n- Concept [future_typical/future_typical] QGD Exchange / Carlsbad path: Exchanging on d5 often yields Carlsbad structures where minority attacks become thematic.\n- Concept [applicable/opening_description] Queen's Gambit Declined ideas: Classical central tension: Black holds d5; plans revolve around ...c5/...e5 breaks and minority ideas after exchanges.\n- Concept [applicable/opening_description] Development before greed in the opening: Early material grabs that delay development are often punished; verify tactics before grabbing.\n- Illustrative line (catalog_descendant, opening_position_graph): Nxd5 e4 Nxc3 bxc3 c5 Nf3 cxd4 cxd4 Bb4+ Bd2 Qa5\n- Illustrative line (catalog_descendant, opening_position",
+      "live_coach": {
+        "ok": false,
+        "skipped": true,
+        "reason": "OPENAI_API_KEY absent \u2014 cannot produce live Path B/C coaching answers"
+      }
+    },
+    {
+      "id": "live04_latvian",
+      "source": "q11_latvian",
+      "notes": "Variation without a dedicated concept card",
+      "question": "What is the idea of the Latvian Gambit?",
+      "position_validation": {
+        "ok": true,
+        "replayed": [],
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "ply": 0,
+        "requested_move_legal": null
+      },
+      "routed_path": "conceptual_synthesis",
+      "expect_path": "conceptual_synthesis",
+      "path_match": true,
+      "allow_engine_tools": false,
+      "max_skill_calls": 0,
+      "reasons": [
+        "explain"
+      ],
+      "context_construction_ms": 2.66,
+      "prompt_bytes": 2638,
+      "package_bytes": 7861,
+      "stockfish_searches": 0,
+      "llm_calls_in_context": 0,
+      "needs_live_investigation": false,
+      "requested_opening": null,
+      "board_opening": null,
+      "concept_ids": [
+        "gen_development_vs_greed"
+      ],
+      "direct_answer": null,
+      "prompt_text_excerpt": "Opening evidence (deterministic catalog + concepts; not engine analysis):\n- Identity: Latvian Gambit (C40)\n- Catalog coverage: represented\n- Requested opening reference: Latvian Gambit\n- Other name matches: Latvian Gambit Accepted, Latvian Gambit Accepted: Bilguer Variation, Latvian Gambit Accepted: Bronstein Attack, Latvian Gambit Accepted: Bronstein Gambit\n- Structure (related): Open-game e4/e5 center \u2014 e4 vs e5\n- Concept [applicable/opening_description] Development before greed in the opening: Early material grabs that delay development are often punished; verify tactics before grabbing.\n- Illustrative line (catalog_descendant, opening_position_graph): Bc4 Nf6\n- Illustrative line (catalog_descendant, opening_position_graph): Bc4 b5\n- Uncertainty: Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified).\n- Note: Distinguish current board facts from future typical plans.\n- Note: Concept cards are conditional guidance, not move prescriptions.\n- Note: Catalog descendants are illustrative, not frequency claims.",
+      "live_coach": {
+        "ok": false,
+        "skipped": true,
+        "reason": "OPENAI_API_KEY absent \u2014 cannot produce live Path B/C coaching answers"
+      }
+    },
+    {
+      "id": "live05_french_on_italian_board",
+      "source": "q03_french_vs_italian_board",
+      "notes": "French question while unrelated Italian-ish board displayed",
+      "question": "What is the idea of the French Defence?",
+      "position_validation": {
+        "ok": true,
+        "replayed": [
+          "e4",
+          "e5",
+          "Nf3",
+          "Nc6",
+          "Bc4"
+        ],
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+        "ply": 5,
+        "requested_move_legal": null
+      },
+      "routed_path": "conceptual_synthesis",
+      "expect_path": "conceptual_synthesis",
+      "path_match": true,
+      "allow_engine_tools": false,
+      "max_skill_calls": 0,
+      "reasons": [
+        "explain"
+      ],
+      "context_construction_ms": 2.35,
+      "prompt_bytes": 3164,
+      "package_bytes": 8396,
+      "stockfish_searches": 0,
+      "llm_calls_in_context": 0,
+      "needs_live_investigation": false,
+      "requested_opening": null,
+      "board_opening": null,
+      "concept_ids": [
+        "fam_french_ideas",
+        "gen_development_vs_greed"
+      ],
+      "direct_answer": null,
+      "prompt_text_excerpt": "Opening evidence (deterministic catalog + concepts; not engine analysis):\n- Identity: French Defense (C00)\n- Catalog coverage: represented\n- Requested opening reference: French Defense\n- Other name matches: French Defense, French Defense: Alapin Gambit, French Defense: Baeuerle Gambit, French Defense: Banzai-Leong Gambit\n- Family associations: fam_french\n- Concept [applicable/opening_description] French Defence ideas: Black challenges e4 with ...d5; locked chains favor opposite-wing play, while Exchange lines change the character entirely.\n  Trade-offs: Space vs bad bishop; Advance vs Exchange structures\n- Concept [applicable/opening_description] Development before greed in the opening: Early material grabs that delay development are often punished; verify tactics before grabbing.\n- Illustrative line (catalog_descendant, opening_position_graph): Bb5\n- Illustrative line (catalog_descendant, opening_position_graph): Nc3 d5 d4 Bb4 Bd2 Ne7 Nb1\n- Uncertainty: Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified).\n- Note: Distinguish current board facts from future typical plans.\n- Note: Concept cards are conditional guidance, not move prescriptions.\n- Note: Cat",
+      "live_coach": {
+        "ok": false,
+        "skipped": true,
+        "reason": "OPENAI_API_KEY absent \u2014 cannot produce live Path B/C coaching answers"
+      }
+    },
+    {
+      "id": "live06_kings_gambit_sac",
+      "source": "q14_kings_gambit_sac",
+      "notes": "Concrete opening sacrifice requiring live investigation",
+      "question": "Is accepting the King's Gambit with ...exf4 sound here?",
+      "position_validation": {
+        "ok": true,
+        "replayed": [
+          "e4",
+          "e5",
+          "f4"
+        ],
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+        "ply": 3,
+        "requested_move_legal": true
+      },
+      "routed_path": "active_investigation",
+      "expect_path": "active_investigation",
+      "path_match": true,
+      "allow_engine_tools": true,
+      "max_skill_calls": 2,
+      "reasons": [
+        "investigate"
+      ],
+      "context_construction_ms": 5.06,
+      "prompt_bytes": 4401,
+      "package_bytes": 11784,
+      "stockfish_searches": 0,
+      "llm_calls_in_context": 0,
+      "needs_live_investigation": true,
+      "requested_opening": null,
+      "board_opening": null,
+      "concept_ids": [
+        "var_kings_gambit_sharp",
+        "fam_kings_gambit_ideas",
+        "gen_development_vs_greed"
+      ],
+      "direct_answer": null,
+      "prompt_text_excerpt": "Opening evidence (deterministic catalog + concepts; not engine analysis):\n- Identity: King's Gambit (C30)\n- Catalog coverage: represented\n- Requested opening reference: King's Gambit\n- Other name matches: King's Gambit, King's Gambit Declined: Classical Variation, King's Gambit Declined: Classical Variation, King's Gambit Declined: Classical Variation, Euwe Attack\n- Family associations: fam_kings_gambit\n- Structure (related): Open-game e4/e5 center \u2014 e4 vs e5\n- Concept [applicable/opening_description] King's Gambit tactical character: Soundness hinges on concrete calculation; knowledge alone cannot certify acceptance lines.\n  Trade-offs: Initiative vs material/king safety\n- Concept [applicable/opening_description] King's Gambit ideas: White gambits f-pawn for center and initiative; soundness and tactics dominate over quiet structure play.\n  Trade-offs: Attacking chances vs king safety / material\n- Concept [applicable/opening_description] Development before greed in the opening: Early material grabs that delay development are often punished; verify tactics before grabbing.\n- Illustrative line (catalog_descendant, opening_position_graph): Bc5 Qh5\n- Illustrative line (catalog_descenda",
+      "live_coach": {
+        "ok": false,
+        "skipped": true,
+        "reason": "OPENAI_API_KEY absent \u2014 cannot produce live Path B/C coaching answers"
+      }
+    }
+  ]
+}

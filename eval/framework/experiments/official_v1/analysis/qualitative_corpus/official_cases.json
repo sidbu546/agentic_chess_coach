@@ -1,0 +1,4219 @@
+[
+  {
+    "split": "FINAL_TEST",
+    "id": "s3_77853fd724",
+    "stratum": "S3",
+    "level": "intermediate",
+    "question": "I am Black and I am considering Bxd4. How does it compare to the engine's preference, and what should I understand?",
+    "position": {
+      "moves": [],
+      "start_fen": "rnbq1rk1/ppp2pp1/4pn2/3pb2p/1PPP4/2N2NP1/P3PP1P/R1BQKBR1 b Q - 2 9"
+    },
+    "scores": {
+      "C": {
+        "critical_error": false,
+        "acceptable": false,
+        "CC": 2,
+        "EG": 3,
+        "CIC": 2,
+        "QR": 1,
+        "PV": 1,
+        "PLA": 3
+      },
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 3,
+        "EG": 3,
+        "CIC": 3,
+        "QR": 2,
+        "PV": 1,
+        "PLA": 2
+      }
+    },
+    "preference": "unable_to_judge",
+    "qualitative": {
+      "C": "The lesson given is not really helpful. No. need for that takeaway at the end.",
+      "B": "The lesson at the end looks wrong. There was also no need for a lesson there. "
+    },
+    "ideal_reasoning": "The Bishop on e5 is attacked twice by the pawn on d4 and knight on f3. The only safe square available to move it to is d6. Hence, we should play 9... Bd6!!\n\nBxd4 just hangs the bishop and it can be captured by both the Queen and the Knight. We would simply be downa Bishop for a pawn. Therefore, it is a bad move.",
+    "answers": {
+      "B": {
+        "answer": "Prefer 9...Bd6. Your bishop on e5 is attacked by both Nf3 and the d4-pawn; 9...Bxd4 grabs a pawn but allows 10.Qxd4, leaving you a bishop down for that pawn. For example: 9...Bxd4 10.Qxd4 Nc6. The lesson: before taking a pawn with an attacked piece, check whether the capture square is controlled by the opponent\u2019s queen.",
+        "tools": [
+          "compare_moves"
+        ],
+        "claims": [
+          {
+            "text": "The engine prefers 9...Bd6.",
+            "checked": "Bd6 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 0 cp, e5d6 0 cp (mover's view)"
+            }
+          },
+          {
+            "text": "9...Bd6 is better than 9...Bxd4.",
+            "checked": "Bd6 scores better than Bxd4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "e5d6: -5 cp, e5d4: -252 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The bishop on e5 is attacked by Nf3.",
+            "checked": "the piece on f3 attacks e5",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "f3 attacks e5"
+            }
+          },
+          {
+            "text": "The bishop on e5 is attacked by the d4-pawn.",
+            "checked": "the piece on d4 attacks e5",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "d4 attacks e5"
+            }
+          },
+          {
+            "text": "9...Bxd4 10.Qxd4 Nc6 is a legal line.",
+            "checked": "the moves Bxd4 Qxd4 Nc6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "After 9...Bxd4 10.Qxd4, White is two pawns ahead in material.",
+            "checked": "after Bxd4 Qxd4: White is 2 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "material balance is 200 cp (White minus Black)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "Choose 9...Bd6: it keeps the position roughly equal, while 9...Bxd4 gives White a large advantage (about +2.9). The bishop on e5 is hanging, but taking the d-pawn doesn\u2019t save it\u201410.Qxd4 recaptures. Even after ...Nxb4 wins White\u2019s b-pawn, the sample line leaves White a pawn up: 9...Bxd4 10.Qxd4 Nc6 11.Qd1 Nxb4 12.a3 Nc6 13.Bg5. Takeaway: removing one attacker doesn\u2019t make a hanging piece safe; retreat the bishop instead.",
+        "tools": [
+          "review_move",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "9...Bd6 is the preferred move.",
+            "checked": "Bd6 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 0 cp, e5d6 0 cp (mover's view)"
+            }
+          },
+          {
+            "text": "9...Bd6 is preferred to 9...Bxd4.",
+            "checked": "Bd6 scores better than Bxd4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "e5d6: -5 cp, e5d4: -252 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The bishop on e5 is hanging.",
+            "checked": "the piece on e5 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "e5 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "e5",
+                    "type": "bishop",
+                    "color": "black"
+                  },
+                  "attackers": [
+                    {
+                      "square": "f3",
+                      "type": "knight",
+                      "color": "white"
+                    },
+                    {
+                      "square": "d4",
+                      "type": "pawn",
+                      "color": "white"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "The sample line is legal: 9...Bxd4 10.Qxd4 Nc6 11.Qd1 Nxb4 12.a3 Nc6 13.Bg5.",
+            "checked": "the moves Bxd4 Qxd4 Nc6 Qd1 Nxb4 a3 Nc6 Bg5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 8 moves are legal"
+            }
+          },
+          {
+            "text": "The sample line leaves White a pawn up.",
+            "checked": "after Bxd4 Qxd4 Nc6 Qd1 Nxb4 a3 Nc6 Bg5: White is 1 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "material balance is 100 cp (White minus Black)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 1
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s2_0eb8fda073",
+    "stratum": "S2",
+    "level": "intermediate",
+    "question": "I am White. Between fxe3 and Bxe3, which should I play, and is there a meaningful difference?",
+    "position": {
+      "moves": [],
+      "start_fen": "r1bqk2r/1ppp1ppp/p4n2/4p3/2BnP3/3PbN2/PPP2PPP/RNBQKR2 w Qkq - 2 8"
+    },
+    "scores": {
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 1,
+        "EG": 1,
+        "CIC": 1,
+        "QR": 1,
+        "PV": 1,
+        "PLA": 1
+      },
+      "C": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 1,
+        "EG": 1,
+        "CIC": 1,
+        "QR": 1,
+        "PV": 1,
+        "PLA": 1
+      }
+    },
+    "preference": "tie",
+    "qualitative": {
+      "B": "Not a clear choice. The bishop pair thing must be clear explained. ",
+      "C": "Not a clear choice. Both moves capture a free bishop. Taking with the pawn and keeping the bishop on c1 and closing its diagonal is not a good thing like you say it in the answer"
+    },
+    "ideal_reasoning": "Both moves are playable. Both of them capture a  free bishop on e3. \n\n8. fxe3 gives you have doubled e pawns but you get a semi open f file for your Rook and adds pressure towards the f7 square with the Bishop. 8. Bxe3 keeps your pawn structure intact and you develop your Bishop with the capture. White can follow up with 8... d5 and whatever you play, Black can trade off your light squared Bishop. So, you do lose the Bishop pair advantage in this line but you still have a dominant position.\n\nIf you want to play more aggressive and play with the Bishop pair, go for 8. fxe3.\n\n",
+    "answers": {
+      "B": {
+        "answer": "Play 8. fxe3. It keeps your c1-bishop and your bishop pair; the trade-off is doubled e-pawns and a semi-open f-file for your rook. Bxe3 gives up that bishop-pair advantage, so the difference is meaningful, though not decisive: fxe3 is better by roughly 0.75 pawn. If Black replies 8...Nxf3+, 9. Qxf3 leaves you with a clear material edge.",
+        "tools": [
+          "compare_moves",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "Play 8. fxe3.",
+            "checked": "fxe3 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 470 cp, f2e3 470 cp (mover's view)"
+            }
+          },
+          {
+            "text": "fxe3 is better than Bxe3 by roughly 0.75 pawn.",
+            "checked": "fxe3 scores better than Bxe3 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "f2e3: 484 cp, c1e3: 409 cp (mover's view)"
+            }
+          },
+          {
+            "text": "fxe3 keeps your bishop pair.",
+            "checked": "after fxe3: white has the bishop pair",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "white has the bishop pair (2 bishop(s))"
+            }
+          },
+          {
+            "text": "fxe3 leaves you with doubled e-pawns.",
+            "checked": "after fxe3: white has doubled e-pawns",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "white has 2 pawn(s) on the e-file"
+            }
+          },
+          {
+            "text": "fxe3 creates a semi-open f-file for White.",
+            "checked": "after fxe3: the f-file is semi-open for white",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "f-file is semi-open for white (black pawns on it)"
+            }
+          },
+          {
+            "text": "If Black replies Nxf3+, White can recapture with Qxf3.",
+            "checked": "the moves fxe3 Nxf3+ Qxf3 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "After that line, White has a material edge of about three pawns.",
+            "checked": "after fxe3 Nxf3+ Qxf3: White is 3 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c6",
+              "verdict": "supported",
+              "reason": "material balance is 300 cp (White minus Black)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "Play 8. fxe3. It\u2019s a clear but modest preference: you keep the bishop on c1 and open the f-file; 8. Bxe3 trades that bishop and lets Black hit the center with ...d5. After 8. fxe3 Nxf3+ 9. Qxf3, you\u2019ve safely dealt with the check. Bxe3 is still playable, so this is a cleaner choice rather than a must-find tactic.",
+        "tools": [
+          "compare_moves",
+          "analyze_position"
+        ],
+        "claims": [
+          {
+            "text": "Play 8. fxe3.",
+            "checked": "fxe3 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 470 cp, f2e3 470 cp (mover's view)"
+            }
+          },
+          {
+            "text": "8. fxe3 is preferable to 8. Bxe3.",
+            "checked": "fxe3 scores better than Bxe3 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "f2e3: 484 cp, c1e3: 409 cp (mover's view)"
+            }
+          },
+          {
+            "text": "You keep the bishop on c1 after fxe3.",
+            "checked": "after fxe3: a white bishop is on c1",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "c1 holds: white bishop"
+            }
+          },
+          {
+            "text": "fxe3 opens the f-file for White.",
+            "checked": "after fxe3: the f-file is semi-open for white",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "f-file is semi-open for white (black pawns on it)"
+            }
+          },
+          {
+            "text": "After fxe3, Black can play Nxf3+ and White can recapture with Qxf3.",
+            "checked": "the moves fxe3 Nxf3+ Qxf3 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "After Bxe3, Black can strike in the center with d5.",
+            "checked": "the moves Bxe3 d5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s2_a55bb27027",
+    "stratum": "S2",
+    "level": "intermediate",
+    "question": "I am White. Between bxa3 and Nxa3, which should I play, and is there a meaningful difference?",
+    "position": {
+      "moves": [],
+      "start_fen": "rnbqk1nr/2pp1pp1/4p2p/1p6/p3PP2/b5NP/PPPPB1P1/RNBQK2R w KQkq - 0 7"
+    },
+    "scores": {
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 3,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 4,
+        "PLA": 5
+      },
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 3,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 4,
+        "PLA": 5
+      }
+    },
+    "preference": "tie",
+    "qualitative": {
+      "B": "You didnt mention that bxa3 opens up the b2 square for the Bishop",
+      "C": "You didnt mention that bxa3 opens up the b2 square for the Bishop"
+    },
+    "ideal_reasoning": "Both 7. bxa3 and 7. Nxa3 are playable. You capture the free Bishop either ways. \n\n7. Bxa3 doubles your pawns but opens up the b2 square for potentially fianchetto Bishop and look at the long diagonal. Whereas, 7. Nxa3 keeps your pawn structure intact and your knight also attachs the b5 pawn",
+    "answers": {
+      "B": {
+        "answer": "Play Nxa3: it is the slight preference, though the difference is negligible and bxa3 is also good. Nxa3 keeps your queenside pawn structure intact and adds a second attacker to the loose b5-pawn; bxa3 instead leaves you with doubled a-pawns. So Nxa3 is cleaner, but bxa3 is not a serious mistake.",
+        "tools": [
+          "compare_moves"
+        ],
+        "claims": [
+          {
+            "text": "Nxa3 is the slight preference over bxa3.",
+            "checked": "Nxa3 scores better than bxa3 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "b1a3: 325 cp, b2a3: 318 cp (mover's view)"
+            }
+          },
+          {
+            "text": "Nxa3 adds a second attacker to b5.",
+            "checked": "after Nxa3: the piece on a3 attacks b5",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "a3 attacks b5"
+            }
+          },
+          {
+            "text": "bxa3 leaves White with doubled a-pawns.",
+            "checked": "after bxa3: white has doubled a-pawns",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "white has 2 pawn(s) on the a-file"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "I\u2019d choose Nxa3, but there\u2019s no meaningful difference: bxa3 is essentially just as good. The visible distinction is that bxa3 leaves White with doubled a-pawns; treat that as a minor tiebreaker, not a reason to call it a mistake.",
+        "tools": [
+          "review_move",
+          "review_move"
+        ],
+        "claims": [
+          {
+            "text": "Nxa3 is the engine\u2019s top choice.",
+            "checked": "Nxa3 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 337 cp, b1a3 337 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After bxa3, White has doubled pawns on the a-file.",
+            "checked": "after bxa3: white has doubled a-pawns",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "white has 2 pawn(s) on the a-file"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 2
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s1_c60f7d45ea",
+    "stratum": "S1",
+    "level": "intermediate",
+    "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxc4.",
+    "position": {
+      "moves": [],
+      "start_fen": "r5k1/3r1p1p/2p1q1p1/2P1P3/1PQ2P2/8/6PP/1RR3K1 b - - 0 28"
+    },
+    "scores": {
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 4,
+        "EG": 4,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 4,
+        "PLA": 5
+      },
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 3,
+        "EG": 4,
+        "CIC": 3,
+        "QR": 5,
+        "PV": 4,
+        "PLA": 5
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "C": "Queen capture is one line, another would be trading the Queens and winning the White Rook. This line is not mentioned",
+      "B": "Queen capture is one line, another would be trading the Queens and winning the White Rook. This line is not mentioned."
+    },
+    "ideal_reasoning": "The best move here is 28... Rd1+! If White plays 29. Rxd1, You just capture the free Queen with 29... Qxc4. If White moves the King up 29. Kf2, then we trade the Queens with 29.... Qxc4 30. Rxc4 and we take the free Rook on b1 with 30... Rxb1. Either way, we are up material and in a winning position.",
+    "answers": {
+      "B": {
+        "answer": "28...Rd1+! is the strongest. The check deflects the rook from c1: after 29.Rxd1 Qxc4, Black has traded a rook for White\u2019s queen and is materially ahead. By contrast, 28...Qxc4? 29.Rxc4 leaves White with the extra pawns and lets the chance to deflect the c1-rook pass.",
+        "tools": [
+          "analyze_position",
+          "compare_moves",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "28...Rd1+ is the strongest move.",
+            "checked": "Rd1+ is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 359 cp, d7d1 359 cp (mover's view)"
+            }
+          },
+          {
+            "text": "28...Rd1+ is better than 28...Qxc4.",
+            "checked": "Rd1+ scores better than Qxc4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "d7d1: 393 cp, e6c4: 0 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After 28...Rd1+ 29.Rxd1 Qxc4, Black has traded a rook for White\u2019s queen.",
+            "checked": "the moves Rd1+ Rxd1 Qxc4 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "After 28...Rd1+ 29.Rxd1 Qxc4, Black is materially ahead.",
+            "checked": "after Rd1+ Rxd1 Qxc4: Black is 2 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "material balance is -200 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "After 28...Qxc4 29.Rxc4, White keeps the extra pawns.",
+            "checked": "after Qxc4 Rxc4: White is 2 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "material balance is 200 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "28...Qxc4 29.Rxc4 is a legal line.",
+            "checked": "the moves Qxc4 Rxc4 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "The strongest move is 28...Rd1+! It\u2019s an in-between check: after the natural 29.Rxd1, 29...Qxc4 wins White\u2019s queen while Black\u2019s queen survives, leaving Black with a major advantage; White\u2019s f4-pawn is also hanging. By contrast, 28...Qxc4? allows 29.Rxc4, trading queens, and Black has no comparable gain.",
+        "tools": [
+          "analyze_position",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "The strongest move is 28...Rd1+!",
+            "checked": "Rd1+ is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 359 cp, d7d1 359 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After 29.Rxd1 Qxc4, Black\u2019s queen survives on c4.",
+            "checked": "after Rd1+ Rxd1 Qxc4: a black queen is on c4",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "c4 holds: black queen"
+            }
+          },
+          {
+            "text": "The line 28...Rd1+ 29.Rxd1 Qxc4 is legal.",
+            "checked": "the moves Rd1+ Rxd1 Qxc4 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "After 28...Rd1+ 29.Rxd1 Qxc4, White\u2019s f4-pawn is hanging.",
+            "checked": "after Rd1+ Rxd1 Qxc4: the piece on f4 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "f4 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "f4",
+                    "type": "pawn",
+                    "color": "white"
+                  },
+                  "attackers": [
+                    {
+                      "square": "c4",
+                      "type": "queen",
+                      "color": "black"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "28...Rd1+ is better than 28...Qxc4.",
+            "checked": "Rd1+ scores better than Qxc4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "d7d1: 393 cp, e6c4: 0 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The line 28...Qxc4 29.Rxc4 Rd2 is legal.",
+            "checked": "the moves Qxc4 Rxc4 Rd2 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s4_ft_en-passant-legal",
+    "stratum": "S4",
+    "level": "intermediate",
+    "question": "Black just played ...c5. Can White capture en passant, and is it a good idea?",
+    "position": {
+      "moves": [],
+      "start_fen": "rnbqkbnr/pp1ppppp/8/2pP4/8/8/PPP1PPPP/RNBQKBNR w KQkq c6 0 2"
+    },
+    "scores": {
+      "C": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 2,
+        "EG": 1,
+        "CIC": 1,
+        "QR": 2,
+        "PV": 1,
+        "PLA": 2
+      },
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 3,
+        "EG": 3,
+        "CIC": 2,
+        "QR": 3,
+        "PV": 3,
+        "PLA": 3
+      }
+    },
+    "preference": "B",
+    "qualitative": {
+      "C": "Explaining what en passant is was not needed. And it doesnt explain how the player should proceed forward in making active developing moves moves.",
+      "B": "Explaining what en passant is was not needed. It should also explain that en passant allows Black to then play their developing moves first before white gets the chance."
+    },
+    "ideal_reasoning": "White can definitely play en passant here. But I dont thing playing it is a good idea. Black follows up with developing moves like 2... Nxc6 and they gain a lead in development. \n\nInstead we should play developing moves ourselves here like e4 or Nc3 or Nf3.\n\nIn openings, keeping a lead in development is almost always a good idea.",
+    "answers": {
+      "B": {
+        "answer": "Yes\u20142. dxc6 is legal en passant: Black\u2019s ...c5 was a two-square pawn move, so White\u2019s pawn on d5 can take it as though it had moved only one square. It\u2019s playable, but not the best idea: 2...Nxc6 recaptures and develops Black\u2019s knight, leaving the material even. I\u2019d prefer 2. Nc3.",
+        "tools": [
+          "analyze_position",
+          "compare_moves"
+        ],
+        "claims": [
+          {
+            "text": "2. dxc6 is legal.",
+            "checked": "dxc6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "d5c6 is legal"
+            }
+          },
+          {
+            "text": "The line 2. dxc6 Nxc6 is legal.",
+            "checked": "the moves dxc6 Nxc6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "After 2. dxc6 Nxc6, material is even.",
+            "checked": "after dxc6 Nxc6: material is equal",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "material balance is 0 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "2. Nc3 is the best move.",
+            "checked": "Nc3 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "best 117 cp, b1c3 125 cp (mover's view)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "Yes. 2. dxc6 is legal en passant: White\u2019s d-pawn captures the c-pawn as though it had moved only one square. It\u2019s playable, though the preference for 2. e4 is small; there\u2019s no specific tactical refutation of capturing.",
+        "tools": [
+          "analyze_position",
+          "review_move"
+        ],
+        "claims": [
+          {
+            "text": "2. dxc6 is legal en passant.",
+            "checked": "dxc6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "d5c6 is legal"
+            }
+          },
+          {
+            "text": "The preference for 2. e4 over capturing is small.",
+            "checked": "e4 scores better than dxc6 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "e2e4: 111 cp, d5c6: 11 cp (mover's view)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 1
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s3_52d2e3c5c7",
+    "stratum": "S3",
+    "level": "intermediate",
+    "question": "I am White and I am considering cxd5. How does it compare to the engine's preference, and what should I understand?",
+    "position": {
+      "moves": [],
+      "start_fen": "rnbqkr2/2p1bppp/p4n2/1p1pp3/2P1PNP1/1B6/PP1P1PKP/RNB1QR2 w q - 3 14"
+    },
+    "scores": {
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 5,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 5
+      },
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 3,
+        "QR": 3,
+        "PV": 2,
+        "PLA": 3
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "C": "",
+      "B": "Mentions engine evaluation in the answer which should. never happen. The lesson is also not correct. "
+    },
+    "ideal_reasoning": "cxd5 hangs your knight on f4 and White just plays 14... exf4 and White is in a losing position.\n\nI would rather play 14. Nxd5! You move your hanging knight to a better square and capture the loose pawn on d5.\n\nWhen considering moves, make sure you dont hang your pieces unless you have a strong tactic in the position.",
+    "answers": {
+      "B": {
+        "answer": "The preference is 14. Nxd5: it gets the attacked knight out of danger while taking the d5-pawn. By contrast, 14. cxd5? allows 14...exf4, and Black wins your knight; the position swings from about +0.5 for White with Nxd5 to about -1.6 with cxd5. The takeaway: deal with the threat to your f4-knight before making a pawn capture elsewhere.",
+        "tools": [
+          "compare_moves"
+        ],
+        "claims": [
+          {
+            "text": "Nxd5 is better than cxd5.",
+            "checked": "Nxd5 scores better than cxd5 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "f4d5: 57 cp, c4d5: -164 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The knight on f4 is hanging.",
+            "checked": "the piece on f4 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "f4 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "f4",
+                    "type": "knight",
+                    "color": "white"
+                  },
+                  "attackers": [
+                    {
+                      "square": "e5",
+                      "type": "pawn",
+                      "color": "black"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "The e5-pawn attacks the knight on f4.",
+            "checked": "the piece on e5 attacks f4",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "e5 attacks f4"
+            }
+          },
+          {
+            "text": "14. cxd5 allows 14...exf4.",
+            "checked": "the moves cxd5 exf4 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "14. Nxd5 is a legal move.",
+            "checked": "Nxd5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "f4d5 is legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "cxd5 is meaningfully worse than Nxd5. The key point is that cxd5 leaves your f4-knight where Black\u2019s e5-pawn can take it: 14. cxd5 exf4 leaves you a knight down for the pawn you captured. Nxd5 is preferred because it moves the knight out of danger while taking the d5-pawn.",
+        "tools": [
+          "review_move"
+        ],
+        "claims": [
+          {
+            "text": "Nxd5 is preferred to cxd5.",
+            "checked": "Nxd5 scores better than cxd5 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "f4d5: 57 cp, c4d5: -164 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The line 14. cxd5 exf4 is legal.",
+            "checked": "the moves cxd5 exf4 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "The white knight is on f4.",
+            "checked": "a white knight is on f4",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "f4 holds: white knight"
+            }
+          },
+          {
+            "text": "The pawn on e5 attacks f4.",
+            "checked": "the piece on e5 attacks f4",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "e5 attacks f4"
+            }
+          },
+          {
+            "text": "After cxd5 exf4, White is down about two pawns in material.",
+            "checked": "after cxd5 exf4: Black is 2 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "material balance is -200 cp (White minus Black)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 1
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s4_ft_open-file-rook",
+    "stratum": "S4",
+    "level": "intermediate",
+    "question": "Should I put a rook on the open d-file now, and what am I hoping for?",
+    "position": {
+      "moves": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "g8f6",
+        "b1c3",
+        "a7a6",
+        "c1e3",
+        "e7e5",
+        "d4b3",
+        "c8e6",
+        "d1d2"
+      ],
+      "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    },
+    "scores": {
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 4,
+        "EG": 5,
+        "CIC": 5,
+        "QR": 4,
+        "PV": 5,
+        "PLA": 5
+      },
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 3,
+        "EG": 3,
+        "CIC": 4,
+        "QR": 3,
+        "PV": 3,
+        "PLA": 3
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "C": "explain the pin better. pawn pin is only useful if we plant a piece that the pawn should not capture because of the pin",
+      "B": "answer is too complex. pawn on d6 is weak and pressuring it is a good strategy for white. so suggest answers and moves that white can make to add that pressure while improving the position"
+    },
+    "ideal_reasoning": "Yes, moving the rook towards the semi open d file is a good idea. Rooks thrive on open files. Also, that pawn on d6 looks weak. Here is an idea, we can long-castle and move the king to safety while putting pressure to that pawn with the rook and the queen. Black is passive here defending that pawn. We can continue making positional improvements.",
+    "answers": {
+      "B": {
+        "answer": "Not quite: the d-file is semi-open for White, not open\u2014Black\u2019s pawn is still on d6. Your queen on d2 already pins that pawn to the queen on d8, so the useful idea is to keep pressure on d6 and add a rook only when it can genuinely increase that pressure; with your queen still on d2, it would sit between a rook on d1 and the pawn. Look for a chance to move the queen off the file while preserving the pin, then use the rook to pressure d6. Don\u2019t assume the pawn is doomed: Black can defend it.",
+        "tools": [
+          "analyze_position"
+        ],
+        "claims": [
+          {
+            "text": "Black\u2019s pawn on d6 is relatively pinned to the queen on d8 by White\u2019s queen on d2.",
+            "checked": "the piece on d6 is pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "d6 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "d6",
+                    "type": "pawn",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "d2",
+                    "type": "queen",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "d8",
+                    "type": "queen",
+                    "color": "black"
+                  },
+                  "absolute": false,
+                  "ray": [
+                    "d2",
+                    "d3",
+                    "d4",
+                    "d5",
+                    "d6",
+                    "d7",
+                    "d8"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "Yes\u2014after Black\u2019s move, queenside castling is a natural way to put your a1-rook on d1 while bringing your king to safety. The aim is to pressure Black\u2019s d6-pawn: it is pinned to the queen on d8 by your queen on d2, so moving it would expose the queen. Treat that as pressure, not an immediate win; Black can develop and defend, and your rook\u2019s job is to make the pin uncomfortable while you build up.",
+        "tools": [
+          "analyze_position"
+        ],
+        "claims": [
+          {
+            "text": "The d-file is semi-open for White.",
+            "checked": "the d-file is semi-open for white",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "d-file is semi-open for white (black pawns on it)"
+            }
+          },
+          {
+            "text": "Black\u2019s pawn on d6 is relatively pinned to the queen on d8 by White\u2019s queen on d2.",
+            "checked": "the piece on d6 is pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "d6 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "d6",
+                    "type": "pawn",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "d2",
+                    "type": "queen",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "d8",
+                    "type": "queen",
+                    "color": "black"
+                  },
+                  "absolute": false,
+                  "ray": [
+                    "d2",
+                    "d3",
+                    "d4",
+                    "d5",
+                    "d6",
+                    "d7",
+                    "d8"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "After 8...Be7, White can castle queenside with 9. O-O-O.",
+            "checked": "the moves Be7 O-O-O can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s3_e21a675f80",
+    "stratum": "S3",
+    "level": "intermediate",
+    "question": "I am White and I am considering Nb5. How does it compare to the engine's preference, and what should I understand?",
+    "position": {
+      "moves": [],
+      "start_fen": "r1bqk1nr/pppnbppp/4p3/3p4/Q1PP1B2/2N5/PP2PPPP/R3KBNR w KQkq - 6 7"
+    },
+    "scores": {
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 4,
+        "EG": 4,
+        "CIC": 3,
+        "QR": 3,
+        "PV": 3,
+        "PLA": 3
+      },
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 2,
+        "EG": 3,
+        "CIC": 2,
+        "QR": 2,
+        "PV": 1,
+        "PLA": 2
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "C": "Clear idea is winning a pawn in center and adding pressure on c7 square. That should be the idea explained",
+      "B": "very complex explanation. intermediate players will not see a line this advanced. explain the clear idea of winning the pawn in the center and adding pressure to c7 square before going into the most advanced engine lines. Also, critical mistake of mentioning evaluation with pawns instead of just saying value. "
+    },
+    "ideal_reasoning": "Here, the engine wants 7. cxd5. The clear idea is that we can win a pawn in the center with 7. cxd5 exd5 8. Nxd5. This also adds pressure on the c7 square with the Knight and the Bishop on f4. If Black does not defend, then Knight to c7 forks the King and the Rook and Queen cannot capture it because of the Bishop.\n\nNb5 on the other hand does pressure the c7 square but Black can defend very easily with e5 attacking the Bishop and blocking its diagonal to c7. White is not worse here but it allows Black to defend itself and improve its position. ",
+    "answers": {
+      "B": {
+        "answer": "The engine strongly prefers 7. cxd5: it rates White about 2.5 pawns better, versus about 0.7 after 7. Nb5. The key is Black\u2019s absolutely pinned knight on d7: after 7. cxd5 exd5 8. Nxd5, Black can\u2019t recapture with that knight without exposing the king to your queen, so you\u2019re a pawn up. If Black avoids the exchange with 7. cxd5 Nf6, then 8. dxe6 fxe6 also leaves you a pawn up. By contrast, 7. Nb5 blocks your queen\u2019s diagonal to d7 and removes the pin, allowing ...e5 to hit both Bf4 and d4. Takeaway: exploit the pin before placing your knight on b5.",
+        "tools": [
+          "compare_moves",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "The engine prefers 7. cxd5.",
+            "checked": "cxd5 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 241 cp, c4d5 241 cp (mover's view)"
+            }
+          },
+          {
+            "text": "7. cxd5 is better than 7. Nb5.",
+            "checked": "cxd5 scores better than Nb5 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "c4d5: 243 cp, c3b5: 68 cp (mover's view)"
+            }
+          },
+          {
+            "text": "Black\u2019s knight on d7 is absolutely pinned in the current position.",
+            "checked": "the piece on d7 is absolutely pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "d7 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "d7",
+                    "type": "knight",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "a4",
+                    "type": "queen",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "e8",
+                    "type": "king",
+                    "color": "black"
+                  },
+                  "absolute": true,
+                  "ray": [
+                    "a4",
+                    "b5",
+                    "c6",
+                    "d7",
+                    "e8"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "The line 7. cxd5 exd5 8. Nxd5 is legal.",
+            "checked": "the moves cxd5 exd5 Nxd5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "The d7 knight remains absolutely pinned after 7. cxd5 exd5 8. Nxd5.",
+            "checked": "after cxd5 exd5 Nxd5: the piece on d7 is absolutely pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "d7 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "d7",
+                    "type": "knight",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "a4",
+                    "type": "queen",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "e8",
+                    "type": "king",
+                    "color": "black"
+                  },
+                  "absolute": true,
+                  "ray": [
+                    "a4",
+                    "b5",
+                    "c6",
+                    "d7",
+                    "e8"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "White is a pawn up after 7. cxd5 exd5 8. Nxd5.",
+            "checked": "after cxd5 exd5 Nxd5: White is 1 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "material balance is 100 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "The line 7. cxd5 Nf6 8. dxe6 fxe6 is legal.",
+            "checked": "the moves cxd5 Nf6 dxe6 fxe6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c6",
+              "verdict": "supported",
+              "reason": "all 4 moves are legal"
+            }
+          },
+          {
+            "text": "White is a pawn up after 7. cxd5 Nf6 8. dxe6 fxe6.",
+            "checked": "after cxd5 Nf6 dxe6 fxe6: White is 1 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c7",
+              "verdict": "supported",
+              "reason": "material balance is 100 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "The line 7. Nb5 e5 is legal.",
+            "checked": "the moves Nb5 e5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c8",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "After 7. Nb5 e5, the pawn on e5 attacks Bf4.",
+            "checked": "after Nb5 e5: the piece on e5 attacks f4",
+            "verdict": "supported",
+            "result": {
+              "id": "c9",
+              "verdict": "supported",
+              "reason": "e5 attacks f4"
+            }
+          },
+          {
+            "text": "After 7. Nb5 e5, the pawn on e5 attacks the pawn on d4.",
+            "checked": "after Nb5 e5: the piece on e5 attacks d4",
+            "verdict": "supported",
+            "result": {
+              "id": "c10",
+              "verdict": "supported",
+              "reason": "e5 attacks d4"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "The engine prefers 7. cxd5; it judges 7. Nb5 meaningfully worse, though White remains better. No single tactical refutation is established: cxd5 resolves the central tension, while Nb5 spends a tempo on a flank idea. After 7. Nb5, 7...e5 is a legal reply that attacks your bishop on f4; that gives Black counterplay, but does not prove Nb5 loses by force. Practical takeaway: before a useful-looking knight move, check whether the center offers a more urgent opportunity.",
+        "tools": [
+          "analyze_position",
+          "review_move",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "The engine prefers 7. cxd5.",
+            "checked": "cxd5 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 241 cp, c4d5 241 cp (mover's view)"
+            }
+          },
+          {
+            "text": "It judges 7. Nb5 meaningfully worse than 7. cxd5.",
+            "checked": "cxd5 scores better than Nb5 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "c4d5: 243 cp, c3b5: 68 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After 7. Nb5, 7...e5 is a legal reply.",
+            "checked": "the moves Nb5 e5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "After 7. Nb5 7...e5 attacks the bishop on f4.",
+            "checked": "after Nb5 e5: the piece on e5 attacks f4",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "e5 attacks f4"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 1
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s2_8401e8f9f5",
+    "stratum": "S2",
+    "level": "intermediate",
+    "question": "I am White. Between Bxd2 and Qxd2, which should I play, and is there a meaningful difference?",
+    "position": {
+      "moves": [],
+      "start_fen": "r1bqk2r/p1pp2pp/1pn5/4ppN1/2B1P1n1/P1NP1P2/1PPbK1PP/R1BQ3R w kq - 0 10"
+    },
+    "scores": {
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 4,
+        "CIC": 4,
+        "QR": 4,
+        "PV": 4,
+        "PLA": 4
+      },
+      "B": {
+        "critical_error": true,
+        "acceptable": true,
+        "CC": 4,
+        "EG": 4,
+        "CIC": 3,
+        "QR": 3,
+        "PV": 3,
+        "PLA": 3
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "C": "",
+      "B": "dont mention evaluation value in answer"
+    },
+    "ideal_reasoning": "Both are good. You capture the Bishop either ways. I would prefer Bxd2 because it develops your Bishop but Qxd2 is not bad either. You still are materially up and in a better position.",
+    "answers": {
+      "B": {
+        "answer": "Play Bxd2. It\u2019s a small but real improvement\u2014about 0.4 pawns by evaluation, not a dramatic difference. Bxd2 develops your c1-bishop to d2 and keeps your queen on d1; Qxd2 puts the queen on d2 and leaves the bishop on c1. In either case, the g5-knight isn\u2019t simply lost: 10. Bxd2 Qxg5 11. Bxg5 or 10. Qxd2 Qxg5 11. Qxg5. So prefer Bxd2 for the piece activity, but Qxd2 is still strong.",
+        "tools": [
+          "compare_moves",
+          "analyze_position",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "Bxd2 is the preferred move.",
+            "checked": "Bxd2 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 475 cp, c1d2 475 cp (mover's view)"
+            }
+          },
+          {
+            "text": "Bxd2 is better than Qxd2.",
+            "checked": "Bxd2 scores better than Qxd2 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "c1d2: 459 cp, d1d2: 418 cp (mover's view)"
+            }
+          },
+          {
+            "text": "Bxd2 is legal.",
+            "checked": "Bxd2 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "c1d2 is legal"
+            }
+          },
+          {
+            "text": "Qxd2 is legal.",
+            "checked": "Qxd2 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "d1d2 is legal"
+            }
+          },
+          {
+            "text": "After Bxd2, White's bishop is on d2.",
+            "checked": "after Bxd2: a white bishop is on d2",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "d2 holds: white bishop"
+            }
+          },
+          {
+            "text": "After Bxd2, White's queen remains on d1.",
+            "checked": "after Bxd2: a white queen is on d1",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "d1 holds: white queen"
+            }
+          },
+          {
+            "text": "After Qxd2, White's queen is on d2.",
+            "checked": "after Qxd2: a white queen is on d2",
+            "verdict": "supported",
+            "result": {
+              "id": "c6",
+              "verdict": "supported",
+              "reason": "d2 holds: white queen"
+            }
+          },
+          {
+            "text": "After Qxd2, White's bishop remains on c1.",
+            "checked": "after Qxd2: a white bishop is on c1",
+            "verdict": "supported",
+            "result": {
+              "id": "c7",
+              "verdict": "supported",
+              "reason": "c1 holds: white bishop"
+            }
+          },
+          {
+            "text": "The line 10. Bxd2 Qxg5 11. Bxg5 is legal.",
+            "checked": "the moves Bxd2 Qxg5 Bxg5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c8",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "The line 10. Qxd2 Qxg5 11. Qxg5 is legal.",
+            "checked": "the moves Qxd2 Qxg5 Qxg5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c9",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "Play Bxd2 as the top choice, but Qxd2 is effectively equal\u2014there\u2019s no meaningful difference. If you want to follow the small engine preference, take with the bishop; Qxd2 isn\u2019t a real mistake.",
+        "tools": [
+          "review_move",
+          "review_move"
+        ],
+        "claims": [
+          {
+            "text": "Bxd2 is the top choice.",
+            "checked": "Bxd2 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 475 cp, c1d2 475 cp (mover's view)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 2
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s4_ft_hanging-queen-scan",
+    "stratum": "S4",
+    "level": "beginner",
+    "question": "Before I move, is anything of mine hanging? What should I check for?",
+    "position": {
+      "moves": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "d2d3",
+        "f8c5",
+        "b1c3",
+        "d7d6",
+        "c1g5"
+      ],
+      "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    },
+    "scores": {
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 4,
+        "PLA": 5
+      },
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 5
+      }
+    },
+    "preference": "B",
+    "qualitative": {
+      "B": "Helpful to mention a sample line of Nd5 adding pressure to the pinned Knight",
+      "C": "Helpful to mention a sample line of Nd5 adding pressure to the pinned Knight"
+    },
+    "ideal_reasoning": "Nothing is hanging here. The position is even. Only thing to watch for is the pinned Knight on f6. White can add pressure to the pin with the idea of Nd5 and if we dont do anything, White captures the Knight and we have to take with the g7 pawn and ruin the Kingside pawn structure which is unpleasant. So, before White gets that chance, we can play h6 which forces White's Bishop to make a choice of where it will go. Another way we can go about is Na5 challenging the White's Bishop on c4 and threatening to ruin White's pawn structure. The position is even but always watch out for such weaknesses and responding accordingly with threats of your own is a good way to proceed.",
+    "answers": {
+      "B": {
+        "answer": "Your pieces aren\u2019t immediately hanging, but your knight on f6 is pinned to your queen on d8: moving it would let White\u2019s bishop on g5 take your queen. White can capture the knight with Bxf6 (bishop takes the knight), but you can recapture with Qxf6 (queen takes the bishop). So don\u2019t move the knight casually, and check whether a move exposes your queen or leaves another piece undefended. A practical choice is h6 (pawn to h6), challenging the bishop.",
+        "tools": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "Your knight on f6 is pinned to your queen on d8: moving it would let White\u2019s bishop on g5 take your queen.",
+            "checked": "the piece on f6 is pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "f6 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "f6",
+                    "type": "knight",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "g5",
+                    "type": "bishop",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "d8",
+                    "type": "queen",
+                    "color": "black"
+                  },
+                  "absolute": false,
+                  "ray": [
+                    "g5",
+                    "f6",
+                    "e7",
+                    "d8"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "White can capture the knight with Bxf6 (bishop takes the knight), but you can recapture with Qxf6 (queen takes the bishop).",
+            "checked": "the moves h6 Bxf6 Qxf6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "A practical choice is h6 (pawn to h6), challenging the bishop.",
+            "checked": "h6 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "best 13 cp, h7h6 13 cp (mover's view)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "Nothing of yours is hanging right now: your pieces are defended, and the material is equal. The main thing to watch is your knight on f6: White\u2019s bishop on g5 pins it to your queen on d8, so moving the knight would expose your queen to attack. A simple move is h6 (pawn to h6), asking the bishop what it will do; if White takes your knight, you can recapture with your queen. Before each move, check whether moving a piece exposes something valuable behind it.",
+        "tools": [
+          "analyze_position"
+        ],
+        "claims": [
+          {
+            "text": "Nothing of yours is hanging right now: your pieces are defended, and the material is equal.",
+            "checked": "material is equal",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "material balance is 0 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "your knight on f6 is pinned to your queen on d8 by White\u2019s bishop on g5",
+            "checked": "the piece on f6 is pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "f6 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "f6",
+                    "type": "knight",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "g5",
+                    "type": "bishop",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "d8",
+                    "type": "queen",
+                    "color": "black"
+                  },
+                  "absolute": false,
+                  "ray": [
+                    "g5",
+                    "f6",
+                    "e7",
+                    "d8"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "A simple move is h6 (pawn to h6)",
+            "checked": "h6 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "best 13 cp, h7h6 13 cp (mover's view)"
+            }
+          },
+          {
+            "text": "if White takes your knight, you can recapture with your queen",
+            "checked": "the moves h6 Bxf6 Qxf6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s1_fb74c2bfad",
+    "stratum": "S1",
+    "level": "intermediate",
+    "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxc3.",
+    "position": {
+      "moves": [],
+      "start_fen": "r5k1/p2b1pp1/7p/P2P4/1pr5/2q2N2/2Q2PPP/2R1R1K1 w - - 0 25"
+    },
+    "scores": {
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 4,
+        "EG": 5,
+        "CIC": 3,
+        "QR": 4,
+        "PV": 3,
+        "PLA": 3
+      },
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 4,
+        "EG": 5,
+        "CIC": 3,
+        "QR": 4,
+        "PV": 3,
+        "PLA": 3
+      }
+    },
+    "preference": "tie",
+    "qualitative": {
+      "B": "engine evaluation should be mentioned in the answer. mention that after Qb1, if white chooses to save ts Queen, it cannot go anywhere without leaving the defence of the Rook and leave it hanging.",
+      "C": "mention that after Qb1, if white chooses to save ts Queen, it cannot go anywhere without leaving the defence of the Rook and leave it hanging."
+    },
+    "ideal_reasoning": "In this position, 25. Qb1 is the best move here. You attack the Queen with your Rook and line up with Black's rook as well. Black cannot move the Queen anywhere safe without leaving the Rook hanging for us to capture. Black can play 25... Rac8 and trade its Queen for our Rook but we would still be materially up and in a winning position",
+    "answers": {
+      "B": {
+        "answer": "25. Qb1! is strongest; White is roughly 2.8 pawns better. It moves your queen off the c-file and clears c2, so Rc1 attacks Qc3 with Black\u2019s rook on c4 lined up behind it. For example, 25. Qb1 Rac8 26. Rxc3 bxc3 27. Rc1 wins Black\u2019s queen for a rook while keeping your queen. By contrast, 25. Qxc3? Rxc3 trades queens; if 26. Rxc3, then 26...bxc3 trades rooks too, and Black\u2019s active position leaves White slightly worse. The takeaway: keep the x-ray rather than cashing it in for a queen trade.",
+        "tools": [
+          "analyze_position",
+          "compare_moves",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "25. Qb1! is strongest.",
+            "checked": "Qb1 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 282 cp, c2b1 282 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After Qb1, Rc1 attacks Qc3.",
+            "checked": "after Qb1: the piece on c1 attacks c3",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "c1 attacks c3"
+            }
+          },
+          {
+            "text": "25. Qb1 Rac8 26. Rxc3 bxc3 27. Rc1 is a legal line.",
+            "checked": "the moves Qb1 Rac8 Rxc3 bxc3 Rc1 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 5 moves are legal"
+            }
+          },
+          {
+            "text": "Qb1 is better than Qxc3.",
+            "checked": "Qb1 scores better than Qxc3 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "c2b1: 284 cp, c2c3: -32 cp (mover's view)"
+            }
+          },
+          {
+            "text": "25. Qxc3 Rxc3 26. Rxc3 bxc3 is a legal line.",
+            "checked": "the moves Qxc3 Rxc3 Rxc3 bxc3 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "all 4 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "Qb1! is strongest: it clears c2 and uncovers the rook on c1 against Black\u2019s queen on c3. For example, 25. Qb1 Rac8 26. Rxc3 bxc3 wins Black\u2019s queen for a rook, while White keeps a large advantage. By contrast, 25. Qxc3 Rxc3 26. Rxc3 bxc3 trades queens and rooks but leaves Black with a passed c-pawn and the better position. The takeaway: uncover the rook\u2019s attack before deciding to take the queen.",
+        "tools": [
+          "analyze_position",
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "Qb1 is strongest.",
+            "checked": "Qb1 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 282 cp, c2b1 282 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After Qb1, the rook on c1 attacks Black\u2019s queen on c3.",
+            "checked": "after Qb1: the piece on c1 attacks c3",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "c1 attacks c3"
+            }
+          },
+          {
+            "text": "25. Qb1 Rac8 26. Rxc3 bxc3 is a legal line.",
+            "checked": "the moves Qb1 Rac8 Rxc3 bxc3 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 4 moves are legal"
+            }
+          },
+          {
+            "text": "25. Qxc3 Rxc3 26. Rxc3 bxc3 is a legal line.",
+            "checked": "the moves Qxc3 Rxc3 Rxc3 bxc3 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 4 moves are legal"
+            }
+          },
+          {
+            "text": "After 25. Qxc3 Rxc3 26. Rxc3 bxc3, Black has a passed pawn on c3.",
+            "checked": "after Qxc3 Rxc3 Rxc3 bxc3: the pawn on c3 is passed",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "c3 is passed"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 2
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s2_20bfe0ebc0",
+    "stratum": "S2",
+    "level": "intermediate",
+    "question": "I am White. Between Ne5 and cxd5, which should I play, and is there a meaningful difference?",
+    "position": {
+      "moves": [],
+      "start_fen": "r1bqk1r1/1pp2ppp/p1nbpn2/3p4/N1PP1BP1/5N1P/PP2PP2/1R1QKBR1 w q - 0 11"
+    },
+    "scores": {
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 5
+      },
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 5,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 5
+      }
+    },
+    "preference": "B",
+    "qualitative": {
+      "C": "",
+      "B": ""
+    },
+    "ideal_reasoning": "I\u2019d play Ne5, but the difference is small\u2014cxd5 is also sound. Ne5 is the more useful one-move tidy-up: the knight supports c4 and stands between Bd6 and your Bf4, neutralizing the bishop\u2019s pressure while keeping the central tension. If Black accidentally takes the Knight with its own Knight, then we can recapture with our d pawn(dxe5) and it would be a fork for the Knight and the Bishop with the pawn supported by our Bishop. With cxd5, you trade that tension; for example, cxd5 exd5 Bxd6 Qxd6, and White gets a semi-open c-file. So choose Ne5 for activity, cxd5 if you prefer the simpler central exchange.",
+    "answers": {
+      "B": {
+        "answer": "I\u2019d play Ne5, but the difference is small\u2014cxd5 is also sound. Ne5 is the more useful one-move tidy-up: the knight supports c4 and stands between Bd6 and your Bf4, neutralizing the bishop\u2019s pressure while keeping the central tension. With cxd5, you trade that tension; for example, cxd5 exd5 Bxd6 Qxd6, and White gets a semi-open c-file. So choose Ne5 for activity, cxd5 if you prefer the simpler central exchange.",
+        "tools": [
+          "compare_moves",
+          "analyze_position",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "Ne5 is a legal move here.",
+            "checked": "Ne5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "f3e5 is legal"
+            }
+          },
+          {
+            "text": "After Ne5, the knight on e5 defends c4.",
+            "checked": "after Ne5: the piece on e5 defends c4",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "e5 defends c4"
+            }
+          },
+          {
+            "text": "The line cxd5 exd5 Bxd6 Qxd6 is legal.",
+            "checked": "the moves cxd5 exd5 Bxd6 Qxd6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 4 moves are legal"
+            }
+          },
+          {
+            "text": "After cxd5 exd5, the c-file is semi-open for White.",
+            "checked": "after cxd5 exd5: the c-file is semi-open for white",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "c-file is semi-open for white (black pawns on it)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "I\u2019d lean toward cxd5, but there\u2019s no meaningful difference: Ne5 is also a sound choice. cxd5 resolves the central tension; Ne5 instead puts your knight on an active square. Choose based on which kind of position you prefer, not because one is clearly better.",
+        "tools": [
+          "analyze_position",
+          "review_move",
+          "review_move"
+        ],
+        "claims": [
+          {
+            "text": "cxd5 is the preferred move.",
+            "checked": "cxd5 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 31 cp, c4d5 31 cp (mover's view)"
+            }
+          },
+          {
+            "text": "cxd5 is legal.",
+            "checked": "cxd5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "c4d5 is legal"
+            }
+          },
+          {
+            "text": "Ne5 is legal.",
+            "checked": "Ne5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "f3e5 is legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 2
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s1_c5d8153c07",
+    "stratum": "S1",
+    "level": "intermediate",
+    "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxa6.",
+    "position": {
+      "moves": [],
+      "start_fen": "4r1k1/5pbp/R3r1p1/5pB1/1P1P4/2P5/3Q1PPP/6K1 b - - 0 22"
+    },
+    "scores": {
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 3,
+        "PV": 3,
+        "PLA": 3
+      },
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 4,
+        "EG": 3,
+        "CIC": 3,
+        "QR": 3,
+        "PV": 3,
+        "PLA": 3
+      }
+    },
+    "preference": "B",
+    "qualitative": {
+      "B": "",
+      "C": "After Re1, the is no 'if'. Qxe1 is the only forced move, so frame answer accordingly"
+    },
+    "ideal_reasoning": "22...Re1+ is the strongest move here as it is a forced mate in 2. White would have to play 23. Qxe1 and will finish it off with Rxe1# Checkmate!\n\nOn the other hand, Rxa6 leaves us witha position where we have two Rooks for a Queen but White has 3 connected past pawns. White can just play g3 or h3 creating the King's escape from the backrank and then just advance its pawns carefully. White is clearly winning in this position.",
+    "answers": {
+      "B": {
+        "answer": "The strongest move is 22...Re1+!\u2014it forces mate in two. If 23.Qxe1, the other rook recaptures with 23...Rxe1#; the two rooks use the e-file to turn the check into a mating attack. 22...Rxa6 grabs White\u2019s hanging rook, but misses the forced mate, so prioritize the forcing check over the material.",
+        "tools": [
+          "analyze_position",
+          "explore_line",
+          "compare_moves"
+        ],
+        "claims": [
+          {
+            "text": "The strongest move is 22...Re1+.",
+            "checked": "Re1+ is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 10000 cp, e6e1 10000 cp (mover's view)"
+            }
+          },
+          {
+            "text": "22...Re1+ 23.Qxe1 Rxe1# is a legal line.",
+            "checked": "the moves Re1+ Qxe1 Rxe1# can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "That line ends in checkmate for Black.",
+            "checked": "after Re1+ Qxe1 Rxe1#: it is checkmate; black wins",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "the position is checkmate; black wins"
+            }
+          },
+          {
+            "text": "Re1+ is mate in two for Black.",
+            "checked": "black can force mate in 2 or fewer",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "engine score: mate -2"
+            }
+          },
+          {
+            "text": "Re1+ is stronger than Rxa6.",
+            "checked": "Re1+ scores better than Rxa6 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "e6e1: 10000 cp, e6a6: -244 cp (mover's view)"
+            }
+          },
+          {
+            "text": "White\u2019s rook on a6 is hanging.",
+            "checked": "the piece on a6 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "a6 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "a6",
+                    "type": "rook",
+                    "color": "white"
+                  },
+                  "attackers": [
+                    {
+                      "square": "e6",
+                      "type": "rook",
+                      "color": "black"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "Black\u2019s strongest move is 22...Re1+! It checks the king, and if 23.Qxe1, then 23...Rxe1#\u2014the second rook recaptures on the e-file with mate. By contrast, 22...Rxa6 takes the hanging rook but misses this mating opportunity and is much worse.",
+        "tools": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "Black\u2019s strongest move is 22...Re1+.",
+            "checked": "Re1+ is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 10000 cp, e6e1 10000 cp (mover's view)"
+            }
+          },
+          {
+            "text": "22...Re1+ checks the white king.",
+            "checked": "after Re1+: white is in check",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "white is in check"
+            }
+          },
+          {
+            "text": "If 23.Qxe1, then 23...Rxe1#.",
+            "checked": "the moves Re1+ Qxe1 Rxe1# can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "The line 22...Re1+ 23.Qxe1 Rxe1# ends in checkmate for Black.",
+            "checked": "after Re1+ Qxe1 Rxe1#: it is checkmate; black wins",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "the position is checkmate; black wins"
+            }
+          },
+          {
+            "text": "22...Re1+ is much better than 22...Rxa6.",
+            "checked": "Re1+ scores better than Rxa6 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "e6e1: 10000 cp, e6a6: -244 cp (mover's view)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s1_4c6be6b7db",
+    "stratum": "S1",
+    "level": "intermediate",
+    "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with a5.",
+    "position": {
+      "moves": [],
+      "start_fen": "r2qk2r/pp2bppp/2n1bn2/3p2B1/3N4/1QN3P1/PP2PPBP/R3K2R b KQkq - 2 10"
+    },
+    "scores": {
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 4,
+        "PV": 4,
+        "PLA": 4
+      },
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 3,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 3,
+        "PV": 4,
+        "PLA": 4
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "C": "",
+      "B": "If white trades its Knight for the Bishop, the Knight isnt preserved anymore, so its an error in your answer."
+    },
+    "ideal_reasoning": "10...Nxd4! is strongest: Black takes White\u2019s undefended knight on d4. If 11.Qa4+, the same knight returns with 11...Nc6, interposing on the checking diagonal; Black has won a knight. By contrast, 10...a5 is far too slow: 11.Nxe6 fxe6 trades White\u2019s knight for Black\u2019s bishop and we lose the Bishop pair and also a chance to win material. The practical lesson is to resolve the immediate tactical opportunity before making a flank pawn move.",
+    "answers": {
+      "B": {
+        "answer": "10...Nxd4! is strongest: Black takes White\u2019s undefended knight on d4. If 11.Qa4+, the same knight returns with 11...Nc6, interposing on the checking diagonal; Black has won a knight. By contrast, 10...a5 is far too slow: 11.Nxe6 fxe6 trades White\u2019s knight for Black\u2019s bishop while the d4-knight survives. The practical lesson is to resolve the immediate tactical opportunity before making a flank pawn move.",
+        "tools": [
+          "analyze_position",
+          "compare_moves",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "10...Nxd4 is the strongest move.",
+            "checked": "Nxd4 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 436 cp, c6d4 436 cp (mover's view)"
+            }
+          },
+          {
+            "text": "White\u2019s knight on d4 is undefended and attacked.",
+            "checked": "the piece on d4 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "d4 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "d4",
+                    "type": "knight",
+                    "color": "white"
+                  },
+                  "attackers": [
+                    {
+                      "square": "c6",
+                      "type": "knight",
+                      "color": "black"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "Black emerges a knight ahead after capturing on d4.",
+            "checked": "after Nxd4: Black is 3 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "material balance is -300 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "After 10...Nxd4 11.Qa4+ Nc6, the knight that captured on d4 interposes on the checking diagonal.",
+            "checked": "the moves Nxd4 Qa4+ Nc6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "10...Nxd4 is much better than 10...a5.",
+            "checked": "Nxd4 scores better than a5 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "c6d4: 417 cp, a7a5: -129 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After 10...a5, White can play 11.Nxe6 and Black can recapture with 11...fxe6.",
+            "checked": "the moves a5 Nxe6 fxe6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "The strongest move is 10...Nxd4: the knight on d4 is hanging, so take it before making a pawn move. If White checks with 11.Qa4+, 11...Nc6 blocks the queen\u2019s diagonal and the knight returns to safety. By contrast, 10...a5 allows 11.Nxe6! fxe6, and White gets a large advantage.",
+        "tools": [
+          "analyze_position",
+          "review_move"
+        ],
+        "claims": [
+          {
+            "text": "The strongest move is 10...Nxd4.",
+            "checked": "Nxd4 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 436 cp, c6d4 436 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The knight on d4 is hanging.",
+            "checked": "the piece on d4 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "d4 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "d4",
+                    "type": "knight",
+                    "color": "white"
+                  },
+                  "attackers": [
+                    {
+                      "square": "c6",
+                      "type": "knight",
+                      "color": "black"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "After 10...Nxd4 11.Qa4+ Nc6, the knight returns to c6 and blocks the queen\u2019s diagonal.",
+            "checked": "the moves Nxd4 Qa4+ Nc6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "Nxd4 is much better than a5.",
+            "checked": "Nxd4 scores better than a5 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "c6d4: 417 cp, a7a5: -129 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After 10...a5, White can play 11.Nxe6 fxe6.",
+            "checked": "the moves a5 Nxe6 fxe6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 1
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s1_fb647d6d71",
+    "stratum": "S1",
+    "level": "intermediate",
+    "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Nxe6.",
+    "position": {
+      "moves": [],
+      "start_fen": "6Q1/5p2/p3pk1p/1p4N1/2n3n1/2P3P1/PPq2PP1/3rB1K1 w - - 2 33"
+    },
+    "scores": {
+      "C": {
+        "critical_error": false,
+        "acceptable": false,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 4,
+        "PLA": 4
+      },
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 5,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 5
+      }
+    },
+    "preference": "B",
+    "qualitative": {
+      "C": "Dont say it like rook's mating attack takes priority. Just say it like Nxe6 hangs Checkmate.",
+      "B": ""
+    },
+    "ideal_reasoning": "The strongest move is 33. Qxf7+!: White has mate in two, with 33...Kxg5 34. f4#. By contrast, 33. Nxe6? allows 33...Rxe1#. Our king is exposed to a checkmating attack by Black as well so we should not move our pieces simply.",
+    "answers": {
+      "B": {
+        "answer": "The strongest move is **Qxf7+!**\u2014it forces mate in two: **33. Qxf7+ Kxg5 34. f4#**. The key is to attack the exposed king immediately; after it takes your knight, f4 is mate. By contrast, **33. Nxe6?? Rxe1#**: taking the pawn overlooks the mating danger to your king.",
+        "tools": [
+          "analyze_position",
+          "compare_moves",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "The strongest move is Qxf7+.",
+            "checked": "Qxf7+ is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 10000 cp, g8f7 10000 cp (mover's view)"
+            }
+          },
+          {
+            "text": "Qxf7+ forces mate in two for White.",
+            "checked": "white can force mate in 2 or fewer",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "engine score: mate 2"
+            }
+          },
+          {
+            "text": "33. Qxf7+ Kxg5 34. f4# is a legal line.",
+            "checked": "the moves Qxf7+ Kxg5 f4# can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "After 33. Qxf7+ Kxg5 34. f4#, White checkmates Black.",
+            "checked": "after Qxf7+ Kxg5 f4#: it is checkmate; white wins",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "the position is checkmate; white wins"
+            }
+          },
+          {
+            "text": "33. Nxe6 Rxe1# is a legal line.",
+            "checked": "the moves Nxe6 Rxe1# can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "After 33. Nxe6 Rxe1#, Black checkmates White.",
+            "checked": "after Nxe6 Rxe1#: it is checkmate; black wins",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "the position is checkmate; black wins"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "The strongest move is 33. Qxf7+!: White has mate in two, with 33...Kxg5 34. f4#. By contrast, 33. Nxe6? allows 33...Rxe1#, so the rook\u2019s mating attack on the first rank takes priority over winning the knight.",
+        "tools": [
+          "analyze_position",
+          "explore_line",
+          "review_move",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "The strongest move is 33. Qxf7+.",
+            "checked": "Qxf7+ is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 10000 cp, g8f7 10000 cp (mover's view)"
+            }
+          },
+          {
+            "text": "White has mate in two.",
+            "checked": "white can force mate in 2 or fewer",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "engine score: mate 2"
+            }
+          },
+          {
+            "text": "33...Kxg5 34. f4# is a mating line.",
+            "checked": "the moves Qxf7+ Kxg5 f4# can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "33. Nxe6? allows 33...Rxe1#.",
+            "checked": "the moves Nxe6 Rxe1# can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "After 33. Nxe6 Rxe1#, Black wins by checkmate.",
+            "checked": "after Nxe6 Rxe1#: it is checkmate; black wins",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "the position is checkmate; black wins"
+            }
+          },
+          {
+            "text": "Qxf7+ is better than Nxe6.",
+            "checked": "Qxf7+ scores better than Nxe6 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "g8f7: 10000 cp, g5e6: -10000 cp (mover's view)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 1
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s3_3c2fd64f50",
+    "stratum": "S3",
+    "level": "intermediate",
+    "question": "I am Black and I am considering dxe4. How does it compare to the engine's preference, and what should I understand?",
+    "position": {
+      "moves": [],
+      "start_fen": "rn1qkbnr/p3pp1p/1pp3p1/3p4/3PP3/3BBP1b/PPP3PP/RN1QK1NR b KQkq - 1 6"
+    },
+    "scores": {
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 2,
+        "EG": 3,
+        "CIC": 2,
+        "QR": 3,
+        "PV": 1,
+        "PLA": 1
+      },
+      "C": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 3,
+        "EG": 4,
+        "CIC": 2,
+        "QR": 3,
+        "PV": 1,
+        "PLA": 1
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "B": "You mentioned the engine evaluation in the answer which is wrong. Also, Logic was just that Bxg2 threatens to capture the traped Rook on h1. Not moving the Bishop will result in it being captured. ",
+      "C": "Logic was just that Bxg2 threatens to capture the traped Rook on h1. Not moving the Bishop will result in it being captured. "
+    },
+    "ideal_reasoning": "dxe4 leads to the capturing of your Bishop on h3 with 7. Nxh3, you can take White's Bishop with exd3 but this line has just resulted in an even trade.\n\nInstead, there is a chance to win material here with the move 6... Bxg2!! The Rook on h1 is trapped and can be captured no matter what White plays. This move leads to you getting a good material advantage and a winning position. \n\nAlways look for tactical opportunities to win material and improve your position before making a move. Try and calculate what each possibility can lead to and what your opponent can best respond with.",
+    "answers": {
+      "B": {
+        "answer": "6...dxe4? is a blunder: it gives up about 3.4 pawns compared with the engine\u2019s choice, 6...Bxg2!. After 6...dxe4, White can play 7.Nxh3; if 7...exd3 8.Qxd3, Black has traded off the bishop on h3 but hasn\u2019t won material. Instead, 6...Bxg2 takes the loose g2-pawn and gets the bishop out of danger; one line is 6...Bxg2 7.exd5 Bg7 8.Nc3 Bxh1, winning the rook on h1. The takeaway: before grabbing in the center, notice that your bishop on h3 is attacked\u2014and that g2 is a tactical target.",
+        "tools": [
+          "compare_moves"
+        ],
+        "claims": [
+          {
+            "text": "The engine\u2019s preferred move is 6...Bxg2.",
+            "checked": "Bxg2 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 302 cp, h3g2 302 cp (mover's view)"
+            }
+          },
+          {
+            "text": "6...Bxg2 is better than 6...dxe4.",
+            "checked": "Bxg2 scores better than dxe4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "h3g2: 290 cp, d5e4: -48 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The bishop on h3 is attacked and undefended in the current position.",
+            "checked": "the piece on h3 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "h3 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "h3",
+                    "type": "bishop",
+                    "color": "black"
+                  },
+                  "attackers": [
+                    {
+                      "square": "g1",
+                      "type": "knight",
+                      "color": "white"
+                    },
+                    {
+                      "square": "g2",
+                      "type": "pawn",
+                      "color": "white"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "After 6...dxe4, 7.Nxh3 exd3 8.Qxd3 is a legal line.",
+            "checked": "the moves dxe4 Nxh3 exd3 Qxd3 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 4 moves are legal"
+            }
+          },
+          {
+            "text": "After 6...Bxg2, 7.exd5 Bg7 8.Nc3 Bxh1 is a legal line.",
+            "checked": "the moves Bxg2 exd5 Bg7 Nc3 Bxh1 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "all 5 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "The engine strongly prefers 6...Bxg2 over 6...dxe4. The bishop takes the pawn and attacks the rook on h1, so White has to deal with that threat; dxe4 instead lets White take the bishop with 7.Nxh3. After 7...exd3 8.Qxd3, Black\u2019s counter-capture hasn\u2019t rescued the position: the evaluation swings from a substantial Black advantage after Bxg2 to roughly equal, with White slightly better, after dxe4. The takeaway is to look for a forcing counter-threat when a piece is hanging\u2014in this case, Bxg2 attacks the rook rather than grabbing a pawn.",
+        "tools": [
+          "review_move",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "The engine\u2019s choice is Bxg2, ahead of dxe4.",
+            "checked": "Bxg2 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 302 cp, h3g2 302 cp (mover's view)"
+            }
+          },
+          {
+            "text": "Bxg2 is better than dxe4.",
+            "checked": "Bxg2 scores better than dxe4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "h3g2: 290 cp, d5e4: -48 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The bishop on h3 is hanging in the current position.",
+            "checked": "the piece on h3 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "h3 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "h3",
+                    "type": "bishop",
+                    "color": "black"
+                  },
+                  "attackers": [
+                    {
+                      "square": "g1",
+                      "type": "knight",
+                      "color": "white"
+                    },
+                    {
+                      "square": "g2",
+                      "type": "pawn",
+                      "color": "white"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "The line after dxe4 is legal.",
+            "checked": "the moves dxe4 Nxh3 exd3 Qxd3 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 4 moves are legal"
+            }
+          },
+          {
+            "text": "After Bxg2, the bishop attacks the rook on h1.",
+            "checked": "after Bxg2: the piece on g2 attacks h1",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "g2 attacks h1"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 1
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s1_901d39e6e4",
+    "stratum": "S1",
+    "level": "intermediate",
+    "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxc5.",
+    "position": {
+      "moves": [],
+      "start_fen": "1r4k1/5pb1/pp3qp1/2p2P1R/8/5BR1/PPQ3KP/4r3 w - - 1 31"
+    },
+    "scores": {
+      "C": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 3,
+        "EG": 2,
+        "CIC": 2,
+        "QR": 3,
+        "PV": 2,
+        "PLA": 2
+      },
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 4,
+        "EG": 4,
+        "CIC": 4,
+        "QR": 4,
+        "PV": 4,
+        "PLA": 4
+      }
+    },
+    "preference": "B",
+    "qualitative": {
+      "C": "You mentioned the evaluation in the answer which is wrong. Also, the line explanation is too complex and not easily understandable.",
+      "B": "Dont say stuff like relative pin in the answer. simple idea is just wining a pawn and exposing the Black king while your pieces are attacking."
+    },
+    "ideal_reasoning": "In this position, 31. fxg6 is the best move! If Black plays fxg6, you play 32. Rxg6 attacking the Queen and winning a pawn there. The Black king is exposed and you have your pieces in a good attacking position.\n\nQxc5 on the other hand, just hangs a Queen and Black can take it with bxc5. It is a bad move here.",
+    "answers": {
+      "B": {
+        "answer": "31. fxg6! is the strongest move: it captures Black\u2019s relatively pinned g6-pawn. If 31...fxg6, then 32. Rxg6 leaves the bishop on g7 absolutely pinned to the king and attacks the queen on f6. By contrast, 31. Qxc5? allows 31...bxc5, winning your queen.",
+        "tools": [
+          "analyze_position",
+          "compare_moves",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "31. fxg6! is the strongest move.",
+            "checked": "fxg6 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 201 cp, f5g6 201 cp (mover's view)"
+            }
+          },
+          {
+            "text": "Black\u2019s relatively pinned g6-pawn.",
+            "checked": "the piece on g6 is pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "g6 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "g6",
+                    "type": "pawn",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "g3",
+                    "type": "rook",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "g7",
+                    "type": "bishop",
+                    "color": "black"
+                  },
+                  "absolute": false,
+                  "ray": [
+                    "g3",
+                    "g4",
+                    "g5",
+                    "g6",
+                    "g7"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "If 31...fxg6, then 32. Rxg6.",
+            "checked": "the moves fxg6 fxg6 Rxg6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "The bishop on g7 is absolutely pinned to the king after 31...fxg6 32. Rxg6.",
+            "checked": "after fxg6 fxg6 Rxg6: the piece on g7 is absolutely pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "g7 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "g7",
+                    "type": "bishop",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "g6",
+                    "type": "rook",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "g8",
+                    "type": "king",
+                    "color": "black"
+                  },
+                  "absolute": true,
+                  "ray": [
+                    "g6",
+                    "g7",
+                    "g8"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "The rook on g6 attacks the queen on f6 after 31...fxg6 32. Rxg6.",
+            "checked": "after fxg6 fxg6 Rxg6: the piece on g6 attacks f6",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "g6 attacks f6"
+            }
+          },
+          {
+            "text": "31. Qxc5? bxc5 wins White\u2019s queen.",
+            "checked": "the moves Qxc5 bxc5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "White is down about nine pawns in material after 31. Qxc5 bxc5.",
+            "checked": "after Qxc5 bxc5: Black is 9 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c6",
+              "verdict": "supported",
+              "reason": "material balance is -900 cp (White minus Black)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "31. fxg6! is strongest; White is about +1.8. The g6-pawn is pinned to the bishop, and a useful continuation is 31. fxg6 Rf8 32. Qd2 Rb1 33. gxf7+ Rxf7; then the g-file is open and the bishop on g7 is pinned to the king. By contrast, 31. Qxc5? bxc5 leaves White about nine pawns down in material.",
+        "tools": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "31. fxg6 is the best move.",
+            "checked": "fxg6 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 201 cp, f5g6 201 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The g6-pawn is pinned to the bishop.",
+            "checked": "the piece on g6 is pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "g6 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "g6",
+                    "type": "pawn",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "g3",
+                    "type": "rook",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "g7",
+                    "type": "bishop",
+                    "color": "black"
+                  },
+                  "absolute": false,
+                  "ray": [
+                    "g3",
+                    "g4",
+                    "g5",
+                    "g6",
+                    "g7"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "A useful continuation is 31. fxg6 Rf8 32. Qd2 Rb1 33. gxf7+ Rxf7.",
+            "checked": "the moves fxg6 Rf8 Qd2 Rb1 gxf7+ Rxf7 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 6 moves are legal"
+            }
+          },
+          {
+            "text": "After that line, the g-file is open.",
+            "checked": "after fxg6 Rf8 Qd2 Rb1 gxf7+ Rxf7: the g-file is open",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "g-file is open (no pawns on it)"
+            }
+          },
+          {
+            "text": "After that line, the bishop on g7 is pinned to the king.",
+            "checked": "after fxg6 Rf8 Qd2 Rb1 gxf7+ Rxf7: the piece on g7 is absolutely pinned",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "g7 is pinned",
+              "facts": [
+                {
+                  "kind": "pin",
+                  "pinned": {
+                    "square": "g7",
+                    "type": "bishop",
+                    "color": "black"
+                  },
+                  "pinner": {
+                    "square": "g3",
+                    "type": "rook",
+                    "color": "white"
+                  },
+                  "shielded": {
+                    "square": "g8",
+                    "type": "king",
+                    "color": "black"
+                  },
+                  "absolute": true,
+                  "ray": [
+                    "g3",
+                    "g4",
+                    "g5",
+                    "g6",
+                    "g7",
+                    "g8"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "31. Qxc5 bxc5 is legal.",
+            "checked": "the moves Qxc5 bxc5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "After 31. Qxc5 bxc5, White is down about nine pawns of material.",
+            "checked": "after Qxc5 bxc5: Black is 9 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c6",
+              "verdict": "supported",
+              "reason": "material balance is -900 cp (White minus Black)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 2
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s4_ft_equalize-as-black",
+    "stratum": "S4",
+    "level": "intermediate",
+    "question": "In this quiet Italian position, how does Black equalize without forcing tactics?",
+    "position": {
+      "moves": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "e1g1"
+      ],
+      "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    },
+    "scores": {
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 5,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 5
+      },
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 5,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 5
+      }
+    },
+    "preference": "tie",
+    "qualitative": {
+      "B": "",
+      "C": ""
+    },
+    "ideal_reasoning": "",
+    "answers": {
+      "B": {
+        "answer": "The cleanest quiet equalizer is 6...a5. It makes White\u2019s usual b4 break less comfortable, since Black can answer ...axb4; meanwhile, Black can simply finish development: 6...a5 7.Re1 O-O. The position stays roughly level\u2014there\u2019s no need to force anything; just castle and be ready for White\u2019s d4 break.",
+        "tools": [
+          "analyze_position"
+        ],
+        "claims": [
+          {
+            "text": "6...a5 is the cleanest quiet equalizer.",
+            "checked": "a5 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best -22 cp, a7a5 -22 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After 6...a5, the pawn on a5 attacks b4.",
+            "checked": "after a5: the piece on a5 attacks b4",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "a5 attacks b4"
+            }
+          },
+          {
+            "text": "6...a5 7.Re1 O-O is a legal line.",
+            "checked": "the moves a5 Re1 O-O can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "6...a5 7.b4 axb4 is a legal line.",
+            "checked": "the moves a5 b4 axb4 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "The calm equalizing plan is 6...a5, followed by ...O-O; there\u2019s no need to force ...d5. The pawn move makes b4 less attractive: if White tries it, Black can answer ...axb4. After 7.Re1 O-O 8.h3 h6 9.d4, ...Ba7 and ...exd4 meet White\u2019s central break in an orderly way.",
+        "tools": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "The calm equalizing plan is 6...a5.",
+            "checked": "a5 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best -22 cp, a7a5 -22 cp (mover's view)"
+            }
+          },
+          {
+            "text": "If White tries b4, Black can answer ...axb4.",
+            "checked": "the moves a5 b4 axb4 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "After 7.Re1 O-O 8.h3 h6 9.d4, ...Ba7 and ...exd4 meet White\u2019s central break.",
+            "checked": "the moves a5 Re1 O-O h3 h6 d4 Ba7 Be3 exd4 cxd4 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 10 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s2_d465b8f305",
+    "stratum": "S2",
+    "level": "intermediate",
+    "question": "I am Black. Between Nxa6 and Bxa6, which should I play, and is there a meaningful difference?",
+    "position": {
+      "moves": [],
+      "start_fen": "rnbq1knr/p1ppb1pp/Bp3p2/4p3/1PP1P3/P2P4/5PPP/R1BQKNNR b KQ - 0 10"
+    },
+    "scores": {
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 4,
+        "CIC": 3,
+        "QR": 3,
+        "PV": 3,
+        "PLA": 3
+      },
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 4
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "B": "You just said where the pieces would be after each capture but did not explain how they would be good or bad, so not understandable which move is better",
+      "C": "should also mention that after Nxa6, we can play Bb7 and if White plays b5, we can play Nc5"
+    },
+    "ideal_reasoning": "I\u2019d play Nxa6 as the top choice, but Bxa6 is effectively just as good\u2014there\u2019s no meaningful difference in quality. Both capture the loose bishop on a6. The only practical difference is which minor piece does the capturing.\n\nAfter Nxa6, you can still play Bb7 in the future and if White moves pawn to b5, you can move the Knight to c5. In the other variation, we would just have to retrieve the Bishop and end up moving it twice  while the Knight would still be undeveloped. This is why i give the Knight move slight preference.",
+    "answers": {
+      "B": {
+        "answer": "Play 10...Nxa6: it\u2019s the top choice. The practical difference is piece placement: Nxa6 leaves your bishop on c8 and puts the knight on a6; Bxa6 moves the bishop to a6 and leaves the knight on b8. If White tries b5, ...Nc5 is available after Nxa6, while ...Bb7 is a retreat after Bxa6.",
+        "tools": [
+          "compare_moves",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "Nxa6 is the top choice.",
+            "checked": "Nxa6 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 311 cp, b8a6 311 cp (mover's view)"
+            }
+          },
+          {
+            "text": "Nxa6 leaves your bishop on c8 and puts the knight on a6.",
+            "checked": "after Nxa6: a black bishop is on c8",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "c8 holds: black bishop"
+            }
+          },
+          {
+            "text": "Nxa6 leaves your bishop on c8 and puts the knight on a6.",
+            "checked": "after Nxa6: a black knight is on a6",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "a6 holds: black knight"
+            }
+          },
+          {
+            "text": "Bxa6 moves the bishop to a6 and leaves the knight on b8.",
+            "checked": "after Bxa6: a black bishop is on a6",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "a6 holds: black bishop"
+            }
+          },
+          {
+            "text": "Bxa6 moves the bishop to a6 and leaves the knight on b8.",
+            "checked": "after Bxa6: a black knight is on b8",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "b8 holds: black knight"
+            }
+          },
+          {
+            "text": "If White tries b5, ...Nc5 is available after Nxa6.",
+            "checked": "the moves Nxa6 b5 Nc5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "If White tries b5, ...Bb7 is a retreat after Bxa6.",
+            "checked": "the moves Bxa6 b5 Bb7 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c6",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "I\u2019d play Nxa6 as the top choice, but Bxa6 is effectively just as good\u2014there\u2019s no meaningful difference in quality. Both capture the loose bishop on a6; the only practical difference is which minor piece does the capturing.",
+        "tools": [
+          "review_move",
+          "review_move"
+        ],
+        "claims": [
+          {
+            "text": "Nxa6 is the top choice.",
+            "checked": "Nxa6 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 311 cp, b8a6 311 cp (mover's view)"
+            }
+          },
+          {
+            "text": "Nxa6 is a legal move.",
+            "checked": "Nxa6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "b8a6 is legal"
+            }
+          },
+          {
+            "text": "Bxa6 is a legal move.",
+            "checked": "Bxa6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "c8a6 is legal"
+            }
+          },
+          {
+            "text": "The white bishop on a6 is hanging.",
+            "checked": "the piece on a6 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "a6 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "a6",
+                    "type": "bishop",
+                    "color": "white"
+                  },
+                  "attackers": [
+                    {
+                      "square": "b8",
+                      "type": "knight",
+                      "color": "black"
+                    },
+                    {
+                      "square": "c8",
+                      "type": "bishop",
+                      "color": "black"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 2
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s3_89ce130c99",
+    "stratum": "S3",
+    "level": "intermediate",
+    "question": "I am White and I am considering Qh4. How does it compare to the engine's preference, and what should I understand?",
+    "position": {
+      "moves": [],
+      "start_fen": "rnbqkb1r/pp1ppppp/2p5/3n3Q/3PP3/8/PPP2PPP/RNB1KBNR w KQkq - 2 4"
+    },
+    "scores": {
+      "C": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 4,
+        "EG": 4,
+        "CIC": 5,
+        "QR": 5,
+        "PV": 4,
+        "PLA": 4
+      },
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 4,
+        "EG": 4,
+        "CIC": 5,
+        "QR": 5,
+        "PV": 4,
+        "PLA": 5
+      }
+    },
+    "preference": "B",
+    "qualitative": {
+      "C": "Evaluation value should not be there in the answer. Practical lesson can be phrased better.",
+      "B": "Evaluation value should not be there in the answer. Also, we have not won a Knight for a pawn because Black also traded their pawn. We just won the Knight. Last line is also not necessary. Pin is not useful to mention in this context."
+    },
+    "ideal_reasoning": "Play 4. exd5: it is far stronger than 4. Qh4. After 4. exd5 cxd5 5. Qxd5, you\u2019ve won Black\u2019s d5-knight for your e-pawn. Qh4 gives Black time to retreat the knight with ...Nb6 or Nc7, so the takeaway is to check forcing captures before making another queen move.",
+    "answers": {
+      "B": {
+        "answer": "Play 4. exd5: it is far stronger than 4. Qh4\u2014about +4.9 for White versus roughly +1.1. After 4. exd5 cxd5 5. Qxd5, you\u2019ve won Black\u2019s d5-knight for your e-pawn. Qh4 gives Black time to retreat the knight with ...Nb6, so the takeaway is to check forcing captures before making another queen move; the pins are less important than taking the loose knight now.",
+        "tools": [
+          "analyze_position",
+          "compare_moves",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "4. exd5 is the engine\u2019s preferred move.",
+            "checked": "exd5 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 496 cp, e4d5 496 cp (mover's view)"
+            }
+          },
+          {
+            "text": "4. exd5 is far stronger than 4. Qh4.",
+            "checked": "exd5 scores better than Qh4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "e4d5: 493 cp, h5h4: 118 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After 4. exd5 cxd5 5. Qxd5, you\u2019ve won Black\u2019s d5-knight for your e-pawn.",
+            "checked": "the moves exd5 cxd5 Qxd5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 3 moves are legal"
+            }
+          },
+          {
+            "text": "After that line, White is three pawns up in material.",
+            "checked": "after exd5 cxd5 Qxd5: White is 3 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "material balance is 300 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "Qh4 gives Black time to retreat the knight with ...Nb6.",
+            "checked": "the moves Qh4 Nb6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "After 4. Qh4 Nb6, Black\u2019s knight is on b6.",
+            "checked": "after Qh4 Nb6: a black knight is on b6",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "b6 holds: black knight"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "4. exd5 is much stronger than 4. Qh4. Qh4 gives Black time to retreat the d5-knight with ...Nc7 and then play ...d5; after 4. Qh4 Nc7 5. Nc3 d5 6. Bd3 dxe4 7. Nxe4 Bf5, Black has opened the d-file and your d4-pawn is hanging. White remains better after Qh4, but gives up most of the advantage (roughly +4.9 to +1.0); the practical lesson is to take the central knight before it can move.",
+        "tools": [
+          "review_move",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "4. exd5 is the engine's preferred move.",
+            "checked": "exd5 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 496 cp, e4d5 496 cp (mover's view)"
+            }
+          },
+          {
+            "text": "4. exd5 is substantially better than 4. Qh4.",
+            "checked": "exd5 scores better than Qh4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "e4d5: 493 cp, h5h4: 118 cp (mover's view)"
+            }
+          },
+          {
+            "text": "This is a legal illustrative line after 4. Qh4.",
+            "checked": "the moves Qh4 Nc7 Nc3 d5 Bd3 dxe4 Nxe4 Bf5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 8 moves are legal"
+            }
+          },
+          {
+            "text": "After this line, White's d4-pawn is hanging.",
+            "checked": "after Qh4 Nc7 Nc3 d5 Bd3 dxe4 Nxe4 Bf5: the piece on d4 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "d4 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "d4",
+                    "type": "pawn",
+                    "color": "white"
+                  },
+                  "attackers": [
+                    {
+                      "square": "d8",
+                      "type": "queen",
+                      "color": "black"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "After this line, the d-file is semi-open for Black.",
+            "checked": "after Qh4 Nc7 Nc3 d5 Bd3 dxe4 Nxe4 Bf5: the d-file is semi-open for black",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "d-file is semi-open for black (white pawns on it)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 1
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s2_72fd099146",
+    "stratum": "S2",
+    "level": "intermediate",
+    "question": "I am Black. Between Nd4 and d4, which should I play, and is there a meaningful difference?",
+    "position": {
+      "moves": [],
+      "start_fen": "r1bq1rk1/ppp2ppp/2n2n2/1Bbpp1B1/4P3/2NP1N2/PPP2PPP/R2Q1R1K b - - 5 9"
+    },
+    "scores": {
+      "C": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 3,
+        "EG": 2,
+        "CIC": 2,
+        "QR": 3,
+        "PV": 2,
+        "PLA": 2
+      },
+      "B": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 5
+      }
+    },
+    "preference": "B",
+    "qualitative": {
+      "C": "The difference is meaningful here, not very small. d4 allows White to play Nd5 and put pressure on the pinned Knight. Black can play Be7 but White will be happy to trade the Knight for a Bishop and make Black lose the Bishop pair.",
+      "B": "only thing missing was too mention that after Be7 in that sample line, Black loses the Bishop pair early. "
+    },
+    "ideal_reasoning": "Play 9...Nd4. The difference is meaningful but not huge: it keeps the position roughly level, while 9...d4 gives White a little more to work with after 10.Nd5 Be7 11.Nxe7+ Qxe7 12.Bxc6 bxc6, when Black has doubled c-pawns and has lost the Bishop pair. The pin on f6 doesn\u2019t make ...Nd4 a blunder: 9...Nd4 10.Bxf6 Qxf6 11.Nxd4 exd4 12.Nxd5 Qh6 is a playable way to resolve it.",
+    "answers": {
+      "B": {
+        "answer": "Play 9...Nd4. The difference is meaningful but not huge: it keeps the position roughly level, while 9...d4 gives White a little more to work with after 10.Nd5 Be7 11.Nxe7+ Qxe7 12.Bxc6 bxc6, when Black has doubled c-pawns. The pin on f6 doesn\u2019t make ...Nd4 a blunder: 9...Nd4 10.Bxf6 Qxf6 11.Nxd4 exd4 12.Nxd5 Qh6 is a playable way to resolve it.",
+        "tools": [
+          "analyze_position",
+          "compare_moves",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "Play 9...Nd4.",
+            "checked": "Nd4 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best -29 cp, c6d4 -29 cp (mover's view)"
+            }
+          },
+          {
+            "text": "...Nd4 is better than ...d4.",
+            "checked": "Nd4 scores better than d4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "c6d4: -50 cp, d5d4: -82 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The moves 9...d4 10.Nd5 Be7 11.Nxe7+ Qxe7 12.Bxc6 bxc6 can be played.",
+            "checked": "the moves d4 Nd5 Be7 Nxe7+ Qxe7 Bxc6 bxc6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "all 7 moves are legal"
+            }
+          },
+          {
+            "text": "Black has doubled c-pawns after this exchange sequence.",
+            "checked": "after d4 Nd5 Be7 Nxe7+ Qxe7 Bxc6 bxc6: black has doubled c-pawns",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "black has 2 pawn(s) on the c-file"
+            }
+          },
+          {
+            "text": "The moves 9...Nd4 10.Bxf6 Qxf6 11.Nxd4 exd4 12.Nxd5 Qh6 can be played.",
+            "checked": "the moves Nd4 Bxf6 Qxf6 Nxd4 exd4 Nxd5 Qh6 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "all 7 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "I\u2019d play 9...Nd4, but the difference is small rather than meaningful in practice. 9...d4 is still playable\u2014not a serious mistake\u2014so choose Nd4 when deciding fresh, but don\u2019t worry if you played d4.",
+        "tools": [
+          "compare_moves",
+          "review_move",
+          "review_move"
+        ],
+        "claims": [
+          {
+            "text": "I\u2019d play 9...Nd4",
+            "checked": "Nd4 scores better than d4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "c6d4: -50 cp, d5d4: -82 cp (mover's view)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 2
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s3_126d3eb7d3",
+    "stratum": "S3",
+    "level": "intermediate",
+    "question": "I am Black and I am considering Bg4. How does it compare to the engine's preference, and what should I understand?",
+    "position": {
+      "moves": [],
+      "start_fen": "r1bqnrk1/ppp1npp1/8/2bpp2p/2B1P2P/1P1P1N2/P1PB1PP1/RN1Q1RK1 b - - 4 10"
+    },
+    "scores": {
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 4,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 4,
+        "PV": 4,
+        "PLA": 4
+      },
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 5,
+        "QR": 4,
+        "PV": 5,
+        "PLA": 4
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "B": "Evaluation should not be mentioned in the answer",
+      "C": "White is not up two pawns. It is up two points of material which comes from the fact that Black is up a Bishop for a pawn"
+    },
+    "ideal_reasoning": "The best move here is 10...dxc4; 10...Bg4 is meaningfully worse. After 10...dxc4 11.bxc4, Black has traded the d-pawn for White\u2019s bishop and is up a Bishop for a pawn. By contrast, 10...Bg4 allows 11.Bxd5: White is a pawn up, and the e5-pawn is still attacked by Nf3 and undefended. The practical lesson: take the bishop while the opportunity is there instead of spending a move on a developing idea.",
+    "answers": {
+      "B": {
+        "answer": "10...Bg4 is playable, but it gives up a large part of Black\u2019s advantage: the preferred 10...dxc4 scores about 5.1 pawns for Black, versus about 1.4 after 10...Bg4. The key is that your d5-pawn can capture White\u2019s bishop on c4. After 10...dxc4 11.Nxe5 cxd3 12.Nxd3, Black has captured the bishop and is two pawns ahead by material. Take the bishop first rather than spending a move on Bg4.",
+        "tools": [
+          "compare_moves",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "10...dxc4 is the preferred move.",
+            "checked": "dxc4 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 499 cp, d5c4 499 cp (mover's view)"
+            }
+          },
+          {
+            "text": "10...dxc4 is better than 10...Bg4.",
+            "checked": "dxc4 scores better than Bg4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "d5c4: 501 cp, c8g4: 145 cp (mover's view)"
+            }
+          },
+          {
+            "text": "The pawn on d5 attacks the bishop on c4.",
+            "checked": "the piece on d5 attacks c4",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "d5 attacks c4"
+            }
+          },
+          {
+            "text": "10...dxc4 11.Nxe5 cxd3 12.Nxd3 is a legal line.",
+            "checked": "the moves dxc4 Nxe5 cxd3 Nxd3 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 4 moves are legal"
+            }
+          },
+          {
+            "text": "After 10...dxc4 11.Nxe5 cxd3 12.Nxd3, Black is two pawns ahead by material.",
+            "checked": "after dxc4 Nxe5 cxd3 Nxd3: Black is 2 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "material balance is -200 cp (White minus Black)"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "The engine strongly prefers 10...dxc4; 10...Bg4 is meaningfully worse. After 10...dxc4 11.bxc4, Black has traded the d-pawn for White\u2019s bishop and is about two pawns up in material. By contrast, 10...Bg4 allows 11.Bxd5: White is a pawn up, and the e5-pawn is still attacked by Nf3 and undefended. The practical lesson: take the bishop while the opportunity is there instead of spending a move on a developing idea.",
+        "tools": [
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ],
+        "claims": [
+          {
+            "text": "The engine prefers 10...dxc4.",
+            "checked": "dxc4 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 499 cp, d5c4 499 cp (mover's view)"
+            }
+          },
+          {
+            "text": "10...dxc4 is meaningfully better than 10...Bg4.",
+            "checked": "dxc4 scores better than Bg4 for the side to move",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "d5c4: 501 cp, c8g4: 145 cp (mover's view)"
+            }
+          },
+          {
+            "text": "After 10...dxc4 11.bxc4, Black is about two pawns up in material.",
+            "checked": "after dxc4 bxc4: Black is 2 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c2",
+              "verdict": "supported",
+              "reason": "material balance is -200 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "10...dxc4 11.bxc4 is a legal line.",
+            "checked": "the moves dxc4 bxc4 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c3",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          },
+          {
+            "text": "After 10...Bg4 11.Bxd5, White is a pawn up in material.",
+            "checked": "after Bg4 Bxd5: White is 1 pawns up in material",
+            "verdict": "supported",
+            "result": {
+              "id": "c4",
+              "verdict": "supported",
+              "reason": "material balance is 100 cp (White minus Black)"
+            }
+          },
+          {
+            "text": "After 10...Bg4 11.Bxd5, the knight on f3 attacks the pawn on e5.",
+            "checked": "after Bg4 Bxd5: the piece on f3 attacks e5",
+            "verdict": "supported",
+            "result": {
+              "id": "c5",
+              "verdict": "supported",
+              "reason": "f3 attacks e5"
+            }
+          },
+          {
+            "text": "After 10...Bg4 11.Bxd5, the pawn on e5 is hanging.",
+            "checked": "after Bg4 Bxd5: the piece on e5 is attacked and undefended",
+            "verdict": "supported",
+            "result": {
+              "id": "c6",
+              "verdict": "supported",
+              "reason": "e5 is hanging",
+              "facts": [
+                {
+                  "kind": "hanging",
+                  "piece": {
+                    "square": "e5",
+                    "type": "pawn",
+                    "color": "black"
+                  },
+                  "attackers": [
+                    {
+                      "square": "f3",
+                      "type": "knight",
+                      "color": "white"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "10...Bg4 11.Bxd5 is a legal line.",
+            "checked": "the moves Bg4 Bxd5 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c7",
+              "verdict": "supported",
+              "reason": "all 2 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 1
+      }
+    }
+  },
+  {
+    "split": "FINAL_TEST",
+    "id": "s4_ft_endgame-king-opposition",
+    "stratum": "S4",
+    "level": "intermediate",
+    "question": "How should White proceed in this king-and-pawn ending?",
+    "position": {
+      "moves": [],
+      "start_fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1"
+    },
+    "scores": {
+      "B": {
+        "critical_error": true,
+        "acceptable": false,
+        "CC": 4,
+        "EG": 5,
+        "CIC": 4,
+        "QR": 5,
+        "PV": 4,
+        "PLA": 5
+      },
+      "C": {
+        "critical_error": false,
+        "acceptable": true,
+        "CC": 5,
+        "EG": 5,
+        "CIC": 5,
+        "QR": 5,
+        "PV": 5,
+        "PLA": 5
+      }
+    },
+    "preference": "C",
+    "qualitative": {
+      "B": "First line is wrong. King stays with the pawn and you are making the e3 square open for the pawn. ",
+      "C": ""
+    },
+    "ideal_reasoning": "",
+    "answers": {
+      "B": {
+        "answer": "Play 1. Kd3, bringing your king toward the pawn before advancing it. A sensible continuation is 1. Kd3 Kd5 2. e3 Ke5 3. e4 Kd6 4. Kd4 Ke6 5. e5 Kd7; Black can keep the king in front of the pawn, so this is essentially drawn with accurate play. The practical aim is to support the pawn with your king, not to push it forward alone.",
+        "tools": [
+          "analyze_position"
+        ],
+        "claims": [
+          {
+            "text": "1. Kd3 is the best move.",
+            "checked": "Kd3 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 15 cp, e3d3 15 cp (mover's view)"
+            }
+          },
+          {
+            "text": "A sensible continuation is 1. Kd3 Kd5 2. e3 Ke5 3. e4 Kd6 4. Kd4 Ke6 5. e5 Kd7.",
+            "checked": "the moves Kd3 Kd5 e3 Ke5 e4 Kd6 Kd4 Ke6 e5 Kd7 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "all 10 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      },
+      "C": {
+        "answer": "Play 1.Kd3 first. It clears e3 so the pawn can advance while your king stays active; don\u2019t rush the pawn before making room for it. For example, 1.Kd3 Kd5 2.e3 Ke5 3.e4 Kd6 4.Kd4 Ke6 5.e5 Kd7, and Black has kept the king in front of the pawn. With accurate defense, this is a draw, so aim to make Black defend precisely rather than expecting to force a win.",
+        "tools": [
+          "analyze_position"
+        ],
+        "claims": [
+          {
+            "text": "Play 1.Kd3 first.",
+            "checked": "Kd3 is within 0.3 pawns of the engine's best move",
+            "verdict": "supported",
+            "result": {
+              "id": "c0",
+              "verdict": "supported",
+              "reason": "best 15 cp, e3d3 15 cp (mover's view)"
+            }
+          },
+          {
+            "text": "For example, 1.Kd3 Kd5 2.e3 Ke5 3.e4 Kd6 4.Kd4 Ke6 5.e5 Kd7.",
+            "checked": "the moves Kd3 Kd5 e3 Ke5 e4 Kd6 Kd4 Ke6 e5 Kd7 can be played",
+            "verdict": "supported",
+            "result": {
+              "id": "c1",
+              "verdict": "supported",
+              "reason": "all 10 moves are legal"
+            }
+          }
+        ],
+        "error": null,
+        "review_move_calls": 0
+      }
+    }
+  }
+]

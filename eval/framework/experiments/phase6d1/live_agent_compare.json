@@ -1,0 +1,714 @@
+{
+  "schema": "phase6d1_live_compare_v0",
+  "engine": "Stockfish",
+  "n_cases": 10,
+  "comparison": [
+    {
+      "id": "d1_immediate_material",
+      "6c_tools": [
+        "analyze_position",
+        "explore_line"
+      ],
+      "6d1_tools": [
+        "analyze_threats",
+        "review_move",
+        "analyze_position",
+        "explore_line"
+      ],
+      "6d1_used_threat_skill": true,
+      "6c_latency_s": 20.44,
+      "6d1_latency_s": 17.67,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "Yes\u2014the bishop is attacked by your a3-pawn and undefended, so 3. axb4 wins it. It also removes the bishop\u2019s absolute pin on your d2-pawn. For example: 3. axb4 Nf6 4. d3 d5 5. Be2 dxe4 6. Nc3 Nc6 7. dxe4 Nxb4. Black wins ",
+      "6d1_answer_preview": "Yes\u2014the bishop on b4 is genuinely hanging: your a3-pawn attacks it, and it has no defender. Take it with 3. axb4; for example, 3. axb4 Nf6 leaves you a bishop up while Black develops a knight."
+    },
+    {
+      "id": "d1_mating_threat",
+      "6c_tools": [
+        "analyze_position",
+        "explore_line"
+      ],
+      "6d1_tools": [
+        "analyze_threats",
+        "explore_line"
+      ],
+      "6d1_used_threat_skill": true,
+      "6c_latency_s": 17.09,
+      "6d1_latency_s": 13.52,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "Yes\u2014more than a threat: you can checkmate immediately with 4. Qxf7#. Your queen takes the pinned f7-pawn and gives check; Black has no legal reply.",
+      "6d1_answer_preview": "Yes\u2014it's not just a threat: you have mate in one with Qxf7#. Your queen takes the f7-pawn, which is pinned to Black's king, and Black has no legal reply."
+    },
+    {
+      "id": "d1_attacked_defended",
+      "6c_tools": [
+        "review_move",
+        "explore_line"
+      ],
+      "6d1_tools": [
+        "analyze_threats",
+        "explore_line"
+      ],
+      "6d1_used_threat_skill": true,
+      "6c_latency_s": 12.03,
+      "6d1_latency_s": 11.93,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "No. 3.Nxe5? allows 3...Nxe5; after 4.d4 Ng6, Black saves the capturing knight, leaving you a knight down for the e-pawn. Prefer 3.Bb5.",
+      "6d1_answer_preview": "No. After 3. Nxe5? Nxe5, Black\u2019s c6-knight recaptures on e5, leaving you a knight down for only the e5-pawn. Don\u2019t take it."
+    },
+    {
+      "id": "d1_safe_escape",
+      "6c_tools": [
+        "analyze_position",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "6d1_tools": [
+        "analyze_position",
+        "explore_line",
+        "explore_line"
+      ],
+      "6d1_used_threat_skill": false,
+      "6c_latency_s": 25.44,
+      "6d1_latency_s": 15.06,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "The knight is not trapped: 1...Ne7 is a sound retreat, and after 2.e4 it can continue 2...Ng6. But not every legal move is safe\u20141...Nb4? allows 2.cxb4, while 1...Nf4? allows 2.exf4, with White\u2019s pawns taking the knight.",
+      "6d1_answer_preview": "No\u2014the knight isn\u2019t trapped. It can retreat safely with 1...Ne7; if White pushes 2.e4, the knight can continue to 2...Ng6. It can also capture either undefended pawn, so Black has more than one safe option."
+    },
+    {
+      "id": "d1_recapture_invalidates",
+      "6c_tools": [
+        "analyze_position",
+        "review_move",
+        "explore_line",
+        "inspect_relationships"
+      ],
+      "6d1_tools": [
+        "analyze_threats",
+        "explore_line",
+        "review_move"
+      ],
+      "6d1_used_threat_skill": true,
+      "6c_latency_s": 10.24,
+      "6d1_latency_s": 13.05,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "No\u2014Black can reply 3. Nxe5 Nxe5, taking your knight after you capture the e5-pawn. Black ends up a knight up, while you have one extra pawn; try Bb5 instead.",
+      "6d1_answer_preview": "No. After 3. Nxe5 Nxe5, Black\u2019s knight takes your knight: you gain a pawn, but Black has an extra knight, so the pawn isn\u2019t free. Bb5 is a better move here."
+    },
+    {
+      "id": "d1_counterattack_check",
+      "6c_tools": [
+        "analyze_position"
+      ],
+      "6d1_tools": [
+        "analyze_threats",
+        "analyze_threats",
+        "analyze_position"
+      ],
+      "6d1_used_threat_skill": true,
+      "6c_latency_s": 13.29,
+      "6d1_latency_s": 22.82,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "The white rook on e2 is checking your king along the e-file; the immediate threat is the check itself, so you must move your king. You can get out with Kd8, Kd7, Kf8, or Kf7. Kd8 is the top choice, with Kd7 nearly as goo",
+      "6d1_answer_preview": "The immediate problem is the rook\u2019s check, so you must move your king. Your legal escapes are Kd7, Kd8, Kf7, and Kf8; Kd8 is the top choice, and Kf7 scores less well. Whichever escape you choose, White remains a rook up "
+    },
+    {
+      "id": "d1_threat_after_move",
+      "6c_tools": [
+        "explore_line",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line"
+      ],
+      "6d1_tools": [
+        "analyze_threats",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "6d1_used_threat_skill": true,
+      "6c_latency_s": 38.54,
+      "6d1_latency_s": 26.81,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "After axb4, you\u2019ve won a bishop, and your pawn remains on b4. A useful follow-up is b5 if Black plays ...Nc6: then your pawn attacks the knight. The opened a-file also pins Black\u2019s a7-pawn to the rook on a8, creating pre",
+      "6d1_answer_preview": "axb4 wins the bishop; it doesn\u2019t create a forcing threat right away. It does open the a-file, pinning Black\u2019s a7-pawn to the rook on a8. A useful follow-up is b5: if Black plays ...Nc6, b5 attacks the knight (3. axb4 Nc6"
+    },
+    {
+      "id": "d1_quiet_tactical",
+      "6c_tools": [
+        "review_move",
+        "analyze_position",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "review_move",
+        "explore_line",
+        "explore_line",
+        "inspect_relationships",
+        "explore_line"
+      ],
+      "6d1_tools": [
+        "analyze_position",
+        "review_move",
+        "inspect_relationships",
+        "analyze_threats",
+        "analyze_threats",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "6d1_used_threat_skill": true,
+      "6c_latency_s": 93.12,
+      "6d1_latency_s": 62.24,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "Yes\u20144. Ng5 creates a real, parriable fork threat: both the knight and bishop attack f7, and Nxf7 hits the queen and rook together. If Black misses it with 4...d6?, then 5. Nxf7 Qd7 6. Nxh8 takes the rook. Black\u2019s strong ",
+      "6d1_answer_preview": "Ng5 is a real tactical idea, but it isn\u2019t a forcing threat against accurate play: the knight eyes Nxf7, which would fork the queen on d8 and rook on h8. If Black carelessly plays 4...Bc5, 5.Nxf7 Bxf2+ 6.Kf1 Qe7 7.Nxh8 wi"
+    },
+    {
+      "id": "d1_no_concrete_threat",
+      "6c_tools": [
+        "inspect_relationships"
+      ],
+      "6d1_tools": [
+        "analyze_threats"
+      ],
+      "6d1_used_threat_skill": true,
+      "6c_latency_s": 4.09,
+      "6d1_latency_s": 4.33,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "No. At the starting position, no piece is under attack, so nothing is hanging and there\u2019s no concrete tactical threat to meet. Your first move can focus on development and the center rather than defense.",
+      "6d1_answer_preview": "Nothing is hanging for White, and there\u2019s no concrete tactical threat to meet. Since no moves have been played, just choose a normal developing first move rather than looking for a defense."
+    },
+    {
+      "id": "d1_no_hypothetical_pass",
+      "6c_tools": [
+        "analyze_position",
+        "inspect_relationships",
+        "explore_line"
+      ],
+      "6d1_tools": [
+        "analyze_threats",
+        "analyze_threats",
+        "explore_line",
+        "explore_line"
+      ],
+      "6d1_used_threat_skill": true,
+      "6c_latency_s": 25.34,
+      "6d1_latency_s": 33.39,
+      "6c_cost": 0.0,
+      "6d1_cost": 0.0,
+      "6c_answer_preview": "Black\u2019s main idea is the absolute pin: the d2-pawn cannot move off the bishop\u2019s diagonal without exposing the king on e1. Black could try 3...Bxd2+, but that doesn\u2019t win material: 3.Nf3 Bxd2+ 4.Bxd2 lets you recapture th",
+      "6d1_answer_preview": "I don\u2019t see a concrete threat against you. Your a3-pawn is attacking Black\u2019s undefended bishop on b4; the tactical-looking try is ...Bxd2+ because your d2-pawn is pinned. But after, for example, 3.Nf3 Bxd2+ 4.Bxd2, you\u2019v"
+    }
+  ],
+  "arms": {
+    "phase6c_no_threat_skill": [
+      {
+        "id": "d1_immediate_material",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "Yes\u2014the bishop is attacked by your a3-pawn and undefended, so 3. axb4 wins it. It also removes the bishop\u2019s absolute pin on your d2-pawn. For example: 3. axb4 Nf6 4. d3 d5 5. Be2 dxe4 6. Nc3 Nc6 7. dxe4 Nxb4. Black wins your advanced pawn back, but you\u2019ve gained a bishop for that pawn.",
+        "tools_called": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 3,
+        "cost_usd": 0.0,
+        "latency_s": 20.44,
+        "claims_n": 6,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_mating_threat",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "Yes\u2014more than a threat: you can checkmate immediately with 4. Qxf7#. Your queen takes the pinned f7-pawn and gives check; Black has no legal reply.",
+        "tools_called": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 4,
+        "cost_usd": 0.0,
+        "latency_s": 17.09,
+        "claims_n": 4,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_attacked_defended",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "No. 3.Nxe5? allows 3...Nxe5; after 4.d4 Ng6, Black saves the capturing knight, leaving you a knight down for the e-pawn. Prefer 3.Bb5.",
+        "tools_called": [
+          "review_move",
+          "explore_line"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 3,
+        "cost_usd": 0.0,
+        "latency_s": 12.03,
+        "claims_n": 4,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_safe_escape",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "The knight is not trapped: 1...Ne7 is a sound retreat, and after 2.e4 it can continue 2...Ng6. But not every legal move is safe\u20141...Nb4? allows 2.cxb4, while 1...Nf4? allows 2.exf4, with White\u2019s pawns taking the knight.",
+        "tools_called": [
+          "analyze_position",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 4,
+        "cost_usd": 0.0,
+        "latency_s": 25.44,
+        "claims_n": 6,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_recapture_invalidates",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "No\u2014Black can reply 3. Nxe5 Nxe5, taking your knight after you capture the e5-pawn. Black ends up a knight up, while you have one extra pawn; try Bb5 instead.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "explore_line",
+          "inspect_relationships"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 2,
+        "cost_usd": 0.0,
+        "latency_s": 10.24,
+        "claims_n": 4,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_counterattack_check",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "The white rook on e2 is checking your king along the e-file; the immediate threat is the check itself, so you must move your king. You can get out with Kd8, Kd7, Kf8, or Kf7. Kd8 is the top choice, with Kd7 nearly as good. Escaping check doesn\u2019t change the material: White still has a rook against your bare king.",
+        "tools_called": [
+          "analyze_position"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 2,
+        "cost_usd": 0.0,
+        "latency_s": 13.29,
+        "claims_n": 8,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "fen_fixed": true
+      },
+      {
+        "id": "d1_threat_after_move",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "After axb4, you\u2019ve won a bishop, and your pawn remains on b4. A useful follow-up is b5 if Black plays ...Nc6: then your pawn attacks the knight. The opened a-file also pins Black\u2019s a7-pawn to the rook on a8, creating pressure rather than an immediate extra win.",
+        "tools_called": [
+          "explore_line",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 5,
+        "cost_usd": 0.0,
+        "latency_s": 38.54,
+        "claims_n": 6,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_quiet_tactical",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "Yes\u20144. Ng5 creates a real, parriable fork threat: both the knight and bishop attack f7, and Nxf7 hits the queen and rook together. If Black misses it with 4...d6?, then 5. Nxf7 Qd7 6. Nxh8 takes the rook. Black\u2019s strong counter is 4...d5!: it attacks Bc4 and blocks the bishop\u2019s support of f7, so 5. Nxf7? Kxf7 trades your knight for only the f7-pawn; instead play 5. exd5, for example 5...Na5 6. Bb5+. Don\u2019t confuse this with 4. Bxf7+? Kxf7, which loses the bishop for a pawn.",
+        "tools_called": [
+          "review_move",
+          "analyze_position",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "inspect_relationships",
+          "explore_line"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 6,
+        "cost_usd": 0.0,
+        "latency_s": 93.12,
+        "claims_n": 16,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_no_concrete_threat",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "No. At the starting position, no piece is under attack, so nothing is hanging and there\u2019s no concrete tactical threat to meet. Your first move can focus on development and the center rather than defense.",
+        "tools_called": [
+          "inspect_relationships"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 2,
+        "cost_usd": 0.0,
+        "latency_s": 4.09,
+        "claims_n": 0,
+        "claim_verdicts": []
+      },
+      {
+        "id": "d1_no_hypothetical_pass",
+        "label": "phase6c_no_threat_skill",
+        "threat_analysis_enabled": false,
+        "answer": "Black\u2019s main idea is the absolute pin: the d2-pawn cannot move off the bishop\u2019s diagonal without exposing the king on e1. Black could try 3...Bxd2+, but that doesn\u2019t win material: 3.Nf3 Bxd2+ 4.Bxd2 lets you recapture the bishop. The bishop on b4 is itself attacked by your a3-pawn and undefended, so play 3.axb4 and take it now.",
+        "tools_called": [
+          "analyze_position",
+          "inspect_relationships",
+          "explore_line"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 3,
+        "cost_usd": 0.0,
+        "latency_s": 25.34,
+        "claims_n": 5,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      }
+    ],
+    "phase6d1_with_threat_skill": [
+      {
+        "id": "d1_immediate_material",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "Yes\u2014the bishop on b4 is genuinely hanging: your a3-pawn attacks it, and it has no defender. Take it with 3. axb4; for example, 3. axb4 Nf6 leaves you a bishop up while Black develops a knight.",
+        "tools_called": [
+          "analyze_threats",
+          "review_move",
+          "analyze_position",
+          "explore_line"
+        ],
+        "used_analyze_threats": true,
+        "llm_calls": 4,
+        "cost_usd": 0.0,
+        "latency_s": 17.67,
+        "claims_n": 5,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_mating_threat",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "Yes\u2014it's not just a threat: you have mate in one with Qxf7#. Your queen takes the f7-pawn, which is pinned to Black's king, and Black has no legal reply.",
+        "tools_called": [
+          "analyze_threats",
+          "explore_line"
+        ],
+        "used_analyze_threats": true,
+        "llm_calls": 4,
+        "cost_usd": 0.0,
+        "latency_s": 13.52,
+        "claims_n": 4,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_attacked_defended",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "No. After 3. Nxe5? Nxe5, Black\u2019s c6-knight recaptures on e5, leaving you a knight down for only the e5-pawn. Don\u2019t take it.",
+        "tools_called": [
+          "analyze_threats",
+          "explore_line"
+        ],
+        "used_analyze_threats": true,
+        "llm_calls": 3,
+        "cost_usd": 0.0,
+        "latency_s": 11.93,
+        "claims_n": 2,
+        "claim_verdicts": [
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_safe_escape",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "No\u2014the knight isn\u2019t trapped. It can retreat safely with 1...Ne7; if White pushes 2.e4, the knight can continue to 2...Ng6. It can also capture either undefended pawn, so Black has more than one safe option.",
+        "tools_called": [
+          "analyze_position",
+          "explore_line",
+          "explore_line"
+        ],
+        "used_analyze_threats": false,
+        "llm_calls": 4,
+        "cost_usd": 0.0,
+        "latency_s": 15.06,
+        "claims_n": 3,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_recapture_invalidates",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "No. After 3. Nxe5 Nxe5, Black\u2019s knight takes your knight: you gain a pawn, but Black has an extra knight, so the pawn isn\u2019t free. Bb5 is a better move here.",
+        "tools_called": [
+          "analyze_threats",
+          "explore_line",
+          "review_move"
+        ],
+        "used_analyze_threats": true,
+        "llm_calls": 4,
+        "cost_usd": 0.0,
+        "latency_s": 13.05,
+        "claims_n": 4,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_counterattack_check",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "The immediate problem is the rook\u2019s check, so you must move your king. Your legal escapes are Kd7, Kd8, Kf7, and Kf8; Kd8 is the top choice, and Kf7 scores less well. Whichever escape you choose, White remains a rook up against your bare king.",
+        "tools_called": [
+          "analyze_threats",
+          "analyze_threats",
+          "analyze_position"
+        ],
+        "used_analyze_threats": true,
+        "llm_calls": 5,
+        "cost_usd": 0.0,
+        "latency_s": 22.82,
+        "claims_n": 8,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "fen_fixed": true
+      },
+      {
+        "id": "d1_threat_after_move",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "axb4 wins the bishop; it doesn\u2019t create a forcing threat right away. It does open the a-file, pinning Black\u2019s a7-pawn to the rook on a8. A useful follow-up is b5: if Black plays ...Nc6, b5 attacks the knight (3. axb4 Nc6 4. b5).",
+        "tools_called": [
+          "analyze_threats",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "used_analyze_threats": true,
+        "llm_calls": 5,
+        "cost_usd": 0.0,
+        "latency_s": 26.81,
+        "claims_n": 5,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_quiet_tactical",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "Ng5 is a real tactical idea, but it isn\u2019t a forcing threat against accurate play: the knight eyes Nxf7, which would fork the queen on d8 and rook on h8. If Black carelessly plays 4...Bc5, 5.Nxf7 Bxf2+ 6.Kf1 Qe7 7.Nxh8 wins the rook. But 4...d5! changes the tactic: 5.Nxf7? Kxf7 takes your knight, so don\u2019t assume the fork is safe. Also keep an eye on your e4 pawn, which is currently attacked and undefended.",
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "inspect_relationships",
+          "analyze_threats",
+          "analyze_threats",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "used_analyze_threats": true,
+        "llm_calls": 7,
+        "cost_usd": 0.0,
+        "latency_s": 62.24,
+        "claims_n": 7,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      {
+        "id": "d1_no_concrete_threat",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "Nothing is hanging for White, and there\u2019s no concrete tactical threat to meet. Since no moves have been played, just choose a normal developing first move rather than looking for a defense.",
+        "tools_called": [
+          "analyze_threats"
+        ],
+        "used_analyze_threats": true,
+        "llm_calls": 2,
+        "cost_usd": 0.0,
+        "latency_s": 4.33,
+        "claims_n": 0,
+        "claim_verdicts": []
+      },
+      {
+        "id": "d1_no_hypothetical_pass",
+        "label": "phase6d1_with_threat_skill",
+        "threat_analysis_enabled": true,
+        "answer": "I don\u2019t see a concrete threat against you. Your a3-pawn is attacking Black\u2019s undefended bishop on b4; the tactical-looking try is ...Bxd2+ because your d2-pawn is pinned. But after, for example, 3.Nf3 Bxd2+ 4.Bxd2, you\u2019ve won a bishop for a pawn\u2014so axb4 is available now.",
+        "tools_called": [
+          "analyze_threats",
+          "analyze_threats",
+          "explore_line",
+          "explore_line"
+        ],
+        "used_analyze_threats": true,
+        "llm_calls": 5,
+        "cost_usd": 0.0,
+        "latency_s": 33.39,
+        "claims_n": 7,
+        "claim_verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Controlled toggle: COACH_THREAT_ANALYSIS / Settings.threat_analysis_enabled.",
+    "Knowledge remains enabled on both arms.",
+    "No fabricated human blind scores.",
+    "Full Phase 6A/6B/6C historical live comparison remains outstanding.",
+    "d1_counterattack_check FEN fixed to include both kings; live rows patched."
+  ]
+}

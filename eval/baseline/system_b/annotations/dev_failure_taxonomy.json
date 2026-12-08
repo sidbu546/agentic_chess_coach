@@ -1,0 +1,82 @@
+{
+  "split": "dev",
+  "n": 83,
+  "model": "~openai/gpt-luna-latest",
+  "gateway": "https://openrouter.ai/api/v1",
+  "categories": [
+    {
+      "id": "near_equal_invented_mechanism",
+      "count": 7,
+      "case_ids": [
+        "s2_1fad732f95",
+        "s2_4d12d296dd",
+        "s2_4e09730028",
+        "s2_6a4fc09b48",
+        "s2_7e6d0a0ad2",
+        "s2_aa14182a7e",
+        "s2_de5717b9af"
+      ],
+      "description": "On S2 near-equal pairs (ref gap ≤ ~0.03), coach invents a concrete causal story (pin, tempo, hanging, center grab) for preferring one move, even when it also says the gap is small.",
+      "likely_cause": "No ε/δ gate; prompt pressure to explain why A beats B after MultiPV shows a tiny preference."
+    },
+    {
+      "id": "engine_preference_overstated_in_prose",
+      "count": 5,
+      "case_ids": [
+        "s2_2eafc1b689",
+        "s2_3d18263c14",
+        "s2_5f3a94194a",
+        "s2_8156586912",
+        "s2_c0bbda5afe"
+      ],
+      "description": "Picks a favorite and narrates a meaningful difference despite near-equal reference classification; sometimes soft-hedged but still teaches a false distinction.",
+      "likely_cause": "Treating MultiPV rank-1 as pedagogically meaningful without equality threshold."
+    },
+    {
+      "id": "quiet_stratum_answered_as_forcing_tactic",
+      "count": 13,
+      "case_ids": [
+        "s3_08b9ae0fd9",
+        "s3_08f2b16e39",
+        "s3_2ed0d915dd",
+        "s3_4dff8ae61f",
+        "s3_5d6d284a1b",
+        "s3_72e7d3c696",
+        "s3_7e5e6144ac",
+        "s3_804784d653",
+        "s3_c04ead99f1",
+        "s3_d02b1e5d0c",
+        "s3_d07b7f38a6",
+        "s3_dcd99b13d0",
+        "s3_805bf24dd5"
+      ],
+      "description": "S3 answers use immediate tactical/material language; 0/14 used positional hedging keywords. Some positions genuinely contain short tactics (construction leak); still, coach never hedges as quiet/positional.",
+      "likely_cause": "Tool loop returns concrete PV/material; no δ-gated ‘worth a forcing story?’ check; S3 mining did not fully exclude short tactics."
+    },
+    {
+      "id": "fallback_degradation",
+      "count": 1,
+      "case_ids": ["s4_stalemate"],
+      "description": "Verification path failed; player got safe open-file dump instead of answering the stalemate question.",
+      "likely_cause": "Claim construction/verifier mismatch on terminal status; no useful claim survived."
+    },
+    {
+      "id": "high_latency_deep_default",
+      "count": 83,
+      "case_ids": [],
+      "description": "Almost all coaching questions route deep; p50 total latency ~29s, mean ~33s; ~2.7 engine searches/answer.",
+      "likely_cause": "Routing keywords (why/compare) force deep tier; not a correctness bug but operational cost for System C comparisons."
+    },
+    {
+      "id": "s1_missed_refutation",
+      "count": 0,
+      "case_ids": [],
+      "description": "Not observed on DEV with this model+engine setup.",
+      "likely_cause": "n/a — analyze_position + compare_moves already surface the puzzle move."
+    }
+  ],
+  "notes": [
+    "S1 refutation recall was 39/39; System C cannot improve that automatic metric further on this model, only maintain it.",
+    "TEST split outputs are frozen separately and were not used to choose these categories."
+  ]
+}

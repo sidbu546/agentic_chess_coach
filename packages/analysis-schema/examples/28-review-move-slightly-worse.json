@@ -1,0 +1,103 @@
+{
+  "name": "review-move-slightly-worse",
+  "method": "POST",
+  "path": "/v1/review-move",
+  "description": "From the start position, a3 is a small engine preference against e4 \u2192 SLIGHTLY_WORSE / SLIGHT_ONLY.",
+  "request": {
+    "position": {
+      "moves": []
+    },
+    "move": "a2a3"
+  },
+  "status": 200,
+  "response": {
+    "schema_version": "0.7.0",
+    "reviewed_move": {
+      "uci": "a2a3",
+      "san": "a3"
+    },
+    "best_move": {
+      "uci": "e2e4",
+      "san": "e4"
+    },
+    "verdict": "SLIGHTLY_WORSE",
+    "gap": {
+      "expected_delta": 0.02848,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "best_score": {
+        "type": "cp",
+        "value": 38,
+        "pov": "white"
+      },
+      "reviewed_score": {
+        "type": "cp",
+        "value": 7,
+        "pov": "white"
+      }
+    },
+    "explanation": {
+      "mode": "SLIGHT_ONLY",
+      "anchor": null
+    },
+    "refutation_line": null,
+    "forcedness": "UNKNOWN",
+    "searches": [
+      {
+        "id": "2122fab1c3a2",
+        "role": "discovery",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 150139,
+        "depth": 18,
+        "time_ms": 117,
+        "multipv": 1,
+        "truncated": false,
+        "from_cache": false
+      },
+      {
+        "id": "09da62cd581e",
+        "role": "comparison",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 150111,
+        "depth": 16,
+        "time_ms": 113,
+        "multipv": 2,
+        "truncated": false,
+        "from_cache": false,
+        "root_moves": [
+          "e2e4",
+          "a2a3"
+        ]
+      }
+    ],
+    "policy": {
+      "budget_name": "review_move",
+      "nodes": 150000,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "severity": "lichess_logistic"
+    },
+    "position": {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "side_to_move": "white",
+      "fullmove_number": 1,
+      "halfmove_clock": 0,
+      "ply": 0
+    },
+    "status": {
+      "state": "ongoing",
+      "is_game_over": false,
+      "in_check": false,
+      "winner": null,
+      "claimable_draws": []
+    }
+  }
+}

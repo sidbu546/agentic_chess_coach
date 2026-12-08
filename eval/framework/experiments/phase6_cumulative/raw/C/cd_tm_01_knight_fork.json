@@ -1,0 +1,79 @@
+{
+  "id": "cd_tm_01_knight_fork",
+  "system": "C",
+  "category": "tactical_mechanism",
+  "control": "positive",
+  "level": "beginner",
+  "question": "Why does ...Nc2+ work here? What does the knight attack?",
+  "position": {
+    "start_fen": "4k3/8/8/8/1n6/8/8/R3K3 b - - 0 1",
+    "moves": []
+  },
+  "latency_s": 9.338,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "...Nc2+ (knight from b4 to c2, check) is a fork: the knight attacks the white king on e1 and the rook on a1. White must answer the check, and the rook is undefended, so Black can take it next.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "...Nc2+ is a legal move.",
+      "checked": "Nc2+ can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After ...Nc2+, the knight attacks the white king on e1.",
+      "checked": "after Nc2+: the piece on c2 attacks e1",
+      "verdict": "supported"
+    },
+    {
+      "text": "After ...Nc2+, the knight attacks the rook on a1.",
+      "checked": "after Nc2+: the piece on c2 attacks a1",
+      "verdict": "supported"
+    },
+    {
+      "text": "After ...Nc2+, the rook on a1 is hanging.",
+      "checked": "after Nc2+: the piece on a1 is attacked and undefended",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "...Nc2+ is a legal move.",
+      "sans": [
+        "Nc2+"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7329,
+    "cached_tokens": 6451,
+    "output_tokens": 1549,
+    "reasoning_tokens": 1019,
+    "llm_calls": 2,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.001436,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 10.196
+}

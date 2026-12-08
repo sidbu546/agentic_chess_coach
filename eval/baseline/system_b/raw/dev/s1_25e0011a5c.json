@@ -1,0 +1,233 @@
+{
+  "id": "s1_25e0011a5c",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Ra6.",
+  "position": {
+    "moves": [],
+    "start_fen": "8/8/5rk1/1R2K3/8/8/8/8 b - - 2 51"
+  },
+  "ground_truth": {
+    "contrast_uci": "f6a6",
+    "expected_san": "Rf5+",
+    "expected_uci": "f6f5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f6f5",
+      "e5d4",
+      "f5b5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 33242.3,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.63
+    },
+    {
+      "kind": "analyze",
+      "ms": 6.62,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 90668,
+      "engine_time_ms": 49,
+      "best_uci": "f6f5"
+    },
+    {
+      "kind": "compare",
+      "ms": 3.84,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 6.49
+    },
+    {
+      "kind": "move",
+      "ms": 2.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "position",
+      "ms": 2.06
+    },
+    {
+      "kind": "analyze",
+      "ms": 13.35,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 29327,
+      "engine_time_ms": 10,
+      "best_uci": "d6d7"
+    },
+    {
+      "kind": "move",
+      "ms": 2.84
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "verify",
+      "ms": 3.11,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.88,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.89,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 23.8,
+  "error": null,
+  "answer": "Play 51...Rf5+! The check forces the king off e5, opening the fifth rank so the rook attacks b5; for example, 52.Kd6 Rxb5 leaves Black a rook up. By contrast, 51...Ra6 misses this tactical win\u2014getting the check in first is the point.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "51...Rf5+ is the strongest move.",
+      "checked": "Rf5+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 492 cp, f6f5 492 cp (mover's view)"
+      }
+    },
+    {
+      "text": "51...Rf5+ is better than 51...Ra6.",
+      "checked": "Rf5+ scores better than Ra6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f6f5: 488 cp, f6a6: -1 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 51...Rf5+ 52.Kd6 Rxb5 is legal.",
+      "checked": "the moves Rf5+ Kd6 Rxb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 51...Rf5+ 52.Kd6, the rook on f5 attacks the rook on b5.",
+      "checked": "after Rf5+ Kd6: the piece on f5 attacks b5",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "f5 attacks b5"
+      }
+    },
+    {
+      "text": "After 51...Rf5+ 52.Kd6 52...Rxb5, White is five pawns down in material (a rook).",
+      "checked": "after Rf5+ Kd6 Rxb5: Black is 5 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is -500 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 51...Rf5+ 52.Kd6 Rxb5 is legal.",
+      "sans": [
+        "Rf5+",
+        "Kd6",
+        "Rxb5"
+      ],
+      "ucis": [
+        "f6f5",
+        "e5d6",
+        "f5b5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 13781,
+    "cached_tokens": 12218,
+    "output_tokens": 3175,
+    "reasoning_tokens": 2476,
+    "llm_calls": 4,
+    "cost_usd": 0.001866
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 62.2,
+  "approx_model_ms": 33180.1
+}

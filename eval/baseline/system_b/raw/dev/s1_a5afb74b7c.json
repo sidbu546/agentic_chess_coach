@@ -1,0 +1,338 @@
+{
+  "id": "s1_a5afb74b7c",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxb5.",
+  "position": {
+    "moves": [],
+    "start_fen": "3r3k/6b1/p1p3pp/1p4qn/5N2/3B3Q/PPPB3P/5K2 w - - 4 32"
+  },
+  "ground_truth": {
+    "contrast_uci": "d3b5",
+    "expected_san": "Nxg6+",
+    "expected_uci": "f4g6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f4g6",
+      "g5g6",
+      "d3g6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 30355.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.77
+    },
+    {
+      "kind": "analyze",
+      "ms": 96.84,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 167089,
+      "engine_time_ms": 92,
+      "best_uci": "f4g6"
+    },
+    {
+      "kind": "compare",
+      "ms": 51.34,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 9.79
+    },
+    {
+      "kind": "move",
+      "ms": 11.54
+    },
+    {
+      "kind": "move",
+      "ms": 4.14
+    },
+    {
+      "kind": "move",
+      "ms": 4.15
+    },
+    {
+      "kind": "move",
+      "ms": 3.03
+    },
+    {
+      "kind": "move",
+      "ms": 3.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "position",
+      "ms": 2.54
+    },
+    {
+      "kind": "position",
+      "ms": 3.31
+    },
+    {
+      "kind": "analyze",
+      "ms": 14.12,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 15377,
+      "engine_time_ms": 10,
+      "best_uci": "d8f8"
+    },
+    {
+      "kind": "analyze",
+      "ms": 24.87,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 28355,
+      "engine_time_ms": 12,
+      "best_uci": "d2g5"
+    },
+    {
+      "kind": "move",
+      "ms": 3.44
+    },
+    {
+      "kind": "move",
+      "ms": 2.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "verify",
+      "ms": 40.49,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.46,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.28,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.28,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 187.2,
+  "error": null,
+  "answer": "Play 32. Nxg6+! The check is the key: if 32...Qxg6, then 33. Bxg6 recaptures Black\u2019s queen with your bishop, leaving you four pawns up in material. By contrast, 32. Bxb5? allows 32...Nxf4 33. Bxc6 Nxh3, and Black wins your queen\u2014so take advantage of the tactic rather than grabbing the pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "32. Nxg6+ is the strongest move.",
+      "checked": "Nxg6+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 623 cp, f4g6 623 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The check is the key.",
+      "checked": "after Nxg6+: black is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "black is in check"
+      }
+    },
+    {
+      "text": "If 32...Qxg6, then 33. Bxg6 recaptures Black\u2019s queen with your bishop.",
+      "checked": "the moves Nxg6+ Qxg6 Bxg6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "Leaving you four pawns up in material.",
+      "checked": "after Nxg6+ Qxg6 Bxg6: White is 4 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is 400 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "32. Nxg6+ is much better than 32. Bxb5.",
+      "checked": "Nxg6+ scores better than Bxb5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "f4g6: 602 cp, d3b5: -654 cp (mover's view)"
+      }
+    },
+    {
+      "text": "32...Nxf4 33. Bxc6 Nxh3.",
+      "checked": "the moves Bxb5 Nxf4 Bxc6 Nxh3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "Black is about 13 pawns up in material after that line.",
+      "checked": "after Bxb5 Nxf4 Bxc6 Nxh3: Black is 13 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is -1300 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "32...Nxf4 33. Bxc6 Nxh3.",
+      "sans": [
+        "Bxb5",
+        "Nxf4",
+        "Bxc6",
+        "Nxh3"
+      ],
+      "ucis": [
+        "d3b5",
+        "h5f4",
+        "b5c6",
+        "f4h3"
+      ]
+    },
+    {
+      "title": "If 32...Qxg6, then 33. Bxg6 recaptures Black\u2019s queen with your bishop.",
+      "sans": [
+        "Nxg6+",
+        "Qxg6",
+        "Bxg6"
+      ],
+      "ucis": [
+        "f4g6",
+        "g5g6",
+        "d3g6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 15684,
+    "cached_tokens": 12409,
+    "output_tokens": 3163,
+    "reasoning_tokens": 2206,
+    "llm_calls": 4,
+    "cost_usd": 0.002033
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 307.4,
+  "approx_model_ms": 30048.1
+}

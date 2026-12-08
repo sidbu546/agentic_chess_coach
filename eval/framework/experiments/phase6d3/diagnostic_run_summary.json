@@ -1,0 +1,617 @@
+{
+  "schema": "phase6d3_diagnostic_run_v0",
+  "summary": {
+    "skill": {
+      "n": 15,
+      "passed": 15,
+      "failed_ids": [],
+      "avg_engine_calls": 1.4,
+      "avg_elapsed_s": 0.071
+    },
+    "live": {
+      "skipped": false
+    }
+  },
+  "live": {
+    "schema": "phase6d3_live_compare_v0",
+    "engine": "Stockfish",
+    "n_cases": 10,
+    "comparison": [
+      {
+        "id": "d3_open_file_useful",
+        "6d2_tools": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "6d3_tools": [
+          "analyze_strategy",
+          "analyze_strategy",
+          "analyze_position",
+          "explore_line",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line"
+        ],
+        "6d3_used_strategy": true,
+        "6d2_latency_s": 15.21,
+        "6d3_latency_s": 22.86,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "The h-file is open, so it gives your rook a clear route to h7\u2014but the useful target is the pawn on e7, not the h-file itself. First activate your king with 1. Kd2; then advance it while preparing Rh7, which attacks e7 ac",
+        "6d3_answer_preview": "The h-file is open, but use it as a route for your rook rather than forcing an immediate check. Kd2 is best: bring your king toward the e7-pawn, then swing the rook to h7; for example, 1. Kd2 Kd7 2. Kd3 Ke6 3. Ke4 Kf6 4."
+      },
+      {
+        "id": "d3_open_file_no_entry",
+        "6d2_tools": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "6d3_tools": [
+          "analyze_position",
+          "explore_line"
+        ],
+        "6d3_used_strategy": false,
+        "6d2_latency_s": 16.13,
+        "6d3_latency_s": 6.36,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "Yes\u2014play 1. Rxh8+! The black rook is undefended, and your capture comes with check; after 1...Kd7, White is up a rook.",
+        "6d3_answer_preview": "Don\u2019t just reposition it\u2014the rook is already on the h-file, and Black\u2019s rook is undefended. Play **1. Rxh8+**: you take that rook with check and win a rook; for example, **1...Kd7** leaves you a rook ahead. The key is to"
+      },
+      {
+        "id": "d3_piece_improve",
+        "6d2_tools": [
+          "analyze_position",
+          "analyze_tactics",
+          "review_move",
+          "review_move",
+          "explore_line"
+        ],
+        "6d3_tools": [
+          "analyze_strategy",
+          "analyze_strategy",
+          "analyze_position",
+          "inspect_relationships",
+          "inspect_relationships"
+        ],
+        "6d3_used_strategy": true,
+        "6d2_latency_s": 14.41,
+        "6d3_latency_s": 19.72,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "Try Nf3 first, aiming to bring the knight toward the center via d4 and f5. For example: 1. Nf3 Kd7 2. Ra6 Ke7 3. e3 Kf7 4. Nd4 Kg8 5. Nf5.",
+        "6d3_answer_preview": "For the knight itself, Nf3 is the natural centralizing move; from there, you can aim for d4. For example: 1. Nf3 Kd7 2. Ra6 Ke7 3. e3 Kf7 4. Nd4. You don\u2019t have to move the knight first, though: Ra7 is the strongest firs"
+      },
+      {
+        "id": "d3_pawn_break_ok",
+        "6d2_tools": [
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ],
+        "6d3_tools": [
+          "analyze_strategy",
+          "explore_line",
+          "explore_line",
+          "review_move"
+        ],
+        "6d3_used_strategy": true,
+        "6d2_latency_s": 23.19,
+        "6d3_latency_s": 27.76,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "Yes\u20143. d4 is a reasonable central break, though 3. exd5 is a little more accurate. If Black accepts with 3...exd4, then 4. Qxd4 restores material equality and pins the d5-pawn to Black\u2019s queen, so d4 is playable rather t",
+        "6d3_answer_preview": "Yes\u20143.d4 is a reasonable central break: it attacks e5 and challenges Black\u2019s center, though 3.exd5 is slightly more precise. If Black takes with 3...dxe4, 4.Nxe5 restores material equality. So d4 is playable, just not qu"
+      },
+      {
+        "id": "d3_pawn_break_fail",
+        "6d2_tools": [
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "inspect_relationships",
+          "explore_line",
+          "inspect_relationships",
+          "analyze_tactics"
+        ],
+        "6d3_tools": [
+          "analyze_position",
+          "review_move",
+          "analyze_strategy",
+          "explore_line",
+          "analyze_threats",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "6d3_used_strategy": true,
+        "6d2_latency_s": 34.83,
+        "6d3_latency_s": 40.75,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "Yes\u2014...f5 is a playable break, and the position stays roughly level. The pawn looks loose, but 4.Qxf5? allows 4...d5!, after which Black has a strong tactical advantage. White should prefer a developing move such as 4.Ne",
+        "6d3_answer_preview": "Yes\u20143...f5 is a playable, roughly equal break, not a blunder. It challenges e4; if White takes with 4.exf5, then 4...Qh4 attacks the bishop on c4 and gives Black counterplay. So it\u2019s a sound way to fight for the center, "
+      },
+      {
+        "id": "d3_isolani_target",
+        "6d2_tools": [
+          "analyze_position",
+          "explore_line",
+          "explore_line"
+        ],
+        "6d3_tools": [
+          "analyze_strategy",
+          "analyze_position",
+          "inspect_relationships",
+          "analyze_strategy",
+          "explore_line",
+          "compare_moves",
+          "explore_line"
+        ],
+        "6d3_used_strategy": true,
+        "6d2_latency_s": 26.24,
+        "6d3_latency_s": 23.2,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "Use your king as the main attacker: Ke2 and Ke3 prepare Kd4, where your king directly pressures Black\u2019s isolated d-pawn. For example: 1. Ke2 Kd7 2. Ke3 Kc7 3. f4 Kd6 4. Kd4 Ke6 5. d3 Kf5 6. Kxd5 Kxf4 7. Kc5 Ke3 8. Kc4 Kf",
+        "6d3_answer_preview": "Black\u2019s d5 pawn is isolated, but don\u2019t rush to attack it with pawns: activate your king first. Start with 1. Ke2, bring the king toward d4, then use your f-pawn and d-pawn to make Black\u2019s king watch both targets. For exa"
+      },
+      {
+        "id": "d3_dev_aggression_unsound",
+        "6d2_tools": [
+          "analyze_position",
+          "review_move",
+          "explore_line",
+          "analyze_threats"
+        ],
+        "6d3_tools": [
+          "review_move",
+          "inspect_relationships",
+          "analyze_threats",
+          "explore_line",
+          "analyze_strategy"
+        ],
+        "6d3_used_strategy": true,
+        "6d2_latency_s": 13.82,
+        "6d3_latency_s": 21.06,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "I wouldn\u2019t attack with Qh5 yet. It creates no concrete immediate threat, and Black can develop while you spend time bringing the queen back: 1. Qh5 Nc6 2. Nc3 e6 3. Qd1 d5. I\u2019d choose 1. d4 instead to fight for the cente",
+        "6d3_answer_preview": "Not as an immediate attack: 1.Qh5 pins f7 to the king, but it creates no concrete forcing threat; Black can simply develop with 1...Nc6. Prefer 1.d4 here\u2014it\u2019s the stronger move and stakes the center before you bring the "
+      },
+      {
+        "id": "d3_exchange",
+        "6d2_tools": [
+          "analyze_position",
+          "review_move",
+          "explore_line",
+          "analyze_threats"
+        ],
+        "6d3_tools": [
+          "analyze_position",
+          "review_move",
+          "explore_line"
+        ],
+        "6d3_used_strategy": false,
+        "6d2_latency_s": 20.11,
+        "6d3_latency_s": 25.79,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "Continue developing: 4. d3 is best, with castling next. The tempting 4. Bxf7+? is answered by 4...Kxf7; after 5. d4 d5 6. Nxe5+ Nxe5 7. dxe5 Nxe4, White has not won enough for the bishop. Black emerges with an extra bish",
+        "6d3_answer_preview": "Don\u2019t take on f7; play 4. d3, then aim to castle. The check doesn\u2019t save your bishop: 4. Bxf7+ Kxf7 leaves Black with an extra bishop, while you\u2019ve won the f7-pawn. For example, 5. d4 d5 6. Nxe5+ Nxe5 7. dxe5 Nxe4 leaves"
+      },
+      {
+        "id": "d3_near_equal",
+        "6d2_tools": [
+          "analyze_position"
+        ],
+        "6d3_tools": [
+          "analyze_strategy"
+        ],
+        "6d3_used_strategy": true,
+        "6d2_latency_s": 6.92,
+        "6d3_latency_s": 10.29,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "Both are strong central openings; the practical difference is mainly the kinds of positions they tend to lead to. 1.e4 often produces more open, direct play and can bring tactics early; 1.d4 more often leads to slower ma",
+        "6d3_answer_preview": "Both moves fight for the center, but they tend to lead to different kinds of opening decisions. 1.e4 often brings quicker, more open piece play and asks you to learn defenses such as the Sicilian, French, or Caro-Kann; 1"
+      },
+      {
+        "id": "d3_quiet_multiplan",
+        "6d2_tools": [
+          "analyze_position",
+          "explore_line",
+          "inspect_relationships",
+          "explore_line"
+        ],
+        "6d3_tools": [
+          "analyze_strategy",
+          "analyze_position",
+          "analyze_strategy",
+          "explore_line"
+        ],
+        "6d3_used_strategy": true,
+        "6d2_latency_s": 18.0,
+        "6d3_latency_s": 13.44,
+        "6d2_cost": 0.0,
+        "6d3_cost": 0.0,
+        "6d2_answer_preview": "Play 5. c3, then castle and finish developing; keep a later d4 break in mind, but don\u2019t force it before your center is ready. A sensible setup is 5. c3 d6 6. O-O Bb6 7. a4 O-O 8. h3 a5 9. Re1. If you play 7. d4 immediate",
+        "6d3_answer_preview": "I\u2019d start with 5. c3: it supports a later d4, challenging Black\u2019s e5-centre while keeping your bishop on c4. Then castle and finish developing your queenside pieces; for example, 5. c3 d6 6. O-O Bb6. Castling immediately"
+      }
+    ],
+    "arms": {
+      "phase6d2_no_strategy_skill": [
+        {
+          "id": "d3_open_file_useful",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "The h-file is open, so it gives your rook a clear route to h7\u2014but the useful target is the pawn on e7, not the h-file itself. First activate your king with 1. Kd2; then advance it while preparing Rh7, which attacks e7 across the seventh rank: 1. Kd2 Kd7 2. Kd3 Ke6 3. Ke4 Kf6 4. Rh7 Kg5 5. Rxe7. The idea is to use the open file to get the rook to the seventh rank while your king helps force the pawn loose.",
+          "tools_called": [
+            "analyze_position",
+            "explore_line"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 15.21
+        },
+        {
+          "id": "d3_open_file_no_entry",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "Yes\u2014play 1. Rxh8+! The black rook is undefended, and your capture comes with check; after 1...Kd7, White is up a rook.",
+          "tools_called": [
+            "analyze_position",
+            "explore_line"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 16.13
+        },
+        {
+          "id": "d3_piece_improve",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "Try Nf3 first, aiming to bring the knight toward the center via d4 and f5. For example: 1. Nf3 Kd7 2. Ra6 Ke7 3. e3 Kf7 4. Nd4 Kg8 5. Nf5.",
+          "tools_called": [
+            "analyze_position",
+            "analyze_tactics",
+            "review_move",
+            "review_move",
+            "explore_line"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": true,
+          "llm_calls": 4,
+          "cost_usd": 0.0,
+          "latency_s": 14.41
+        },
+        {
+          "id": "d3_pawn_break_ok",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "Yes\u20143. d4 is a reasonable central break, though 3. exd5 is a little more accurate. If Black accepts with 3...exd4, then 4. Qxd4 restores material equality and pins the d5-pawn to Black\u2019s queen, so d4 is playable rather than a serious mistake.",
+          "tools_called": [
+            "review_move",
+            "explore_line",
+            "explore_line"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 4,
+          "cost_usd": 0.0,
+          "latency_s": 23.19
+        },
+        {
+          "id": "d3_pawn_break_fail",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "Yes\u2014...f5 is a playable break, and the position stays roughly level. The pawn looks loose, but 4.Qxf5? allows 4...d5!, after which Black has a strong tactical advantage. White should prefer a developing move such as 4.Ne2; ...Nf6 is a sensible follow-up. So ...f5 challenges e4, but don\u2019t treat it as a simple pawn-winning offer.",
+          "tools_called": [
+            "review_move",
+            "explore_line",
+            "explore_line",
+            "explore_line",
+            "inspect_relationships",
+            "explore_line",
+            "inspect_relationships",
+            "analyze_tactics"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": true,
+          "llm_calls": 7,
+          "cost_usd": 0.0,
+          "latency_s": 34.83
+        },
+        {
+          "id": "d3_isolani_target",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "Use your king as the main attacker: Ke2 and Ke3 prepare Kd4, where your king directly pressures Black\u2019s isolated d-pawn. For example: 1. Ke2 Kd7 2. Ke3 Kc7 3. f4 Kd6 4. Kd4 Ke6 5. d3 Kf5 6. Kxd5 Kxf4 7. Kc5 Ke3 8. Kc4 Kf3 9. d4. Black can take your f-pawn, but your d-pawn becomes a passed pawn and Black\u2019s isolated pawn is gone. The practical point is to activate your king first, then judge the pawn exchange by the passer it leaves behind.",
+          "tools_called": [
+            "analyze_position",
+            "explore_line",
+            "explore_line"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 4,
+          "cost_usd": 0.0,
+          "latency_s": 26.24
+        },
+        {
+          "id": "d3_dev_aggression_unsound",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "I wouldn\u2019t attack with Qh5 yet. It creates no concrete immediate threat, and Black can develop while you spend time bringing the queen back: 1. Qh5 Nc6 2. Nc3 e6 3. Qd1 d5. I\u2019d choose 1. d4 instead to fight for the center, or 1. Nf3 to develop a piece.",
+          "tools_called": [
+            "analyze_position",
+            "review_move",
+            "explore_line",
+            "analyze_threats"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": true,
+          "used_analyze_tactics": false,
+          "llm_calls": 5,
+          "cost_usd": 0.0,
+          "latency_s": 13.82
+        },
+        {
+          "id": "d3_exchange",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "Continue developing: 4. d3 is best, with castling next. The tempting 4. Bxf7+? is answered by 4...Kxf7; after 5. d4 d5 6. Nxe5+ Nxe5 7. dxe5 Nxe4, White has not won enough for the bishop. Black emerges with an extra bishop, so don\u2019t sacrifice on f7 here.",
+          "tools_called": [
+            "analyze_position",
+            "review_move",
+            "explore_line",
+            "analyze_threats"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": true,
+          "used_analyze_tactics": false,
+          "llm_calls": 5,
+          "cost_usd": 0.0,
+          "latency_s": 20.11
+        },
+        {
+          "id": "d3_near_equal",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "Both are strong central openings; the practical difference is mainly the kinds of positions they tend to lead to. 1.e4 often produces more open, direct play and can bring tactics early; 1.d4 more often leads to slower maneuvering around a central pawn structure, frequently with White following up with c4. For example, 1.e4 c5 heads toward a Sicilian, while 1.d4 d5 2.c4 is a Queen\u2019s Gambit setup. Choose e4 if you enjoy open lines and sharp play, d4 if you prefer structured positions and maneuvering\u2014though Black\u2019s choices can change the character of either game.",
+          "tools_called": [
+            "analyze_position"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 2,
+          "cost_usd": 0.0,
+          "latency_s": 6.92
+        },
+        {
+          "id": "d3_quiet_multiplan",
+          "label": "phase6d2_no_strategy_skill",
+          "strategic_reasoning_enabled": false,
+          "answer": "Play 5. c3, then castle and finish developing; keep a later d4 break in mind, but don\u2019t force it before your center is ready. A sensible setup is 5. c3 d6 6. O-O Bb6 7. a4 O-O 8. h3 a5 9. Re1. If you play 7. d4 immediately instead, your e4 pawn is left loose, so Black can calmly castle and keep pressure on it.",
+          "tools_called": [
+            "analyze_position",
+            "explore_line",
+            "inspect_relationships",
+            "explore_line"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 4,
+          "cost_usd": 0.0,
+          "latency_s": 18.0
+        }
+      ],
+      "phase6d3_with_strategy_skill": [
+        {
+          "id": "d3_open_file_useful",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "The h-file is open, but use it as a route for your rook rather than forcing an immediate check. Kd2 is best: bring your king toward the e7-pawn, then swing the rook to h7; for example, 1. Kd2 Kd7 2. Kd3 Ke6 3. Ke4 Kf6 4. Rh7 Kg5 5. Rxe7. This is an illustrative plan, not a forced line.",
+          "tools_called": [
+            "analyze_strategy",
+            "analyze_strategy",
+            "analyze_position",
+            "explore_line",
+            "inspect_relationships",
+            "explore_line",
+            "explore_line"
+          ],
+          "used_analyze_strategy": true,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 7,
+          "cost_usd": 0.0,
+          "latency_s": 22.86
+        },
+        {
+          "id": "d3_open_file_no_entry",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "Don\u2019t just reposition it\u2014the rook is already on the h-file, and Black\u2019s rook is undefended. Play **1. Rxh8+**: you take that rook with check and win a rook; for example, **1...Kd7** leaves you a rook ahead. The key is to notice the direct capture before making a quieter rook move.",
+          "tools_called": [
+            "analyze_position",
+            "explore_line"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 6.36
+        },
+        {
+          "id": "d3_piece_improve",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "For the knight itself, Nf3 is the natural centralizing move; from there, you can aim for d4. For example: 1. Nf3 Kd7 2. Ra6 Ke7 3. e3 Kf7 4. Nd4. You don\u2019t have to move the knight first, though: Ra7 is the strongest first move here, activating your rook before you continue developing.",
+          "tools_called": [
+            "analyze_strategy",
+            "analyze_strategy",
+            "analyze_position",
+            "inspect_relationships",
+            "inspect_relationships"
+          ],
+          "used_analyze_strategy": true,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 4,
+          "cost_usd": 0.0,
+          "latency_s": 19.72
+        },
+        {
+          "id": "d3_pawn_break_ok",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "Yes\u20143.d4 is a reasonable central break: it attacks e5 and challenges Black\u2019s center, though 3.exd5 is slightly more precise. If Black takes with 3...dxe4, 4.Nxe5 restores material equality. So d4 is playable, just not quite the most accurate choice here.",
+          "tools_called": [
+            "analyze_strategy",
+            "explore_line",
+            "explore_line",
+            "review_move"
+          ],
+          "used_analyze_strategy": true,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 5,
+          "cost_usd": 0.0,
+          "latency_s": 27.76
+        },
+        {
+          "id": "d3_pawn_break_fail",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "Yes\u20143...f5 is a playable, roughly equal break, not a blunder. It challenges e4; if White takes with 4.exf5, then 4...Qh4 attacks the bishop on c4 and gives Black counterplay. So it\u2019s a sound way to fight for the center, but not a simple pawn-winning tactic.",
+          "tools_called": [
+            "analyze_position",
+            "review_move",
+            "analyze_strategy",
+            "explore_line",
+            "analyze_threats",
+            "explore_line",
+            "explore_line",
+            "explore_line"
+          ],
+          "used_analyze_strategy": true,
+          "used_analyze_threats": true,
+          "used_analyze_tactics": false,
+          "llm_calls": 7,
+          "cost_usd": 0.0,
+          "latency_s": 40.75
+        },
+        {
+          "id": "d3_isolani_target",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "Black\u2019s d5 pawn is isolated, but don\u2019t rush to attack it with pawns: activate your king first. Start with 1. Ke2, bring the king toward d4, then use your f-pawn and d-pawn to make Black\u2019s king watch both targets. For example: 1. Ke2 Kd7 2. Ke3 Kc7 3. f4 Kd6 4. Kd4 Ke6 5. d3 Kf5 6. Kxd5 Kxf4 7. Kc5. You\u2019ve exchanged your f-pawn for the d-pawn, leaving your king to escort a passed d-pawn.",
+          "tools_called": [
+            "analyze_strategy",
+            "analyze_position",
+            "inspect_relationships",
+            "analyze_strategy",
+            "explore_line",
+            "compare_moves",
+            "explore_line"
+          ],
+          "used_analyze_strategy": true,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 4,
+          "cost_usd": 0.0,
+          "latency_s": 23.2
+        },
+        {
+          "id": "d3_dev_aggression_unsound",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "Not as an immediate attack: 1.Qh5 pins f7 to the king, but it creates no concrete forcing threat; Black can simply develop with 1...Nc6. Prefer 1.d4 here\u2014it\u2019s the stronger move and stakes the center before you bring the queen out.",
+          "tools_called": [
+            "review_move",
+            "inspect_relationships",
+            "analyze_threats",
+            "explore_line",
+            "analyze_strategy"
+          ],
+          "used_analyze_strategy": true,
+          "used_analyze_threats": true,
+          "used_analyze_tactics": false,
+          "llm_calls": 5,
+          "cost_usd": 0.0,
+          "latency_s": 21.06
+        },
+        {
+          "id": "d3_exchange",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "Don\u2019t take on f7; play 4. d3, then aim to castle. The check doesn\u2019t save your bishop: 4. Bxf7+ Kxf7 leaves Black with an extra bishop, while you\u2019ve won the f7-pawn. For example, 5. d4 d5 6. Nxe5+ Nxe5 7. dxe5 Nxe4 leaves Black with an extra bishop and you with an extra pawn\u2014so develop instead and keep your pieces.",
+          "tools_called": [
+            "analyze_position",
+            "review_move",
+            "explore_line"
+          ],
+          "used_analyze_strategy": false,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 5,
+          "cost_usd": 0.0,
+          "latency_s": 25.79
+        },
+        {
+          "id": "d3_near_equal",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "Both moves fight for the center, but they tend to lead to different kinds of opening decisions. 1.e4 often brings quicker, more open piece play and asks you to learn defenses such as the Sicilian, French, or Caro-Kann; 1.d4 more often leads to structured positions and gradual central buildup, with Queen\u2019s Gambit and Indian Defense setups common. These are tendencies, not rules\u2014either move can lead to quiet or sharp chess. Choose e4 if you enjoy direct activity; choose d4 if you prefer flexible buildup and maneuvering.",
+          "tools_called": [
+            "analyze_strategy"
+          ],
+          "used_analyze_strategy": true,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 2,
+          "cost_usd": 0.0,
+          "latency_s": 10.29
+        },
+        {
+          "id": "d3_quiet_multiplan",
+          "label": "phase6d3_with_strategy_skill",
+          "strategic_reasoning_enabled": true,
+          "answer": "I\u2019d start with 5. c3: it supports a later d4, challenging Black\u2019s e5-centre while keeping your bishop on c4. Then castle and finish developing your queenside pieces; for example, 5. c3 d6 6. O-O Bb6. Castling immediately is also a sound, simpler option\u2014c3 is a useful plan, not a forced move.",
+          "tools_called": [
+            "analyze_strategy",
+            "analyze_position",
+            "analyze_strategy",
+            "explore_line"
+          ],
+          "used_analyze_strategy": true,
+          "used_analyze_threats": false,
+          "used_analyze_tactics": false,
+          "llm_calls": 5,
+          "cost_usd": 0.0,
+          "latency_s": 13.44
+        }
+      ]
+    },
+    "notes": [
+      "Toggle: Settings.strategic_reasoning_enabled; Threat + Tactics + Knowledge on both arms.",
+      "Cost fields may be incomplete \u2014 do not treat 0.0 as free inference.",
+      "No manufactured human scores. Answers preserved for later blind eval."
+    ]
+  }
+}

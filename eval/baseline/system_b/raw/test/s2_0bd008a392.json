@@ -1,0 +1,233 @@
+{
+  "id": "s2_0bd008a392",
+  "stratum": "S2",
+  "split": "test",
+  "question": "I am White. Between cxd5 and e3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/ppp1bppp/n3pn2/3p2B1/2PP4/8/PP2PPPP/RN1QKBNR w KQkq - 4 6"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "cxd5",
+    "move_a_uci": "c4d5",
+    "move_b_san": "e3",
+    "move_b_uci": "e2e3",
+    "ref_cp": [
+      -9,
+      -30
+    ],
+    "ref_gap_expected": 0.0193,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 16352.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.55
+    },
+    {
+      "kind": "analyze",
+      "ms": 311.45,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 402661,
+      "engine_time_ms": 305,
+      "best_uci": "c4d5"
+    },
+    {
+      "kind": "compare",
+      "ms": 550.67,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.51
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "verify",
+      "ms": 98.31,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 862.1,
+  "error": null,
+  "answer": "Play 6. cxd5. There is a modest but meaningful difference: it\u2019s the more accurate move and keeps the position roughly equal, while 6. e3 lets Black get a small edge with \u2026c5. After 6. cxd5 Qxd5 7. Nf3 Qa5+ 8. Bd2 Qb6 9. e3, you\u2019ve resolved the pressure on c4 and can continue developing; e3 is playable, but it leaves Black the more comfortable central play.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "6. cxd5 is the best move.",
+      "checked": "cxd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -10 cp, c4d5 -10 cp (mover's view)"
+      }
+    },
+    {
+      "text": "6. cxd5 is more accurate than 6. e3.",
+      "checked": "cxd5 scores better than e3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c4d5: -10 cp, e2e3: -35 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 6. cxd5 Qxd5 7. Nf3 Qa5+ 8. Bd2 Qb6 9. e3 is legal.",
+      "checked": "the moves cxd5 Qxd5 Nf3 Qa5+ Bd2 Qb6 e3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 7 moves are legal"
+      }
+    },
+    {
+      "text": "The line 6. e3 c5 is legal.",
+      "checked": "the moves e3 c5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "The white pawn on c4 is attacked and not defended.",
+      "checked": "the piece on c4 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "c4 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "c4",
+              "type": "pawn",
+              "color": "white"
+            },
+            "attackers": [
+              {
+                "square": "d5",
+                "type": "pawn",
+                "color": "black"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 6. cxd5 Qxd5 7. Nf3 Qa5+ 8. Bd2 Qb6 9. e3 is legal.",
+      "sans": [
+        "cxd5",
+        "Qxd5",
+        "Nf3",
+        "Qa5+",
+        "Bd2",
+        "Qb6",
+        "e3"
+      ],
+      "ucis": [
+        "c4d5",
+        "d8d5",
+        "g1f3",
+        "d5a5",
+        "g5d2",
+        "a5b6",
+        "e2e3"
+      ]
+    },
+    {
+      "title": "The line 6. e3 c5 is legal.",
+      "sans": [
+        "e3",
+        "c5"
+      ],
+      "ucis": [
+        "e2e3",
+        "c7c5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6668,
+    "cached_tokens": 5337,
+    "output_tokens": 1732,
+    "reasoning_tokens": 1034,
+    "llm_calls": 2,
+    "cost_usd": 0.001052
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 981.5,
+  "approx_model_ms": 15371.2
+}

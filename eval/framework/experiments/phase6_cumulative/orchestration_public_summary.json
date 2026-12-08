@@ -1,0 +1,96 @@
+{
+  "schema": "phase6_cumulative_orchestration_public_summary_v0",
+  "note": "Category aggregates only \u2014 case-level D traces sealed until ratings lock.",
+  "category_means": {
+    "move_review": {
+      "C": {
+        "mean_latency_s": 11.021,
+        "mean_llm_calls": 2.0,
+        "sum_cost_repaired": 0.006311
+      },
+      "D": {
+        "mean_latency_s": 26.239,
+        "mean_llm_calls": 3.5,
+        "sum_cost_repaired": 0.017667,
+        "strategy_calls": 1
+      }
+    },
+    "threat_understanding": {
+      "C": {
+        "mean_latency_s": 25.303,
+        "mean_llm_calls": 4.5,
+        "sum_cost_repaired": 0.016338
+      },
+      "D": {
+        "mean_latency_s": 26.004,
+        "mean_llm_calls": 3.75,
+        "sum_cost_repaired": 0.017369,
+        "strategy_calls": 1
+      }
+    },
+    "tactical_mechanism": {
+      "C": {
+        "mean_latency_s": 21.572,
+        "mean_llm_calls": 3.0,
+        "sum_cost_repaired": 0.013013
+      },
+      "D": {
+        "mean_latency_s": 33.74,
+        "mean_llm_calls": 4.5,
+        "sum_cost_repaired": 0.022673,
+        "strategy_calls": 2
+      }
+    },
+    "quiet_positional": {
+      "C": {
+        "mean_latency_s": 22.948,
+        "mean_llm_calls": 3.5,
+        "sum_cost_repaired": 0.014041
+      },
+      "D": {
+        "mean_latency_s": 39.953,
+        "mean_llm_calls": 6.25,
+        "sum_cost_repaired": 0.028023,
+        "strategy_calls": 4
+      }
+    },
+    "strategic_plan": {
+      "C": {
+        "mean_latency_s": 36.553,
+        "mean_llm_calls": 5.75,
+        "sum_cost_repaired": 0.023048
+      },
+      "D": {
+        "mean_latency_s": 54.743,
+        "mean_llm_calls": 6.75,
+        "sum_cost_repaired": 0.03897,
+        "strategy_calls": 21
+      }
+    },
+    "near_equal": {
+      "C": {
+        "mean_latency_s": 32.128,
+        "mean_llm_calls": 4.0,
+        "sum_cost_repaired": 0.020423
+      },
+      "D": {
+        "mean_latency_s": 51.315,
+        "mean_llm_calls": 6.0,
+        "sum_cost_repaired": 0.036561,
+        "strategy_calls": 6
+      }
+    }
+  },
+  "skill_totals_D": {
+    "analyze_strategy": 35,
+    "review_move": 23,
+    "analyze_tactics": 7,
+    "analyze_threats": 6,
+    "explore_line": 50,
+    "analyze_position": 17,
+    "inspect_relationships": 12
+  },
+  "n_cases_with_consecutive_skill_repeat": 14,
+  "n_cases_flagged_for_post_eval_review": 8,
+  "sealed_path": "orchestration_analysis_sealed.json"
+}

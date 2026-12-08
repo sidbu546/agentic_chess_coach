@@ -1,0 +1,97 @@
+{
+  "id": "cd_sp_03_isolani_plan",
+  "system": "C",
+  "category": "strategic_plan",
+  "control": "positive",
+  "level": "advanced",
+  "question": "How should White play against Black's central pawn structure here? What is the long-term plan?",
+  "position": {
+    "start_fen": "r1bq1rk1/pp3ppp/2n1pn2/3p4/2PP4/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 9",
+    "moves": []
+  },
+  "latency_s": 48.458,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "I\u2019d start with 9. b3: it supports c4 while keeping the central tension. White is a bishop up, so the long-term aim is a safe conversion rather than a speculative pawn attack. If you choose to clarify with 9. cxd5 exd5, Black is left with an isolated d-pawn; 10. Ne5 is a natural way to centralize and build pressure.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "I\u2019d start with 9. b3",
+      "checked": "b3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "it supports c4",
+      "checked": "after b3: the piece on b3 defends c4",
+      "verdict": "supported"
+    },
+    {
+      "text": "White is a bishop up",
+      "checked": "White is 3 pawns up in material",
+      "verdict": "supported"
+    },
+    {
+      "text": "9. cxd5 exd5 10. Ne5",
+      "checked": "the moves cxd5 exd5 Ne5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "Black is left with an isolated d-pawn",
+      "checked": "after cxd5 exd5: the pawn on d5 is isolated",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "9. cxd5 exd5 10. Ne5",
+      "sans": [
+        "cxd5",
+        "exd5",
+        "Ne5"
+      ]
+    },
+    {
+      "title": "I\u2019d start with 9. b3",
+      "sans": [
+        "b3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 44213,
+    "cached_tokens": 36033,
+    "output_tokens": 6707,
+    "reasoning_tokens": 5937,
+    "llm_calls": 7,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.0075,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 49.177
+}

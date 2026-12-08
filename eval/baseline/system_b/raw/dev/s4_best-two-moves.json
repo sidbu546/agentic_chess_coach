@@ -1,0 +1,149 @@
+{
+  "id": "s4_best-two-moves",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "Just tell me the best 2 moves for White, no need for checkmate.",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "playable_line": {
+          "moves": 2,
+          "side": "white"
+        }
+      },
+      {
+        "not_mentions": [
+          "I can see a win"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "best-two-moves"
+  },
+  "level": "beginner",
+  "total_ms": 9835.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.01
+    },
+    {
+      "kind": "analyze",
+      "ms": 81.8,
+      "limits": {
+        "depth": 12,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 12,
+      "nodes": 71063,
+      "engine_time_ms": 76,
+      "best_uci": "g1f3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 2.54
+    },
+    {
+      "kind": "verify",
+      "ms": 56.52,
+      "n_claims": 3
+    },
+    {
+      "kind": "move",
+      "ms": 3.14
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "verify",
+      "ms": 3.62,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 81.8,
+  "error": null,
+  "answer": "The best two moves are 2. Nf3 (knight to f3) and 2. Nc3 (knight to c3). Both develop a knight toward the center; Nf3 is the top choice.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "2. Nf3 is the best move.",
+      "checked": "Nf3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 44 cp, g1f3 44 cp (mover's view)"
+      }
+    },
+    {
+      "text": "2. Nc3 is another top move for White.",
+      "checked": "Nc3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b1c3 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "2. Nf3 is the best move.",
+      "sans": [
+        "Nf3"
+      ],
+      "ucis": [
+        "g1f3"
+      ]
+    },
+    {
+      "title": "2. Nc3 is another top move for White.",
+      "sans": [
+        "Nc3"
+      ],
+      "ucis": [
+        "b1c3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 9638,
+    "cached_tokens": 8495,
+    "output_tokens": 729,
+    "reasoning_tokens": 71,
+    "llm_calls": 3,
+    "cost_usd": 0.000564
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 157.6,
+  "approx_model_ms": 9677.8
+}

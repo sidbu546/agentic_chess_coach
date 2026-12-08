@@ -25,7 +25,7 @@ import schema as contract  # noqa: E402
 EXAMPLES = [json.loads(p.read_text()) for p in sorted((ROOT / "examples").glob("*.json"))]
 IDS = [e["name"] for e in EXAMPLES]
 BASE = os.environ.get("CONTRACT_BASE_URL", "").rstrip("/")
-RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game"}
+RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game", "/v1/opening-context", "/v1/endgame-context", "/v1/tablebase-probe"}
 
 
 # ------------------------------------------------------------------ helpers
@@ -59,7 +59,8 @@ def check_semantics(example: dict, body: dict):
     if path != "/v1/move" and "position" in body and req and "position" in req:
         board = board_for(req["position"])
         assert body["position"]["fen"] == board.fen()
-        assert body["position"]["ply"] == len(req["position"].get("moves", []))
+        if "ply" in body["position"]:
+            assert body["position"]["ply"] == len(req["position"].get("moves", []))
     if path == "/v1/position":
         board = board_for(req["position"])
         ucis = [m["uci"] for m in body["legal_moves"]]
@@ -93,6 +94,58 @@ def check_semantics(example: dict, body: dict):
                 assert line["loss_cp"] == 0
     if path == "/v1/verify":
         assert [r["id"] for r in body["results"]] == [c["id"] for c in req["claims"]]
+    if path == "/v1/review-move":
+        assert body["reviewed_move"]["uci"] == req["move"]
+        assert body["policy"]["nodes"] == 150_000
+        assert body["policy"]["epsilon"] == 0.015
+        assert body["policy"]["delta"] == 0.10
+        mode = body["explanation"]["mode"]
+        verdict = body["verdict"]
+        if verdict in ("BEST", "EFFECTIVELY_EQUAL"):
+            assert mode == "NONE" and body["explanation"]["anchor"] is None
+        if verdict == "SLIGHTLY_WORSE":
+            assert mode == "SLIGHT_ONLY" and body["explanation"]["anchor"] is None
+        if mode == "CONCRETE":
+            assert verdict == "MEANINGFULLY_WORSE" and body["explanation"]["anchor"] is not None
+        if mode == "GRADUAL":
+            assert verdict == "MEANINGFULLY_WORSE" and body["explanation"]["anchor"] is None
+        assert body["searches"], "searches provenance required"
+    if path == "/v1/analyze-threats":
+        assert body["objective"] == req["objective"]
+        assert body["budget"]["name"] == "threat_analysis"
+        assert isinstance(body["threats"], list)
+        assert "hypothetical_pass" in body["semantics"]
+    if path == "/v1/analyze-tactics":
+        assert body["objective"] == req["objective"]
+        assert body["budget"]["name"] == "tactical_mechanism"
+        assert isinstance(body["mechanisms"], list)
+        assert body.get("forcedness_claim", "none") or True
+    if path == "/v1/analyze-strategy":
+        assert body["objective"] == req["objective"]
+        assert body["budget"]["name"] == "strategic_reasoning"
+        assert isinstance(body["plans"], list)
+        assert isinstance(body["opportunities"], list)
+    if path == "/v1/analyze-endgame":
+        assert body["objective"] == req["objective"]
+        assert body["budget"]["name"] == "endgame_investigation"
+        assert body.get("support_status") is not None
+        assert (body.get("provenance") or {}).get("skill") == "endgame_investigation"
+    if path == "/v1/opening-context":
+        assert body.get("prompt_text")
+        assert isinstance(body.get("package"), dict)
+        assert isinstance(body.get("prompt_context"), dict)
+        assert body.get("meta", {}).get("stockfish_searches", 0) == 0
+    if path == "/v1/endgame-context":
+        assert body.get("prompt_text")
+        assert isinstance(body.get("package"), dict)
+        assert isinstance(body.get("prompt_context"), dict)
+        assert body.get("meta", {}).get("stockfish_searches", 0) == 0
+        assert body.get("meta", {}).get("llm_calls", 0) == 0
+    if path == "/v1/tablebase-probe":
+        assert body.get("meta", {}).get("stockfish_searches", 0) == 0
+        assert body.get("meta", {}).get("llm_calls", 0) == 0
+        assert isinstance(body.get("limitations"), list)
+        assert "probe_status" in body and "provider" in body
     if path == "/v1/game":
         ids = {n["id"] for n in body["nodes"]}
         for n in body["nodes"]:

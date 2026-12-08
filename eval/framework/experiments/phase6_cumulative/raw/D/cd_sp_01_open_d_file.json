@@ -1,0 +1,113 @@
+{
+  "id": "cd_sp_01_open_d_file",
+  "system": "D",
+  "category": "strategic_plan",
+  "control": "positive",
+  "level": "intermediate",
+  "question": "I am White. What should my plan be regarding the open d-file?",
+  "position": {
+    "start_fen": "3r2k1/pp3ppp/2p5/8/3P4/2P2P2/PP4PP/3R2K1 w - - 0 1",
+    "moves": []
+  },
+  "latency_s": 39.904,
+  "error": null,
+  "coach_root": "/Users/jeet/github/agentic_chess_coach/services/coach",
+  "prompts_sha256": "104b5f0ab89ab47a474e5a9867620dcdd590261736eda76485f370bded0790f6",
+  "tools_sha256": "e3df6a59746bd3be947cae5aa0db7b55126fd0e63efc71f84257566b4a470d07",
+  "tool_schema_names": [
+    "analyze_position",
+    "analyze_strategy",
+    "analyze_tactics",
+    "analyze_threats",
+    "compare_moves",
+    "consult_knowledge",
+    "explore_line",
+    "inspect_relationships",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Small correction: the d-file is semi-open for Black, not open for White\u2014your d4 pawn blocks the line between the rooks. Treat that pawn as a useful blockade for now: 1. d5? Rxd5 2. Rxd5 cxd5 trades the rooks and leaves the material equal, giving up White\u2019s extra pawn. A sensible rook plan is Re1, shifting to the fully open e-file instead of forcing action on the d-file.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_strategy",
+    "analyze_strategy",
+    "explore_line",
+    "analyze_tactics",
+    "analyze_strategy",
+    "review_move",
+    "explore_line",
+    "analyze_strategy"
+  ],
+  "tools_used": [
+    "position",
+    "analyze-strategy",
+    "move",
+    "analyze-tactics",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The d-file is semi-open for Black.",
+      "checked": "the d-file is semi-open for black",
+      "verdict": "supported"
+    },
+    {
+      "text": "Your pawn is on d4.",
+      "checked": "a white pawn is on d4",
+      "verdict": "supported"
+    },
+    {
+      "text": "1. d5 Rxd5 2. Rxd5 cxd5 is a legal line.",
+      "checked": "the moves d5 Rxd5 Rxd5 cxd5 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After that line, the material is equal.",
+      "checked": "after d5 Rxd5 Rxd5 cxd5: material is equal",
+      "verdict": "supported"
+    },
+    {
+      "text": "Re1 is the recommended move.",
+      "checked": "Re1 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "The e-file is open.",
+      "checked": "the e-file is open",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "1. d5 Rxd5 2. Rxd5 cxd5 is a legal line.",
+      "sans": [
+        "d5",
+        "Rxd5",
+        "Rxd5",
+        "cxd5"
+      ]
+    },
+    {
+      "title": "Re1 is the recommended move.",
+      "sans": [
+        "Re1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 68860,
+    "cached_tokens": 60286,
+    "output_tokens": 6026,
+    "reasoning_tokens": 4798,
+    "llm_calls": 7,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.006872,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 40.679
+}

@@ -1,0 +1,409 @@
+{
+  "id": "s1_7dc25a8cd6",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Ra1.",
+  "position": {
+    "moves": [],
+    "start_fen": "3r2k1/1R1P1pp1/2r1p2p/p2p4/6P1/8/5PP1/1R4K1 w - - 0 35"
+  },
+  "ground_truth": {
+    "contrast_uci": "b1a1",
+    "expected_san": "Rb8",
+    "expected_uci": "b7b8",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "b7b8",
+      "g8f8",
+      "b8d8"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 23083.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.59
+    },
+    {
+      "kind": "analyze",
+      "ms": 63.12,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 66624,
+      "engine_time_ms": 57,
+      "best_uci": "b7b8"
+    },
+    {
+      "kind": "compare",
+      "ms": 57.15,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.99
+    },
+    {
+      "kind": "move",
+      "ms": 3.42
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 2.84
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "position",
+      "ms": 2.7
+    },
+    {
+      "kind": "analyze",
+      "ms": 27.88,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 24096,
+      "engine_time_ms": 25,
+      "best_uci": "b8b7"
+    },
+    {
+      "kind": "move",
+      "ms": 6.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.56
+    },
+    {
+      "kind": "move",
+      "ms": 2.57
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "position",
+      "ms": 2.35
+    },
+    {
+      "kind": "analyze",
+      "ms": 21.64,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 16449,
+      "engine_time_ms": 19,
+      "best_uci": "b7b1"
+    },
+    {
+      "kind": "move",
+      "ms": 3.07
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 2.16
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.16
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "verify",
+      "ms": 12.99,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.76,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.66,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.38,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 169.8,
+  "error": null,
+  "answer": "Rb8! puts the d8-rook in an absolute pin against the king and attacks it, so Black cannot simply move that rook away. For example, 35. Rb8 Kf8 36. Rxd8+ Ke7 37. Rdb8 Kxd7 leaves White two pawns ahead. Ra1 misses the tactic: 35. Ra1 Rd6 36. Rxa5 R6xd7 leaves Black\u2019s rook attacking your rook on b7, and White is in serious trouble.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Rb8 is the strongest move.",
+      "checked": "Rb8 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 533 cp, b7b8 533 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Rb8, the rook on d8 is absolutely pinned to Black\u2019s king.",
+      "checked": "after Rb8: the piece on d8 is absolutely pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d8 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "d8",
+              "type": "rook",
+              "color": "black"
+            },
+            "pinner": {
+              "square": "b8",
+              "type": "rook",
+              "color": "white"
+            },
+            "shielded": {
+              "square": "g8",
+              "type": "king",
+              "color": "black"
+            },
+            "absolute": true,
+            "ray": [
+              "b8",
+              "c8",
+              "d8",
+              "e8",
+              "f8",
+              "g8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "The line leaves White two pawns ahead.",
+      "checked": "after Rb8 Kf8 Rxd8+ Ke7 Rdb8 Kxd7: White is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is 200 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "Ra1 is much worse than Rb8.",
+      "checked": "Rb8 scores better than Ra1 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "b7b8: 531 cp, b1a1: -360 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 35. Ra1 Rd6 36. Rxa5 R6xd7, Black\u2019s rook on d7 attacks White\u2019s rook on b7.",
+      "checked": "after Ra1 Rd6 Rxa5 R6xd7: the piece on d7 attacks b7",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "d7 attacks b7"
+      }
+    },
+    {
+      "text": "35. Rb8 Kf8 36. Rxd8+ Ke7 37. Rdb8 Kxd7 is a legal line.",
+      "checked": "the moves Rb8 Kf8 Rxd8+ Ke7 Rdb8 Kxd7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    },
+    {
+      "text": "35. Ra1 Rd6 36. Rxa5 R6xd7 is a legal line.",
+      "checked": "the moves Ra1 Rd6 Rxa5 R6xd7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "35. Rb8 Kf8 36. Rxd8+ Ke7 37. Rdb8 Kxd7 is a legal line.",
+      "sans": [
+        "Rb8",
+        "Kf8",
+        "Rxd8+",
+        "Ke7",
+        "Rdb8",
+        "Kxd7"
+      ],
+      "ucis": [
+        "b7b8",
+        "g8f8",
+        "b8d8",
+        "f8e7",
+        "d8b8",
+        "e7d7"
+      ]
+    },
+    {
+      "title": "35. Ra1 Rd6 36. Rxa5 R6xd7 is a legal line.",
+      "sans": [
+        "Ra1",
+        "Rd6",
+        "Rxa5",
+        "R6xd7"
+      ],
+      "ucis": [
+        "b1a1",
+        "c6d6",
+        "a1a5",
+        "d6d7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 19522,
+    "cached_tokens": 16581,
+    "output_tokens": 2179,
+    "reasoning_tokens": 1167,
+    "llm_calls": 5,
+    "cost_usd": 0.001549
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 266.2,
+  "approx_model_ms": 22817.7
+}

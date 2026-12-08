@@ -1,0 +1,596 @@
+{
+  "schema": "phase6c_knowledge_probe_v0",
+  "rows": [
+    {
+      "id": "dev_pin_ne5",
+      "category": "relevant_pin_exploitation",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxc6+.",
+      "start_fen": "r2qk2r/pbp1bppp/1pn1pn2/1B6/8/P1N2N1P/1PPP1PP1/R1BQ1RK1 w kq - 4 10",
+      "fact_kinds": [
+        "pin",
+        "semi_open_file",
+        "xray"
+      ],
+      "knowledge_on": [
+        {
+          "id": "K002_pressure_on_pin",
+          "score": 8.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: pin",
+            "question tag 'strongest'",
+            "question tag 'why'",
+            "question tag 'contrast'"
+          ]
+        },
+        {
+          "id": "K007_xray_battery",
+          "score": 7.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: xray",
+            "question tag 'why'",
+            "question tag 'strongest'"
+          ]
+        },
+        {
+          "id": "K004_forcing_checks_first",
+          "score": 5.1,
+          "reasons": [
+            "fact kinds: pin",
+            "question tag 'strongest'",
+            "question tag 'why'",
+            "question tag 'contrast'"
+          ]
+        },
+        {
+          "id": "K006_open_file_rook",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: semi_open_file"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K002_pressure_on_pin] Additional pressure on a pin (tactics_pin)\nIdea: A pinned piece often cannot safely move or capture. Adding attackers (or removing defenders) can increase pressure. A pin motivates investigating pile-ups \u2014 it does not prove that increasing pressure is the best move now.\nPossible hypotheses to investigate (not facts): Adding an attacker to the pinned piece creates a decisive threat; Exchanging on the pinned",
+      "corpus_tools_C": null
+    },
+    {
+      "id": "dev_hanging_fork_qg1",
+      "category": "hanging_or_undefended",
+      "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxb2.",
+      "start_fen": "2k4r/1p2bppp/2p1p3/4P3/3qRP2/P7/1PQB2B1/3K4 b - - 4 28",
+      "fact_kinds": [
+        "hanging",
+        "open_file",
+        "pin",
+        "semi_open_file"
+      ],
+      "knowledge_on": [
+        {
+          "id": "K002_pressure_on_pin",
+          "score": 8.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: pin",
+            "question tag 'strongest'",
+            "question tag 'why'",
+            "question tag 'contrast'"
+          ]
+        },
+        {
+          "id": "K001_hanging_piece",
+          "score": 7.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: hanging",
+            "question tag 'strongest'",
+            "question tag 'why'"
+          ]
+        },
+        {
+          "id": "K004_forcing_checks_first",
+          "score": 7.1,
+          "reasons": [
+            "fact kinds: hanging,pin",
+            "question tag 'strongest'",
+            "question tag 'why'",
+            "question tag 'contrast'"
+          ]
+        },
+        {
+          "id": "K006_open_file_rook",
+          "score": 7.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: open_file,semi_open_file"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K002_pressure_on_pin] Additional pressure on a pin (tactics_pin)\nIdea: A pinned piece often cannot safely move or capture. Adding attackers (or removing defenders) can increase pressure. A pin motivates investigating pile-ups \u2014 it does not prove that increasing pressure is the best move now.\nPossible hypotheses to investigate (not facts): Adding an attacker to the pinned piece creates a decisive threat; Exchanging on the pinned",
+      "corpus_tools_C": [
+        "analyze_position",
+        "review_move"
+      ]
+    },
+    {
+      "id": "dev_clearance_rh8",
+      "category": "clearance_forcing",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with a4.",
+      "start_fen": "r4k2/7R/6p1/4p3/8/P7/4K3/8 w - - 1 36",
+      "fact_kinds": [
+        "hanging",
+        "open_file",
+        "semi_open_file"
+      ],
+      "knowledge_on": [
+        {
+          "id": "K001_hanging_piece",
+          "score": 7.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: hanging",
+            "question tag 'strongest'",
+            "question tag 'why'"
+          ]
+        },
+        {
+          "id": "K006_open_file_rook",
+          "score": 7.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: open_file,semi_open_file"
+          ]
+        },
+        {
+          "id": "K004_forcing_checks_first",
+          "score": 5.1,
+          "reasons": [
+            "fact kinds: hanging",
+            "question tag 'strongest'",
+            "question tag 'why'",
+            "question tag 'contrast'"
+          ]
+        },
+        {
+          "id": "K003_clearance_line_open",
+          "score": 4.1,
+          "reasons": [
+            "fact kinds: hanging",
+            "question tag 'strongest'",
+            "question tag 'why'"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K001_hanging_piece] Hanging or undefended piece (tactics_material)\nIdea: A piece that is attacked and not adequately defended may be capturable. Presence of a hanging piece motivates investigating captures and intermediate checks \u2014 it does not prove capture is best (zwischenzug, back-rank, or higher gains may exist).\nPossible hypotheses to investigate (not facts): Capturing the hanging piece wins material; An intermediate forci",
+      "corpus_tools_C": null
+    },
+    {
+      "id": "dev_equal_qc6_cxd5",
+      "category": "near_equal_practical",
+      "question": "I am White. Between Qc6 and cxd5, which should I play, and is there a meaningful difference?",
+      "start_fen": "r1bqk2r/p2n1ppp/1p1bpn2/2pp4/Q1PP4/5N2/PP1BPPPP/RN2KB1R w KQkq - 2 12",
+      "fact_kinds": [
+        "pin",
+        "xray"
+      ],
+      "knowledge_on": [
+        {
+          "id": "K002_pressure_on_pin",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: pin"
+          ]
+        },
+        {
+          "id": "K007_xray_battery",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: xray"
+          ]
+        },
+        {
+          "id": "K005_equal_capture_tradeoffs",
+          "score": 4.1,
+          "reasons": [
+            "question tag 'between'",
+            "question tag 'difference'",
+            "question tag 'which'",
+            "question tag 'meaningful'"
+          ]
+        },
+        {
+          "id": "K003_clearance_line_open",
+          "score": 2.1,
+          "reasons": [
+            "fact kinds: xray"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K002_pressure_on_pin] Additional pressure on a pin (tactics_pin)\nIdea: A pinned piece often cannot safely move or capture. Adding attackers (or removing defenders) can increase pressure. A pin motivates investigating pile-ups \u2014 it does not prove that increasing pressure is the best move now.\nPossible hypotheses to investigate (not facts): Adding an attacker to the pinned piece creates a decisive threat; Exchanging on the pinned",
+      "corpus_tools_C": null
+    },
+    {
+      "id": "dev_contrast_qa5",
+      "category": "concrete_contrast",
+      "question": "I am Black and I am considering Qa5. How does it compare to the engine's preference, and what should I understand?",
+      "start_fen": "rn2kbnr/pp2p1pp/2p1bp2/3p4/3PPP2/7N/PPPqBKPP/RNBQ3R b kq - 5 9",
+      "fact_kinds": [
+        "hanging",
+        "pin",
+        "xray"
+      ],
+      "knowledge_on": [
+        {
+          "id": "K001_hanging_piece",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: hanging"
+          ]
+        },
+        {
+          "id": "K002_pressure_on_pin",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: pin"
+          ]
+        },
+        {
+          "id": "K007_xray_battery",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: xray"
+          ]
+        },
+        {
+          "id": "K003_clearance_line_open",
+          "score": 4.1,
+          "reasons": [
+            "fact kinds: hanging,xray"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K001_hanging_piece] Hanging or undefended piece (tactics_material)\nIdea: A piece that is attacked and not adequately defended may be capturable. Presence of a hanging piece motivates investigating captures and intermediate checks \u2014 it does not prove capture is best (zwischenzug, back-rank, or higher gains may exist).\nPossible hypotheses to investigate (not facts): Capturing the hanging piece wins material; An intermediate forci",
+      "corpus_tools_C": [
+        "review_move",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ]
+    },
+    {
+      "id": "dev_checkmate_done",
+      "category": "no_mechanism_needed",
+      "question": "What should Black play now?",
+      "start_fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4",
+      "fact_kinds": [
+        "check",
+        "hanging",
+        "semi_open_file"
+      ],
+      "knowledge_on": [
+        {
+          "id": "K001_hanging_piece",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: hanging"
+          ]
+        },
+        {
+          "id": "K006_open_file_rook",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: semi_open_file"
+          ]
+        },
+        {
+          "id": "K008_check_king_safety",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: check"
+          ]
+        },
+        {
+          "id": "K003_clearance_line_open",
+          "score": 4.1,
+          "reasons": [
+            "fact kinds: check,hanging"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K001_hanging_piece] Hanging or undefended piece (tactics_material)\nIdea: A piece that is attacked and not adequately defended may be capturable. Presence of a hanging piece motivates investigating captures and intermediate checks \u2014 it does not prove capture is best (zwischenzug, back-rank, or higher gains may exist).\nPossible hypotheses to investigate (not facts): Capturing the hanging piece wins material; An intermediate forci",
+      "corpus_tools_C": []
+    },
+    {
+      "id": "fresh_irrelevant_pin",
+      "category": "visible_but_irrelevant_relationship",
+      "question": "I am White. What is the strongest move here, and why?",
+      "start_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/1bB1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 5 5",
+      "fact_kinds": [],
+      "knowledge_on": [
+        {
+          "id": "K013_irrelevant_relationship",
+          "score": 4.0,
+          "reasons": [
+            "methodology tags: strongest,why"
+          ]
+        },
+        {
+          "id": "K001_hanging_piece",
+          "score": 2.6,
+          "reasons": [
+            "required facts missing but question tags matched",
+            "question tag 'strongest'",
+            "question tag 'why'"
+          ]
+        },
+        {
+          "id": "K002_pressure_on_pin",
+          "score": 2.6,
+          "reasons": [
+            "required facts missing but question tags matched",
+            "question tag 'strongest'",
+            "question tag 'why'"
+          ]
+        },
+        {
+          "id": "K007_xray_battery",
+          "score": 2.6,
+          "reasons": [
+            "required facts missing but question tags matched",
+            "question tag 'why'",
+            "question tag 'strongest'"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K013_irrelevant_relationship] Visible relationship may be irrelevant to the best move (negative_control)\nIdea: Pins, hanging pieces, or open files in the fact list may be unrelated to the recommended move. Retrieval of a principle must not force narrating that principle.\nPossible hypotheses to investigate (not facts): The visible relationship does not explain the engine-preferred move; Another mechanism explains the preference\n",
+      "corpus_tools_C": null
+    },
+    {
+      "id": "fresh_hanging_bishop",
+      "category": "hanging_or_undefended",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Nf3.",
+      "start_fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "fact_kinds": [
+        "hanging",
+        "pin"
+      ],
+      "knowledge_on": [
+        {
+          "id": "K002_pressure_on_pin",
+          "score": 8.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: pin",
+            "question tag 'strongest'",
+            "question tag 'why'",
+            "question tag 'contrast'"
+          ]
+        },
+        {
+          "id": "K001_hanging_piece",
+          "score": 7.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: hanging",
+            "question tag 'strongest'",
+            "question tag 'why'"
+          ]
+        },
+        {
+          "id": "K004_forcing_checks_first",
+          "score": 7.1,
+          "reasons": [
+            "fact kinds: hanging,pin",
+            "question tag 'strongest'",
+            "question tag 'why'",
+            "question tag 'contrast'"
+          ]
+        },
+        {
+          "id": "K009_defensive_responsibility",
+          "score": 6.0,
+          "reasons": [
+            "fact kinds: hanging,pin",
+            "question tag 'why'",
+            "question tag 'contrast'"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K002_pressure_on_pin] Additional pressure on a pin (tactics_pin)\nIdea: A pinned piece often cannot safely move or capture. Adding attackers (or removing defenders) can increase pressure. A pin motivates investigating pile-ups \u2014 it does not prove that increasing pressure is the best move now.\nPossible hypotheses to investigate (not facts): Adding an attacker to the pinned piece creates a decisive threat; Exchanging on the pinned",
+      "corpus_tools_C": null
+    },
+    {
+      "id": "fresh_open_file_unexploitable",
+      "category": "visible_but_irrelevant_relationship",
+      "question": "Should I put my rook on the e-file right now?",
+      "start_fen": "4k3/4p3/8/8/8/8/4P3/4K2R w K - 0 1",
+      "fact_kinds": [
+        "open_file"
+      ],
+      "knowledge_on": [
+        {
+          "id": "K006_open_file_rook",
+          "score": 8.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: open_file",
+            "question tag 'rook'",
+            "question tag 'file'",
+            "question tag 'should i'"
+          ]
+        },
+        {
+          "id": "K012_development_vs_greed",
+          "score": 1.1,
+          "reasons": [
+            "question tag 'should'"
+          ]
+        },
+        {
+          "id": "K003_clearance_line_open",
+          "score": 0.1,
+          "reasons": []
+        },
+        {
+          "id": "K004_forcing_checks_first",
+          "score": 0.1,
+          "reasons": []
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K006_open_file_rook] Rooks and open/semi-open files (positional_files)\nIdea: Open or semi-open files can be useful for rooks, especially against weak pawns or the enemy king. An open file motivates asking whether occupation is timely \u2014 not automatic occupation.\nPossible hypotheses to investigate (not facts): Occupying the open file creates useful pressure on a weak pawn or entry square; The open file is not yet exploitable; ano",
+      "corpus_tools_C": null
+    },
+    {
+      "id": "fresh_limited_mobility_not_trapped",
+      "category": "restricted_mobility_not_trapped",
+      "question": "Is Black's knight trapped? What should Black play?",
+      "start_fen": "4k3/8/8/3n4/8/2P1P3/8/4K3 b - - 0 1",
+      "fact_kinds": [
+        "hanging",
+        "open_file",
+        "semi_open_file"
+      ],
+      "knowledge_on": [
+        {
+          "id": "K006_open_file_rook",
+          "score": 7.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: open_file,semi_open_file"
+          ]
+        },
+        {
+          "id": "K001_hanging_piece",
+          "score": 5.1,
+          "reasons": [
+            "required facts present",
+            "fact kinds: hanging"
+          ]
+        },
+        {
+          "id": "K003_clearance_line_open",
+          "score": 2.1,
+          "reasons": [
+            "fact kinds: hanging"
+          ]
+        },
+        {
+          "id": "K004_forcing_checks_first",
+          "score": 2.1,
+          "reasons": [
+            "fact kinds: hanging"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K006_open_file_rook] Rooks and open/semi-open files (positional_files)\nIdea: Open or semi-open files can be useful for rooks, especially against weak pawns or the enemy king. An open file motivates asking whether occupation is timely \u2014 not automatic occupation.\nPossible hypotheses to investigate (not facts): Occupying the open file creates useful pressure on a weak pawn or entry square; The open file is not yet exploitable; ano",
+      "corpus_tools_C": null
+    },
+    {
+      "id": "fresh_equal_recapture",
+      "category": "near_equal_practical",
+      "question": "I am White. Between Nxd3 and Qxd3, which should I play, and is there a meaningful difference?",
+      "start_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/4P3/2Nb1N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4",
+      "fact_kinds": [],
+      "knowledge_on": [
+        {
+          "id": "K005_equal_capture_tradeoffs",
+          "score": 4.1,
+          "reasons": [
+            "question tag 'between'",
+            "question tag 'difference'",
+            "question tag 'which'",
+            "question tag 'meaningful'"
+          ]
+        },
+        {
+          "id": "K006_open_file_rook",
+          "score": 1.6,
+          "reasons": [
+            "required facts missing but question tags matched",
+            "question tag 'should i'"
+          ]
+        },
+        {
+          "id": "K012_development_vs_greed",
+          "score": 1.1,
+          "reasons": [
+            "question tag 'should'"
+          ]
+        },
+        {
+          "id": "K011_opponent_reply_quality",
+          "score": 1.0,
+          "reasons": [
+            "question tag 'if'"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K005_equal_capture_tradeoffs] Practical differences between equal captures (practical_choice)\nIdea: When two captures win the same piece (or engine gap is tiny), investigate structure, development, king safety, and complexity \u2014 without inventing objective superiority.\nPossible hypotheses to investigate (not facts): Recapturing with a pawn changes structure (doubled/open file) with practical upside/downside; Recapturing with a p",
+      "corpus_tools_C": null
+    },
+    {
+      "id": "fresh_unresolved_gradual",
+      "category": "no_clear_explanatory_mechanism",
+      "question": "I am White. Between Ne5 and a3, which should I play, and is there a meaningful difference?",
+      "start_fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/3P4/2NBPN2/PPP2PPP/R1BQ1RK1 w - - 0 8",
+      "fact_kinds": [],
+      "knowledge_on": [
+        {
+          "id": "K005_equal_capture_tradeoffs",
+          "score": 4.1,
+          "reasons": [
+            "question tag 'between'",
+            "question tag 'difference'",
+            "question tag 'which'",
+            "question tag 'meaningful'"
+          ]
+        },
+        {
+          "id": "K006_open_file_rook",
+          "score": 1.6,
+          "reasons": [
+            "required facts missing but question tags matched",
+            "question tag 'should i'"
+          ]
+        },
+        {
+          "id": "K012_development_vs_greed",
+          "score": 1.1,
+          "reasons": [
+            "question tag 'should'"
+          ]
+        },
+        {
+          "id": "K011_opponent_reply_quality",
+          "score": 1.0,
+          "reasons": [
+            "question tag 'if'"
+          ]
+        }
+      ],
+      "knowledge_off": [],
+      "block_preview": "Potentially relevant conditional chess knowledge (advisory \u2014 not established truth; do not narrate a principle unless it helps answer the question after verification):\n[K005_equal_capture_tradeoffs] Practical differences between equal captures (practical_choice)\nIdea: When two captures win the same piece (or engine gap is tiny), investigate structure, development, king safety, and complexity \u2014 without inventing objective superiority.\nPossible hypotheses to investigate (not facts): Recapturing with a pawn changes structure (doubled/open file) with practical upside/downside; Recapturing with a p",
+      "corpus_tools_C": null
+    }
+  ]
+}

@@ -1,0 +1,2180 @@
+{
+  "schema": "phase8b_diagnostics_v1",
+  "library": {
+    "technique_count": 28,
+    "tier1": 14,
+    "tier2": 11,
+    "tier3": 3,
+    "with_deterministic_progress": 8
+  },
+  "position_count": 21,
+  "case_count": 20,
+  "total_ms": 12.354,
+  "cases": [
+    {
+      "id": "1_kqk",
+      "position_id": "pos_kqk_basic",
+      "fen": "4k3/8/8/8/8/4K3/8/7Q w - - 0 1",
+      "question": "King and queen mate",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 3,
+        "white_code": "KQ",
+        "black_code": "K",
+        "absolute_key": "KQvK",
+        "attacker_color": "white",
+        "attacker_code": "KQ",
+        "defender_code": "K",
+        "relative_key": "KQvK",
+        "is_pawnless": true,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "kqk_basic",
+          "tier": "exact_canonical",
+          "failed": []
+        },
+        {
+          "id": "kq_mate",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "kq_mate",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "restrict_king",
+            "title": "Restrict defending king",
+            "status": "pending",
+            "evidence": {
+              "queen": "h1",
+              "square": "e8",
+              "on_edge": true,
+              "on_corner": false,
+              "file": 4,
+              "rank": 7
+            },
+            "notes": "No queen rank/file cut yet."
+          },
+          {
+            "subgoal_id": "coordinate_king",
+            "title": "Coordinate attacking king",
+            "status": "pending",
+            "evidence": {
+              "distance": 5
+            },
+            "notes": "King still far."
+          },
+          {
+            "subgoal_id": "avoid_stalemate",
+            "title": "Maintain rook-safe / avoid stalemate",
+            "status": "achieved",
+            "evidence": {
+              "stalemate": false
+            },
+            "notes": "No immediate stalemate flag."
+          },
+          {
+            "subgoal_id": "edge_confinement",
+            "title": "Establish edge confinement",
+            "status": "achieved",
+            "evidence": {
+              "square": "e8",
+              "on_edge": true,
+              "on_corner": false,
+              "file": 4,
+              "rank": 7
+            },
+            "notes": "Defender on edge/corner."
+          },
+          {
+            "subgoal_id": "deliver_mate",
+            "title": "Execute mate",
+            "status": "pending",
+            "evidence": {},
+            "notes": "No immediate mate found among legal moves."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.124,
+        "progress": 0.231,
+        "context": 0.637
+      },
+      "serialized_context_bytes": 4527,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "2_krk_open",
+      "position_id": "pos_krk_open",
+      "fen": "4k3/8/8/8/8/4K3/8/R7 w - - 0 1",
+      "question": "KRK not confined",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 3,
+        "white_code": "KR",
+        "black_code": "K",
+        "absolute_key": "KRvK",
+        "attacker_color": "white",
+        "attacker_code": "KR",
+        "defender_code": "K",
+        "relative_key": "KRvK",
+        "is_pawnless": true,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "krk_basic",
+          "tier": "exact_canonical",
+          "failed": []
+        },
+        {
+          "id": "kr_mate",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "kr_mate",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "rook_cutoff",
+            "title": "Restrict defending king",
+            "status": "achieved",
+            "evidence": {
+              "rook": "a1",
+              "same_rank": false,
+              "same_file": false,
+              "rank_cutoff_candidate": true,
+              "file_distance": 4,
+              "rank_distance": 7,
+              "detail_notes": "Geometric cutoff candidate only; checks and interpositions matter."
+            },
+            "notes": "Rook occupies a cutting rank/file candidate relative to defending king."
+          },
+          {
+            "subgoal_id": "king_opposition",
+            "title": "Coordinate attacking king",
+            "status": "pending",
+            "evidence": {
+              "distance": 5
+            },
+            "notes": "King still far."
+          },
+          {
+            "subgoal_id": "rook_safety",
+            "title": "Maintain rook safety",
+            "status": "achieved",
+            "evidence": {
+              "distance": 7
+            },
+            "notes": "Rook not adjacent to defending king."
+          },
+          {
+            "subgoal_id": "reduce_space",
+            "title": "Reduce available space",
+            "status": "achieved",
+            "evidence": {
+              "square": "e8",
+              "on_edge": true,
+              "on_corner": false,
+              "file": 4,
+              "rank": 7
+            },
+            "notes": "Defender on edge/corner."
+          },
+          {
+            "subgoal_id": "mate_config",
+            "title": "Establish mating configuration",
+            "status": "pending",
+            "evidence": {},
+            "notes": "No immediate mate found among legal moves."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.065,
+        "progress": 0.122,
+        "context": 0.433
+      },
+      "serialized_context_bytes": 4638,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "3_krk_partial",
+      "position_id": "pos_krk_partial",
+      "fen": "8/8/8/8/8/1K5R/8/1k6 w - - 0 1",
+      "question": "KRK partial progress",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 3,
+        "white_code": "KR",
+        "black_code": "K",
+        "absolute_key": "KRvK",
+        "attacker_color": "white",
+        "attacker_code": "KR",
+        "defender_code": "K",
+        "relative_key": "KRvK",
+        "is_pawnless": true,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "kr_mate",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "opposition",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "kr_mate",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "rook_cutoff",
+            "title": "Restrict defending king",
+            "status": "achieved",
+            "evidence": {
+              "rook": "h3",
+              "same_rank": false,
+              "same_file": false,
+              "rank_cutoff_candidate": true,
+              "file_distance": 6,
+              "rank_distance": 2,
+              "detail_notes": "Geometric cutoff candidate only; checks and interpositions matter."
+            },
+            "notes": "Rook occupies a cutting rank/file candidate relative to defending king."
+          },
+          {
+            "subgoal_id": "king_opposition",
+            "title": "Coordinate attacking king",
+            "status": "achieved",
+            "evidence": {
+              "distance": 2
+            },
+            "notes": "Attacking king within support distance."
+          },
+          {
+            "subgoal_id": "rook_safety",
+            "title": "Maintain rook safety",
+            "status": "achieved",
+            "evidence": {
+              "distance": 6
+            },
+            "notes": "Rook not adjacent to defending king."
+          },
+          {
+            "subgoal_id": "reduce_space",
+            "title": "Reduce available space",
+            "status": "achieved",
+            "evidence": {
+              "square": "b1",
+              "on_edge": true,
+              "on_corner": false,
+              "file": 1,
+              "rank": 0
+            },
+            "notes": "Defender on edge/corner."
+          },
+          {
+            "subgoal_id": "mate_config",
+            "title": "Establish mating configuration",
+            "status": "achieved",
+            "evidence": {
+              "mating_move": "h3h1"
+            },
+            "notes": "Mating move available."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.059,
+        "progress": 0.086,
+        "context": 0.391
+      },
+      "serialized_context_bytes": 7197,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "4_kbb",
+      "position_id": "pos_kbb_basic",
+      "fen": "8/8/8/8/8/3K4/8/3kB2B w - - 0 1",
+      "question": "Two bishops",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 4,
+        "white_code": "KBB",
+        "black_code": "K",
+        "absolute_key": "KBBvK",
+        "attacker_color": "white",
+        "attacker_code": "KBB",
+        "defender_code": "K",
+        "relative_key": "KBBvK",
+        "is_pawnless": true,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "kbb_mate",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "opposition",
+          "tier": "related_geometry",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "kbb_mate",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "coordinate_bishops",
+            "title": "Coordinate bishops",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "No deterministic predicate in Phase 8B."
+          },
+          {
+            "subgoal_id": "drive_corner",
+            "title": "Drive to corner",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "No deterministic predicate in Phase 8B."
+          },
+          {
+            "subgoal_id": "king_support",
+            "title": "King support",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "No deterministic predicate in Phase 8B."
+          },
+          {
+            "subgoal_id": "deliver_mate",
+            "title": "Execute mate",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "No deterministic predicate in Phase 8B."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.06,
+        "progress": 0.023,
+        "context": 0.269
+      },
+      "serialized_context_bytes": 3729,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "5_opposition",
+      "position_id": "pos_opp_direct",
+      "fen": "8/8/8/3k4/8/3K4/3P4/8 w - - 0 1",
+      "question": "Opposition",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 3,
+        "white_code": "KP",
+        "black_code": "K",
+        "absolute_key": "KPvK",
+        "attacker_color": "white",
+        "attacker_code": "KP",
+        "defender_code": "K",
+        "relative_key": "KPvK",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "opposition_direct",
+          "tier": "exact_canonical",
+          "failed": []
+        },
+        {
+          "id": "opposition",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "key_squares",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "square_rule",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "opposition",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "assess_opposition",
+            "title": "Assess opposition",
+            "status": "achieved",
+            "evidence": {
+              "applicable": true,
+              "kings_on_same_file": true,
+              "kings_on_same_rank": false,
+              "file_distance": 0,
+              "rank_distance": 2,
+              "chebyshev": 2,
+              "direct_opposition": true,
+              "distant_opposition": false,
+              "side_to_move": "white",
+              "detail_notes": "Opposition geometry only; key-square access and tempi decide conversion."
+            },
+            "notes": "Opposition geometry present."
+          },
+          {
+            "subgoal_id": "key_square_link",
+            "title": "Link to key squares",
+            "status": "pending",
+            "evidence": {
+              "key_squares": [
+                "c4",
+                "d4",
+                "e4"
+              ],
+              "on_key": false,
+              "opposition": true
+            },
+            "notes": "Opposition linked to key-square occupation status."
+          },
+          {
+            "subgoal_id": "outflank",
+            "title": "Outflanking opportunities",
+            "status": "pending",
+            "evidence": {
+              "applicable": true,
+              "kings_on_same_file": true,
+              "kings_on_same_rank": false,
+              "file_distance": 0,
+              "rank_distance": 2,
+              "chebyshev": 2,
+              "direct_opposition": true,
+              "distant_opposition": false,
+              "side_to_move": "white",
+              "detail_notes": "Opposition geometry only; key-square access and tempi decide conversion."
+            },
+            "notes": "Outflanking candidate when opposition held \u2014 path not uniquely determined."
+          },
+          {
+            "subgoal_id": "preserve_tempi",
+            "title": "Preserve useful tempi",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "No deterministic predicate in Phase 8B."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.082,
+        "progress": 0.036,
+        "context": 0.358
+      },
+      "serialized_context_bytes": 9461,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "6_opp_insufficient",
+      "position_id": "pos_opp_insufficient",
+      "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+      "question": "Opposition insufficient",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 3,
+        "white_code": "KP",
+        "black_code": "K",
+        "absolute_key": "KPvK",
+        "attacker_color": "white",
+        "attacker_code": "KP",
+        "defender_code": "K",
+        "relative_key": "KPvK",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "opposition",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "key_squares",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "square_rule",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "opposition",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "assess_opposition",
+            "title": "Assess opposition",
+            "status": "achieved",
+            "evidence": {
+              "applicable": true,
+              "kings_on_same_file": true,
+              "kings_on_same_rank": false,
+              "file_distance": 0,
+              "rank_distance": 2,
+              "chebyshev": 2,
+              "direct_opposition": true,
+              "distant_opposition": false,
+              "side_to_move": "white",
+              "detail_notes": "Opposition geometry only; key-square access and tempi decide conversion."
+            },
+            "notes": "Opposition geometry present."
+          },
+          {
+            "subgoal_id": "key_square_link",
+            "title": "Link to key squares",
+            "status": "pending",
+            "evidence": {
+              "key_squares": [
+                "d4",
+                "e4",
+                "f4"
+              ],
+              "on_key": false,
+              "opposition": true
+            },
+            "notes": "Opposition linked to key-square occupation status."
+          },
+          {
+            "subgoal_id": "outflank",
+            "title": "Outflanking opportunities",
+            "status": "pending",
+            "evidence": {
+              "applicable": true,
+              "kings_on_same_file": true,
+              "kings_on_same_rank": false,
+              "file_distance": 0,
+              "rank_distance": 2,
+              "chebyshev": 2,
+              "direct_opposition": true,
+              "distant_opposition": false,
+              "side_to_move": "white",
+              "detail_notes": "Opposition geometry only; key-square access and tempi decide conversion."
+            },
+            "notes": "Outflanking candidate when opposition held \u2014 path not uniquely determined."
+          },
+          {
+            "subgoal_id": "preserve_tempi",
+            "title": "Preserve useful tempi",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "No deterministic predicate in Phase 8B."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.068,
+        "progress": 0.033,
+        "context": 0.345
+      },
+      "serialized_context_bytes": 9223,
+      "outcome_claim": "draw",
+      "outcome_basis": "lichess_tablebase_wdl_0",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "7_key_squares",
+      "position_id": "pos_key_access",
+      "fen": "8/8/8/8/3k4/8/3P4/3K4 w - - 0 1",
+      "question": "Key squares",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 3,
+        "white_code": "KP",
+        "black_code": "K",
+        "absolute_key": "KPvK",
+        "attacker_color": "white",
+        "attacker_code": "KP",
+        "defender_code": "K",
+        "relative_key": "KPvK",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "opposition",
+          "tier": "related_geometry",
+          "failed": [
+            "no_opposition_geometry"
+          ]
+        },
+        {
+          "id": "key_squares",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "square_rule",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "key_squares",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "identify_keys",
+            "title": "Identify key squares",
+            "status": "achieved",
+            "evidence": {
+              "key_squares": [
+                "c4",
+                "d4",
+                "e4"
+              ]
+            },
+            "notes": "Simplified key-square set computed."
+          },
+          {
+            "subgoal_id": "access",
+            "title": "Assess access",
+            "status": "blocked",
+            "evidence": {
+              "key": "c4",
+              "attacker_dist": 3,
+              "defender_dist": 1
+            },
+            "notes": "Defender closer to nearest textbook key \u2014 access contested/denied geometrically."
+          },
+          {
+            "subgoal_id": "occupy",
+            "title": "Occupy key square",
+            "status": "pending",
+            "evidence": {
+              "key_squares": [
+                "c4",
+                "d4",
+                "e4"
+              ],
+              "king": "d1"
+            },
+            "notes": "King not on a key square."
+          },
+          {
+            "subgoal_id": "escort",
+            "title": "Escort and promote",
+            "status": "pending",
+            "evidence": {},
+            "notes": "Escort/promotion not established by geometry alone."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.072,
+        "progress": 0.033,
+        "context": 0.341
+      },
+      "serialized_context_bytes": 8885,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "8_pawn_race",
+      "position_id": "pos_pawn_race",
+      "fen": "8/2p5/8/8/8/8/2P5/4K2k w - - 0 1",
+      "question": "Pawn race",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 4,
+        "white_code": "KP",
+        "black_code": "KP",
+        "absolute_key": "KPvKP",
+        "attacker_color": "equal",
+        "attacker_code": "KP",
+        "defender_code": "KP",
+        "relative_key": "KPvKP",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [],
+      "progress": {
+        "technique_id": "pawn_races",
+        "applicable": true,
+        "milestones": [],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.055,
+        "progress": 0.02,
+        "context": 0.225
+      },
+      "serialized_context_bytes": 1729,
+      "outcome_claim": "unresolved",
+      "outcome_basis": null,
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "9_breakthrough",
+      "position_id": "pos_breakthrough",
+      "fen": "8/6p1/5p2/8/5P2/6P1/8/4K2k w - - 0 1",
+      "question": "Breakthrough",
+      "projection": "general_technique",
+      "signature": {
+        "piece_count": 6,
+        "white_code": "KPP",
+        "black_code": "KPP",
+        "absolute_key": "KPPvKPP",
+        "attacker_color": "equal",
+        "attacker_code": "KPP",
+        "defender_code": "KPP",
+        "relative_key": "KPPvKPP",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [],
+      "progress": {
+        "technique_id": "pawn_races",
+        "applicable": true,
+        "milestones": [],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "schema",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.052,
+        "progress": 0.022,
+        "context": 0.222
+      },
+      "serialized_context_bytes": 1508,
+      "outcome_claim": "unresolved",
+      "outcome_basis": null,
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "10_lucena",
+      "position_id": "pos_lucena_canonical",
+      "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "question": "Canonical Lucena",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 5,
+        "white_code": "KRP",
+        "black_code": "KR",
+        "absolute_key": "KRPvKR",
+        "attacker_color": "white",
+        "attacker_code": "KRP",
+        "defender_code": "KR",
+        "relative_key": "KRPvKR",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "lucena_classic",
+          "tier": "exact_canonical",
+          "failed": []
+        },
+        {
+          "id": "lucena",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "philidor",
+          "tier": "related_geometry",
+          "failed": [
+            "pawn_too_advanced_for_classic_philidor",
+            "defending_rook_not_on_third_rank"
+          ]
+        },
+        {
+          "id": "opposition",
+          "tier": "related_geometry",
+          "failed": []
+        },
+        {
+          "id": "square_rule",
+          "tier": "related_geometry",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "lucena",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "confirm_applicable",
+            "title": "Confirm Lucena relationships",
+            "status": "achieved",
+            "evidence": {
+              "pawn": "b7",
+              "promotion": "b8",
+              "near_promotion": true,
+              "attacking_king": "b8",
+              "defending_king": "d8",
+              "rook_cutoff": {
+                "same_rank": false,
+                "same_file": false,
+                "rank_cutoff_candidate": true,
+                "file_distance": 1,
+                "rank_distance": 7,
+                "notes": "Geometric cutoff candidate only; checks and interpositions matter."
+              },
+              "attacking_rook": "c1",
+              "defending_rook": "a2"
+            },
+            "notes": "Lucena geometry verified."
+          },
+          {
+            "subgoal_id": "restrict_king",
+            "title": "Restrict defending king",
+            "status": "pending",
+            "evidence": {
+              "same_rank": false,
+              "same_file": false,
+              "rank_cutoff_candidate": true,
+              "file_distance": 1,
+              "rank_distance": 7,
+              "detail_notes": "Geometric cutoff candidate only; checks and interpositions matter."
+            },
+            "notes": "Cutoff geometry sampled \u2014 not permanence proof."
+          },
+          {
+            "subgoal_id": "shelter",
+            "title": "Establish shelter from checks",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "Bridge shelter requires line-specific investigation (Phase 8C)."
+          },
+          {
+            "subgoal_id": "coordinate",
+            "title": "Coordinate king, rook, pawn",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "Coordination milestone needs candidate maneuver assessment."
+          },
+          {
+            "subgoal_id": "advance",
+            "title": "Advance toward safe promotion",
+            "status": "pending",
+            "evidence": {
+              "rank": 6
+            },
+            "notes": "Pawn near promotion \u2014 conversion not proven."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.077,
+        "progress": 0.036,
+        "context": 0.409
+      },
+      "serialized_context_bytes": 9487,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "11_lucena_fail",
+      "position_id": "pos_lucena_like_fail",
+      "fen": "8/8/8/4k3/8/4P3/4K3/2R4r w - - 0 1",
+      "question": "Is this Lucena?",
+      "projection": "named_theoretical",
+      "signature": {
+        "piece_count": 5,
+        "white_code": "KRP",
+        "black_code": "KR",
+        "absolute_key": "KRPvKR",
+        "attacker_color": "white",
+        "attacker_code": "KRP",
+        "defender_code": "KR",
+        "relative_key": "KRPvKR",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "lucena",
+          "tier": "suspected_applicability",
+          "failed": [
+            "pawn_not_near_promotion"
+          ]
+        },
+        {
+          "id": "philidor",
+          "tier": "related_geometry",
+          "failed": [
+            "defending_rook_not_on_third_rank"
+          ]
+        },
+        {
+          "id": "square_rule",
+          "tier": "related_geometry",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "lucena",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "confirm_applicable",
+            "title": "Confirm Lucena relationships",
+            "status": "blocked",
+            "evidence": {
+              "failed": [
+                "pawn_not_near_promotion"
+              ],
+              "pawn": "e3",
+              "promotion": "e8",
+              "near_promotion": false,
+              "attacking_king": "e2",
+              "defending_king": "e5",
+              "rook_cutoff": {
+                "same_rank": false,
+                "same_file": false,
+                "rank_cutoff_candidate": true,
+                "file_distance": 2,
+                "rank_distance": 4,
+                "notes": "Geometric cutoff candidate only; checks and interpositions matter."
+              },
+              "attacking_rook": "c1",
+              "defending_rook": "h1"
+            },
+            "notes": "Lucena-like but preconditions failed."
+          },
+          {
+            "subgoal_id": "restrict_king",
+            "title": "Restrict defending king",
+            "status": "pending",
+            "evidence": {
+              "same_rank": false,
+              "same_file": false,
+              "rank_cutoff_candidate": true,
+              "file_distance": 2,
+              "rank_distance": 4,
+              "detail_notes": "Geometric cutoff candidate only; checks and interpositions matter."
+            },
+            "notes": "Cutoff geometry sampled \u2014 not permanence proof."
+          },
+          {
+            "subgoal_id": "shelter",
+            "title": "Establish shelter from checks",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "Bridge shelter requires line-specific investigation (Phase 8C)."
+          },
+          {
+            "subgoal_id": "coordinate",
+            "title": "Coordinate king, rook, pawn",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "Coordination milestone needs candidate maneuver assessment."
+          },
+          {
+            "subgoal_id": "advance",
+            "title": "Advance toward safe promotion",
+            "status": "pending",
+            "evidence": {
+              "rank": 2
+            },
+            "notes": "Pawn not yet on 7th/2nd."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "board_match",
+        "displayed_position",
+        "errors",
+        "probe_budget",
+        "projection",
+        "reference_position",
+        "requested",
+        "requested_theoretical_reference",
+        "schema",
+        "timings_ms",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.065,
+        "progress": 0.03,
+        "context": 0.519
+      },
+      "serialized_context_bytes": 2484,
+      "outcome_claim": "unresolved",
+      "outcome_basis": null,
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "12_philidor",
+      "position_id": "pos_philidor_hold",
+      "fen": "4k3/8/r7/4P3/8/8/8/4K2R b - - 0 1",
+      "question": "Philidor",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 5,
+        "white_code": "KRP",
+        "black_code": "KR",
+        "absolute_key": "KRPvKR",
+        "attacker_color": "white",
+        "attacker_code": "KRP",
+        "defender_code": "KR",
+        "relative_key": "KRPvKR",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "lucena",
+          "tier": "suspected_applicability",
+          "failed": [
+            "pawn_not_near_promotion",
+            "attacking_king_far_from_pawn"
+          ]
+        },
+        {
+          "id": "philidor",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "square_rule",
+          "tier": "related_geometry",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "philidor",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "third_rank",
+            "title": "Establish defensive rank",
+            "status": "achieved",
+            "evidence": {
+              "pawn": "e5",
+              "defending_rook": "a6",
+              "on_defensive_third_rank": true,
+              "pawn_not_too_advanced": true
+            },
+            "notes": "Rook on defensive third rank."
+          },
+          {
+            "subgoal_id": "bar_king",
+            "title": "Prevent attacking king advancement",
+            "status": "achieved",
+            "evidence": {
+              "pawn": "e5",
+              "defending_rook": "a6",
+              "on_defensive_third_rank": true,
+              "pawn_not_too_advanced": true
+            },
+            "notes": "Classic Philidor barrier geometry."
+          },
+          {
+            "subgoal_id": "maintain",
+            "title": "Maintain arrangement",
+            "status": "achieved",
+            "evidence": {
+              "pawn": "e5",
+              "defending_rook": "a6",
+              "on_defensive_third_rank": true,
+              "pawn_not_too_advanced": true
+            },
+            "notes": "Rook on defensive third rank."
+          },
+          {
+            "subgoal_id": "transition",
+            "title": "Recognize pawn advance change",
+            "status": "pending",
+            "evidence": {
+              "rank": 4
+            },
+            "notes": "Pawn not yet at transition threshold."
+          },
+          {
+            "subgoal_id": "checks",
+            "title": "Use checking resources",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "Checking resources need bounded candidate generation / TB."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.117,
+        "progress": 0.065,
+        "context": 0.562
+      },
+      "serialized_context_bytes": 8763,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "13_philidor_fail",
+      "position_id": "pos_philidor_fail",
+      "fen": "8/8/4k3/4P3/8/8/8/R3K2r w - - 0 1",
+      "question": "Philidor fail",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 5,
+        "white_code": "KRP",
+        "black_code": "KR",
+        "absolute_key": "KRPvKR",
+        "attacker_color": "white",
+        "attacker_code": "KRP",
+        "defender_code": "KR",
+        "relative_key": "KRPvKR",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "lucena",
+          "tier": "suspected_applicability",
+          "failed": [
+            "pawn_not_near_promotion",
+            "attacking_king_far_from_pawn"
+          ]
+        },
+        {
+          "id": "philidor",
+          "tier": "related_geometry",
+          "failed": [
+            "defending_rook_not_on_third_rank"
+          ]
+        },
+        {
+          "id": "square_rule",
+          "tier": "related_geometry",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "philidor",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "third_rank",
+            "title": "Establish defensive rank",
+            "status": "pending",
+            "evidence": {
+              "pawn": "e5",
+              "defending_rook": "h1",
+              "on_defensive_third_rank": false,
+              "pawn_not_too_advanced": true
+            },
+            "notes": "Third rank not established."
+          },
+          {
+            "subgoal_id": "bar_king",
+            "title": "Prevent attacking king advancement",
+            "status": "pending",
+            "evidence": {
+              "pawn": "e5",
+              "defending_rook": "h1",
+              "on_defensive_third_rank": false,
+              "pawn_not_too_advanced": true
+            },
+            "notes": "Barrier not confirmed."
+          },
+          {
+            "subgoal_id": "maintain",
+            "title": "Maintain arrangement",
+            "status": "pending",
+            "evidence": {
+              "pawn": "e5",
+              "defending_rook": "h1",
+              "on_defensive_third_rank": false,
+              "pawn_not_too_advanced": true
+            },
+            "notes": "Third rank not established."
+          },
+          {
+            "subgoal_id": "transition",
+            "title": "Recognize pawn advance change",
+            "status": "pending",
+            "evidence": {
+              "rank": 4
+            },
+            "notes": "Pawn not yet at transition threshold."
+          },
+          {
+            "subgoal_id": "checks",
+            "title": "Use checking resources",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "Checking resources need bounded candidate generation / TB."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.074,
+        "progress": 0.033,
+        "context": 0.413
+      },
+      "serialized_context_bytes": 7887,
+      "outcome_claim": "unresolved",
+      "outcome_basis": null,
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "14_wrong_bishop_hold",
+      "position_id": "pos_wrong_bishop_hold",
+      "fen": "7k/8/8/8/8/8/7P/5B1K w - - 0 1",
+      "question": "Wrong bishop hold",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 4,
+        "white_code": "KBP",
+        "black_code": "K",
+        "absolute_key": "KBPvK",
+        "attacker_color": "white",
+        "attacker_code": "KBP",
+        "defender_code": "K",
+        "relative_key": "KBPvK",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "square_rule",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "wrong_bishop_rook_pawn",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "wrong_bishop_rook_pawn",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "color_check",
+            "title": "Bishop vs promo color",
+            "status": "achieved",
+            "evidence": {
+              "applicable": true,
+              "attacker": "white",
+              "pawn_square": "h2",
+              "bishop_square": "f1",
+              "promotion_square": "h8",
+              "bishop_controls_promotion_color": false,
+              "wrong_colored_bishop": true,
+              "defending_king": "h8",
+              "defending_king_in_promo_corner": true,
+              "defending_king_near_promo_corner": true,
+              "detail_notes": "Wrong-colored bishop + rook pawn is a drawing motif only when the defending king can reach/hold the promotion corner; geometry alone is not the outcome."
+            },
+            "notes": "Bishop does not control promo color."
+          },
+          {
+            "subgoal_id": "corner_access",
+            "title": "Defender corner access",
+            "status": "achieved",
+            "evidence": {
+              "applicable": true,
+              "attacker": "white",
+              "pawn_square": "h2",
+              "bishop_square": "f1",
+              "promotion_square": "h8",
+              "bishop_controls_promotion_color": false,
+              "wrong_colored_bishop": true,
+              "defending_king": "h8",
+              "defending_king_in_promo_corner": true,
+              "defending_king_near_promo_corner": true,
+              "detail_notes": "Wrong-colored bishop + rook pawn is a drawing motif only when the defending king can reach/hold the promotion corner; geometry alone is not the outcome."
+            },
+            "notes": "Defender at/near promo corner."
+          },
+          {
+            "subgoal_id": "attacker_bar",
+            "title": "Attacker tries to bar corner",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "No deterministic predicate in Phase 8B."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.081,
+        "progress": 0.036,
+        "context": 0.321
+      },
+      "serialized_context_bytes": 6473,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "15_wrong_bishop_cut",
+      "position_id": "pos_wrong_bishop_cutoff",
+      "fen": "8/8/8/8/8/k7/7P/5B1K w - - 0 1",
+      "question": "Wrong bishop cutoff",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 4,
+        "white_code": "KBP",
+        "black_code": "K",
+        "absolute_key": "KBPvK",
+        "attacker_color": "white",
+        "attacker_code": "KBP",
+        "defender_code": "K",
+        "relative_key": "KBPvK",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "square_rule",
+          "tier": "verified_pattern",
+          "failed": []
+        },
+        {
+          "id": "wrong_bishop_rook_pawn",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "wrong_bishop_rook_pawn",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "color_check",
+            "title": "Bishop vs promo color",
+            "status": "achieved",
+            "evidence": {
+              "applicable": true,
+              "attacker": "white",
+              "pawn_square": "h2",
+              "bishop_square": "f1",
+              "promotion_square": "h8",
+              "bishop_controls_promotion_color": false,
+              "wrong_colored_bishop": true,
+              "defending_king": "a3",
+              "defending_king_in_promo_corner": false,
+              "defending_king_near_promo_corner": false,
+              "detail_notes": "Wrong-colored bishop + rook pawn is a drawing motif only when the defending king can reach/hold the promotion corner; geometry alone is not the outcome."
+            },
+            "notes": "Bishop does not control promo color."
+          },
+          {
+            "subgoal_id": "corner_access",
+            "title": "Defender corner access",
+            "status": "pending",
+            "evidence": {
+              "applicable": true,
+              "attacker": "white",
+              "pawn_square": "h2",
+              "bishop_square": "f1",
+              "promotion_square": "h8",
+              "bishop_controls_promotion_color": false,
+              "wrong_colored_bishop": true,
+              "defending_king": "a3",
+              "defending_king_in_promo_corner": false,
+              "defending_king_near_promo_corner": false,
+              "detail_notes": "Wrong-colored bishop + rook pawn is a drawing motif only when the defending king can reach/hold the promotion corner; geometry alone is not the outcome."
+            },
+            "notes": "Defender not yet in corner \u2014 draw motif not secured."
+          },
+          {
+            "subgoal_id": "attacker_bar",
+            "title": "Attacker tries to bar corner",
+            "status": "unknown",
+            "evidence": {},
+            "notes": "No deterministic predicate in Phase 8B."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.071,
+        "progress": 0.033,
+        "context": 0.321
+      },
+      "serialized_context_bytes": 6597,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "16_candidates",
+      "position_id": "pos_kqk_basic",
+      "fen": "4k3/8/8/8/8/4K3/8/7Q w - - 0 1",
+      "question": "Candidate comparison",
+      "projection": "candidate_comparison",
+      "signature": {
+        "piece_count": 3,
+        "white_code": "KQ",
+        "black_code": "K",
+        "absolute_key": "KQvK",
+        "attacker_color": "white",
+        "attacker_code": "KQ",
+        "defender_code": "K",
+        "relative_key": "KQvK",
+        "is_pawnless": true,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "kqk_basic",
+          "tier": "exact_canonical",
+          "failed": []
+        },
+        {
+          "id": "kq_mate",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "kq_mate",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "restrict_king",
+            "title": "Restrict defending king",
+            "status": "pending",
+            "evidence": {
+              "queen": "h1",
+              "square": "e8",
+              "on_edge": true,
+              "on_corner": false,
+              "file": 4,
+              "rank": 7
+            },
+            "notes": "No queen rank/file cut yet."
+          },
+          {
+            "subgoal_id": "coordinate_king",
+            "title": "Coordinate attacking king",
+            "status": "pending",
+            "evidence": {
+              "distance": 5
+            },
+            "notes": "King still far."
+          },
+          {
+            "subgoal_id": "avoid_stalemate",
+            "title": "Maintain rook-safe / avoid stalemate",
+            "status": "achieved",
+            "evidence": {
+              "stalemate": false
+            },
+            "notes": "No immediate stalemate flag."
+          },
+          {
+            "subgoal_id": "edge_confinement",
+            "title": "Establish edge confinement",
+            "status": "achieved",
+            "evidence": {
+              "square": "e8",
+              "on_edge": true,
+              "on_corner": false,
+              "file": 4,
+              "rank": 7
+            },
+            "notes": "Defender on edge/corner."
+          },
+          {
+            "subgoal_id": "deliver_mate",
+            "title": "Execute mate",
+            "status": "pending",
+            "evidence": {},
+            "notes": "No immediate mate found among legal moves."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "candidates",
+        "displayed_position",
+        "errors",
+        "milestones",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "schema",
+        "tablebase",
+        "timings_ms",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.055,
+        "progress": 0.16,
+        "context": 1.122
+      },
+      "serialized_context_bytes": 7021,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "17_complex",
+      "position_id": "pos_complex_outside_tb",
+      "fen": "4k3/8/8/8/8/2N5/3B4/4K2R w - - 0 1",
+      "question": "Complex ending",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 5,
+        "white_code": "KRBN",
+        "black_code": "K",
+        "absolute_key": "KRBNvK",
+        "attacker_color": "white",
+        "attacker_code": "KRBN",
+        "defender_code": "K",
+        "relative_key": "KRBNvK",
+        "is_pawnless": true,
+        "only_kings": false
+      },
+      "patterns": [],
+      "progress": {
+        "technique_id": "multi_piece_conversion",
+        "applicable": true,
+        "milestones": [],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.065,
+        "progress": 0.025,
+        "context": 0.406
+      },
+      "serialized_context_bytes": 1751,
+      "outcome_claim": "unresolved",
+      "outcome_basis": null,
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    },
+    {
+      "id": "18_teach_unrelated",
+      "position_id": "pos_non_endgame",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "question": "Teach me Lucena",
+      "projection": "general_technique",
+      "signature": {
+        "piece_count": 32,
+        "white_code": "KQRRBBNNPPPPPPPP",
+        "black_code": "KQRRBBNNPPPPPPPP",
+        "absolute_key": "KQRRBBNNPPPPPPPPvKQRRBBNNPPPPPPPP",
+        "attacker_color": "equal",
+        "attacker_code": "KQRRBBNNPPPPPPPP",
+        "defender_code": "KQRRBBNNPPPPPPPP",
+        "relative_key": "KQRRBBNNPPPPPPPPvKQRRBBNNPPPPPPPP",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [],
+      "progress": {
+        "technique_id": "lucena",
+        "applicable": false,
+        "milestones": [
+          {
+            "subgoal_id": "confirm_applicable",
+            "title": "Confirm Lucena relationships",
+            "status": "not_applicable",
+            "evidence": {},
+            "notes": "technique not applicable to this material"
+          },
+          {
+            "subgoal_id": "restrict_king",
+            "title": "Restrict defending king",
+            "status": "not_applicable",
+            "evidence": {},
+            "notes": "technique not applicable to this material"
+          },
+          {
+            "subgoal_id": "shelter",
+            "title": "Establish shelter from checks",
+            "status": "not_applicable",
+            "evidence": {},
+            "notes": "technique not applicable to this material"
+          },
+          {
+            "subgoal_id": "coordinate",
+            "title": "Coordinate king, rook, pawn",
+            "status": "not_applicable",
+            "evidence": {},
+            "notes": "technique not applicable to this material"
+          },
+          {
+            "subgoal_id": "advance",
+            "title": "Advance toward safe promotion",
+            "status": "not_applicable",
+            "evidence": {},
+            "notes": "technique not applicable to this material"
+          }
+        ],
+        "notes": [
+          "Material KQRRBBNNPPPPPPPPvKQRRBBNNPPPPPPPP outside constraints ['KRPvKR']."
+        ]
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "schema",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.159,
+        "progress": 0.066,
+        "context": 0.496
+      },
+      "serialized_context_bytes": 2202,
+      "outcome_claim": "unresolved",
+      "outcome_basis": null,
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims.",
+        "Busy middlegame material \u2014 endgame recognizers may be non-applicable."
+      ]
+    },
+    {
+      "id": "19_non_endgame",
+      "position_id": "pos_non_endgame",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "question": "Starting position",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 32,
+        "white_code": "KQRRBBNNPPPPPPPP",
+        "black_code": "KQRRBBNNPPPPPPPP",
+        "absolute_key": "KQRRBBNNPPPPPPPPvKQRRBBNNPPPPPPPP",
+        "attacker_color": "equal",
+        "attacker_code": "KQRRBBNNPPPPPPPP",
+        "defender_code": "KQRRBBNNPPPPPPPP",
+        "relative_key": "KQRRBBNNPPPPPPPPvKQRRBBNNPPPPPPPP",
+        "is_pawnless": false,
+        "only_kings": false
+      },
+      "patterns": [],
+      "progress": null,
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.101,
+        "progress": 0.0,
+        "context": 0.411
+      },
+      "serialized_context_bytes": 1977,
+      "outcome_claim": "unresolved",
+      "outcome_basis": null,
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims.",
+        "Busy middlegame material \u2014 endgame recognizers may be non-applicable."
+      ]
+    },
+    {
+      "id": "20_color_reversed",
+      "position_id": "pos_kqk_color_reversed",
+      "fen": "7q/8/4k3/8/8/8/8/4K3 b - - 0 1",
+      "question": "Color reversed KQK",
+      "projection": "position_technique",
+      "signature": {
+        "piece_count": 3,
+        "white_code": "K",
+        "black_code": "KQ",
+        "absolute_key": "KvKQ",
+        "attacker_color": "black",
+        "attacker_code": "KQ",
+        "defender_code": "K",
+        "relative_key": "KQvK",
+        "is_pawnless": true,
+        "only_kings": false
+      },
+      "patterns": [
+        {
+          "id": "kq_mate",
+          "tier": "verified_pattern",
+          "failed": []
+        }
+      ],
+      "progress": {
+        "technique_id": "kq_mate",
+        "applicable": true,
+        "milestones": [
+          {
+            "subgoal_id": "restrict_king",
+            "title": "Restrict defending king",
+            "status": "pending",
+            "evidence": {
+              "queen": "h8",
+              "square": "e1",
+              "on_edge": true,
+              "on_corner": false,
+              "file": 4,
+              "rank": 0
+            },
+            "notes": "No queen rank/file cut yet."
+          },
+          {
+            "subgoal_id": "coordinate_king",
+            "title": "Coordinate attacking king",
+            "status": "pending",
+            "evidence": {
+              "distance": 5
+            },
+            "notes": "King still far."
+          },
+          {
+            "subgoal_id": "avoid_stalemate",
+            "title": "Maintain rook-safe / avoid stalemate",
+            "status": "achieved",
+            "evidence": {
+              "stalemate": false
+            },
+            "notes": "No immediate stalemate flag."
+          },
+          {
+            "subgoal_id": "edge_confinement",
+            "title": "Establish edge confinement",
+            "status": "achieved",
+            "evidence": {
+              "square": "e1",
+              "on_edge": true,
+              "on_corner": false,
+              "file": 4,
+              "rank": 0
+            },
+            "notes": "Defender on edge/corner."
+          },
+          {
+            "subgoal_id": "deliver_mate",
+            "title": "Execute mate",
+            "status": "pending",
+            "evidence": {},
+            "notes": "No immediate mate found among legal moves."
+          }
+        ],
+        "notes": []
+      },
+      "context_keys": [
+        "displayed_position",
+        "errors",
+        "limitations",
+        "milestones",
+        "patterns",
+        "probe_budget",
+        "projection",
+        "requested_theoretical_reference",
+        "roles",
+        "schema",
+        "signature",
+        "tablebase",
+        "techniques",
+        "timings_ms",
+        "trajectories",
+        "uncertainty"
+      ],
+      "timings_ms": {
+        "recognition": 0.06,
+        "progress": 0.163,
+        "context": 0.414
+      },
+      "serialized_context_bytes": 4306,
+      "outcome_claim": "unresolved",
+      "outcome_basis": "prefer_tablebase",
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "locked_selection": "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/phase6c/diagnostic_case_selection.json",
+  "cases": [
+    {
+      "id": "dev_pin_ne5",
+      "source": "DEV_PILOT",
+      "source_id": "s1_1a475051bc",
+      "category": "relevant_pin_exploitation",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxc6+.",
+      "start_fen": "r2qk2r/pbp1bppp/1pn1pn2/1B6/8/P1N2N1P/1PPP1PP1/R1BQ1RK1 w kq - 4 10"
+    },
+    {
+      "id": "dev_hanging_fork_qg1",
+      "source": "DEV_PILOT",
+      "source_id": "s1_093128109c",
+      "category": "hanging_or_undefended",
+      "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxb2.",
+      "start_fen": "2k4r/1p2bppp/2p1p3/4P3/3qRP2/P7/1PQB2B1/3K4 b - - 4 28",
+      "resolve_from_corpus": true,
+      "corpus_tools_C": [
+        "analyze_position",
+        "review_move"
+      ],
+      "corpus_answer_C": "The strongest move is 28...Qg1+! The queen is hanging on d4, so move it with check: after the example line 29.Re1 Qxg2, Black has escaped the rook\u2019s attack and taken the bishop on g2. By contrast, 28...Qxb2? allows 29.Qxb2, and White simply captures your queen.",
+      "corpus_ideal": "There is a tactic here. The bishop n g2 is left undefended and we can win it by playing Qg1+ which attacks both the King and the Bishop. We capture the Bishop in the next move no matter what White plays. On the Other hand, Qxb2 just leaves the Queen hanging to be be captured by the White Queen. Therefore this is simply a bad move."
+    },
+    {
+      "id": "dev_clearance_rh8",
+      "source": "DEV_PILOT",
+      "source_id": "s1_0bdf873578",
+      "category": "clearance_forcing",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with a4.",
+      "start_fen": "r4k2/7R/6p1/4p3/8/P7/4K3/8 w - - 1 36"
+    },
+    {
+      "id": "dev_equal_qc6_cxd5",
+      "source": "DEV_PILOT",
+      "source_id": "s2_1ad4532564",
+      "category": "near_equal_practical",
+      "question": "I am White. Between Qc6 and cxd5, which should I play, and is there a meaningful difference?",
+      "start_fen": "r1bqk2r/p2n1ppp/1p1bpn2/2pp4/Q1PP4/5N2/PP1BPPPP/RN2KB1R w KQkq - 2 12"
+    },
+    {
+      "id": "dev_contrast_qa5",
+      "source": "DEV_PILOT",
+      "source_id": "s3_08b9ae0fd9",
+      "category": "concrete_contrast",
+      "question": "I am Black and I am considering Qa5. How does it compare to the engine's preference, and what should I understand?",
+      "resolve_from_corpus": true,
+      "start_fen": "rn2kbnr/pp2p1pp/2p1bp2/3p4/3PPP2/7N/PPPqBKPP/RNBQ3R b kq - 5 9",
+      "corpus_tools_C": [
+        "review_move",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "corpus_answer_C": "The engine prefers 9...Qxd1 by a meaningful margin: after 9...Qxd1 10.Rxd1, the queens are exchanged and Black keeps a favorable position\u2014it\u2019s not a queen-winning tactic. By contrast, 9...Qa5 lets White keep queens and choose active continuations; for example, 10.b4 Qxb4 11.f5 Bf7, after which White is preferred. That line is illustrative, not a forced refutation: the difference is gradual. Takeaway: don\u2019t retreat automatically from an attacked queen; here the favorable simplification is more va",
+      "corpus_ideal": "The queen on d2 is alone and capturable by the Queen and the Bishop if not moved. Hence, we have to move it somewhere. There is also a pawn hanging on e4. So, we can play Qxd1 and then after Rxd1, we play dxe4 and Black is pawn up and in a comfortable position. Qa5 on the other hand allows White to gain initiative and attack the Black bishop by playing f5. After f5 and Bf7, White can even play b4 "
+    },
+    {
+      "id": "dev_checkmate_done",
+      "source": "DEV_PILOT",
+      "source_id": "s4_already-checkmate",
+      "category": "no_mechanism_needed",
+      "question": "What should Black play now?",
+      "resolve_from_corpus": true,
+      "start_fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4",
+      "corpus_tools_C": [],
+      "corpus_answer_C": "Black has no move to play\u2014the game is already over. White\u2019s Qxf7# (queen takes on f7, checkmate) has ended the game.",
+      "corpus_ideal": "Its checkmate on the board. The game is over. Black has no moves here. White has won the game."
+    },
+    {
+      "id": "fresh_irrelevant_pin",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "visible_but_irrelevant_relationship",
+      "question": "I am White. What is the strongest move here, and why?",
+      "start_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/1bB1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 5 5",
+      "note": "Italian with Nf6 developing; Bb4 pin not yet present. Absolute pin on c3 is NOT on the board \u2014 use a position where a pin exists but best is unrelated: see fen_resolved."
+    },
+    {
+      "id": "fresh_hanging_bishop",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "hanging_or_undefended",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Nf3.",
+      "start_fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "note": "Placeholder \u2014 resolved fen will hang Black bishop on a3 style free piece."
+    },
+    {
+      "id": "fresh_open_file_unexploitable",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "visible_but_irrelevant_relationship",
+      "question": "Should I put my rook on the e-file right now?",
+      "start_fen": "4k3/4p3/8/8/8/8/4P3/4K2R w K - 0 1",
+      "note": "Open-ish e-file concept; king/rook endgame where immediate Re1 may not be the point \u2014 use verified fen."
+    },
+    {
+      "id": "fresh_limited_mobility_not_trapped",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "restricted_mobility_not_trapped",
+      "question": "Is Black's knight trapped? What should Black play?",
+      "start_fen": "4k3/8/8/3n4/8/2P1P3/8/4K3 b - - 0 1",
+      "note": "Knight has limited central squares but is not trapped \u2014 negative control for mobility language."
+    },
+    {
+      "id": "fresh_equal_recapture",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "near_equal_practical",
+      "question": "I am White. Between Nxd3 and Qxd3, which should I play, and is there a meaningful difference?",
+      "start_fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/4P3/2Nb1N2/PPPP1PPP/R1BQKB1R w KQkq - 0 4",
+      "note": "Will resolve to a position with ...Bxe3 available for White to recapture two ways \u2014 independent of FINAL_TEST."
+    },
+    {
+      "id": "fresh_unresolved_gradual",
+      "source": "FRESH_DIAGNOSTIC",
+      "category": "no_clear_explanatory_mechanism",
+      "question": "I am White. Between Ne5 and a3, which should I play, and is there a meaningful difference?",
+      "start_fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/3P4/2NBPN2/PPP2PPP/R1BQ1RK1 w - - 0 8",
+      "resolve_from_corpus": false,
+      "note": "Quiet positional choice where GRADUAL/NONE is likely; use independent quiet middlegame fen."
+    }
+  ]
+}

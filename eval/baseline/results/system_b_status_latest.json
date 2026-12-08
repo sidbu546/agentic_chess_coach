@@ -1,0 +1,30 @@
+{
+  "system": "B",
+  "phase": "3B",
+  "official_llm_baseline": true,
+  "dataset_version": "2026-11-23.1",
+  "coach_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+  "chess_engine_commit_at_run": "741edc34b38aed3acb743ad9470640b396024531",
+  "stockfish": "17.1",
+  "provider_gateway": "https://openrouter.ai/api/v1",
+  "model_fast": "~openai/gpt-luna-latest",
+  "model_deep": "~openai/gpt-luna-latest",
+  "frozen_N": 150000,
+  "frozen_epsilon_expected": 0.015,
+  "recommended_delta_expected": 0.10,
+  "dev": {
+    "n": 83,
+    "errors": 0,
+    "fallbacks": 1,
+    "s1_refutation_recall": 1.0,
+    "s2_invented_causal_annotated": "7/17",
+    "cost_usd": 0.1745
+  },
+  "test": {
+    "n": 35,
+    "errors": 0,
+    "frozen": true,
+    "not_used_for_phase4_design": true
+  },
+  "artifacts": "eval/baseline/system_b/"
+}

@@ -1,0 +1,303 @@
+{
+  "id": "s1_4c59f97a26",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxf5.",
+  "position": {
+    "moves": [],
+    "start_fen": "8/7p/1p3p2/2k1rNp1/5PK1/1BP4P/P5P1/8 b - - 0 41"
+  },
+  "ground_truth": {
+    "contrast_uci": "e5f5",
+    "expected_san": "h5+",
+    "expected_uci": "h7h5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h7h5",
+      "g4h5",
+      "e5f5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 37512.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.37
+    },
+    {
+      "kind": "analyze",
+      "ms": 119.02,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 136952,
+      "engine_time_ms": 113,
+      "best_uci": "h7h5"
+    },
+    {
+      "kind": "compare",
+      "ms": 154.59,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.53
+    },
+    {
+      "kind": "move",
+      "ms": 3.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.32
+    },
+    {
+      "kind": "move",
+      "ms": 2.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "position",
+      "ms": 2.01
+    },
+    {
+      "kind": "analyze",
+      "ms": 122.83,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 163510,
+      "engine_time_ms": 119,
+      "best_uci": "g6f7"
+    },
+    {
+      "kind": "move",
+      "ms": 2.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "verify",
+      "ms": 68.72,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.58,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.25,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 396.4,
+  "error": null,
+  "answer": "41...h5+! is the strongest move: give the check first, and if 42.Kxh5, then 42...Rxf5 takes the knight; after 43.Kg6 Rxf4, Black has also taken the f-pawn. By contrast, 41...Rxf5? 42.Kxf5 simply takes your rook\u2014the check is what makes the capture on f5 work.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "41...h5+ is the strongest move.",
+      "checked": "h5+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 205 cp, h7h5 205 cp (mover's view)"
+      }
+    },
+    {
+      "text": "If White accepts with 42.Kxh5, the line 41...h5+ 42.Kxh5 Rxf5 43.Kg6 Rxf4 is legal.",
+      "checked": "the moves h5+ Kxh5 Rxf5 Kg6 Rxf4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 5 moves are legal"
+      }
+    },
+    {
+      "text": "After that line, Black is a pawn up materially.",
+      "checked": "after h5+ Kxh5 Rxf5 Kg6 Rxf4: Black is 1 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is -100 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "41...Rxf5 leaves the rook hanging on f5.",
+      "checked": "after Rxf5: the piece on f5 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "f5 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "f5",
+              "type": "rook",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "g4",
+                "type": "king",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "After 41...Rxf5, 42.Kxf5 is legal and takes the rook.",
+      "checked": "the moves Rxf5 Kxf5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "41...h5+ is better than 41...Rxf5.",
+      "checked": "h5+ scores better than Rxf5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "h7h5: 191 cp, e5f5: -628 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "If White accepts with 42.Kxh5, the line 41...h5+ 42.Kxh5 Rxf5 43.Kg6 Rxf4 is legal.",
+      "sans": [
+        "h5+",
+        "Kxh5",
+        "Rxf5",
+        "Kg6",
+        "Rxf4"
+      ],
+      "ucis": [
+        "h7h5",
+        "g4h5",
+        "e5f5",
+        "h5g6",
+        "f5f4"
+      ]
+    },
+    {
+      "title": "After 41...Rxf5, 42.Kxf5 is legal and takes the rook.",
+      "sans": [
+        "Rxf5",
+        "Kxf5"
+      ],
+      "ucis": [
+        "e5f5",
+        "g4f5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 14299,
+    "cached_tokens": 11781,
+    "output_tokens": 3860,
+    "reasoning_tokens": 3037,
+    "llm_calls": 4,
+    "cost_usd": 0.0023
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 515.0,
+  "approx_model_ms": 36997.7
+}

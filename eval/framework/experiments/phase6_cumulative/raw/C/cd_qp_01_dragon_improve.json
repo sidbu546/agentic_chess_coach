@@ -1,0 +1,82 @@
+{
+  "id": "cd_qp_01_dragon_improve",
+  "system": "C",
+  "category": "quiet_positional",
+  "control": "positive",
+  "level": "intermediate",
+  "question": "I am White in this Sicilian-type setup. Which piece most needs improvement, and how should I go about it?",
+  "position": {
+    "start_fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10",
+    "moves": []
+  },
+  "latency_s": 19.815,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Your bishop on f1 is the least-developed piece; aim to activate it on c4. White\u2019s top choice is 10. h4, and 10. h4 h5 11. Bc4 is a legal route: on c4, the bishop absolutely pins f7 to Black\u2019s king. This way, you gain kingside space while bringing your last undeveloped bishop into play.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Your bishop is on f1.",
+      "checked": "a white bishop is on f1",
+      "verdict": "supported"
+    },
+    {
+      "text": "White\u2019s top choice is 10. h4.",
+      "checked": "h4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "The sequence 10. h4 h5 11. Bc4 is legal.",
+      "checked": "the moves h4 h5 Bc4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "After 10. h4 h5 11. Bc4, the bishop absolutely pins f7 to Black\u2019s king.",
+      "checked": "after h4 h5 Bc4: the piece on f7 is absolutely pinned",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "The sequence 10. h4 h5 11. Bc4 is legal.",
+      "sans": [
+        "h4",
+        "h5",
+        "Bc4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 18983,
+    "cached_tokens": 15332,
+    "output_tokens": 3110,
+    "reasoning_tokens": 1966,
+    "llm_calls": 4,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.003056,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 20.614
+}

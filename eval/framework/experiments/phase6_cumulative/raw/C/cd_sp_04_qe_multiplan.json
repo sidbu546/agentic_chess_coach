@@ -1,0 +1,93 @@
+{
+  "id": "cd_sp_04_qe_multiplan",
+  "system": "C",
+  "category": "strategic_plan",
+  "control": "negative",
+  "level": "intermediate",
+  "question": "What should my strategic plan be here? Is there one clearly best plan?",
+  "position": {
+    "start_fen": "r1bq1rk1/pp2ppbp/2n2np1/3p4/3P4/2N1PN2/PP2BPPP/R1BQ1RK1 w - - 0 9",
+    "moves": []
+  },
+  "latency_s": 21.65,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "There isn\u2019t one clearly superior strategic plan; the position is balanced, and several quiet moves keep it that way. I\u2019d choose 9. Bd2 as a practical first step: develop the bishop, then look to coordinate a rook on the open c-file. For example: 9. Bd2 Bg4 10. Qb3 Rb8 11. Rfc1 Ne4. Keep the center flexible rather than rushing e4: 9. e4? dxe4 leaves Black with a substantial advantage.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "9. Bd2 is the recommended first move.",
+      "checked": "Bd2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "The c-file is open.",
+      "checked": "the c-file is open",
+      "verdict": "supported"
+    },
+    {
+      "text": "9. Bd2 Bg4 10. Qb3 Rb8 11. Rfc1 Ne4 is a legal illustrative line.",
+      "checked": "the moves Bd2 Bg4 Qb3 Rb8 Rfc1 Ne4 can be played",
+      "verdict": "supported"
+    },
+    {
+      "text": "9. e4 dxe4 is a legal line.",
+      "checked": "the moves e4 dxe4 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "9. Bd2 Bg4 10. Qb3 Rb8 11. Rfc1 Ne4 is a legal illustrative line.",
+      "sans": [
+        "Bd2",
+        "Bg4",
+        "Qb3",
+        "Rb8",
+        "Rfc1",
+        "Ne4"
+      ]
+    },
+    {
+      "title": "9. e4 dxe4 is a legal line.",
+      "sans": [
+        "e4",
+        "dxe4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 17260,
+    "cached_tokens": 14540,
+    "output_tokens": 3189,
+    "reasoning_tokens": 2603,
+    "llm_calls": 4,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.003313,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 22.367
+}

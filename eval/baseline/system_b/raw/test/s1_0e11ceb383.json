@@ -1,0 +1,217 @@
+{
+  "id": "s1_0e11ceb383",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxe5.",
+  "position": {
+    "moves": [],
+    "start_fen": "4r2k/1p5p/p1pp1qb1/4n3/5Qp1/1B5P/PPP5/5RK1 w - - 0 35"
+  },
+  "ground_truth": {
+    "contrast_uci": "f4e5",
+    "expected_san": "Qxf6#",
+    "expected_uci": "f4f6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f4f6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 29297.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.21
+    },
+    {
+      "kind": "analyze",
+      "ms": 30.35,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 63690,
+      "engine_time_ms": 27,
+      "best_uci": "f4f6"
+    },
+    {
+      "kind": "compare",
+      "ms": 26.21,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "verify",
+      "ms": 7.79,
+      "n_claims": 4
+    },
+    {
+      "kind": "move",
+      "ms": 4.14
+    },
+    {
+      "kind": "move",
+      "ms": 3.21
+    },
+    {
+      "kind": "position",
+      "ms": 2.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "verify",
+      "ms": 4.36,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 56.6,
+  "error": null,
+  "answer": "Play 35. Qxf6#! It captures Black\u2019s loose queen with checkmate, ending the game immediately. By contrast, 35. Qxe5? allows 35...Qxe5, so Black simply takes your queen\u2014don\u2019t get distracted by the knight when you have mate.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Qxf6# is the best move.",
+      "checked": "Qxf6# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, f4f6 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Black\u2019s queen on f6 is loose and undefended.",
+      "checked": "the piece on f6 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f6 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "f6",
+              "type": "queen",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "f4",
+                "type": "queen",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "Qxf6# checkmates Black.",
+      "checked": "after Qxf6#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    },
+    {
+      "text": "Qxf6# is far stronger than Qxe5.",
+      "checked": "Qxf6# scores better than Qxe5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "f4f6: 10000 cp, f4e5: -10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Qxe5, Black can reply Qxe5 and take White\u2019s queen.",
+      "checked": "the moves Qxe5 Qxe5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After Qxe5, Black can reply Qxe5 and take White\u2019s queen.",
+      "sans": [
+        "Qxe5",
+        "Qxe5"
+      ],
+      "ucis": [
+        "f4e5",
+        "f6e5"
+      ]
+    },
+    {
+      "title": "Qxf6# is the best move.",
+      "sans": [
+        "Qxf6#"
+      ],
+      "ucis": [
+        "f4f6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 16689,
+    "cached_tokens": 12453,
+    "output_tokens": 3425,
+    "reasoning_tokens": 2271,
+    "llm_calls": 4,
+    "cost_usd": 0.002261
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 92.2,
+  "approx_model_ms": 29205.2
+}

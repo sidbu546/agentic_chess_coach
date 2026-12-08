@@ -1,0 +1,305 @@
+{
+  "id": "s1_d98e7f1a8e",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxc2.",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bq1rk1/pN3p1p/2p1p1p1/8/3P4/2PB1N2/PPn3PP/R4RK1 w - - 0 16"
+  },
+  "ground_truth": {
+    "contrast_uci": "d3c2",
+    "expected_san": "Nxd8",
+    "expected_uci": "b7d8",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "b7d8",
+      "c2a1",
+      "d8c6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 41968.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.6
+    },
+    {
+      "kind": "analyze",
+      "ms": 77.66,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 98906,
+      "engine_time_ms": 72,
+      "best_uci": "b7d8"
+    },
+    {
+      "kind": "compare",
+      "ms": 144.03,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.27
+    },
+    {
+      "kind": "move",
+      "ms": 3.13
+    },
+    {
+      "kind": "position",
+      "ms": 3.47
+    },
+    {
+      "kind": "analyze",
+      "ms": 24.47,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 15411,
+      "engine_time_ms": 21,
+      "best_uci": "d3c2"
+    },
+    {
+      "kind": "move",
+      "ms": 7.37
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "position",
+      "ms": 3.25
+    },
+    {
+      "kind": "analyze",
+      "ms": 24.26,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 19273,
+      "engine_time_ms": 21,
+      "best_uci": "c6c5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "verify",
+      "ms": 86.54,
+      "n_claims": 6
+    },
+    {
+      "kind": "verify",
+      "ms": 1.46,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 270.4,
+  "error": null,
+  "answer": "16. Nxd8! is the strongest move: take the queen before collecting the knight on c2. If Black recaptures with 16...Rxd8, then 17. Bxc2 wins that knight too, leaving White three pawns ahead materially. By contrast, 16. Bxc2? allows 16...Bxb7, taking your already-hanging knight while Black\u2019s queen survives. The practical lesson: grab the queen first; the c2 knight can wait.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nxd8! is the strongest move.",
+      "checked": "Nxd8 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 360 cp, b7d8 360 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nxd8 is better than Bxc2.",
+      "checked": "Nxd8 scores better than Bxc2 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b7d8: 329 cp, d3c2: -431 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The queen is on d8.",
+      "checked": "a black queen is on d8",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "d8 holds: black queen"
+      }
+    },
+    {
+      "text": "If Black recaptures with Rxd8, Bxc2 wins the knight on c2.",
+      "checked": "the moves Nxd8 Rxd8 Bxc2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After that line, White is three pawns ahead materially.",
+      "checked": "after Nxd8 Rxd8 Bxc2: White is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is 300 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "The knight on b7 is already hanging.",
+      "checked": "the piece on b7 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "b7 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "b7",
+              "type": "knight",
+              "color": "white"
+            },
+            "attackers": [
+              {
+                "square": "c8",
+                "type": "bishop",
+                "color": "black"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "After Bxc2, Bxb7 is a legal reply that takes the knight on b7.",
+      "checked": "the moves Bxc2 Bxb7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "If Black recaptures with Rxd8, Bxc2 wins the knight on c2.",
+      "sans": [
+        "Nxd8",
+        "Rxd8",
+        "Bxc2"
+      ],
+      "ucis": [
+        "b7d8",
+        "f8d8",
+        "d3c2"
+      ]
+    },
+    {
+      "title": "After Bxc2, Bxb7 is a legal reply that takes the knight on b7.",
+      "sans": [
+        "Bxc2",
+        "Bxb7"
+      ],
+      "ucis": [
+        "d3c2",
+        "c8b7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 21587,
+    "cached_tokens": 17803,
+    "output_tokens": 3626,
+    "reasoning_tokens": 2729,
+    "llm_calls": 5,
+    "cost_usd": 0.002369
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 406.9,
+  "approx_model_ms": 41562.1
+}

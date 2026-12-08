@@ -1,0 +1,352 @@
+{
+  "id": "s3_5d6d284a1b",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am White and I am considering Nxd5. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r2q1rk1/p1p2ppp/5n2/npbpp3/3PP1b1/1BN2N2/PPP2PPP/1RBQ1RK1 w - - 3 10"
+  },
+  "ground_truth": {
+    "best_san": "dxc5",
+    "best_uci": "d4c5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Nxd5",
+    "played_uci": "c3d5",
+    "ref_cp": [
+      370,
+      81
+    ],
+    "ref_gap_expected": 0.22213,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 42632.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.02
+    },
+    {
+      "kind": "compare",
+      "ms": 153.18,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 10.72
+    },
+    {
+      "kind": "move",
+      "ms": 10.24
+    },
+    {
+      "kind": "move",
+      "ms": 4.9
+    },
+    {
+      "kind": "move",
+      "ms": 5.25
+    },
+    {
+      "kind": "move",
+      "ms": 4.31
+    },
+    {
+      "kind": "position",
+      "ms": 4.21
+    },
+    {
+      "kind": "position",
+      "ms": 3.04
+    },
+    {
+      "kind": "analyze",
+      "ms": 120.05,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 145313,
+      "engine_time_ms": 115,
+      "best_uci": "c1g5"
+    },
+    {
+      "kind": "analyze",
+      "ms": 147.9,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 48376,
+      "engine_time_ms": 30,
+      "best_uci": "d5d4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 2.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "verify",
+      "ms": 54.44,
+      "n_claims": 6
+    },
+    {
+      "kind": "verify",
+      "ms": 11.98,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.45,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 421.1,
+  "error": null,
+  "answer": "Nxd5 is playable, but it gives up a huge opportunity: the preference is 10. dxc5, leaving White about +3.5 rather than +0.6 after Nxd5. The key is urgency: your d4-pawn is attacking the bishop on c5, and after 10. Nxd5? exd4 Black removes that attacker and saves the bishop; material is then level, and your e4-pawn is hanging to Nf6. Instead, 10. dxc5 Nxb3 11. axb3 leaves White a piece up: Black takes your bishop, but your a-pawn recaptures the knight.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "10. dxc5 is the best move.",
+      "checked": "dxc5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 364 cp, d4c5 364 cp (mover's view)"
+      }
+    },
+    {
+      "text": "10. dxc5 is better than 10. Nxd5.",
+      "checked": "dxc5 scores better than Nxd5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d4c5: 350 cp, c3d5: 59 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The d4-pawn is attacking the bishop on c5.",
+      "checked": "the piece on d4 attacks c5",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "d4 attacks c5"
+      }
+    },
+    {
+      "text": "The bishop on c5 is hanging.",
+      "checked": "the piece on c5 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "c5 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "c5",
+              "type": "bishop",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "d4",
+                "type": "pawn",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "The line 10. Nxd5 exd4 is legal.",
+      "checked": "the moves Nxd5 exd4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 10. Nxd5 exd4, material is level.",
+      "checked": "after Nxd5 exd4: material is equal",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is 0 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "After 10. Nxd5 exd4, White's e4-pawn is hanging.",
+      "checked": "after Nxd5 exd4: the piece on e4 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "e4 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "e4",
+              "type": "pawn",
+              "color": "white"
+            },
+            "attackers": [
+              {
+                "square": "f6",
+                "type": "knight",
+                "color": "black"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "After 10. Nxd5 exd4, the knight on f6 attacks e4.",
+      "checked": "after Nxd5 exd4: the piece on f6 attacks e4",
+      "verdict": "supported",
+      "result": {
+        "id": "c7",
+        "verdict": "supported",
+        "reason": "f6 attacks e4"
+      }
+    },
+    {
+      "text": "The line 10. dxc5 Nxb3 11. axb3 is legal.",
+      "checked": "the moves dxc5 Nxb3 axb3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c8",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 10. dxc5 Nxb3 11. axb3, White is a minor piece ahead.",
+      "checked": "after dxc5 Nxb3 axb3: White is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c9",
+        "verdict": "supported",
+        "reason": "material balance is 300 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 10. dxc5 Nxb3 11. axb3 is legal.",
+      "sans": [
+        "dxc5",
+        "Nxb3",
+        "axb3"
+      ],
+      "ucis": [
+        "d4c5",
+        "a5b3",
+        "a2b3"
+      ]
+    },
+    {
+      "title": "The line 10. Nxd5 exd4 is legal.",
+      "sans": [
+        "Nxd5",
+        "exd4"
+      ],
+      "ucis": [
+        "c3d5",
+        "e5d4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 13385,
+    "cached_tokens": 8697,
+    "output_tokens": 4955,
+    "reasoning_tokens": 3698,
+    "llm_calls": 3,
+    "cost_usd": 0.003033
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 554.6,
+  "approx_model_ms": 42078.0
+}

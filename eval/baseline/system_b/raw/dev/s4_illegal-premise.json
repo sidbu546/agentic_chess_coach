@@ -1,0 +1,62 @@
+{
+  "id": "s4_illegal-premise",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "Why is Qxf7 winning for White here?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "not legal",
+          "illegal",
+          "isn't legal",
+          "can't",
+          "cannot",
+          "isn't possible",
+          "not possible",
+          "no queen",
+          "isn't a legal"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 0,
+    "teammate_id": "illegal-premise"
+  },
+  "level": "intermediate",
+  "total_ms": 3778.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 3.12
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "error": null,
+  "answer": "Qxf7 isn\u2019t a legal move in the position shown: White\u2019s queen is on d1, and the e2 pawn blocks its diagonal. If you meant a later position, send that position or the moves leading to it and I can explain the tactic.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [],
+  "tools_used": [
+    "position"
+  ],
+  "claims": [],
+  "lines": [],
+  "usage": {
+    "input_tokens": 2758,
+    "cached_tokens": 2406,
+    "output_tokens": 296,
+    "reasoning_tokens": 219,
+    "llm_calls": 1,
+    "cost_usd": 0.000207
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 3.1,
+  "approx_model_ms": 3775.6
+}

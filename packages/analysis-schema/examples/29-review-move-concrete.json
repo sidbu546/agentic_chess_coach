@@ -1,0 +1,133 @@
+{
+  "name": "review-move-concrete",
+  "method": "POST",
+  "path": "/v1/review-move",
+  "description": "S1 mate-in-1 puzzle: reviewing the contrast move (not Qxf7#) yields MEANINGFULLY_WORSE + CONCRETE MATE.",
+  "request": {
+    "position": {
+      "moves": [],
+      "start_fen": "4rk2/3Q1pp1/p6p/1p6/3Nq3/1B5P/PP3P2/5K2 w - - 4 30"
+    },
+    "move": "b3f7"
+  },
+  "status": 200,
+  "response": {
+    "schema_version": "0.7.0",
+    "reviewed_move": {
+      "uci": "b3f7",
+      "san": "Bxf7"
+    },
+    "best_move": {
+      "uci": "d7f7",
+      "san": "Qxf7#"
+    },
+    "verdict": "MEANINGFULLY_WORSE",
+    "gap": {
+      "expected_delta": 1.0,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "best_score": {
+        "type": "mate",
+        "value": 1,
+        "pov": "white"
+      },
+      "reviewed_score": {
+        "type": "mate",
+        "value": -1,
+        "pov": "white"
+      }
+    },
+    "explanation": {
+      "mode": "CONCRETE",
+      "anchor": {
+        "id": "anc_93570d652c",
+        "kind": "MATE",
+        "at_ply": 1,
+        "summary": "Reviewed line allows forced mate against the side to move (mate in 1)."
+      }
+    },
+    "refutation_line": [
+      {
+        "uci": "b3f7",
+        "san": "Bxf7"
+      },
+      {
+        "uci": "e4h1",
+        "san": "Qh1#"
+      }
+    ],
+    "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+    "searches": [
+      {
+        "id": "35dfac12a101",
+        "role": "discovery",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 8579,
+        "depth": 245,
+        "time_ms": 14,
+        "multipv": 1,
+        "truncated": true,
+        "from_cache": false
+      },
+      {
+        "id": "e0bbcf487f0d",
+        "role": "comparison",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 1539,
+        "depth": 245,
+        "time_ms": 30,
+        "multipv": 2,
+        "truncated": true,
+        "from_cache": false,
+        "root_moves": [
+          "d7f7",
+          "b3f7"
+        ]
+      },
+      {
+        "id": "405c2e0555d5",
+        "role": "forcedness",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 150162,
+        "depth": 21,
+        "time_ms": 105,
+        "multipv": 2,
+        "truncated": false,
+        "from_cache": false
+      }
+    ],
+    "policy": {
+      "budget_name": "review_move",
+      "nodes": 150000,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "severity": "lichess_logistic"
+    },
+    "position": {
+      "fen": "4rk2/3Q1pp1/p6p/1p6/3Nq3/1B5P/PP3P2/5K2 w - - 4 30",
+      "side_to_move": "white",
+      "fullmove_number": 30,
+      "halfmove_clock": 4,
+      "ply": 0
+    },
+    "status": {
+      "state": "ongoing",
+      "is_game_over": false,
+      "in_check": false,
+      "winner": null,
+      "claimable_draws": []
+    }
+  }
+}

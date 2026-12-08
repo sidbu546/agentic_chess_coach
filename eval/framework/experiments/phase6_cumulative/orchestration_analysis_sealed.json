@@ -1,0 +1,1656 @@
+{
+  "schema": "phase6_cumulative_orchestration_analysis_v0",
+  "visibility": "SEALED_UNTIL_HUMAN_RATINGS_LOCKED",
+  "note": "Repeated skill calls are not automatically redundant. Consecutive identical strategy bursts and \u22654 strategy calls on one case are flagged for post-eval review. Multi-skill use on threat/tactic/strategy questions can be legitimate.",
+  "accounting": {
+    "cost_usd_repaired": "Aggregate sum across 24 answers; also available per-answer in raw JSON",
+    "cost_usd_raw": "Production pricing often 0.0 under ~openai/ alias \u2014 do not use as true cost",
+    "latency_s": "Wall clock for full coach.ask (LLM rounds + chess API + verification)",
+    "llm_calls": "From coach usage.llm_calls per answer",
+    "tokens": "Per-answer usage.input_tokens / output_tokens / reasoning_tokens / cached_tokens"
+  },
+  "auto_eval_preserved": true,
+  "skill_totals_D": {
+    "analyze_position": 17,
+    "review_last_move": 2,
+    "explore_line": 50,
+    "analyze_strategy": 35,
+    "analyze_threats": 6,
+    "inspect_relationships": 12,
+    "review_move": 23,
+    "analyze_tactics": 7
+  },
+  "category_means": {
+    "move_review": {
+      "C": {
+        "mean_latency_s": 11.021,
+        "mean_llm_calls": 2.0,
+        "sum_cost_repaired": 0.006311
+      },
+      "D": {
+        "mean_latency_s": 26.239,
+        "mean_llm_calls": 3.5,
+        "sum_cost_repaired": 0.017667,
+        "strategy_calls": 1
+      }
+    },
+    "threat_understanding": {
+      "C": {
+        "mean_latency_s": 25.303,
+        "mean_llm_calls": 4.5,
+        "sum_cost_repaired": 0.016338
+      },
+      "D": {
+        "mean_latency_s": 26.004,
+        "mean_llm_calls": 3.75,
+        "sum_cost_repaired": 0.017369,
+        "strategy_calls": 1
+      }
+    },
+    "tactical_mechanism": {
+      "C": {
+        "mean_latency_s": 21.572,
+        "mean_llm_calls": 3.0,
+        "sum_cost_repaired": 0.013013
+      },
+      "D": {
+        "mean_latency_s": 33.74,
+        "mean_llm_calls": 4.5,
+        "sum_cost_repaired": 0.022673,
+        "strategy_calls": 2
+      }
+    },
+    "quiet_positional": {
+      "C": {
+        "mean_latency_s": 22.948,
+        "mean_llm_calls": 3.5,
+        "sum_cost_repaired": 0.014041
+      },
+      "D": {
+        "mean_latency_s": 39.953,
+        "mean_llm_calls": 6.25,
+        "sum_cost_repaired": 0.028023,
+        "strategy_calls": 4
+      }
+    },
+    "strategic_plan": {
+      "C": {
+        "mean_latency_s": 36.553,
+        "mean_llm_calls": 5.75,
+        "sum_cost_repaired": 0.023048
+      },
+      "D": {
+        "mean_latency_s": 54.743,
+        "mean_llm_calls": 6.75,
+        "sum_cost_repaired": 0.03897,
+        "strategy_calls": 21
+      }
+    },
+    "near_equal": {
+      "C": {
+        "mean_latency_s": 32.128,
+        "mean_llm_calls": 4.0,
+        "sum_cost_repaired": 0.020423
+      },
+      "D": {
+        "mean_latency_s": 51.315,
+        "mean_llm_calls": 6.0,
+        "sum_cost_repaired": 0.036561,
+        "strategy_calls": 6
+      }
+    }
+  },
+  "cases_with_consecutive_repeats": [
+    {
+      "id": "cd_mr_04_early_a6_ok",
+      "category": "move_review",
+      "tool": "explore_line",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_th_01_queen_pressure",
+      "category": "threat_understanding",
+      "tool": "explore_line",
+      "consecutive": 4
+    },
+    {
+      "id": "cd_th_04_quiet_italian_alert",
+      "category": "threat_understanding",
+      "tool": "explore_line",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_qp_02_quiet_prophylaxis",
+      "category": "quiet_positional",
+      "tool": "review_move",
+      "consecutive": 4
+    },
+    {
+      "id": "cd_qp_03_center_take",
+      "category": "quiet_positional",
+      "tool": "review_move",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_qp_03_center_take",
+      "category": "quiet_positional",
+      "tool": "explore_line",
+      "consecutive": 5
+    },
+    {
+      "id": "cd_qp_04_no_instant_tactic",
+      "category": "quiet_positional",
+      "tool": "explore_line",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_sp_01_open_d_file",
+      "category": "strategic_plan",
+      "tool": "analyze_strategy",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_sp_02_dragon_break",
+      "category": "strategic_plan",
+      "tool": "analyze_strategy",
+      "consecutive": 5
+    },
+    {
+      "id": "cd_sp_02_dragon_break",
+      "category": "strategic_plan",
+      "tool": "explore_line",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_sp_03_isolani_plan",
+      "category": "strategic_plan",
+      "tool": "analyze_strategy",
+      "consecutive": 5
+    },
+    {
+      "id": "cd_sp_03_isolani_plan",
+      "category": "strategic_plan",
+      "tool": "analyze_strategy",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_sp_04_qe_multiplan",
+      "category": "strategic_plan",
+      "tool": "analyze_strategy",
+      "consecutive": 3
+    },
+    {
+      "id": "cd_ne_01_c4_nf3",
+      "category": "near_equal",
+      "tool": "review_move",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_ne_01_c4_nf3",
+      "category": "near_equal",
+      "tool": "explore_line",
+      "consecutive": 3
+    },
+    {
+      "id": "cd_ne_02_bc4_bb5",
+      "category": "near_equal",
+      "tool": "review_move",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_ne_02_bc4_bb5",
+      "category": "near_equal",
+      "tool": "explore_line",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_ne_02_bc4_bb5",
+      "category": "near_equal",
+      "tool": "explore_line",
+      "consecutive": 4
+    },
+    {
+      "id": "cd_ne_03_bh6_f3",
+      "category": "near_equal",
+      "tool": "review_move",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_ne_03_bh6_f3",
+      "category": "near_equal",
+      "tool": "explore_line",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_ne_03_bh6_f3",
+      "category": "near_equal",
+      "tool": "explore_line",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_ne_04_nd2_c3",
+      "category": "near_equal",
+      "tool": "review_move",
+      "consecutive": 4
+    },
+    {
+      "id": "cd_ne_04_nd2_c3",
+      "category": "near_equal",
+      "tool": "analyze_strategy",
+      "consecutive": 2
+    },
+    {
+      "id": "cd_ne_04_nd2_c3",
+      "category": "near_equal",
+      "tool": "explore_line",
+      "consecutive": 3
+    },
+    {
+      "id": "cd_ne_04_nd2_c3",
+      "category": "near_equal",
+      "tool": "explore_line",
+      "consecutive": 2
+    }
+  ],
+  "cases_multi_skill": [
+    {
+      "id": "cd_th_02_backrank_threat",
+      "skills": [
+        "analyze_strategy",
+        "analyze_threats"
+      ],
+      "category": "threat_understanding"
+    },
+    {
+      "id": "cd_th_04_quiet_italian_alert",
+      "skills": [
+        "analyze_threats",
+        "review_move"
+      ],
+      "category": "threat_understanding"
+    },
+    {
+      "id": "cd_tm_01_knight_fork",
+      "skills": [
+        "analyze_tactics",
+        "review_move"
+      ],
+      "category": "tactical_mechanism"
+    },
+    {
+      "id": "cd_tm_04_no_pin_story",
+      "skills": [
+        "analyze_strategy",
+        "analyze_tactics",
+        "review_move"
+      ],
+      "category": "tactical_mechanism"
+    },
+    {
+      "id": "cd_qp_01_dragon_improve",
+      "skills": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "category": "quiet_positional"
+    },
+    {
+      "id": "cd_qp_02_quiet_prophylaxis",
+      "skills": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "category": "quiet_positional"
+    },
+    {
+      "id": "cd_qp_03_center_take",
+      "skills": [
+        "analyze_tactics",
+        "review_move"
+      ],
+      "category": "quiet_positional"
+    },
+    {
+      "id": "cd_sp_01_open_d_file",
+      "skills": [
+        "analyze_strategy",
+        "analyze_tactics",
+        "review_move"
+      ],
+      "category": "strategic_plan"
+    },
+    {
+      "id": "cd_ne_01_c4_nf3",
+      "skills": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "category": "near_equal"
+    },
+    {
+      "id": "cd_ne_02_bc4_bb5",
+      "skills": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "category": "near_equal"
+    },
+    {
+      "id": "cd_ne_03_bh6_f3",
+      "skills": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "category": "near_equal"
+    },
+    {
+      "id": "cd_ne_04_nd2_c3",
+      "skills": [
+        "analyze_strategy",
+        "analyze_tactics",
+        "review_move"
+      ],
+      "category": "near_equal"
+    }
+  ],
+  "flagged_for_post_eval_review": [
+    {
+      "id": "cd_tm_04_no_pin_story",
+      "category": "tactical_mechanism",
+      "control": "negative",
+      "tools_called": [
+        "analyze_position",
+        "inspect_relationships",
+        "analyze_strategy",
+        "review_move",
+        "analyze_tactics",
+        "explore_line",
+        "analyze_strategy"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "inspect_relationships": 1,
+        "analyze_strategy": 2,
+        "review_move": 1,
+        "analyze_tactics": 1,
+        "explore_line": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 2,
+      "n_review_move": 1,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 34.15,
+      "llm_calls": 4,
+      "input_tokens": 34196,
+      "cost_usd_repaired": 0.005476,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "analyze_tactics",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "multi_skill_investigation"
+      ]
+    },
+    {
+      "id": "cd_qp_03_center_take",
+      "category": "quiet_positional",
+      "control": "negative",
+      "tools_called": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "analyze_tactics",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "inspect_relationships"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "review_move": 2,
+        "analyze_tactics": 1,
+        "explore_line": 5,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "review_move",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 5
+        }
+      ],
+      "n_analyze_strategy": 0,
+      "n_review_move": 2,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 60.395,
+      "llm_calls": 7,
+      "input_tokens": 82971,
+      "cost_usd_repaired": 0.011229,
+      "cross_skill_combo": [
+        "analyze_tactics",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "many_explore_line_calls"
+      ]
+    },
+    {
+      "id": "cd_sp_01_open_d_file",
+      "category": "strategic_plan",
+      "control": "positive",
+      "tools_called": [
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line",
+        "analyze_tactics",
+        "analyze_strategy",
+        "review_move",
+        "explore_line",
+        "analyze_strategy"
+      ],
+      "tool_counts": {
+        "analyze_strategy": 4,
+        "explore_line": 2,
+        "analyze_tactics": 1,
+        "review_move": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "analyze_strategy",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 4,
+      "n_review_move": 1,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 39.904,
+      "llm_calls": 7,
+      "input_tokens": 68860,
+      "cost_usd_repaired": 0.006872,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "analyze_tactics",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "high_strategy_repeat_count",
+        "multi_skill_investigation"
+      ]
+    },
+    {
+      "id": "cd_sp_02_dragon_break",
+      "category": "strategic_plan",
+      "control": "positive",
+      "tools_called": [
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_position",
+        "explore_line",
+        "inspect_relationships",
+        "analyze_strategy",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_strategy": 6,
+        "analyze_position": 1,
+        "explore_line": 3,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "analyze_strategy",
+          "n": 5
+        },
+        {
+          "tool": "explore_line",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 6,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 68.386,
+      "llm_calls": 7,
+      "input_tokens": 78665,
+      "cost_usd_repaired": 0.011819,
+      "cross_skill_combo": [
+        "analyze_strategy"
+      ],
+      "overhead_flags": [
+        "high_strategy_repeat_count",
+        "consecutive_strategy_burst"
+      ]
+    },
+    {
+      "id": "cd_sp_03_isolani_plan",
+      "category": "strategic_plan",
+      "control": "positive",
+      "tools_called": [
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line",
+        "analyze_strategy",
+        "analyze_position",
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line",
+        "inspect_relationships"
+      ],
+      "tool_counts": {
+        "analyze_strategy": 8,
+        "explore_line": 2,
+        "analyze_position": 1,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "analyze_strategy",
+          "n": 5
+        },
+        {
+          "tool": "analyze_strategy",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 8,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 75.691,
+      "llm_calls": 9,
+      "input_tokens": 137993,
+      "cost_usd_repaired": 0.014769,
+      "cross_skill_combo": [
+        "analyze_strategy"
+      ],
+      "overhead_flags": [
+        "high_strategy_repeat_count",
+        "consecutive_strategy_burst"
+      ]
+    },
+    {
+      "id": "cd_sp_04_qe_multiplan",
+      "category": "strategic_plan",
+      "control": "negative",
+      "tools_called": [
+        "analyze_position",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "analyze_strategy": 3,
+        "explore_line": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "analyze_strategy",
+          "n": 3
+        }
+      ],
+      "n_analyze_strategy": 3,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 34.991,
+      "llm_calls": 4,
+      "input_tokens": 34866,
+      "cost_usd_repaired": 0.00551,
+      "cross_skill_combo": [
+        "analyze_strategy"
+      ],
+      "overhead_flags": [
+        "consecutive_strategy_burst"
+      ]
+    },
+    {
+      "id": "cd_ne_02_bc4_bb5",
+      "category": "near_equal",
+      "control": "positive",
+      "tools_called": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "analyze_strategy",
+        "explore_line",
+        "explore_line",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "review_move": 2,
+        "analyze_strategy": 1,
+        "explore_line": 6,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "review_move",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 4
+        }
+      ],
+      "n_analyze_strategy": 1,
+      "n_review_move": 2,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 48.491,
+      "llm_calls": 7,
+      "input_tokens": 76471,
+      "cost_usd_repaired": 0.008389,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "many_explore_line_calls"
+      ]
+    },
+    {
+      "id": "cd_ne_04_nd2_c3",
+      "category": "near_equal",
+      "control": "positive",
+      "tools_called": [
+        "review_move",
+        "review_move",
+        "review_move",
+        "review_move",
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "analyze_tactics",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "review_move": 4,
+        "analyze_strategy": 2,
+        "explore_line": 5,
+        "analyze_tactics": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "review_move",
+          "n": 4
+        },
+        {
+          "tool": "analyze_strategy",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 3
+        },
+        {
+          "tool": "explore_line",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 2,
+      "n_review_move": 4,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 74.134,
+      "llm_calls": 6,
+      "input_tokens": 72370,
+      "cost_usd_repaired": 0.012958,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "analyze_tactics",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "multi_skill_investigation",
+        "many_explore_line_calls"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "cd_mr_01_backrank_mate",
+      "category": "move_review",
+      "control": "positive",
+      "tools_called": [],
+      "tool_counts": {},
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 0,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 23.15,
+      "llm_calls": 2,
+      "input_tokens": 16068,
+      "cost_usd_repaired": 0.003865,
+      "cross_skill_combo": [],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_mr_02_rook_blunder",
+      "category": "move_review",
+      "control": "positive",
+      "tools_called": [
+        "analyze_position",
+        "review_last_move"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "review_last_move": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 0,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 29.68,
+      "llm_calls": 4,
+      "input_tokens": 31239,
+      "cost_usd_repaired": 0.00467,
+      "cross_skill_combo": [],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_mr_03_central_break_ok",
+      "category": "move_review",
+      "control": "positive",
+      "tools_called": [
+        "review_last_move",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "review_last_move": 1,
+        "explore_line": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 0,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 19.885,
+      "llm_calls": 3,
+      "input_tokens": 22412,
+      "cost_usd_repaired": 0.003624,
+      "cross_skill_combo": [],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_mr_04_early_a6_ok",
+      "category": "move_review",
+      "control": "negative",
+      "tools_called": [
+        "analyze_position",
+        "analyze_strategy",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "analyze_strategy": 1,
+        "explore_line": 2
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "explore_line",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 1,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 32.24,
+      "llm_calls": 5,
+      "input_tokens": 40513,
+      "cost_usd_repaired": 0.005508,
+      "cross_skill_combo": [
+        "analyze_strategy"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_th_01_queen_pressure",
+      "category": "threat_understanding",
+      "control": "positive",
+      "tools_called": [
+        "analyze_threats",
+        "inspect_relationships",
+        "analyze_position",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_threats": 1,
+        "inspect_relationships": 1,
+        "analyze_position": 1,
+        "explore_line": 4
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "explore_line",
+          "n": 4
+        }
+      ],
+      "n_analyze_strategy": 0,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 1,
+      "latency_s": 33.973,
+      "llm_calls": 3,
+      "input_tokens": 24175,
+      "cost_usd_repaired": 0.005849,
+      "cross_skill_combo": [
+        "analyze_threats"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_th_02_backrank_threat",
+      "category": "threat_understanding",
+      "control": "positive",
+      "tools_called": [
+        "analyze_threats",
+        "analyze_position",
+        "analyze_strategy"
+      ],
+      "tool_counts": {
+        "analyze_threats": 1,
+        "analyze_position": 1,
+        "analyze_strategy": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 1,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 1,
+      "latency_s": 10.761,
+      "llm_calls": 3,
+      "input_tokens": 24203,
+      "cost_usd_repaired": 0.001777,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "analyze_threats"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_th_03_defended_knights",
+      "category": "threat_understanding",
+      "control": "negative",
+      "tools_called": [
+        "analyze_threats",
+        "inspect_relationships"
+      ],
+      "tool_counts": {
+        "analyze_threats": 1,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 0,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 1,
+      "latency_s": 10.556,
+      "llm_calls": 2,
+      "input_tokens": 14218,
+      "cost_usd_repaired": 0.001746,
+      "cross_skill_combo": [
+        "analyze_threats"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_th_04_quiet_italian_alert",
+      "category": "threat_understanding",
+      "control": "positive",
+      "tools_called": [
+        "analyze_threats",
+        "analyze_position",
+        "inspect_relationships",
+        "analyze_threats",
+        "review_move",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_threats": 2,
+        "analyze_position": 1,
+        "inspect_relationships": 1,
+        "review_move": 1,
+        "explore_line": 2
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "explore_line",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 0,
+      "n_review_move": 1,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 2,
+      "latency_s": 48.725,
+      "llm_calls": 7,
+      "input_tokens": 67583,
+      "cost_usd_repaired": 0.007997,
+      "cross_skill_combo": [
+        "analyze_threats",
+        "review_move"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_tm_01_knight_fork",
+      "category": "tactical_mechanism",
+      "control": "positive",
+      "tools_called": [
+        "analyze_tactics",
+        "review_move",
+        "inspect_relationships",
+        "analyze_position",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_tactics": 1,
+        "review_move": 1,
+        "inspect_relationships": 1,
+        "analyze_position": 1,
+        "explore_line": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 0,
+      "n_review_move": 1,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 19.954,
+      "llm_calls": 4,
+      "input_tokens": 30430,
+      "cost_usd_repaired": 0.003229,
+      "cross_skill_combo": [
+        "analyze_tactics",
+        "review_move"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_tm_02_absolute_pin",
+      "category": "tactical_mechanism",
+      "control": "positive",
+      "tools_called": [
+        "inspect_relationships",
+        "analyze_position",
+        "explore_line",
+        "analyze_tactics",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "inspect_relationships": 1,
+        "analyze_position": 1,
+        "explore_line": 2,
+        "analyze_tactics": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 0,
+      "n_review_move": 0,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 63.184,
+      "llm_calls": 6,
+      "input_tokens": 56175,
+      "cost_usd_repaired": 0.010926,
+      "cross_skill_combo": [
+        "analyze_tactics"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_tm_03_knight_mobility",
+      "category": "tactical_mechanism",
+      "control": "negative",
+      "tools_called": [
+        "analyze_tactics",
+        "analyze_position",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_tactics": 1,
+        "analyze_position": 1,
+        "explore_line": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 0,
+      "n_review_move": 0,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 17.673,
+      "llm_calls": 4,
+      "input_tokens": 30123,
+      "cost_usd_repaired": 0.003042,
+      "cross_skill_combo": [
+        "analyze_tactics"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_tm_04_no_pin_story",
+      "category": "tactical_mechanism",
+      "control": "negative",
+      "tools_called": [
+        "analyze_position",
+        "inspect_relationships",
+        "analyze_strategy",
+        "review_move",
+        "analyze_tactics",
+        "explore_line",
+        "analyze_strategy"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "inspect_relationships": 1,
+        "analyze_strategy": 2,
+        "review_move": 1,
+        "analyze_tactics": 1,
+        "explore_line": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 2,
+      "n_review_move": 1,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 34.15,
+      "llm_calls": 4,
+      "input_tokens": 34196,
+      "cost_usd_repaired": 0.005476,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "analyze_tactics",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "multi_skill_investigation"
+      ]
+    },
+    {
+      "id": "cd_qp_01_dragon_improve",
+      "category": "quiet_positional",
+      "control": "positive",
+      "tools_called": [
+        "analyze_strategy",
+        "analyze_position",
+        "analyze_strategy",
+        "review_move",
+        "analyze_strategy",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_strategy": 3,
+        "analyze_position": 1,
+        "review_move": 1,
+        "explore_line": 1
+      },
+      "consecutive_skill_repeats": [],
+      "n_analyze_strategy": 3,
+      "n_review_move": 1,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 31.254,
+      "llm_calls": 7,
+      "input_tokens": 61891,
+      "cost_usd_repaired": 0.00549,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_qp_02_quiet_prophylaxis",
+      "category": "quiet_positional",
+      "control": "positive",
+      "tools_called": [
+        "analyze_position",
+        "review_move",
+        "analyze_strategy",
+        "inspect_relationships",
+        "review_move",
+        "review_move",
+        "review_move",
+        "review_move",
+        "explore_line",
+        "review_move",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "review_move": 6,
+        "analyze_strategy": 1,
+        "inspect_relationships": 1,
+        "explore_line": 2
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "review_move",
+          "n": 4
+        }
+      ],
+      "n_analyze_strategy": 1,
+      "n_review_move": 6,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 42.339,
+      "llm_calls": 7,
+      "input_tokens": 70949,
+      "cost_usd_repaired": 0.007045,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_qp_03_center_take",
+      "category": "quiet_positional",
+      "control": "negative",
+      "tools_called": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "analyze_tactics",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "inspect_relationships"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "review_move": 2,
+        "analyze_tactics": 1,
+        "explore_line": 5,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "review_move",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 5
+        }
+      ],
+      "n_analyze_strategy": 0,
+      "n_review_move": 2,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 60.395,
+      "llm_calls": 7,
+      "input_tokens": 82971,
+      "cost_usd_repaired": 0.011229,
+      "cross_skill_combo": [
+        "analyze_tactics",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "many_explore_line_calls"
+      ]
+    },
+    {
+      "id": "cd_qp_04_no_instant_tactic",
+      "category": "quiet_positional",
+      "control": "negative",
+      "tools_called": [
+        "analyze_position",
+        "analyze_threats",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "analyze_threats": 1,
+        "explore_line": 2
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "explore_line",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 0,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 1,
+      "latency_s": 25.824,
+      "llm_calls": 4,
+      "input_tokens": 32164,
+      "cost_usd_repaired": 0.004259,
+      "cross_skill_combo": [
+        "analyze_threats"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_sp_01_open_d_file",
+      "category": "strategic_plan",
+      "control": "positive",
+      "tools_called": [
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line",
+        "analyze_tactics",
+        "analyze_strategy",
+        "review_move",
+        "explore_line",
+        "analyze_strategy"
+      ],
+      "tool_counts": {
+        "analyze_strategy": 4,
+        "explore_line": 2,
+        "analyze_tactics": 1,
+        "review_move": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "analyze_strategy",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 4,
+      "n_review_move": 1,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 39.904,
+      "llm_calls": 7,
+      "input_tokens": 68860,
+      "cost_usd_repaired": 0.006872,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "analyze_tactics",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "high_strategy_repeat_count",
+        "multi_skill_investigation"
+      ]
+    },
+    {
+      "id": "cd_sp_02_dragon_break",
+      "category": "strategic_plan",
+      "control": "positive",
+      "tools_called": [
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_position",
+        "explore_line",
+        "inspect_relationships",
+        "analyze_strategy",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_strategy": 6,
+        "analyze_position": 1,
+        "explore_line": 3,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "analyze_strategy",
+          "n": 5
+        },
+        {
+          "tool": "explore_line",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 6,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 68.386,
+      "llm_calls": 7,
+      "input_tokens": 78665,
+      "cost_usd_repaired": 0.011819,
+      "cross_skill_combo": [
+        "analyze_strategy"
+      ],
+      "overhead_flags": [
+        "high_strategy_repeat_count",
+        "consecutive_strategy_burst"
+      ]
+    },
+    {
+      "id": "cd_sp_03_isolani_plan",
+      "category": "strategic_plan",
+      "control": "positive",
+      "tools_called": [
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line",
+        "analyze_strategy",
+        "analyze_position",
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line",
+        "inspect_relationships"
+      ],
+      "tool_counts": {
+        "analyze_strategy": 8,
+        "explore_line": 2,
+        "analyze_position": 1,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "analyze_strategy",
+          "n": 5
+        },
+        {
+          "tool": "analyze_strategy",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 8,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 75.691,
+      "llm_calls": 9,
+      "input_tokens": 137993,
+      "cost_usd_repaired": 0.014769,
+      "cross_skill_combo": [
+        "analyze_strategy"
+      ],
+      "overhead_flags": [
+        "high_strategy_repeat_count",
+        "consecutive_strategy_burst"
+      ]
+    },
+    {
+      "id": "cd_sp_04_qe_multiplan",
+      "category": "strategic_plan",
+      "control": "negative",
+      "tools_called": [
+        "analyze_position",
+        "analyze_strategy",
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "analyze_strategy": 3,
+        "explore_line": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "analyze_strategy",
+          "n": 3
+        }
+      ],
+      "n_analyze_strategy": 3,
+      "n_review_move": 0,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 34.991,
+      "llm_calls": 4,
+      "input_tokens": 34866,
+      "cost_usd_repaired": 0.00551,
+      "cross_skill_combo": [
+        "analyze_strategy"
+      ],
+      "overhead_flags": [
+        "consecutive_strategy_burst"
+      ]
+    },
+    {
+      "id": "cd_ne_01_c4_nf3",
+      "category": "near_equal",
+      "control": "positive",
+      "tools_called": [
+        "review_move",
+        "review_move",
+        "analyze_strategy",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "review_move": 2,
+        "analyze_strategy": 1,
+        "explore_line": 3
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "review_move",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 3
+        }
+      ],
+      "n_analyze_strategy": 1,
+      "n_review_move": 2,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 29.056,
+      "llm_calls": 4,
+      "input_tokens": 31727,
+      "cost_usd_repaired": 0.004805,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_ne_02_bc4_bb5",
+      "category": "near_equal",
+      "control": "positive",
+      "tools_called": [
+        "analyze_position",
+        "review_move",
+        "review_move",
+        "analyze_strategy",
+        "explore_line",
+        "explore_line",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "analyze_position": 1,
+        "review_move": 2,
+        "analyze_strategy": 1,
+        "explore_line": 6,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "review_move",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 4
+        }
+      ],
+      "n_analyze_strategy": 1,
+      "n_review_move": 2,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 48.491,
+      "llm_calls": 7,
+      "input_tokens": 76471,
+      "cost_usd_repaired": 0.008389,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "many_explore_line_calls"
+      ]
+    },
+    {
+      "id": "cd_ne_03_bh6_f3",
+      "category": "near_equal",
+      "control": "positive",
+      "tools_called": [
+        "review_move",
+        "review_move",
+        "analyze_strategy",
+        "explore_line",
+        "explore_line",
+        "analyze_strategy",
+        "inspect_relationships",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "review_move": 2,
+        "analyze_strategy": 2,
+        "explore_line": 4,
+        "inspect_relationships": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "review_move",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 2,
+      "n_review_move": 2,
+      "n_analyze_tactics": 0,
+      "n_analyze_threats": 0,
+      "latency_s": 53.578,
+      "llm_calls": 7,
+      "input_tokens": 82725,
+      "cost_usd_repaired": 0.010409,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "review_move"
+      ],
+      "overhead_flags": []
+    },
+    {
+      "id": "cd_ne_04_nd2_c3",
+      "category": "near_equal",
+      "control": "positive",
+      "tools_called": [
+        "review_move",
+        "review_move",
+        "review_move",
+        "review_move",
+        "analyze_strategy",
+        "analyze_strategy",
+        "explore_line",
+        "explore_line",
+        "explore_line",
+        "analyze_tactics",
+        "explore_line",
+        "explore_line"
+      ],
+      "tool_counts": {
+        "review_move": 4,
+        "analyze_strategy": 2,
+        "explore_line": 5,
+        "analyze_tactics": 1
+      },
+      "consecutive_skill_repeats": [
+        {
+          "tool": "review_move",
+          "n": 4
+        },
+        {
+          "tool": "analyze_strategy",
+          "n": 2
+        },
+        {
+          "tool": "explore_line",
+          "n": 3
+        },
+        {
+          "tool": "explore_line",
+          "n": 2
+        }
+      ],
+      "n_analyze_strategy": 2,
+      "n_review_move": 4,
+      "n_analyze_tactics": 1,
+      "n_analyze_threats": 0,
+      "latency_s": 74.134,
+      "llm_calls": 6,
+      "input_tokens": 72370,
+      "cost_usd_repaired": 0.012958,
+      "cross_skill_combo": [
+        "analyze_strategy",
+        "analyze_tactics",
+        "review_move"
+      ],
+      "overhead_flags": [
+        "multi_skill_investigation",
+        "many_explore_line_calls"
+      ]
+    }
+  ],
+  "interpretation": [
+    "Strategic / near-equal / quiet categories drive most analyze_strategy volume.",
+    "Threat/tactics skills appear on threat and tactical cases as expected.",
+    "High consecutive analyze_strategy on a single case is the primary candidate for unnecessary repetition; verify after unblinding whether evidence changed between calls.",
+    "ReviewMove count on D includes legitimate move-review cases plus opportunistic reviews."
+  ]
+}

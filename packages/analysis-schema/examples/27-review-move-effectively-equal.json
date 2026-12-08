@@ -1,0 +1,104 @@
+{
+  "name": "review-move-effectively-equal",
+  "method": "POST",
+  "path": "/v1/review-move",
+  "description": "Near-equal S2 DEV position: the second candidate is EFFECTIVELY_EQUAL (no concrete story).",
+  "request": {
+    "position": {
+      "moves": [],
+      "start_fen": "rnb1kb1r/1p1pqppp/p4n2/2p1p3/Q7/2P4P/PP1PPPP1/RNB1KBNR w Qkq - 2 6"
+    },
+    "move": "d2d3"
+  },
+  "status": 200,
+  "response": {
+    "schema_version": "0.7.0",
+    "reviewed_move": {
+      "uci": "d2d3",
+      "san": "d3"
+    },
+    "best_move": {
+      "uci": "e2e4",
+      "san": "e4"
+    },
+    "verdict": "EFFECTIVELY_EQUAL",
+    "gap": {
+      "expected_delta": 0.0,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "best_score": {
+        "type": "cp",
+        "value": -127,
+        "pov": "white"
+      },
+      "reviewed_score": {
+        "type": "cp",
+        "value": -126,
+        "pov": "white"
+      }
+    },
+    "explanation": {
+      "mode": "NONE",
+      "anchor": null
+    },
+    "refutation_line": null,
+    "forcedness": "UNKNOWN",
+    "searches": [
+      {
+        "id": "9bd651bf3d59",
+        "role": "discovery",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 150171,
+        "depth": 17,
+        "time_ms": 119,
+        "multipv": 1,
+        "truncated": false,
+        "from_cache": false
+      },
+      {
+        "id": "10b90323fa3b",
+        "role": "comparison",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 150148,
+        "depth": 16,
+        "time_ms": 114,
+        "multipv": 2,
+        "truncated": false,
+        "from_cache": false,
+        "root_moves": [
+          "e2e4",
+          "d2d3"
+        ]
+      }
+    ],
+    "policy": {
+      "budget_name": "review_move",
+      "nodes": 150000,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "severity": "lichess_logistic"
+    },
+    "position": {
+      "fen": "rnb1kb1r/1p1pqppp/p4n2/2p1p3/Q7/2P4P/PP1PPPP1/RNB1KBNR w Qkq - 2 6",
+      "side_to_move": "white",
+      "fullmove_number": 6,
+      "halfmove_clock": 2,
+      "ply": 0
+    },
+    "status": {
+      "state": "ongoing",
+      "is_game_over": false,
+      "in_check": false,
+      "winner": null,
+      "claimable_draws": []
+    }
+  }
+}

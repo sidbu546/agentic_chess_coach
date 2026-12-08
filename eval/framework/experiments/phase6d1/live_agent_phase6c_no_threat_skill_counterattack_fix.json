@@ -1,0 +1,25 @@
+{
+  "id": "d1_counterattack_check",
+  "label": "phase6c_no_threat_skill",
+  "threat_analysis_enabled": false,
+  "answer": "The white rook on e2 is checking your king along the e-file; the immediate threat is the check itself, so you must move your king. You can get out with Kd8, Kd7, Kf8, or Kf7. Kd8 is the top choice, with Kd7 nearly as good. Escaping check doesn\u2019t change the material: White still has a rook against your bare king.",
+  "tools_called": [
+    "analyze_position"
+  ],
+  "used_analyze_threats": false,
+  "llm_calls": 2,
+  "cost_usd": 0.0,
+  "latency_s": 13.29,
+  "claims_n": 8,
+  "claim_verdicts": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+  ],
+  "fen_fixed": true
+}

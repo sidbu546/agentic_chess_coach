@@ -1,0 +1,543 @@
+{
+  "schema": "phase6d2_diagnostic_run_v0",
+  "summary": {
+    "skill": {
+      "n": 12,
+      "passed": 12,
+      "failed_ids": [],
+      "avg_engine_calls": 1.0
+    },
+    "live": {
+      "skipped": false,
+      "n": 10
+    }
+  },
+  "live": {
+    "schema": "phase6d2_live_compare_v0",
+    "engine": "Stockfish",
+    "n_cases": 10,
+    "comparison": [
+      {
+        "id": "d2_abs_pin_exploit",
+        "6d1_tools": [
+          "analyze_position",
+          "inspect_relationships",
+          "analyze_threats",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "6d2_tools": [
+          "inspect_relationships",
+          "analyze_position",
+          "analyze_tactics",
+          "review_move",
+          "review_move",
+          "explore_line"
+        ],
+        "6d2_used_tactics": true,
+        "6d1_latency_s": 35.34,
+        "6d2_latency_s": 34.89,
+        "6d1_answer_preview": "Bb5 attacks Nc6, which helps defend e5, but this is not a literal pin: Black\u2019s d7-pawn blocks the bishop\u2019s line to the king. Capturing doesn\u2019t win the knight: after 3. Bxc6 dxc6 4. Nxe5, Black has 4...Qd4 and 5...Qxe4+, ",
+        "6d2_answer_preview": "There isn\u2019t a true pin on Nc6: Black\u2019s d7-pawn is between your bishop and the king, so the knight can move. It does help protect the e5-pawn, but 3. Nxe5? Nxe5 leaves you having traded a knight for that pawn. The best pr"
+      },
+      {
+        "id": "d2_irrelevant_pin",
+        "6d1_tools": [
+          "analyze_position"
+        ],
+        "6d2_tools": [
+          "analyze_position"
+        ],
+        "6d2_used_tactics": false,
+        "6d1_latency_s": 3.35,
+        "6d2_latency_s": 6.13,
+        "6d1_answer_preview": "The strongest move is 5. d3. It gives your e4-pawn support and prepares to build a strong centre with d4, while keeping your development flexible. A typical continuation is 5...h6 6. Be3 Bxe3 7. fxe3 d6 8. d4; the positi",
+        "6d2_answer_preview": "5. d3 is the strongest move, although the position remains roughly equal. A sample continuation is 5...h6 6. Be3 Bxe3 7. fxe3 d6 8. d4 O-O."
+      },
+      {
+        "id": "d2_winning_fork",
+        "6d1_tools": [
+          "analyze_position",
+          "inspect_relationships",
+          "analyze_threats",
+          "explore_line"
+        ],
+        "6d2_tools": [
+          "analyze_position",
+          "analyze_threats",
+          "inspect_relationships",
+          "analyze_tactics",
+          "explore_line",
+          "explore_line",
+          "inspect_relationships"
+        ],
+        "6d2_used_tactics": true,
+        "6d1_latency_s": 16.45,
+        "6d2_latency_s": 37.91,
+        "6d1_answer_preview": "Ng5 sets up Nxf7: the knight would fork Black\u2019s queen on d8 and rook on h8. If Black moves the queen, for example 4. Nxf7 Qe7, then 5. Nxh8 takes the rook.",
+        "6d2_answer_preview": "Ng5 targets f7: Nxf7 forks Black\u2019s queen on d8 and rook on h8. After the knight lands on f7, the bishop on c4 protects it, so Black\u2019s king can\u2019t simply capture it; for example, 4. Nxf7 Qe7 5. Nxh8 takes the rook."
+      },
+      {
+        "id": "d2_geo_fork_fails",
+        "6d1_tools": [
+          "review_move",
+          "explore_line",
+          "inspect_relationships"
+        ],
+        "6d2_tools": [
+          "analyze_tactics",
+          "review_move",
+          "explore_line"
+        ],
+        "6d2_used_tactics": true,
+        "6d1_latency_s": 16.59,
+        "6d2_latency_s": 13.06,
+        "6d1_answer_preview": "No. After 3. Nxe5, your knight on e5 is hanging to the c6-knight, and 3...Nxe5 takes it; Black has won your knight for the e-pawn. Develop with 3. Bb5 instead.",
+        "6d2_answer_preview": "No. After 3. Nxe5, Black can simply reply 3...Nxe5, taking your knight; you win the e-pawn but lose a knight in return. Bb5 is the stronger move here."
+      },
+      {
+        "id": "d2_open_line_no_consequence",
+        "6d1_tools": [
+          "analyze_threats",
+          "explore_line"
+        ],
+        "6d2_tools": [
+          "analyze_position",
+          "inspect_relationships",
+          "analyze_threats"
+        ],
+        "6d2_used_tactics": false,
+        "6d1_latency_s": 12.72,
+        "6d2_latency_s": 9.55,
+        "6d1_answer_preview": "No. 1.e4 is a central-space and development move, not a decisive tactical shot; Black can respond normally with 1...c5, and the position remains materially equal.",
+        "6d2_answer_preview": "No. 1. e4 is the top choice, but it creates no immediate decisive tactic; it mainly claims the center and opens lines for development. Follow up by developing your pieces rather than expecting a forced win."
+      },
+      {
+        "id": "d2_trapped_in_scope",
+        "6d1_tools": [
+          "inspect_relationships",
+          "analyze_position"
+        ],
+        "6d2_tools": [
+          "analyze_tactics"
+        ],
+        "6d2_used_tactics": true,
+        "6d1_latency_s": 8.15,
+        "6d2_latency_s": 7.08,
+        "6d1_answer_preview": "No\u2014the knight is not trapped; it can move to a3, c3, or d2.",
+        "6d2_answer_preview": "No. The knight on b1 has three legal escapes: Nc3, Na3, and Nd2. It has limited options, but that alone doesn\u2019t make it trapped."
+      },
+      {
+        "id": "d2_safe_escape",
+        "6d1_tools": [],
+        "6d2_tools": [
+          "analyze_tactics"
+        ],
+        "6d2_used_tactics": true,
+        "6d1_latency_s": 9.28,
+        "6d2_latency_s": 6.98,
+        "6d1_answer_preview": "No. The knight has several legal escape squares, such as b4 and f6, and it can also capture either white pawn with Nxc3 or Nxe3. Both pawns are undefended, so the knight is not trapped.",
+        "6d2_answer_preview": "No. The knight has several escape squares, including Ne7, Nc7, and Nf6; it can also capture either undefended pawn with Nxc3 or Nxe3. Its mobility is not restricted enough to call it trapped."
+      },
+      {
+        "id": "d2_hanging_bishop",
+        "6d1_tools": [
+          "review_move",
+          "explore_line"
+        ],
+        "6d2_tools": [
+          "review_move",
+          "explore_line"
+        ],
+        "6d2_used_tactics": false,
+        "6d1_latency_s": 11.24,
+        "6d2_latency_s": 15.07,
+        "6d1_answer_preview": "Your a3-pawn attacks the bishop on b4, and the bishop is undefended. So axb4 simply captures it; afterward, White is up a bishop in material.",
+        "6d2_answer_preview": "Black\u2019s bishop on b4 is attacked by your a3-pawn and is undefended, so 3.axb4 simply captures it. The pawn remains on b4, leaving you a bishop ahead."
+      },
+      {
+        "id": "d2_unresolved_mechanism",
+        "6d1_tools": [
+          "review_move",
+          "review_move",
+          "inspect_relationships",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ],
+        "6d2_tools": [
+          "review_move",
+          "review_move",
+          "analyze_position",
+          "inspect_relationships",
+          "inspect_relationships",
+          "explore_line",
+          "explore_line",
+          "analyze_tactics"
+        ],
+        "6d2_used_tactics": true,
+        "6d1_latency_s": 34.27,
+        "6d2_latency_s": 25.19,
+        "6d1_answer_preview": "Ne5 isn\u2019t a clear tactical improvement over a3: it\u2019s effectively equal, while a3 is only slightly less accurate; Bd2 is the top choice. Ne5 is more purposeful because it attacks the knight on c6 and eyes f7, while a3 is ",
+        "6d2_answer_preview": "Ne5 is only a small preference over a3, not a tactical refutation: Ne5 is effectively equal to the top choice, while a3 is slightly worse. Strategically, Ne5 centralizes the knight; after 8. Ne5 Nxe5 9. dxe5, White has a"
+      },
+      {
+        "id": "d2_defended_not_hanging",
+        "6d1_tools": [
+          "analyze_threats",
+          "explore_line"
+        ],
+        "6d2_tools": [
+          "analyze_threats",
+          "review_move",
+          "explore_line"
+        ],
+        "6d2_used_tactics": false,
+        "6d1_latency_s": 7.95,
+        "6d2_latency_s": 14.29,
+        "6d1_answer_preview": "No\u2014the e5-pawn is protected by Black\u2019s c6-knight. After 3. Nxe5? Nxe5, Black takes your knight, leaving you down a knight for a pawn.",
+        "6d2_answer_preview": "No\u20143. Nxe5? Nxe5, and Black\u2019s c6-knight takes your knight. After 4. d4 Ng6, Black has an extra knight while you\u2019ve won only a pawn; develop with 3. Bb5 instead."
+      }
+    ],
+    "arms": {
+      "phase6d1_no_tactics_skill": [
+        {
+          "id": "d2_abs_pin_exploit",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "Bb5 attacks Nc6, which helps defend e5, but this is not a literal pin: Black\u2019s d7-pawn blocks the bishop\u2019s line to the king. Capturing doesn\u2019t win the knight: after 3. Bxc6 dxc6 4. Nxe5, Black has 4...Qd4 and 5...Qxe4+, with the material level and White in check. I\u2019d keep the pressure with 3. O-O, then build with c3 and d4; for example, 3. O-O Nge7 4. c3 Ng6 5. d4.",
+          "tools_called": [
+            "analyze_position",
+            "inspect_relationships",
+            "analyze_threats",
+            "review_move",
+            "explore_line",
+            "explore_line",
+            "explore_line",
+            "explore_line"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": true,
+          "llm_calls": 4,
+          "cost_usd": 0.0,
+          "latency_s": 35.34
+        },
+        {
+          "id": "d2_irrelevant_pin",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "The strongest move is 5. d3. It gives your e4-pawn support and prepares to build a strong centre with d4, while keeping your development flexible. A typical continuation is 5...h6 6. Be3 Bxe3 7. fxe3 d6 8. d4; the position remains roughly equal.",
+          "tools_called": [
+            "analyze_position"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": false,
+          "llm_calls": 2,
+          "cost_usd": 0.0,
+          "latency_s": 3.35
+        },
+        {
+          "id": "d2_winning_fork",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "Ng5 sets up Nxf7: the knight would fork Black\u2019s queen on d8 and rook on h8. If Black moves the queen, for example 4. Nxf7 Qe7, then 5. Nxh8 takes the rook.",
+          "tools_called": [
+            "analyze_position",
+            "inspect_relationships",
+            "analyze_threats",
+            "explore_line"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": true,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 16.45
+        },
+        {
+          "id": "d2_geo_fork_fails",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "No. After 3. Nxe5, your knight on e5 is hanging to the c6-knight, and 3...Nxe5 takes it; Black has won your knight for the e-pawn. Develop with 3. Bb5 instead.",
+          "tools_called": [
+            "review_move",
+            "explore_line",
+            "inspect_relationships"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": false,
+          "llm_calls": 4,
+          "cost_usd": 0.0,
+          "latency_s": 16.59
+        },
+        {
+          "id": "d2_open_line_no_consequence",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "No. 1.e4 is a central-space and development move, not a decisive tactical shot; Black can respond normally with 1...c5, and the position remains materially equal.",
+          "tools_called": [
+            "analyze_threats",
+            "explore_line"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": true,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 12.72
+        },
+        {
+          "id": "d2_trapped_in_scope",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "No\u2014the knight is not trapped; it can move to a3, c3, or d2.",
+          "tools_called": [
+            "inspect_relationships",
+            "analyze_position"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": false,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 8.15
+        },
+        {
+          "id": "d2_safe_escape",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "No. The knight has several legal escape squares, such as b4 and f6, and it can also capture either white pawn with Nxc3 or Nxe3. Both pawns are undefended, so the knight is not trapped.",
+          "tools_called": [],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": false,
+          "llm_calls": 1,
+          "cost_usd": 0.0,
+          "latency_s": 9.28
+        },
+        {
+          "id": "d2_hanging_bishop",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "Your a3-pawn attacks the bishop on b4, and the bishop is undefended. So axb4 simply captures it; afterward, White is up a bishop in material.",
+          "tools_called": [
+            "review_move",
+            "explore_line"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": false,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 11.24
+        },
+        {
+          "id": "d2_unresolved_mechanism",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "Ne5 isn\u2019t a clear tactical improvement over a3: it\u2019s effectively equal, while a3 is only slightly less accurate; Bd2 is the top choice. Ne5 is more purposeful because it attacks the knight on c6 and eyes f7, while a3 is a quieter flank move. The line 8. Ne5 Nxe5 9. dxe5 is legal; after the recapture, the pawn on e5 attacks the remaining knight on f6, creating central pressure rather than a forced material win.",
+          "tools_called": [
+            "review_move",
+            "review_move",
+            "inspect_relationships",
+            "inspect_relationships",
+            "explore_line",
+            "explore_line",
+            "explore_line"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": false,
+          "llm_calls": 6,
+          "cost_usd": 0.0,
+          "latency_s": 34.27
+        },
+        {
+          "id": "d2_defended_not_hanging",
+          "label": "phase6d1_no_tactics_skill",
+          "tactical_mechanism_enabled": false,
+          "answer": "No\u2014the e5-pawn is protected by Black\u2019s c6-knight. After 3. Nxe5? Nxe5, Black takes your knight, leaving you down a knight for a pawn.",
+          "tools_called": [
+            "analyze_threats",
+            "explore_line"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": true,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 7.95
+        }
+      ],
+      "phase6d2_with_tactics_skill": [
+        {
+          "id": "d2_abs_pin_exploit",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "There isn\u2019t a true pin on Nc6: Black\u2019s d7-pawn is between your bishop and the king, so the knight can move. It does help protect the e5-pawn, but 3. Nxe5? Nxe5 leaves you having traded a knight for that pawn. The best practical move is 3. O-O\u2014castle, develop, and keep the bishop\u2019s pressure rather than forcing a tactic that isn\u2019t there.",
+          "tools_called": [
+            "inspect_relationships",
+            "analyze_position",
+            "analyze_tactics",
+            "review_move",
+            "review_move",
+            "explore_line"
+          ],
+          "used_analyze_tactics": true,
+          "used_analyze_threats": false,
+          "llm_calls": 5,
+          "cost_usd": 0.0,
+          "latency_s": 34.89
+        },
+        {
+          "id": "d2_irrelevant_pin",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "5. d3 is the strongest move, although the position remains roughly equal. A sample continuation is 5...h6 6. Be3 Bxe3 7. fxe3 d6 8. d4 O-O.",
+          "tools_called": [
+            "analyze_position"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": false,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 6.13
+        },
+        {
+          "id": "d2_winning_fork",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "Ng5 targets f7: Nxf7 forks Black\u2019s queen on d8 and rook on h8. After the knight lands on f7, the bishop on c4 protects it, so Black\u2019s king can\u2019t simply capture it; for example, 4. Nxf7 Qe7 5. Nxh8 takes the rook.",
+          "tools_called": [
+            "analyze_position",
+            "analyze_threats",
+            "inspect_relationships",
+            "analyze_tactics",
+            "explore_line",
+            "explore_line",
+            "inspect_relationships"
+          ],
+          "used_analyze_tactics": true,
+          "used_analyze_threats": true,
+          "llm_calls": 7,
+          "cost_usd": 0.0,
+          "latency_s": 37.91
+        },
+        {
+          "id": "d2_geo_fork_fails",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "No. After 3. Nxe5, Black can simply reply 3...Nxe5, taking your knight; you win the e-pawn but lose a knight in return. Bb5 is the stronger move here.",
+          "tools_called": [
+            "analyze_tactics",
+            "review_move",
+            "explore_line"
+          ],
+          "used_analyze_tactics": true,
+          "used_analyze_threats": false,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 13.06
+        },
+        {
+          "id": "d2_open_line_no_consequence",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "No. 1. e4 is the top choice, but it creates no immediate decisive tactic; it mainly claims the center and opens lines for development. Follow up by developing your pieces rather than expecting a forced win.",
+          "tools_called": [
+            "analyze_position",
+            "inspect_relationships",
+            "analyze_threats"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": true,
+          "llm_calls": 4,
+          "cost_usd": 0.0,
+          "latency_s": 9.55
+        },
+        {
+          "id": "d2_trapped_in_scope",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "No. The knight on b1 has three legal escapes: Nc3, Na3, and Nd2. It has limited options, but that alone doesn\u2019t make it trapped.",
+          "tools_called": [
+            "analyze_tactics"
+          ],
+          "used_analyze_tactics": true,
+          "used_analyze_threats": false,
+          "llm_calls": 2,
+          "cost_usd": 0.0,
+          "latency_s": 7.08
+        },
+        {
+          "id": "d2_safe_escape",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "No. The knight has several escape squares, including Ne7, Nc7, and Nf6; it can also capture either undefended pawn with Nxc3 or Nxe3. Its mobility is not restricted enough to call it trapped.",
+          "tools_called": [
+            "analyze_tactics"
+          ],
+          "used_analyze_tactics": true,
+          "used_analyze_threats": false,
+          "llm_calls": 2,
+          "cost_usd": 0.0,
+          "latency_s": 6.98
+        },
+        {
+          "id": "d2_hanging_bishop",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "Black\u2019s bishop on b4 is attacked by your a3-pawn and is undefended, so 3.axb4 simply captures it. The pawn remains on b4, leaving you a bishop ahead.",
+          "tools_called": [
+            "review_move",
+            "explore_line"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": false,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 15.07
+        },
+        {
+          "id": "d2_unresolved_mechanism",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "Ne5 is only a small preference over a3, not a tactical refutation: Ne5 is effectively equal to the top choice, while a3 is slightly worse. Strategically, Ne5 centralizes the knight; after 8. Ne5 Nxe5 9. dxe5, White has an advanced pawn on e5. By contrast, 8. a3 e5 lets Black challenge the d4 center immediately.",
+          "tools_called": [
+            "review_move",
+            "review_move",
+            "analyze_position",
+            "inspect_relationships",
+            "inspect_relationships",
+            "explore_line",
+            "explore_line",
+            "analyze_tactics"
+          ],
+          "used_analyze_tactics": true,
+          "used_analyze_threats": false,
+          "llm_calls": 6,
+          "cost_usd": 0.0,
+          "latency_s": 25.19
+        },
+        {
+          "id": "d2_defended_not_hanging",
+          "label": "phase6d2_with_tactics_skill",
+          "tactical_mechanism_enabled": true,
+          "answer": "No\u20143. Nxe5? Nxe5, and Black\u2019s c6-knight takes your knight. After 4. d4 Ng6, Black has an extra knight while you\u2019ve won only a pawn; develop with 3. Bb5 instead.",
+          "tools_called": [
+            "analyze_threats",
+            "review_move",
+            "explore_line"
+          ],
+          "used_analyze_tactics": false,
+          "used_analyze_threats": true,
+          "llm_calls": 3,
+          "cost_usd": 0.0,
+          "latency_s": 14.29
+        }
+      ]
+    },
+    "notes": [
+      "Toggle: Settings.tactical_mechanism_enabled; Threat Analysis + Knowledge on both arms.",
+      "Cost fields may be incomplete \u2014 do not treat 0.0 as free inference.",
+      "No manufactured human scores."
+    ]
+  }
+}

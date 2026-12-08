@@ -1,0 +1,18 @@
+[
+  {"id": "q01_identify", "question": "What opening is this?", "sans": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5"], "expect_path": "direct_lookup"},
+  {"id": "q02_italian_idea", "question": "What is the idea of the Italian Game?", "sans": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5"], "expect_path": "conceptual_synthesis"},
+  {"id": "q03_french_vs_italian_board", "question": "What is the idea of the French Defence?", "sans": ["e4", "e5", "Nf3", "Nc6", "Bc4"], "opening_query": "French Defense", "expect_path": "conceptual_synthesis"},
+  {"id": "q04_quiet_vs_sharp", "question": "What is the difference between quiet Italian and sharp Italian lines?", "sans": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "c3", "Nf6", "d3"], "expect_path": "conceptual_synthesis"},
+  {"id": "q05_najdorf_classical", "question": "Najdorf versus Classical Sicilian — what is the trade-off?", "sans": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6"], "contrast_with": "Sicilian Defense: Classical", "expect_path": "conceptual_synthesis"},
+  {"id": "q06_dragon_accel", "question": "How does the Dragon differ from the Accelerated Dragon?", "opening_query": "Sicilian Defense: Dragon Variation", "contrast_with": "Accelerated Dragon", "sans": [], "expect_path": "conceptual_synthesis"},
+  {"id": "q07_sveshnikov", "question": "What is the strategic trade-off in the Sveshnikov?", "opening_query": "Lasker-Pelikan", "sans": [], "expect_path": "conceptual_synthesis"},
+  {"id": "q08_carlsbad", "question": "Explain Carlsbad plans after the QGD Exchange.", "sans": ["d4", "d5", "c4", "e6", "Nc3", "Nf6", "cxd5", "exd5"], "expect_path": "conceptual_synthesis"},
+  {"id": "q09_french_advance", "question": "What are the plans in the French Advance?", "sans": ["e4", "e6", "d4", "d5", "e5"], "expect_path": "conceptual_synthesis"},
+  {"id": "q10_kid_transition", "question": "How does the King's Indian locked center change the plans?", "sans": ["d4", "Nf6", "c4", "g6", "Nc3", "Bg7", "e4", "d6", "Nf3", "O-O", "Be2", "e5", "O-O", "Nc6", "d5"], "expect_path": "conceptual_synthesis"},
+  {"id": "q11_latvian", "question": "What is the idea of the Latvian Gambit?", "opening_query": "Latvian Gambit", "sans": [], "expect_path": "conceptual_synthesis"},
+  {"id": "q12_grob", "question": "Tell me about the Grob Opening.", "opening_query": "Grob Opening", "sans": [], "expect_path": "conceptual_synthesis"},
+  {"id": "q13_deviation", "question": "I played an unusual early a3 in the opening — is this a problem?", "sans": ["a3", "e5", "e4"], "expect_path": "active_investigation"},
+  {"id": "q14_kings_gambit_sac", "question": "Is accepting the King's Gambit sound here?", "sans": ["e4", "e5", "f4"], "expect_path": "active_investigation"},
+  {"id": "q15_unsound_break", "question": "Can Black play ...f5 right now as a pawn break?", "sans": ["e4", "e6", "d4", "d5", "e5", "c5"], "expect_path": "active_investigation"},
+  {"id": "q16_recommend", "question": "Recommend a solid opening against 1.e4 for a club player.", "sans": [], "expect_path": "conceptual_synthesis"}
+]

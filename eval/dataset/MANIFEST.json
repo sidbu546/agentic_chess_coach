@@ -1,0 +1,39 @@
+{
+  "version": "2026-11-23.1",
+  "seed": 64,
+  "stockfish": "17.1",
+  "files": {
+    "cases": "cases.jsonl",
+    "split": "split.json",
+    "s4_source": "s4_teammate_cases.yaml"
+  },
+  "counts": {
+    "total": 118,
+    "by_stratum": {
+      "S1": 56,
+      "S2": 24,
+      "S3": 20,
+      "S4": 18
+    },
+    "by_split": {
+      "test": 35,
+      "dev": 83
+    },
+    "by_stratum_split": {
+      "S1:test": 17,
+      "S1:dev": 39,
+      "S2:dev": 17,
+      "S2:test": 7,
+      "S3:test": 6,
+      "S3:dev": 14,
+      "S4:test": 5,
+      "S4:dev": 13
+    }
+  },
+  "notes": [
+    "S1 from Lichess puzzles (CC0); FEN is after the opponent setup move.",
+    "S2/S3 constructed with Stockfish 17.1 at 2e6 nodes reference.",
+    "S4 imported unchanged in semantics from teammate cases.yaml.",
+    "Do not edit cases silently; bump version and document replacements."
+  ]
+}

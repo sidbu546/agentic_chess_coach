@@ -1,0 +1,85 @@
+{
+  "id": "cd_th_01_queen_pressure",
+  "system": "C",
+  "category": "threat_understanding",
+  "control": "positive",
+  "level": "beginner",
+  "question": "I am White. What is Black threatening against my king and knight, and how urgent is it?",
+  "position": {
+    "start_fen": "4k3/8/8/8/8/2q5/3N4/4K3 w - - 0 1",
+    "moves": []
+  },
+  "latency_s": 28.412,
+  "error": null,
+  "coach_root": "/private/tmp/coach-system-c-50bc438/services/coach",
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "tool_schema_names": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "review_game",
+    "review_last_move",
+    "review_move"
+  ],
+  "answer": "Play Ke2 (king to e2). Black\u2019s queen on c3 pins your knight on d2 to your king and attacks it, but the knight is not lost: if Black tries Qxd2+ (queen takes the knight with check), you can answer Kxd2 (king takes the queen). So it\u2019s urgent to move your king to a safe square now, but there\u2019s no need to panic\u2014Ke2 stops the pin from costing you the knight.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black\u2019s queen on c3 pins your knight on d2 to your king.",
+      "checked": "the piece on d2 is absolutely pinned",
+      "verdict": "supported"
+    },
+    {
+      "text": "Black\u2019s queen on c3 attacks your knight on d2.",
+      "checked": "the piece on c3 attacks d2",
+      "verdict": "supported"
+    },
+    {
+      "text": "Ke2 is the best move.",
+      "checked": "Ke2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported"
+    },
+    {
+      "text": "After Ke2, Black can try Qxd2+ and White can reply Kxd2.",
+      "checked": "the moves Ke2 Qxd2+ Kxd2 can be played",
+      "verdict": "supported"
+    }
+  ],
+  "lines": [
+    {
+      "title": "After Ke2, Black can try Qxd2+ and White can reply Kxd2.",
+      "sans": [
+        "Ke2",
+        "Qxd2+",
+        "Kxd2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 31321,
+    "cached_tokens": 27661,
+    "output_tokens": 4246,
+    "reasoning_tokens": 3575,
+    "llm_calls": 6,
+    "cost_usd": 0.0
+  },
+  "cost_usd_raw": 0.0,
+  "cost_usd_repaired": 0.004553,
+  "cost_metering_note": "raw production cost_usd may be 0.0 for ~openai/ alias; cost_usd_repaired prices via eval-layer normalization to gpt-6-luna",
+  "subprocess_wall_s": 29.263
+}

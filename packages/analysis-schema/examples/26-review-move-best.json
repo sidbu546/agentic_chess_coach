@@ -1,0 +1,91 @@
+{
+  "name": "review-move-best",
+  "method": "POST",
+  "path": "/v1/review-move",
+  "description": "Scholar's mate: reviewing Qxf7# returns BEST with explanation mode NONE.",
+  "request": {
+    "position": {
+      "moves": [
+        "e2e4",
+        "e7e5",
+        "f1c4",
+        "b8c6",
+        "d1h5",
+        "g8f6"
+      ]
+    },
+    "move": "h5f7"
+  },
+  "status": 200,
+  "response": {
+    "schema_version": "0.7.0",
+    "reviewed_move": {
+      "uci": "h5f7",
+      "san": "Qxf7#"
+    },
+    "best_move": {
+      "uci": "h5f7",
+      "san": "Qxf7#"
+    },
+    "verdict": "BEST",
+    "gap": {
+      "expected_delta": 0.0,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "best_score": {
+        "type": "mate",
+        "value": 1,
+        "pov": "white"
+      },
+      "reviewed_score": {
+        "type": "mate",
+        "value": 1,
+        "pov": "white"
+      }
+    },
+    "explanation": {
+      "mode": "NONE",
+      "anchor": null
+    },
+    "refutation_line": null,
+    "forcedness": "UNKNOWN",
+    "searches": [
+      {
+        "id": "c4d06d61e8fb",
+        "role": "discovery",
+        "engine": {
+          "name": "Stockfish",
+          "version": "17.1"
+        },
+        "budget_name": "review_move",
+        "nodes": 10539,
+        "depth": 245,
+        "time_ms": 19,
+        "multipv": 1,
+        "truncated": true,
+        "from_cache": false
+      }
+    ],
+    "policy": {
+      "budget_name": "review_move",
+      "nodes": 150000,
+      "epsilon": 0.015,
+      "delta": 0.1,
+      "severity": "lichess_logistic"
+    },
+    "position": {
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+      "side_to_move": "white",
+      "fullmove_number": 4,
+      "halfmove_clock": 4,
+      "ply": 6
+    },
+    "status": {
+      "state": "ongoing",
+      "is_game_over": false,
+      "in_check": false,
+      "winner": null,
+      "claimable_draws": []
+    }
+  }
+}

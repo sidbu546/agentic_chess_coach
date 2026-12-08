@@ -1,0 +1,80 @@
+{
+  "name": "analyze-strategy-open-file",
+  "method": "POST",
+  "path": "/v1/analyze-strategy",
+  "description": "Rook on open file: assess_opportunities returns open-file related opportunities/plans.",
+  "request": {
+    "position": {
+      "start_fen": "4k3/4p3/8/8/8/8/4P3/4K2R w K - 0 1",
+      "moves": []
+    },
+    "objective": "assess_opportunities",
+    "candidate_move": null,
+    "comparison_move": null,
+    "strategic_hypothesis": "occupy the open h-file",
+    "focus_squares": null
+  },
+  "status": 200,
+  "response": {
+    "schema_version": "0.7.0",
+    "objective": "assess_opportunities",
+    "position": {
+      "fen": "4k3/4p3/8/8/8/8/4P3/4K2R w K - 0 1",
+      "side_to_move": "white",
+      "fullmove_number": 1,
+      "halfmove_clock": 0,
+      "ply": 0
+    },
+    "status": {
+      "state": "ongoing",
+      "is_game_over": false,
+      "in_check": false,
+      "winner": null,
+      "claimable_draws": []
+    },
+    "candidate_move": null,
+    "comparison_move": null,
+    "strategic_hypothesis": "occupy the open h-file",
+    "positional_facts": {
+      "open_files": [{"file": "h", "kind": "open"}],
+      "caution": "facts only"
+    },
+    "opportunities": [
+      {
+        "id": "o-example",
+        "kind": "open_file",
+        "hypothesis": "Occupy/contest the open h-file if entry squares are useful",
+        "evidence_level": "opportunity_proposed"
+      }
+    ],
+    "plans": [
+      {
+        "id": "s-example",
+        "strategic_objective": "open_file_occupation",
+        "hypothesis": "Place a rook on the open h-file",
+        "evidence_level": "plan_proposed",
+        "forcedness_claim": "none"
+      }
+    ],
+    "budget": {
+      "name": "strategic_reasoning",
+      "nodes_budget": 80000,
+      "nodes_used": 0,
+      "engine_calls": 0,
+      "max_engine_calls": 10,
+      "max_candidates": 4,
+      "max_defenses": 3,
+      "max_hypotheses": 4,
+      "exhausted": false,
+      "notes": []
+    },
+    "searches": [],
+    "notes": [
+      "Positional fact ≠ strategic importance."
+    ],
+    "semantics": {
+      "positional_fact": "Mechanically established board feature.",
+      "forcedness": "none claimed"
+    }
+  }
+}
