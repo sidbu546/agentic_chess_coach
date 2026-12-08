@@ -38,6 +38,7 @@ REQUEST_SCHEMA = {"/v1/position": "PositionRequest", "/v1/move": "MoveRequest", 
                   "/v1/analyze-tactics": "AnalyzeTacticsRequest",
                   "/v1/analyze-strategy": "AnalyzeStrategyRequest",
                   "/v1/opening-context": "OpeningContextRequest",
+                  "/v1/endgame-context": "EndgameContextRequest",
                   "/v1/tablebase-probe": "TablebaseProbeRequest",
                   "/v1/verify": "VerifyRequest", "/v1/game": "GameRequest"}
 
@@ -60,7 +61,7 @@ for f in sorted((ROOT / "examples").glob("*.json")):
     if ex["status"] == 200 and ex["path"] in (
         "/v1/analyze", "/v1/compare", "/v1/verify", "/v1/review-move",
         "/v1/analyze-threats", "/v1/analyze-tactics", "/v1/analyze-strategy",
-        "/v1/opening-context", "/v1/tablebase-probe",
+        "/v1/opening-context", "/v1/endgame-context", "/v1/tablebase-probe",
     ):
         FIXTURES[key(ex["path"], ex["request"])] = ex["response"]
 
@@ -358,6 +359,30 @@ def fake_tablebase_probe(req: dict) -> dict:
     }
 
 
+def fake_endgame_context(req: dict) -> dict:
+    """Minimal valid endgame-context payload (mock has no technique library)."""
+    projection = req.get("projection") or "position_technique"
+    prompt = {
+        "schema": "endgame_context_prompt_v8b",
+        "projection": projection,
+        "uncertainty": ["Mock endgame-context: use the real chess-engine for technique intelligence."],
+        "notes": ["Deterministic mock placeholder; not tablebase analysis."],
+    }
+    return {
+        "schema_version": ref.SCHEMA_VERSION,
+        "package": {"schema": "endgame_context_v8b", "projection": projection, "mock": True},
+        "prompt_context": prompt,
+        "prompt_text": f"Endgame evidence (mock): projection={projection}",
+        "meta": {
+            "llm_calls": 0,
+            "stockfish_searches": 0,
+            "timing_ms": 0,
+            "projection": projection,
+            "mock": True,
+        },
+    }
+
+
 def fake_opening_context(req: dict) -> dict:
     """Minimal valid opening-context payload (mock has no catalog graph)."""
     q = req.get("opening_query") or req.get("question") or "unknown opening"
@@ -427,6 +452,11 @@ def handle(path: str, body: dict) -> tuple[int, dict, str]:
             if hit is not None:
                 return 200, hit, "fixture"
             return 200, fake_opening_context(body), "fake"
+        if path == "/v1/endgame-context":
+            hit = FIXTURES.get(key(path, body))
+            if hit is not None:
+                return 200, hit, "fixture"
+            return 200, fake_endgame_context(body), "fake"
         if path in LIVE:
             return 200, LIVE[path](body), "live"
         if path in ENGINE:

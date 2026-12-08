@@ -10,4 +10,4 @@ Layering (imports only ever point downwards):
 
 # The contract version this service implements. A test checks it against
 # packages/analysis-schema/openapi.yaml so a contract bump cannot go unnoticed.
-SCHEMA_VERSION = "0.5.0"
+SCHEMA_VERSION = "0.6.0"

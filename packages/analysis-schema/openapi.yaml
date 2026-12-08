@@ -1,12 +1,16 @@
 openapi: 3.1.0
 info:
   title: Think64 chess truth API
-  version: 0.5.0
+  version: 0.6.0
   summary: The contract between the chess truth service (Person 1) and the coach and product (Person 2).
   description: |
     Everything that crosses the boundary between the two halves of Think64 is defined here.
     This file is the single source of truth: the TypeScript and Python types, the mock server
     and the contract tests are all derived from it.
+
+    v0.6.0 is additive: existing v0.5 endpoints keep their shapes. Adds `POST /v1/endgame-context`
+    (Phase 8B deterministic endgame recognition, technique knowledge, milestones; optional tablebase;
+    no Stockfish required for conceptual projections; no LLM).
 
     v0.5.0 is additive: existing v0.4 endpoints keep their shapes. Adds `POST /v1/tablebase-probe`
     (Phase 8A optional exact endgame evidence: local Syzygy and/or remote Lichess; no Stockfish)
@@ -264,6 +268,27 @@ paths:
               schema: { $ref: "#/components/schemas/TablebaseProbeResponse" }
         "422": { $ref: "#/components/responses/Unprocessable" }
 
+  /v1/endgame-context:
+    post:
+      operationId: endgameContext
+      tags: [rules]
+      summary: |
+        Deterministic endgame conceptual and technique intelligence (Phase 8B): recognition,
+        technique retrieval, milestone progress, optional tablebase-backed candidate comparison.
+        No LLM. No Stockfish for conceptual projections.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/EndgameContextRequest" }
+      responses:
+        "200":
+          description: Endgame context assembled
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EndgameContextResponse" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+
   /v1/verify:
     post:
       operationId: verifyClaims
@@ -318,7 +343,7 @@ components:
     # ---------- primitives ----------
     SchemaVersion:
       type: string
-      pattern: "^0\\.[45]\\.\\d+$"
+      pattern: "^0\\.[456]\\.\\d+$"
       description: Contract version. Minor bumps may add fields; anything else is a breaking change.
     Square:
       type: string
@@ -1591,6 +1616,58 @@ components:
             - type: object
               additionalProperties: true
             - { type: "null" }
+        meta:
+          type: object
+          additionalProperties: true
+
+    EndgameProjection:
+      type: string
+      enum:
+        - material_factual
+        - general_technique
+        - named_theoretical
+        - position_technique
+        - outcome_inquiry
+        - candidate_comparison
+        - defensive_technique
+        - endgame_transition
+    EndgameContextRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        position: { $ref: "#/components/schemas/PositionRef" }
+        question:
+          oneOf:
+            - { type: string, maxLength: 4000 }
+            - { type: "null" }
+        projection: { $ref: "#/components/schemas/EndgameProjection" }
+        technique_ids:
+          type: array
+          maxItems: 16
+          items: { type: string, maxLength: 64 }
+        position_id:
+          oneOf:
+            - { type: string, maxLength: 64 }
+            - { type: "null" }
+        include_tablebase: { type: boolean }
+        include_candidates: { type: boolean }
+        include_trajectories: { type: boolean }
+        max_probes: { type: integer, minimum: 1, maximum: 64 }
+    EndgameContextResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, package, prompt_context, prompt_text, meta]
+      properties:
+        schema_version: { $ref: "#/components/schemas/SchemaVersion" }
+        package:
+          type: object
+          additionalProperties: true
+          description: Rich internal endgame context package.
+        prompt_context:
+          type: object
+          additionalProperties: true
+          description: Compact prompt-facing projection.
+        prompt_text: { type: string }
         meta:
           type: object
           additionalProperties: true

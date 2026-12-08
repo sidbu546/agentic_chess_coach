@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import Enum, IntEnum
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, RootModel
@@ -14,7 +14,7 @@ class SchemaVersion(RootModel[str]):
         str,
         Field(
             description='Contract version. Minor bumps may add fields; anything else is a breaking change.',
-            pattern='^0\\.3\\.\\d+$',
+            pattern='^0\\.[456]\\.\\d+$',
         ),
     ]
 
@@ -490,6 +490,55 @@ class PassedPawnClaim(BaseModel):
     square: Square
 
 
+class Wdl(IntEnum):
+    integer__2 = -2
+    integer__1 = -1
+    integer_0 = 0
+    integer_1 = 1
+    integer_2 = 2
+
+
+class Perspective(Enum):
+    side_to_move = 'side_to_move'
+
+
+class TablebaseWdlClaim(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: str
+    type: Literal['tablebase_wdl']
+    wdl: Wdl
+    perspective: Perspective | None = 'side_to_move'
+
+
+class OutcomePreservingMoveClaim(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: str
+    type: Literal['outcome_preserving_move']
+    move: UciMove
+
+
+class OutcomeWorseningMoveClaim(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: str
+    type: Literal['outcome_worsening_move']
+    move: UciMove
+
+
+class TablebaseUniqueWinningMoveClaim(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: str
+    type: Literal['tablebase_unique_winning_move']
+    move: UciMove
+
+
 class White(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -877,6 +926,216 @@ class AnalyzeTacticsResponse(BaseModel):
     semantics: dict[str, Any]
 
 
+class StrategyObjective(Enum):
+    assess_opportunities = 'assess_opportunities'
+    investigate_plan = 'investigate_plan'
+    explain_quiet_move = 'explain_quiet_move'
+    compare_alternatives = 'compare_alternatives'
+    investigate_piece_improvement = 'investigate_piece_improvement'
+    investigate_pawn_break = 'investigate_pawn_break'
+    investigate_exchange = 'investigate_exchange'
+
+
+class AnalyzeStrategyRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    position: PositionRef
+    objective: StrategyObjective
+    candidate_move: UciMove | None = None
+    comparison_move: UciMove | None = None
+    strategic_hypothesis: str | None = None
+    focus_squares: FocusSquares | None = None
+
+
+class AnalyzeStrategyResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: SchemaVersion
+    objective: StrategyObjective
+    position: Position
+    status: GameStatus
+    candidate_move: Move | None = None
+    comparison_move: Move | None = None
+    strategic_hypothesis: str | None = None
+    positional_facts: dict[str, Any]
+    opportunities: list[dict[str, Any]]
+    plans: list[dict[str, Any]]
+    budget: ThreatBudget
+    searches: list[dict[str, Any]] | None = None
+    notes: list[str]
+    semantics: dict[str, Any]
+
+
+class OpeningProjection(Enum):
+    opening_identification = 'opening_identification'
+    general_opening_explanation = 'general_opening_explanation'
+    variation_explanation = 'variation_explanation'
+    variation_comparison = 'variation_comparison'
+    structure_and_plan = 'structure_and_plan'
+    opening_recommendation = 'opening_recommendation'
+    position_specific_investigation = 'position_specific_investigation'
+
+
+class OpeningExecutionPath(Enum):
+    direct_lookup = 'direct_lookup'
+    conceptual_synthesis = 'conceptual_synthesis'
+    active_investigation = 'active_investigation'
+
+
+class Sans(RootModel[list[str]]):
+    root: Annotated[list[str], Field(max_length=80)]
+
+
+class Question(RootModel[str]):
+    root: Annotated[str, Field(max_length=4000)]
+
+
+class OpeningQuery(RootModel[str]):
+    root: Annotated[str, Field(max_length=200)]
+
+
+class ContrastWith(RootModel[str]):
+    root: Annotated[str, Field(max_length=200)]
+
+
+class EntryId(RootModel[str]):
+    root: Annotated[str, Field(max_length=64)]
+
+
+class ContrastEntryId(RootModel[str]):
+    root: Annotated[str, Field(max_length=64)]
+
+
+class OpeningContextRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    position: PositionRef | None = None
+    sans: Sans | None = None
+    question: Question | None = None
+    projection: OpeningProjection | None = None
+    execution_path: OpeningExecutionPath | None = None
+    opening_query: OpeningQuery | None = None
+    contrast_with: ContrastWith | None = None
+    entry_id: EntryId | None = None
+    contrast_entry_id: ContrastEntryId | None = None
+    include_trajectories: bool | None = None
+
+
+class OpeningContextResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: SchemaVersion
+    package: Annotated[
+        dict[str, Any], Field(description='Internal conceptual opening package (rich).')
+    ]
+    prompt_context: Annotated[
+        dict[str, Any], Field(description='Compact prompt-facing projection.')
+    ]
+    prompt_text: str
+    direct_answer: str | None = None
+    name_resolution: dict[str, Any] | None = None
+    meta: dict[str, Any]
+
+
+class EndgameProjection(Enum):
+    material_factual = 'material_factual'
+    general_technique = 'general_technique'
+    named_theoretical = 'named_theoretical'
+    position_technique = 'position_technique'
+    outcome_inquiry = 'outcome_inquiry'
+    candidate_comparison = 'candidate_comparison'
+    defensive_technique = 'defensive_technique'
+    endgame_transition = 'endgame_transition'
+
+
+class TechniqueId(RootModel[str]):
+    root: Annotated[str, Field(max_length=64)]
+
+
+class PositionId(RootModel[str]):
+    root: Annotated[str, Field(max_length=64)]
+
+
+class EndgameContextRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    position: PositionRef | None = None
+    question: Question | None = None
+    projection: EndgameProjection | None = None
+    technique_ids: Annotated[list[TechniqueId] | None, Field(max_length=16)] = None
+    position_id: PositionId | None = None
+    include_tablebase: bool | None = None
+    include_candidates: bool | None = None
+    include_trajectories: bool | None = None
+    max_probes: Annotated[int | None, Field(ge=1, le=64)] = None
+
+
+class EndgameContextResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: SchemaVersion
+    package: Annotated[
+        dict[str, Any], Field(description='Rich internal endgame context package.')
+    ]
+    prompt_context: Annotated[
+        dict[str, Any], Field(description='Compact prompt-facing projection.')
+    ]
+    prompt_text: str
+    meta: dict[str, Any]
+
+
+class TablebaseProbeRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    position: PositionRef
+    include_moves: Annotated[
+        bool | None, Field(description='Include candidate move evidence when possible.')
+    ] = None
+    compare_only: Annotated[
+        bool | None, Field(description='Prefer comparing requested moves only.')
+    ] = None
+    moves: Annotated[
+        list[UciMove] | None,
+        Field(
+            description='Optional UCI candidates to classify (subset).', max_length=64
+        ),
+    ] = None
+    max_probes: Annotated[int | None, Field(ge=1, le=64)] = None
+
+
+class TablebaseProbeResponse(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: SchemaVersion
+    position: dict[str, Any]
+    game_status: dict[str, Any]
+    history: dict[str, Any]
+    eligibility: dict[str, Any]
+    coverage: dict[str, Any]
+    probe_status: str
+    provider: str
+    raw_outcome: dict[str, Any]
+    normalized_outcome: dict[str, Any]
+    perspective: dict[str, Any]
+    metrics_available: dict[str, Any]
+    clock: dict[str, Any]
+    moves: list[dict[str, Any]]
+    completeness: str
+    unique_winning_move: bool | None = None
+    provenance: dict[str, Any]
+    limitations: list[str]
+    failure: str | None = None
+    meta: dict[str, Any]
+
+
 class GameRequest(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -983,6 +1242,10 @@ class Claim(
         | DoubledPawnsClaim
         | IsolatedPawnClaim
         | PassedPawnClaim
+        | TablebaseWdlClaim
+        | OutcomePreservingMoveClaim
+        | OutcomeWorseningMoveClaim
+        | TablebaseUniqueWinningMoveClaim
     ]
 ):
     root: Annotated[
@@ -1003,7 +1266,11 @@ class Claim(
         | BishopPairClaim
         | DoubledPawnsClaim
         | IsolatedPawnClaim
-        | PassedPawnClaim,
+        | PassedPawnClaim
+        | TablebaseWdlClaim
+        | OutcomePreservingMoveClaim
+        | OutcomeWorseningMoveClaim
+        | TablebaseUniqueWinningMoveClaim,
         Field(
             description='A checkable statement the coach wants to make. `id` is chosen by the caller and echoed back.',
             discriminator='type',

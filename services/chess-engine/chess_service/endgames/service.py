@@ -295,6 +295,57 @@ def _probe_children_local(
     return out, completeness
 
 
+def probe_position_outcome(board: chess.Board, budget: ProbeBudget) -> dict[str, Any]:
+    """Shared thin outcome probe for technique assessment — reuses caller's ProbeBudget.
+
+    Does not reset budgets. Leaves actual-clock interpretation unresolved.
+    Incomplete move coverage is not claimed.
+    """
+    settings = get_tablebase_settings()
+    status = _status_wire(board)
+    if status["is_game_over"]:
+        return {
+            "available": False,
+            "wdl": None,
+            "reason": "terminal",
+            "game_status": status,
+            "clock_interpretation": "unresolved_actual_clock",
+        }
+    res, notes = _probe_board(board, settings, budget)
+    if res is None or not res.ok or res.raw.wdl is None:
+        return {
+            "available": False,
+            "wdl": None,
+            "dtz": None,
+            "notes": notes,
+            "failure": None if res is None else res.failure,
+            "clock_interpretation": "unresolved_actual_clock",
+        }
+    fifty = abs(res.raw.wdl) == 1
+    norm = _normalize(res.raw, fifty_sensitive=fifty)
+    return {
+        "available": True,
+        "wdl": res.raw.wdl,
+        "dtz": res.raw.dtz,
+        "dtm": res.raw.dtm,
+        "category": res.raw.category,
+        "provider": res.provider,
+        "cache_hit": res.cache_hit,
+        "normalized": norm.to_wire() if hasattr(norm, "to_wire") else {
+            "outcome_class": norm.outcome_class,
+            "claim_license": norm.claim_license,
+            "notes": norm.notes,
+        },
+        "notes": notes + [
+            "WDL is from side-to-move perspective.",
+            "Fresh-counter vs actual-clock interpretation is unresolved here.",
+            "Cursed wins / blessed losses are not unconditional actual-game results.",
+        ],
+        "clock_interpretation": "unresolved_actual_clock",
+        "budget": budget.to_wire(),
+    }
+
+
 def build_tablebase_probe_response(request: dict[str, Any]) -> dict[str, Any]:
     """POST /v1/tablebase-probe body → evidence response (no Stockfish)."""
     from .. import SCHEMA_VERSION

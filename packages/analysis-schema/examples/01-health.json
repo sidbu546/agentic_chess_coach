@@ -6,7 +6,7 @@
   "request": null,
   "status": 200,
   "response": {
-    "schema_version": "0.5.0",
+    "schema_version": "0.6.0",
     "status": "ok",
     "engine": {
       "name": "Stockfish",
