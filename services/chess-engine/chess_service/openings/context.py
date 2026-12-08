@@ -48,6 +48,7 @@ def opening_context(
             "position_key": state.position_key,
             "structure_binding": "use catalog_state + dve.fingerprint.structure",
             "applicable_concept_ids": [],
+            "conceptual_context": "chess_service.openings.conceptual_context.conceptual_opening_context",
         },
         "llm_calls": 0,
         "stockfish_searches": 0,

@@ -51,7 +51,7 @@ def sources(layer: str) -> list[pathlib.Path]:
 
 def test_layers_exist_as_expected():
     assert {p.name for p in PACKAGE.iterdir() if p.is_dir() and not p.name.startswith("__")} == {
-        "api", "handlers", "rules", "engine", "skills"}
+        "api", "handlers", "rules", "engine", "skills", "openings"}
     assert {p.stem for p in sources("skills")} >= {
         "policy", "anchor", "forcedness", "review_move", "threat_analysis",
         "tactical_mechanism", "shared_budget", "strategic_reasoning",
@@ -117,3 +117,16 @@ def test_importing_the_rules_layer_loads_no_web_framework_and_no_upper_layer():
 def test_the_service_does_not_import_the_reference_implementation():
     for path in sorted(PACKAGE.rglob("*.py")):
         assert "chessref" not in path.read_text(), path
+
+
+def test_openings_layer_avoids_engine_stockfish_and_web():
+    """Phase 7A/7B opening intelligence stays deterministic (no SF / web / LLM clients)."""
+    forbidden = WEB_FRAMEWORKS | {
+        "chess.engine",
+        "stockfish",
+        "chess_service.engine",
+        "openai",
+        "anthropic",
+    }
+    for path in sorted((PACKAGE / "openings").rglob("*.py")):
+        assert not uses(imports_of(path), forbidden), path

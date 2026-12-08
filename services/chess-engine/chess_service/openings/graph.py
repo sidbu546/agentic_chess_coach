@@ -161,7 +161,10 @@ _GRAPH: OpeningGraph | None = None
 def get_graph(force_reload: bool = False) -> OpeningGraph:
     global _GRAPH
     if _GRAPH is None or force_reload:
+        from .cache import invalidate_fingerprint_cache
+
         _GRAPH = build_graph()
+        invalidate_fingerprint_cache()
     return _GRAPH
 
 

@@ -42,3 +42,15 @@ class BoundLRU:
 
 
 FINGERPRINT_CACHE = BoundLRU(512)
+
+
+def invalidate_fingerprint_cache() -> None:
+    """Drop cached fingerprints (call after position-key semantics change).
+
+    Clears in place so modules that imported ``FINGERPRINT_CACHE`` by name
+    continue to reference the same object.
+    """
+    with FINGERPRINT_CACHE._lock:
+        FINGERPRINT_CACHE._data.clear()
+        FINGERPRINT_CACHE.hits = 0
+        FINGERPRINT_CACHE.misses = 0

@@ -13,7 +13,7 @@ from ..rules.relationship_diff import relationship_diff, snapshot_relationships
 from ..rules.structure import structure_snapshot
 from .cache import FINGERPRINT_CACHE
 from .graph import OpeningGraph, get_graph, replay_sans
-from .keys import board_from_fen, position_key
+from .keys import POSITION_KEY_VERSION, board_from_fen, position_key
 
 
 EPISTEMIC_CAUTION = (
@@ -91,7 +91,7 @@ def fingerprint_board(board: chess.Board, *, use_cache: bool = True) -> dict[str
         }
 
     if use_cache:
-        return FINGERPRINT_CACHE.get_or_set(f"fp:{key}", build)
+        return FINGERPRINT_CACHE.get_or_set(f"fp:{POSITION_KEY_VERSION}:{key}", build)
     return build()
 
 

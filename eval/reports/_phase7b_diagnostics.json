@@ -1,0 +1,1057 @@
+{
+  "metrics": {
+    "catalog_entries": 3865,
+    "skipped_upstream": 0,
+    "unique_position_keys": 7983,
+    "named_position_keys": 3865,
+    "intermediate_or_start_keys": 4118,
+    "edge_count": 8192,
+    "multi_name_keys": 0,
+    "illegal_during_build": 0,
+    "pin": {
+      "source": "https://github.com/lichess-org/chess-openings",
+      "revision": "48a8c0e733facfdc9a3723fe882e51ec28014074",
+      "license": "CC0-1.0",
+      "files": [
+        "a.tsv",
+        "b.tsv",
+        "c.tsv",
+        "d.tsv",
+        "e.tsv"
+      ],
+      "pinned_at": "2026-12-08",
+      "notes": "Raw upstream TSVs (eco, name, pgn). Intermediate EPDs are computed at ingest time."
+    }
+  },
+  "library_size": 47,
+  "scopes": {
+    "general": 1,
+    "opening_family": 24,
+    "structure": 12,
+    "conditional_plan": 0,
+    "variation": 10
+  },
+  "family_association_coverage": 0.7485,
+  "projection_sizes": {
+    "opening_identification": {
+      "serialized_bytes": 7719,
+      "timing_ms": 0.65,
+      "concept_count": 2
+    },
+    "general_opening_explanation": {
+      "serialized_bytes": 10367,
+      "timing_ms": 1.51,
+      "concept_count": 4
+    },
+    "variation_explanation": {
+      "serialized_bytes": 8997,
+      "timing_ms": 1.53,
+      "concept_count": 2
+    },
+    "variation_comparison": {
+      "serialized_bytes": 10361,
+      "timing_ms": 1.49,
+      "concept_count": 4
+    },
+    "structure_and_plan": {
+      "serialized_bytes": 8047,
+      "timing_ms": 1.54,
+      "concept_count": 1
+    },
+    "opening_recommendation": {
+      "serialized_bytes": 8319,
+      "timing_ms": 0.64,
+      "concept_count": 3
+    },
+    "position_specific_investigation": {
+      "serialized_bytes": 12815,
+      "timing_ms": 3.31,
+      "concept_count": 4
+    },
+    "phase7a_full_opening_context": {
+      "serialized_bytes": 17949,
+      "timing_ms": null
+    }
+  },
+  "full_7a_bytes": 17949,
+  "latency": {
+    "structure_ms": 0.19,
+    "retrieve_ms": 0.67,
+    "trajectory_ms": 1.03,
+    "context_ms": 1.51
+  },
+  "examples": [
+    {
+      "label": "1_general_italian",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Italian Game: Giuoco Piano"
+      ],
+      "last_historical": "Italian Game: Giuoco Piano",
+      "family_ids": [
+        "fam_italian"
+      ],
+      "structures": [
+        [
+          "struct_italian_center",
+          "related"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_italian_quiet_vs_sharp",
+          "applicable"
+        ],
+        [
+          "struct_italian_center_future",
+          "future_typical"
+        ],
+        [
+          "fam_italian_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 10433,
+      "ms": 2.82,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "2_quiet_italian",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Italian Game: Classical Variation, Giuoco Pianissimo"
+      ],
+      "last_historical": "Italian Game: Classical Variation, Giuoco Pianissimo",
+      "family_ids": [
+        "fam_italian"
+      ],
+      "structures": [
+        [
+          "struct_italian_center",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_italian_quiet_vs_sharp",
+          "applicable"
+        ],
+        [
+          "struct_italian_center_future",
+          "future_typical"
+        ],
+        [
+          "fam_italian_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 10565,
+      "ms": 2.7,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "2b_sharp_italian",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Italian Game: Two Knights Defense, Open Variation"
+      ],
+      "last_historical": "Italian Game: Two Knights Defense, Open Variation",
+      "family_ids": [
+        "fam_italian"
+      ],
+      "structures": [
+        [
+          "struct_italian_center",
+          "related"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_italian_quiet_vs_sharp",
+          "applicable"
+        ],
+        [
+          "struct_italian_center_future",
+          "future_typical"
+        ],
+        [
+          "fam_italian_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 10572,
+      "ms": 2.49,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "3_najdorf",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Sicilian Defense: Najdorf Variation"
+      ],
+      "last_historical": "Sicilian Defense: Najdorf Variation",
+      "family_ids": [
+        "fam_sicilian"
+      ],
+      "structures": [
+        [
+          "struct_open_sicilian",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_najdorf_vs_classical",
+          "applicable"
+        ],
+        [
+          "var_scheveningen_move_order",
+          "applicable"
+        ],
+        [
+          "fam_sicilian_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 10709,
+      "ms": 2.62,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "3b_classical",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Sicilian Defense: Classical Variation"
+      ],
+      "last_historical": "Sicilian Defense: Classical Variation",
+      "family_ids": [
+        "fam_sicilian"
+      ],
+      "structures": [
+        [
+          "struct_open_sicilian",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_najdorf_vs_classical",
+          "applicable"
+        ],
+        [
+          "fam_sicilian_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 10003,
+      "ms": 2.73,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "4_dragon",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Sicilian Defense: Dragon Variation, Modern Bc4 Variation"
+      ],
+      "last_historical": "Sicilian Defense: Dragon Variation, Modern Bc4 Variation",
+      "family_ids": [
+        "fam_sicilian"
+      ],
+      "structures": [
+        [
+          "struct_open_sicilian",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_dragon_vs_accel",
+          "applicable"
+        ],
+        [
+          "fam_sicilian_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 10013,
+      "ms": 2.79,
+      "traj": {
+        "catalog": 1,
+        "curated": 2
+      }
+    },
+    {
+      "label": "4b_accel_dragon",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Sicilian Defense: Accelerated Dragon"
+      ],
+      "last_historical": "Sicilian Defense: Accelerated Dragon",
+      "family_ids": [
+        "fam_sicilian"
+      ],
+      "structures": [
+        [
+          "struct_open_sicilian",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_dragon_vs_accel",
+          "applicable"
+        ],
+        [
+          "fam_sicilian_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 9988,
+      "ms": 2.58,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "5_sveshnikov",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation"
+      ],
+      "last_historical": "Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation",
+      "family_ids": [
+        "fam_sicilian"
+      ],
+      "structures": [
+        [
+          "struct_open_sicilian",
+          "exact"
+        ],
+        [
+          "struct_kid_locked",
+          "approximate"
+        ],
+        [
+          "struct_italian_center",
+          "related"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_sveshnikov",
+          "applicable"
+        ],
+        [
+          "fam_sicilian_ideas",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 10245,
+      "ms": 3.18,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "10_grunfeld",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Gr\u00fcnfeld Defense: Three Knights Variation, Burille Variation, Reversed Tarrasch"
+      ],
+      "last_historical": "Gr\u00fcnfeld Defense: Three Knights Variation, Burille Variation, Reversed Tarrasch",
+      "family_ids": [
+        "fam_grunfeld"
+      ],
+      "structures": [],
+      "concepts": [
+        [
+          "var_grunfeld_central_pressure",
+          "applicable"
+        ],
+        [
+          "fam_grunfeld_ideas",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 7964,
+      "ms": 2.45,
+      "traj": {
+        "catalog": 1,
+        "curated": 0
+      }
+    },
+    {
+      "label": "6_qgd_exchange",
+      "identity_status": "last_historical",
+      "coverage": "intermediate_recorded",
+      "exact_names": [],
+      "last_historical": "Queen's Gambit Declined: Exchange Variation",
+      "family_ids": [
+        "fam_qgd"
+      ],
+      "structures": [],
+      "concepts": [
+        [
+          "var_qgd_exchange",
+          "future_typical"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 7560,
+      "ms": 2.16,
+      "traj": {
+        "catalog": 2,
+        "curated": 1
+      }
+    },
+    {
+      "label": "6b_carlsbad_exact",
+      "identity_status": "unknown",
+      "coverage": "outside_catalog_coverage",
+      "exact_names": [],
+      "last_historical": null,
+      "family_ids": [],
+      "structures": [
+        [
+          "struct_carlsbad",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "struct_carlsbad_plans",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans",
+        "struct_hedgehog_plans"
+      ],
+      "uncertainty": [
+        "Opening identity unknown in local catalog.",
+        "Position outside catalog coverage; family/variation concepts may be sparse.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 7725,
+      "ms": 1.45,
+      "traj": {
+        "catalog": 0,
+        "curated": 2
+      }
+    },
+    {
+      "label": "7_iqp",
+      "identity_status": "unknown",
+      "coverage": "outside_catalog_coverage",
+      "exact_names": [],
+      "last_historical": null,
+      "family_ids": [],
+      "structures": [
+        [
+          "struct_iqp",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "struct_iqp_plans",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans",
+        "struct_hedgehog_plans"
+      ],
+      "uncertainty": [
+        "Opening identity unknown in local catalog.",
+        "Position outside catalog coverage; family/variation concepts may be sparse.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 7734,
+      "ms": 1.46,
+      "traj": {
+        "catalog": 0,
+        "curated": 2
+      }
+    },
+    {
+      "label": "8_french_advance",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "French Defense: Advance Variation"
+      ],
+      "last_historical": "French Defense: Advance Variation",
+      "family_ids": [
+        "fam_french"
+      ],
+      "structures": [
+        [
+          "struct_french_chain",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_french_advance_vs_exchange",
+          "applicable"
+        ],
+        [
+          "struct_french_chain_plans",
+          "applicable"
+        ],
+        [
+          "fam_french_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 10420,
+      "ms": 2.4,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "8b_french_exchange",
+      "identity_status": "last_historical",
+      "coverage": "intermediate_recorded",
+      "exact_names": [],
+      "last_historical": "French Defense: Exchange Variation",
+      "family_ids": [
+        "fam_french"
+      ],
+      "structures": [
+        [
+          "struct_french_exchange",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_french_advance_vs_exchange",
+          "applicable"
+        ],
+        [
+          "fam_french_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 9525,
+      "ms": 2.14,
+      "traj": {
+        "catalog": 2,
+        "curated": 2
+      }
+    },
+    {
+      "label": "9_kid_locked",
+      "identity_status": "last_historical",
+      "coverage": "intermediate_recorded",
+      "exact_names": [],
+      "last_historical": "King's Indian Defense: Orthodox Variation, Aronin-Taimanov Defense",
+      "family_ids": [
+        "fam_kid"
+      ],
+      "structures": [
+        [
+          "struct_maroczy",
+          "approximate"
+        ],
+        [
+          "struct_kid_locked",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "struct_kid_locked_plans",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 8630,
+      "ms": 2.74,
+      "traj": {
+        "catalog": 2,
+        "curated": 1
+      }
+    },
+    {
+      "label": "9b_kid_early",
+      "identity_status": "last_historical",
+      "coverage": "intermediate_recorded",
+      "exact_names": [],
+      "last_historical": "King's Indian Defense",
+      "family_ids": [
+        "fam_kid"
+      ],
+      "structures": [],
+      "concepts": [
+        [
+          "fam_kid_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 8586,
+      "ms": 2.19,
+      "traj": {
+        "catalog": 2,
+        "curated": 1
+      }
+    },
+    {
+      "label": "11_kings_gambit",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "King's Gambit"
+      ],
+      "last_historical": "King's Gambit",
+      "family_ids": [
+        "fam_kings_gambit"
+      ],
+      "structures": [
+        [
+          "struct_italian_center",
+          "related"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_kings_gambit_sharp",
+          "applicable"
+        ],
+        [
+          "struct_italian_center_future",
+          "future_typical"
+        ],
+        [
+          "fam_kings_gambit_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 10158,
+      "ms": 1.7,
+      "traj": {
+        "catalog": 3,
+        "curated": 0
+      }
+    },
+    {
+      "label": "12_latvian",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Latvian Gambit"
+      ],
+      "last_historical": "Latvian Gambit",
+      "family_ids": [],
+      "structures": [
+        [
+          "struct_italian_center",
+          "related"
+        ]
+      ],
+      "concepts": [
+        [
+          "struct_italian_center_future",
+          "future_typical"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 8643,
+      "ms": 2.1,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "13_grob",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "Grob Opening"
+      ],
+      "last_historical": "Grob Opening",
+      "family_ids": [],
+      "structures": [],
+      "concepts": [
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 7396,
+      "ms": 1.8,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "14_off_catalog",
+      "identity_status": "last_historical",
+      "coverage": "outside_catalog_coverage",
+      "exact_names": [],
+      "last_historical": "Anderssen's Opening",
+      "family_ids": [],
+      "structures": [],
+      "concepts": [
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Position outside catalog coverage; family/variation concepts may be sparse.",
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 9190,
+      "ms": 2.42,
+      "traj": {
+        "catalog": 0,
+        "curated": 2
+      }
+    },
+    {
+      "label": "15_board_overrides",
+      "identity_status": "exact_named",
+      "coverage": "represented",
+      "exact_names": [
+        "French Defense: Advance Variation"
+      ],
+      "last_historical": "French Defense: Advance Variation",
+      "family_ids": [
+        "fam_french"
+      ],
+      "structures": [
+        [
+          "struct_french_chain",
+          "exact"
+        ]
+      ],
+      "concepts": [
+        [
+          "var_french_advance_vs_exchange",
+          "applicable"
+        ],
+        [
+          "struct_french_chain_plans",
+          "applicable"
+        ],
+        [
+          "fam_french_ideas",
+          "applicable"
+        ],
+        [
+          "fam_italian_ideas",
+          "applicable"
+        ],
+        [
+          "gen_development_vs_greed",
+          "applicable"
+        ],
+        [
+          "struct_italian_center_future",
+          "future_typical"
+        ]
+      ],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Some selected concepts require live investigation before strong claims.",
+        "Selected concepts include SOURCE_SUPPORTED_DRAFT records (not expert-certified)."
+      ],
+      "bytes": 14548,
+      "ms": 4.47,
+      "traj": {
+        "catalog": 3,
+        "curated": 2
+      }
+    },
+    {
+      "label": "neg_dissolved_carlsbad",
+      "identity_status": "unknown",
+      "coverage": "outside_catalog_coverage",
+      "exact_names": [],
+      "last_historical": null,
+      "family_ids": [],
+      "structures": [],
+      "concepts": [],
+      "suppressed_ids": [
+        "struct_iqp_plans",
+        "struct_carlsbad_plans",
+        "struct_maroczy_plans",
+        "struct_scheveningen_plans"
+      ],
+      "uncertainty": [
+        "Opening identity unknown in local catalog.",
+        "Position outside catalog coverage; family/variation concepts may be sparse.",
+        "No activated conceptual records for this query; rely on DVE + identity only."
+      ],
+      "bytes": 6649,
+      "ms": 1.38,
+      "traj": {
+        "catalog": 0,
+        "curated": 2
+      }
+    }
+  ]
+}
