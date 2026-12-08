@@ -1,12 +1,15 @@
 openapi: 3.1.0
 info:
   title: Think64 chess truth API
-  version: 0.3.0
+  version: 0.4.0
   summary: The contract between the chess truth service (Person 1) and the coach and product (Person 2).
   description: |
     Everything that crosses the boundary between the two halves of Think64 is defined here.
     This file is the single source of truth: the TypeScript and Python types, the mock server
     and the contract tests are all derived from it.
+
+    v0.4.0 is additive: existing v0.3 endpoints keep their shapes. Adds `POST /v1/opening-context`
+    (Phase 7C deterministic opening identity, conceptual knowledge, trajectories; no Stockfish).
 
     v0.3.0 is additive: existing v0.2 endpoints keep their shapes. Includes `POST /v1/review-move`,
     `POST /v1/analyze-threats` (6D.1), `POST /v1/analyze-tactics` (6D.2), and
@@ -217,6 +220,26 @@ paths:
         "422": { $ref: "#/components/responses/Unprocessable" }
         "503": { $ref: "#/components/responses/EngineUnavailable" }
 
+  /v1/opening-context:
+    post:
+      operationId: openingContext
+      tags: [rules]
+      summary: |
+        Deterministic opening intelligence (Phase 7A/7B/7C): catalog identity, conceptual
+        knowledge, compact prompt context, optional contrast. No Stockfish. No LLM.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/OpeningContextRequest" }
+      responses:
+        "200":
+          description: Opening context assembled
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OpeningContextResponse" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+
   /v1/verify:
     post:
       operationId: verifyClaims
@@ -271,7 +294,7 @@ components:
     # ---------- primitives ----------
     SchemaVersion:
       type: string
-      pattern: "^0\\.3\\.\\d+$"
+      pattern: "^0\\.4\\.\\d+$"
       description: Contract version. Minor bumps may add fields; anything else is a breaking change.
     Square:
       type: string
@@ -1423,6 +1446,82 @@ components:
           type: array
           description: One per claim, in request order.
           items: { $ref: "#/components/schemas/ClaimResult" }
+    # ---------- opening-context (v0.4 additive, Phase 7C) ----------
+    OpeningProjection:
+      type: string
+      enum:
+        - opening_identification
+        - general_opening_explanation
+        - variation_explanation
+        - variation_comparison
+        - structure_and_plan
+        - opening_recommendation
+        - position_specific_investigation
+    OpeningExecutionPath:
+      type: string
+      enum: [direct_lookup, conceptual_synthesis, active_investigation]
+    OpeningContextRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        position: { $ref: "#/components/schemas/PositionRef" }
+        sans:
+          oneOf:
+            - type: array
+              items: { type: string }
+              maxItems: 80
+            - { type: "null" }
+        question:
+          oneOf:
+            - { type: string, maxLength: 4000 }
+            - { type: "null" }
+        projection: { $ref: "#/components/schemas/OpeningProjection" }
+        execution_path: { $ref: "#/components/schemas/OpeningExecutionPath" }
+        opening_query:
+          oneOf:
+            - { type: string, maxLength: 200 }
+            - { type: "null" }
+        contrast_with:
+          oneOf:
+            - { type: string, maxLength: 200 }
+            - { type: "null" }
+        entry_id:
+          oneOf:
+            - { type: string, maxLength: 64 }
+            - { type: "null" }
+        contrast_entry_id:
+          oneOf:
+            - { type: string, maxLength: 64 }
+            - { type: "null" }
+        include_trajectories: { type: boolean }
+    OpeningContextResponse:
+      type: object
+      additionalProperties: false
+      required: [schema_version, package, prompt_context, prompt_text, meta]
+      properties:
+        schema_version: { $ref: "#/components/schemas/SchemaVersion" }
+        package:
+          type: object
+          additionalProperties: true
+          description: Internal conceptual opening package (rich).
+        prompt_context:
+          type: object
+          additionalProperties: true
+          description: Compact prompt-facing projection.
+        prompt_text: { type: string }
+        direct_answer:
+          oneOf:
+            - { type: string }
+            - { type: "null" }
+        name_resolution:
+          oneOf:
+            - type: object
+              additionalProperties: true
+            - { type: "null" }
+        meta:
+          type: object
+          additionalProperties: true
+
     GameRequest:
       type: object
       additionalProperties: false

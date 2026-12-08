@@ -25,7 +25,7 @@ import schema as contract  # noqa: E402
 EXAMPLES = [json.loads(p.read_text()) for p in sorted((ROOT / "examples").glob("*.json"))]
 IDS = [e["name"] for e in EXAMPLES]
 BASE = os.environ.get("CONTRACT_BASE_URL", "").rstrip("/")
-RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game"}
+RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game", "/v1/opening-context"}
 
 
 # ------------------------------------------------------------------ helpers
@@ -124,6 +124,11 @@ def check_semantics(example: dict, body: dict):
         assert body["budget"]["name"] == "strategic_reasoning"
         assert isinstance(body["plans"], list)
         assert isinstance(body["opportunities"], list)
+    if path == "/v1/opening-context":
+        assert body.get("prompt_text")
+        assert isinstance(body.get("package"), dict)
+        assert isinstance(body.get("prompt_context"), dict)
+        assert body.get("meta", {}).get("stockfish_searches", 0) == 0
     if path == "/v1/game":
         ids = {n["id"] for n in body["nodes"]}
         for n in body["nodes"]:

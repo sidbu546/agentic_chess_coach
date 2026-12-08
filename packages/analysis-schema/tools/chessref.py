@@ -14,7 +14,7 @@ import chess
 import chess.engine
 import chess.pgn
 
-SCHEMA_VERSION = "0.3.0"
+SCHEMA_VERSION = "0.4.0"
 STARTPOS = chess.STARTING_FEN
 DEFAULT_DEPTH = 16
 

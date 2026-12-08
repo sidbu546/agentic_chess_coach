@@ -60,6 +60,19 @@ def test_route_override():
     assert route(req) == "deep"
 
 
+def test_opening_direct_lookup_zero_llm(chess_api_url):
+    """Path A uses deterministic opening-context and skips the LLM when possible."""
+    llm = QueueLLM([answer("should not be called")])
+    res = ask(chess_api_url, llm, "What opening is this?", {"moves": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"]})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["usage"]["llm_calls"] == 0
+    assert body["model"] == "deterministic-opening"
+    assert "opening-context" in body["tools_used"]
+    assert body["answer"]
+    assert len(llm.calls) == 0
+
+
 # ---------------------------------------------------------------- the verify loop
 
 

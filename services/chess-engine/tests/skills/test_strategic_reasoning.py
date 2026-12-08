@@ -73,5 +73,5 @@ def test_http_analyze_strategy(client):
     r = client.post("/v1/analyze-strategy", json=body)
     assert r.status_code == 200, r.text
     data = r.json()
-    assert data["schema_version"] == "0.3.0"
+    assert data["schema_version"] == "0.4.0"
     assert data["budget"]["name"] == "strategic_reasoning"

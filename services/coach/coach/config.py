@@ -54,6 +54,12 @@ class Settings:
     strategic_reasoning_enabled: bool = field(
         default_factory=lambda: _env("COACH_STRATEGIC_REASONING", "1") not in ("0", "false", "False", "no")
     )
+    # Phase 7C opening intelligence (prefetch + optional tool).
+    opening_context_enabled: bool = field(
+        default_factory=lambda: _env("COACH_OPENING_CONTEXT", "1") not in ("0", "false", "False", "no")
+    )
+    opening_max_skill_calls: int = field(default_factory=lambda: int(_env("COACH_OPENING_MAX_SKILLS", "2")))
+    opening_max_tool_rounds: int = field(default_factory=lambda: int(_env("COACH_OPENING_MAX_TOOL_ROUNDS", "4")))
 
     def resolved_llm(self) -> str:
         if self.llm == "auto":

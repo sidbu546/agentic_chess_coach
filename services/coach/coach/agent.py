@@ -25,6 +25,7 @@ from .pricing import cost_usd
 from .investigation import is_move_review_question, relationship_digest
 from .knowledge import retrieve_knowledge
 from .knowledge.retrieve import format_retrieval_block
+from .opening_intent import OpeningRoute, route_opening_intent
 from .prompts import ANSWER_SCHEMA, revision_request, system_prompt
 from .schemas import BoardAnnotations, BoardArrow, BoardHighlight, CheckedClaim, CoachLine, CoachRequest, CoachResponse, Usage
 from .tools import TOOL_DEFINITIONS, ChessTools
@@ -139,7 +140,17 @@ class CoachAgent:
 
         side_to_move = "white" if fen.split()[1] == "w" else "black"
         task = mate_task(req.question, side_to_move)
+        ply_count = len(req.position.moves)
+        opening_route = (
+            route_opening_intent(req.question, ply_count=ply_count)
+            if self.settings.opening_context_enabled and not task
+            else OpeningRoute("none", None, reasons=("disabled_or_mate",))
+        )
         tier = "deep" if task and req.depth != "fast" else route(req)
+        if opening_route.path == "direct_lookup":
+            tier = "fast" if req.depth == "auto" else tier
+        elif opening_route.path in {"conceptual_synthesis", "active_investigation"} and req.depth == "auto":
+            tier = "deep"
         tier_cfg: TierConfig = self.settings.deep if tier == "deep" else self.settings.fast
         remember = self.memory is not None and req.player_id != ANONYMOUS
         profile = self.memory.profile(req.player_id) if remember else None
@@ -147,6 +158,41 @@ class CoachAgent:
         depth = profile["explanation_depth"] if profile else DEFAULT_DEPTH
         limits = {"depth": LEVEL_LIMITS[level]["depth"]}
         game_sans = await self.replay.sans(position)
+
+        opening_payload: dict[str, Any] | None = None
+        if opening_route.path != "none":
+            opening_payload = await self._fetch_opening_context(req, position, opening_route)
+            # Path A: complete deterministic answer when available (zero LLM).
+            if (
+                opening_route.path == "direct_lookup"
+                and opening_payload
+                and opening_payload.get("direct_answer")
+                and not (opening_payload.get("name_resolution") or {}).get("ambiguous")
+            ):
+                response = CoachResponse(
+                    answer=opening_payload["direct_answer"].strip(),
+                    annotations=BoardAnnotations(),
+                    claims=[],
+                    tools_used=["position", "opening-context"],
+                    model="deterministic-opening",
+                    tier="fast",
+                )
+                response.level, response.explanation_depth = level, depth
+                response.tools_called = ["opening_context"]
+                response.usage = Usage(
+                    input_tokens=0,
+                    cached_tokens=0,
+                    output_tokens=0,
+                    reasoning_tokens=0,
+                    llm_calls=0,
+                    cost_usd=0.0,
+                )
+                log.info(
+                    "answer tier=fast model=deterministic-opening calls=0 opening_path=direct_lookup %.1fs",
+                    time.monotonic() - started,
+                )
+                return response
+
         tools = ChessTools(
             self.chess, position, fen, limits,
             engine_real=await self._engine_is_real(), player_color=req.player_color, game_sans=game_sans,
@@ -154,8 +200,14 @@ class CoachAgent:
             knowledge_enabled=self.settings.knowledge_enabled,
             knowledge_limit=self.settings.knowledge_limit,
             initial_facts=pos.get("facts") or [],
+            opening_enabled=self.settings.opening_context_enabled,
+            opening_max_skill_calls=opening_route.max_skill_calls or self.settings.opening_max_skill_calls,
+            opening_path=opening_route.path if opening_route.path != "none" else None,
         )
         tools.used.append("position")
+        if opening_payload:
+            tools.used.append("opening-context")
+            tools.investigation.opening_fetches = 1
 
         messages = [
             {
@@ -173,7 +225,15 @@ class CoachAgent:
             enabled=self.settings.knowledge_enabled,
         )
         tools.investigation.knowledge_retrieved = [h.record.id for h in knowledge_hits]
-        context = self._context(pos, req, memory_note, game_sans, knowledge_hits=knowledge_hits)
+        context = self._context(
+            pos,
+            req,
+            memory_note,
+            game_sans,
+            knowledge_hits=knowledge_hits,
+            opening_payload=opening_payload,
+            opening_route=opening_route,
+        )
         if task:
             context += f"\n\nTask: give a line that ends in {task.text()}."
         messages.append({"role": "user", "content": context})
@@ -185,8 +245,41 @@ class CoachAgent:
             disabled.add("analyze_tactics")
         if not self.settings.strategic_reasoning_enabled:
             disabled.add("analyze_strategy")
+        if not self.settings.opening_context_enabled:
+            disabled.add("opening_context")
+        # Path A/B: strip engine-heavy tools to reduce orchestration overhead.
+        if opening_route.path == "direct_lookup":
+            disabled.update(
+                {
+                    "analyze_position",
+                    "compare_moves",
+                    "review_move",
+                    "review_last_move",
+                    "analyze_threats",
+                    "analyze_tactics",
+                    "analyze_strategy",
+                    "review_game",
+                }
+            )
+        elif opening_route.path == "conceptual_synthesis":
+            disabled.update(
+                {
+                    "analyze_position",
+                    "compare_moves",
+                    "review_move",
+                    "review_last_move",
+                    "analyze_threats",
+                    "analyze_tactics",
+                    "analyze_strategy",
+                }
+            )
         if disabled:
             tool_defs = [t for t in TOOL_DEFINITIONS if t["name"] not in disabled]
+        max_rounds = self.settings.max_tool_rounds
+        if opening_route.path == "conceptual_synthesis":
+            max_rounds = min(max_rounds, self.settings.opening_max_tool_rounds)
+        elif opening_route.path == "direct_lookup":
+            max_rounds = min(max_rounds, 2)
         common = dict(
             model=tier_cfg.model,
             effort=tier_cfg.effort,
@@ -194,7 +287,7 @@ class CoachAgent:
             tools=tool_defs,
             execute=tools.run,
             output_schema=ANSWER_SCHEMA,
-            max_tool_rounds=self.settings.max_tool_rounds,
+            max_tool_rounds=max_rounds,
         )
 
         usage = LLMUsage()
@@ -258,6 +351,24 @@ class CoachAgent:
         )
         return response
 
+    async def _fetch_opening_context(
+        self, req: CoachRequest, position: dict[str, Any], opening_route: OpeningRoute
+    ) -> dict[str, Any] | None:
+        body: dict[str, Any] = {
+            "position": position,
+            "question": req.question,
+            "projection": opening_route.projection or "general_opening_explanation",
+            "execution_path": opening_route.path,
+            "include_trajectories": opening_route.path != "direct_lookup",
+            "opening_query": opening_route.opening_query,
+            "contrast_with": opening_route.contrast_with,
+        }
+        try:
+            return await self.chess.opening_context(body)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("opening_context fetch failed: %s", exc)
+            return None
+
     # ---------------------------------------------------------------- context
 
     @staticmethod
@@ -267,6 +378,8 @@ class CoachAgent:
         memory_note: str | None = None,
         game_sans: list[str] | None = None,
         knowledge_hits: list | None = None,
+        opening_payload: dict[str, Any] | None = None,
+        opening_route: OpeningRoute | None = None,
     ) -> str:
         last = req.last_move.san if req.last_move else None
         game = numbered_game(game_sans, req.position.start_fen) if game_sans else "none yet"
@@ -287,11 +400,35 @@ class CoachAgent:
                 + "\n"
             )
         review_hint = ""
-        if is_move_review_question(req.question):
+        if is_move_review_question(req.question) and (not opening_route or opening_route.path == "none"):
             review_hint = (
                 "\nOrchestration hint: this looks like a move-review question — prefer review_move "
                 "(once per candidate), then inspect_relationships / explore_line if you still need a mechanism.\n"
             )
+        opening_block = ""
+        if opening_payload and opening_route and opening_route.path != "none":
+            opening_block = "\n" + (opening_payload.get("prompt_text") or "") + "\n"
+            meta = opening_payload.get("meta") or {}
+            if opening_route.path == "conceptual_synthesis":
+                opening_block += (
+                    "\nOrchestration hint: Opening Mode Path B (conceptual synthesis). "
+                    "Answer from opening evidence + board summary. Do not call Stockfish skills. "
+                    "Explain distinctive ideas and trade-offs; separate current facts from future typical plans.\n"
+                )
+            elif opening_route.path == "active_investigation":
+                opening_block += (
+                    "\nOrchestration hint: Opening Mode Path C (active investigation). "
+                    f"At most {opening_route.max_skill_calls} engine skill call(s). "
+                    "Investigate the concrete tactical/soundness question; reuse opening evidence for framing.\n"
+                )
+            if meta.get("needs_live_investigation") and opening_route.path != "active_investigation":
+                opening_block += (
+                    "Note: some concepts flag needs_live_investigation — acknowledge uncertainty rather than "
+                    "asserting soundness without tools.\n"
+                )
+            pc_bytes = meta.get("prompt_context_bytes")
+            if pc_bytes:
+                opening_block += f"(Opening prompt context ~{pc_bytes} bytes; catalog/concepts only.)\n"
         knowledge_block = format_retrieval_block(knowledge_hits or [])
         if knowledge_block:
             knowledge_block = "\n" + knowledge_block + "\n"
@@ -302,6 +439,7 @@ class CoachAgent:
             "Current position (ground truth from the rules engine):\n"
             f"{position_brief(pos, last)}\n"
             f"{rel_block}"
+            f"{opening_block}"
             f"{knowledge_block}"
             f"{review_hint}\n"
             f"Question: {req.question.strip()}"

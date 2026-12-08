@@ -81,10 +81,10 @@ def _select_concepts(retrieved: dict[str, Any], projection: str) -> dict[str, An
         selected = [
             c
             for c in applicable
-            if (c.get("concept") or {}).get("scope") in {"structure", "conditional_plan"}
+            if (c.get("concept") or {}).get("scope") in {"structure", "conditional_plan", "opening_family", "variation"}
             or (c.get("band") == "current_board")
         ][:8]
-        selected += band_filter({"future_typical"}, 3)
+        selected += band_filter({"future_typical", "opening_description"}, 4)
     elif projection == "opening_recommendation":
         selected = band_filter({"opening_description"}, 5)
     else:  # position_specific_investigation

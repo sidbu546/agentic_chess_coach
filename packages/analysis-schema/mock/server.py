@@ -37,6 +37,7 @@ REQUEST_SCHEMA = {"/v1/position": "PositionRequest", "/v1/move": "MoveRequest", 
                   "/v1/analyze-threats": "AnalyzeThreatsRequest",
                   "/v1/analyze-tactics": "AnalyzeTacticsRequest",
                   "/v1/analyze-strategy": "AnalyzeStrategyRequest",
+                  "/v1/opening-context": "OpeningContextRequest",
                   "/v1/verify": "VerifyRequest", "/v1/game": "GameRequest"}
 
 
@@ -58,6 +59,7 @@ for f in sorted((ROOT / "examples").glob("*.json")):
     if ex["status"] == 200 and ex["path"] in (
         "/v1/analyze", "/v1/compare", "/v1/verify", "/v1/review-move",
         "/v1/analyze-threats", "/v1/analyze-tactics", "/v1/analyze-strategy",
+        "/v1/opening-context",
     ):
         FIXTURES[key(ex["path"], ex["request"])] = ex["response"]
 
@@ -309,6 +311,58 @@ ENGINE = {"/v1/analyze": fake_analyze, "/v1/compare": fake_compare, "/v1/verify"
           "/v1/analyze-tactics": fake_analyze_tactics, "/v1/analyze-strategy": fake_analyze_strategy}
 
 
+def fake_opening_context(req: dict) -> dict:
+    """Minimal valid opening-context payload (mock has no catalog graph)."""
+    q = req.get("opening_query") or req.get("question") or "unknown opening"
+    projection = req.get("projection") or "general_opening_explanation"
+    path = req.get("execution_path") or "conceptual_synthesis"
+    prompt = {
+        "schema": "opening_prompt_context_v7c",
+        "path": path,
+        "projection": projection,
+        "identity": {"status": "unknown", "coverage": "outside_catalog_coverage", "exact": [], "last_historical": None},
+        "family_ids": [],
+        "concepts": [],
+        "uncertainty": ["Mock opening-context: use the real chess-engine service for catalog-backed answers."],
+        "notes": ["Deterministic mock placeholder; not engine analysis."],
+        "serialized_bytes": 0,
+    }
+    package = {
+        "schema": "conceptual_opening_context_v7b",
+        "projection": projection,
+        "identity": prompt["identity"],
+        "concepts": [],
+        "uncertainty": prompt["uncertainty"],
+        "llm_calls": 0,
+        "stockfish_searches": 0,
+    }
+    direct = None
+    if path == "direct_lookup" or projection == "opening_identification":
+        direct = (
+            f"Mock identity response for {q!r}: the mock has no opening catalog. "
+            "Connect CHESS_API_URL to the real chess-engine for named openings."
+        )
+    return {
+        "schema_version": ref.SCHEMA_VERSION,
+        "package": package,
+        "prompt_context": prompt,
+        "prompt_text": f"Opening evidence (mock): query={q}",
+        "direct_answer": direct,
+        "name_resolution": None,
+        "meta": {
+            "llm_calls": 0,
+            "stockfish_searches": 0,
+            "timing_ms": 0,
+            "projection": projection,
+            "execution_path": path,
+            "needs_live_investigation": False,
+            "explorer_used": False,
+            "explorer_deferred": True,
+            "mock": True,
+        },
+    }
+
+
 def handle(path: str, body: dict) -> tuple[int, dict, str]:
     if contract is not None and path in REQUEST_SCHEMA:
         problems = contract.errors(REQUEST_SCHEMA[path], body)
@@ -316,6 +370,11 @@ def handle(path: str, body: dict) -> tuple[int, dict, str]:
             return 422, {"error": {"code": "invalid_request", "message": problems[0],
                                    "details": {"problems": problems[:10]}}}, "live"
     try:
+        if path == "/v1/opening-context":
+            hit = FIXTURES.get(key(path, body))
+            if hit is not None:
+                return 200, hit, "fixture"
+            return 200, fake_opening_context(body), "fake"
         if path in LIVE:
             return 200, LIVE[path](body), "live"
         if path in ENGINE:

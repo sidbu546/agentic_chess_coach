@@ -128,6 +128,10 @@ class ChessClient:
             },
         )
 
+    async def opening_context(self, body: dict[str, Any]) -> dict[str, Any]:
+        """POST /v1/opening-context. Deterministic; no Stockfish."""
+        return await self._post("/v1/opening-context", body)
+
     async def to_uci(self, position: dict[str, Any], san: str) -> tuple[str | None, str | None]:
         """SAN (as the LLM writes it) -> UCI, decided by the chess API. Returns (uci, None) or (None, reason)."""
         san = san.strip()

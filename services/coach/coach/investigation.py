@@ -65,6 +65,28 @@ class InvestigationState:
     reuse_notes: list[str] = field(default_factory=list)
     knowledge_retrieved: list[str] = field(default_factory=list)
     knowledge_ignored: list[str] = field(default_factory=list)
+    # Phase 7C opening-mode budgets
+    opening_path: str | None = None
+    opening_fetches: int = 0
+    opening_max_fetches: int = 1
+    opening_skill_calls: int = 0
+    opening_max_skill_calls: int = 2
+    opening_budget_notes: list[str] = field(default_factory=list)
+
+    def opening_skill_allowed(self) -> bool:
+        if self.opening_path in {None, "none", "direct_lookup", "conceptual_synthesis"}:
+            # Direct/synthesis paths should not spend skill budget unless escalated.
+            if self.opening_path in {"direct_lookup", "conceptual_synthesis"}:
+                return False
+            return True
+        if self.opening_skill_calls >= self.opening_max_skill_calls:
+            self.opening_budget_notes.append("opening skill budget exhausted")
+            return False
+        return True
+
+    def record_opening_skill(self, name: str) -> None:
+        self.opening_skill_calls += 1
+        self.opening_budget_notes.append(f"skill:{name}")
 
     def note_hypothesis(
         self,

@@ -320,6 +320,39 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "opening_context",
+        "description": (
+            "Fetch deterministic opening identity, conceptual knowledge, structures, and short illustrative "
+            "trajectories (no Stockfish). Use for opening ideas, variation comparisons, structures/plans, or "
+            "when the question names an opening different from the board. Prefer the prefetched opening block "
+            "in context when present; call this only if you need another projection, a named opening_query, or "
+            "a contrast_with alternative."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "opening_query": {
+                    "type": ["string", "null"],
+                    "description": "Opening name to explain even if unrelated to the current board.",
+                },
+                "contrast_with": {
+                    "type": ["string", "null"],
+                    "description": "Second opening/variation name for comparison.",
+                },
+                "projection": {
+                    "type": ["string", "null"],
+                    "description": (
+                        "opening_identification | general_opening_explanation | variation_explanation | "
+                        "variation_comparison | structure_and_plan | opening_recommendation | "
+                        "position_specific_investigation"
+                    ),
+                },
+            },
+            "required": ["opening_query", "contrast_with", "projection"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -375,6 +408,9 @@ class ChessTools:
         knowledge_enabled: bool = True,
         knowledge_limit: int = 4,
         initial_facts: list[dict[str, Any]] | None = None,
+        opening_enabled: bool = True,
+        opening_max_skill_calls: int = 2,
+        opening_path: str | None = None,
     ):
         self.client = client
         self.position = position
@@ -392,7 +428,33 @@ class ChessTools:
         self.knowledge_enabled = knowledge_enabled
         self.knowledge_limit = knowledge_limit
         self.initial_facts = list(initial_facts or [])
+        self.opening_enabled = opening_enabled
         self.investigation = InvestigationState(question=self.question, fen=fen)
+        if opening_path:
+            self.investigation.opening_path = opening_path
+            self.investigation.opening_max_skill_calls = opening_max_skill_calls
+
+    def _opening_skill_gate(self, name: str) -> dict[str, Any] | None:
+        """Block engine skills on Path A/B; enforce Path C skill budget."""
+        path = self.investigation.opening_path
+        if path in {"direct_lookup", "conceptual_synthesis"}:
+            return {
+                "error": (
+                    f"Opening path {path} forbids engine skill {name}. "
+                    "Answer from the opening evidence block; escalate only if the question is truly tactical."
+                ),
+                "orchestration_note": "Opening Mode: use prefetched opening_context; do not call Stockfish skills.",
+            }
+        if path == "active_investigation" and not self.investigation.opening_skill_allowed():
+            return {
+                "error": "Opening investigation skill budget exhausted for this request.",
+                "budget": {
+                    "skill_calls": self.investigation.opening_skill_calls,
+                    "max": self.investigation.opening_max_skill_calls,
+                    "notes": self.investigation.opening_budget_notes[-4:],
+                },
+            }
+        return None
 
     def _note(self, endpoint: str) -> None:
         if endpoint not in self.used:
@@ -420,7 +482,47 @@ class ChessTools:
 
     # ---------------------------------------------------------------- tools
 
+    async def _tool_opening_context(
+        self,
+        opening_query: str | None = None,
+        contrast_with: str | None = None,
+        projection: str | None = None,
+    ) -> dict[str, Any]:
+        if not self.opening_enabled:
+            return {"error": "opening_context disabled"}
+        if self.investigation.opening_fetches >= self.investigation.opening_max_fetches:
+            return {
+                "error": "opening_context already fetched for this request; reuse the context block.",
+                "orchestration_note": "Do not refetch identical opening evidence.",
+            }
+        self.investigation.opening_fetches += 1
+        self._note("opening-context")
+        body: dict[str, Any] = {
+            "position": self.position,
+            "question": self.question,
+            "projection": projection or "general_opening_explanation",
+            "execution_path": self.investigation.opening_path or "conceptual_synthesis",
+            "include_trajectories": True,
+            "opening_query": opening_query,
+            "contrast_with": contrast_with,
+        }
+        data = await self.client.opening_context(body)
+        return {
+            "prompt_text": data.get("prompt_text"),
+            "prompt_context": data.get("prompt_context"),
+            "direct_answer": data.get("direct_answer"),
+            "meta": data.get("meta"),
+            "name_resolution": data.get("name_resolution"),
+            "stockfish_searches": (data.get("meta") or {}).get("stockfish_searches", 0),
+            "note": "Catalog/concept evidence only — not engine evaluation or historical frequency.",
+        }
+
     async def _tool_analyze_position(self, multipv: int = 3) -> dict[str, Any]:
+        blocked = self._opening_skill_gate("analyze_position")
+        if blocked:
+            return blocked
+        if self.investigation.opening_path == "active_investigation":
+            self.investigation.record_opening_skill("analyze_position")
         multipv = max(1, min(5, int(multipv)))
         self.investigation.analyzes += 1
         if self.investigation.analyzes > 1 and self.investigation.reviews:
@@ -456,6 +558,11 @@ class ChessTools:
         return out
 
     async def _tool_compare_moves(self, moves: list[str]) -> dict[str, Any]:
+        blocked = self._opening_skill_gate("compare_moves")
+        if blocked:
+            return blocked
+        if self.investigation.opening_path == "active_investigation":
+            self.investigation.record_opening_skill("compare_moves")
         moves = list(moves)[:5]
         self.investigation.compares += 1
         self._note("move")
@@ -536,6 +643,11 @@ class ChessTools:
         return result
 
     async def _tool_review_move(self, move: str) -> dict[str, Any]:
+        blocked = self._opening_skill_gate("review_move")
+        if blocked:
+            return blocked
+        if self.investigation.opening_path == "active_investigation":
+            self.investigation.record_opening_skill("review_move")
         self._note("move")
         uci, reason = await self.client.to_uci(self.position, move)
         if not uci:
@@ -699,6 +811,11 @@ class ChessTools:
         focus_squares: list[str] | None = None,
         hypothesis: str | None = None,
     ) -> dict[str, Any]:
+        blocked = self._opening_skill_gate("analyze_threats")
+        if blocked:
+            return blocked
+        if self.investigation.opening_path == "active_investigation":
+            self.investigation.record_opening_skill("analyze_threats")
         self.investigation.threat_analyses += 1
         proposed_uci = None
         candidate_uci = None
@@ -811,6 +928,11 @@ class ChessTools:
         mechanism_hypothesis: str | None = None,
         focus_squares: list[str] | None = None,
     ) -> dict[str, Any]:
+        blocked = self._opening_skill_gate("analyze_tactics")
+        if blocked:
+            return blocked
+        if self.investigation.opening_path == "active_investigation":
+            self.investigation.record_opening_skill("analyze_tactics")
         self.investigation.tactical_mechanisms += 1
         cand_uci = None
         cmp_uci = None
@@ -889,6 +1011,11 @@ class ChessTools:
         strategic_hypothesis: str | None = None,
         focus_squares: list[str] | None = None,
     ) -> dict[str, Any]:
+        blocked = self._opening_skill_gate("analyze_strategy")
+        if blocked:
+            return blocked
+        if self.investigation.opening_path == "active_investigation":
+            self.investigation.record_opening_skill("analyze_strategy")
         self.investigation.strategic_analyses += 1
         cand_uci = None
         cmp_uci = None

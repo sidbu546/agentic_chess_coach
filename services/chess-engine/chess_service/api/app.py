@@ -38,6 +38,7 @@ from ..handlers.review_move import review_move
 from ..handlers.strategic_reasoning import analyze_strategy
 from ..handlers.tactical_mechanism import analyze_tactics
 from ..handlers.threat_analysis import analyze_threats
+from ..handlers.opening_context import opening_context
 from ..handlers.verify import verify
 from .validation import Contract
 
@@ -55,6 +56,7 @@ POST_ROUTES: dict[str, tuple[str, Handler]] = {
     "/v1/analyze-threats": ("AnalyzeThreatsRequest", analyze_threats),
     "/v1/analyze-tactics": ("AnalyzeTacticsRequest", analyze_tactics),
     "/v1/analyze-strategy": ("AnalyzeStrategyRequest", analyze_strategy),
+    "/v1/opening-context": ("OpeningContextRequest", lambda body, pool: opening_context(body)),
     "/v1/verify": ("VerifyRequest", verify),
 }
 

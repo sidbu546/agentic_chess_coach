@@ -12,7 +12,7 @@
   },
   "status": 200,
   "response": {
-    "schema_version": "0.3.0",
+    "schema_version": "0.4.0",
     "reviewed_move": {
       "uci": "d2d3",
       "san": "d3"
