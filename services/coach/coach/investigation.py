@@ -74,11 +74,19 @@ class InvestigationState:
     opening_budget_notes: list[str] = field(default_factory=list)
 
     def opening_skill_allowed(self) -> bool:
-        if self.opening_path in {None, "none", "direct_lookup", "conceptual_synthesis"}:
-            # Direct/synthesis paths should not spend skill budget unless escalated.
-            if self.opening_path in {"direct_lookup", "conceptual_synthesis"}:
-                return False
+        """Enforce opening-mode skill budgets.
+
+        - ``direct_lookup``: never
+        - ``conceptual_synthesis``: only when ``opening_max_skill_calls > 0`` (bounded escalation)
+        - ``active_investigation``: up to ``opening_max_skill_calls``
+        - unset/none: no opening-specific gate
+        """
+        if self.opening_path in {None, "none"}:
             return True
+        if self.opening_path == "direct_lookup":
+            return False
+        if self.opening_path == "conceptual_synthesis" and self.opening_max_skill_calls <= 0:
+            return False
         if self.opening_skill_calls >= self.opening_max_skill_calls:
             self.opening_budget_notes.append("opening skill budget exhausted")
             return False

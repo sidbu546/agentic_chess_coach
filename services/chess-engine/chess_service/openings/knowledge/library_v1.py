@@ -326,7 +326,7 @@ def build_library() -> list[OpeningConcept]:
             summary="White gambits f-pawn for center and initiative; soundness and tactics dominate over quiet structure play.",
             applicability_band="opening_description",
             family_ids=["fam_kings_gambit"],
-            question_tags=["king's gambit", "gambit"],
+            question_tags=["king's gambit", "kings gambit"],
             objectives=["Initiative", "Open f-file", "Rapid attack"],
             plans_white=["Regain pawn or keep pressure", "Piece activity"],
             plans_black=["Return material for development", "Punish overextension"],
@@ -692,7 +692,8 @@ def build_library() -> list[OpeningConcept]:
             applicability_band="opening_description",
             question_tags=["develop", "greedy", "poisoned"],
             objectives=["Prioritize development and king safety"],
-            needs_live_investigation=True,
+            # General principle — do not mark every opening package as needing engine work.
+            needs_live_investigation=False,
             provenance={
                 "type": "aligned_with_phase6c_K012",
                 "independent_source": "general opening principle",

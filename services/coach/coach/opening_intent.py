@@ -24,7 +24,7 @@ OPENING_NAME = re.compile(
     r"italian|giuoco|ruy\s*lopez|spanish|scotch|four\s*knights|"
     r"sicilian|najdorf|dragon|sveshnikov|scheveningen|accelerated|"
     r"french|caro[- ]?kann|scandinavian|pirc|modern|alekhine|"
-    r"queen'?s?\s*gambit|qgd|qga|slav|semi[- ]?slav|"
+    r"queen'?s?\s*gambit|qgd|qga|slav|semi[- ]?slav|carlsbad|"
     r"king'?s?\s*indian|gr[uü]nfeld|gruenfeld|nimzo|catalan|benoni|benko|"
     r"dutch|english|r[eé]ti|london|king'?s?\s*gambit|evans|latvian|grob"
     r")\b",

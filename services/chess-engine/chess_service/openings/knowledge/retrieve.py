@@ -120,11 +120,27 @@ def evaluate_concept(
             activated = True
         elif tag_hit and (fam_hit or not concept.family_ids):
             activated = True
-        elif struct_soft and concept.structure_ids:
+        elif tag_hit and any(len(t) >= 7 or " " in t for t in tag_hit):
+            # Specific tags (e.g. "carlsbad") may teach variation ideas before family identity resolves.
+            activated = True
+            reasons.append("specific variation tags")
+        elif struct_soft and concept.structure_ids and (fam_hit or not concept.family_ids):
             activated = True
             reasons.append("structure binding")
         else:
             activated = False
+    elif concept.scope == "opening_family":
+        # Family cards need resolved family membership. Tag-only activation is limited to
+        # specific multi-word / long tags (not generic tokens like "gambit").
+        activated = fam_hit
+        if not activated and tag_hit:
+            specific = [t for t in tag_hit if (" " in t) or ("'" in t) or len(t) >= 8]
+            activated = bool(specific)
+            if activated:
+                reasons.append("specific question tags without family yet")
+    elif concept.scope == "structure" and concept.family_ids:
+        # Soft e4/e5 shell must not pull Italian/Spanish plans onto unrelated open games.
+        activated = fam_hit or var_hit or bool(tag_hit)
     elif concept.required_structure_ids:
         activated = True  # already passed hard gate
     else:

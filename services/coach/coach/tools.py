@@ -435,17 +435,22 @@ class ChessTools:
             self.investigation.opening_max_skill_calls = opening_max_skill_calls
 
     def _opening_skill_gate(self, name: str) -> dict[str, Any] | None:
-        """Block engine skills on Path A/B; enforce Path C skill budget."""
+        """Gate engine skills in opening mode; Path B may escalate with a small budget."""
         path = self.investigation.opening_path
-        if path in {"direct_lookup", "conceptual_synthesis"}:
-            return {
-                "error": (
-                    f"Opening path {path} forbids engine skill {name}. "
-                    "Answer from the opening evidence block; escalate only if the question is truly tactical."
-                ),
-                "orchestration_note": "Opening Mode: use prefetched opening_context; do not call Stockfish skills.",
-            }
-        if path == "active_investigation" and not self.investigation.opening_skill_allowed():
+        if path is None or path == "none":
+            return None
+        if not self.investigation.opening_skill_allowed():
+            if path == "conceptual_synthesis" and self.investigation.opening_max_skill_calls <= 0:
+                return {
+                    "error": (
+                        f"Opening path {path} forbids engine skill {name} without escalation. "
+                        "Answer from the opening evidence block for ordinary conceptual questions."
+                    ),
+                    "orchestration_note": (
+                        "Opening Mode Path B: use prefetched opening_context; do not call Stockfish "
+                        "unless escalation was granted for a concrete soundness/tactical question."
+                    ),
+                }
             return {
                 "error": "Opening investigation skill budget exhausted for this request.",
                 "budget": {
@@ -521,7 +526,7 @@ class ChessTools:
         blocked = self._opening_skill_gate("analyze_position")
         if blocked:
             return blocked
-        if self.investigation.opening_path == "active_investigation":
+        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
             self.investigation.record_opening_skill("analyze_position")
         multipv = max(1, min(5, int(multipv)))
         self.investigation.analyzes += 1
@@ -561,7 +566,7 @@ class ChessTools:
         blocked = self._opening_skill_gate("compare_moves")
         if blocked:
             return blocked
-        if self.investigation.opening_path == "active_investigation":
+        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
             self.investigation.record_opening_skill("compare_moves")
         moves = list(moves)[:5]
         self.investigation.compares += 1
@@ -646,7 +651,7 @@ class ChessTools:
         blocked = self._opening_skill_gate("review_move")
         if blocked:
             return blocked
-        if self.investigation.opening_path == "active_investigation":
+        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
             self.investigation.record_opening_skill("review_move")
         self._note("move")
         uci, reason = await self.client.to_uci(self.position, move)
@@ -814,7 +819,7 @@ class ChessTools:
         blocked = self._opening_skill_gate("analyze_threats")
         if blocked:
             return blocked
-        if self.investigation.opening_path == "active_investigation":
+        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
             self.investigation.record_opening_skill("analyze_threats")
         self.investigation.threat_analyses += 1
         proposed_uci = None
@@ -931,7 +936,7 @@ class ChessTools:
         blocked = self._opening_skill_gate("analyze_tactics")
         if blocked:
             return blocked
-        if self.investigation.opening_path == "active_investigation":
+        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
             self.investigation.record_opening_skill("analyze_tactics")
         self.investigation.tactical_mechanisms += 1
         cand_uci = None
@@ -1014,7 +1019,7 @@ class ChessTools:
         blocked = self._opening_skill_gate("analyze_strategy")
         if blocked:
             return blocked
-        if self.investigation.opening_path == "active_investigation":
+        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
             self.investigation.record_opening_skill("analyze_strategy")
         self.investigation.strategic_analyses += 1
         cand_uci = None

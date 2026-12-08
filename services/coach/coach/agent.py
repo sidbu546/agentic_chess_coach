@@ -192,6 +192,19 @@ class CoachAgent:
                     time.monotonic() - started,
                 )
                 return response
+            # Path B stays conceptual by default. Hybrid soundness questions are routed to
+            # Path C by route_opening_intent. Concept needs_live_investigation is provisional
+            # caution (uncertainty notes), not an automatic Stockfish mandate — escalating on
+            # that flag alone would make ordinary teaching engine-heavy.
+            # Gate still allows Path B skill use when max_skill_calls > 0 (explicit grant).
+
+        skill_budget = (
+            opening_route.max_skill_calls
+            if opening_route.path != "none"
+            else 0
+        )
+        if opening_route.path == "active_investigation" and skill_budget <= 0:
+            skill_budget = self.settings.opening_max_skill_calls
 
         tools = ChessTools(
             self.chess, position, fen, limits,
@@ -201,7 +214,7 @@ class CoachAgent:
             knowledge_limit=self.settings.knowledge_limit,
             initial_facts=pos.get("facts") or [],
             opening_enabled=self.settings.opening_context_enabled,
-            opening_max_skill_calls=opening_route.max_skill_calls or self.settings.opening_max_skill_calls,
+            opening_max_skill_calls=skill_budget,
             opening_path=opening_route.path if opening_route.path != "none" else None,
         )
         tools.used.append("position")
@@ -247,37 +260,27 @@ class CoachAgent:
             disabled.add("analyze_strategy")
         if not self.settings.opening_context_enabled:
             disabled.add("opening_context")
-        # Path A/B: strip engine-heavy tools to reduce orchestration overhead.
+        # Path A: strip engine-heavy tools. Path B: strip unless escalated (budget > 0).
+        engine_heavy = {
+            "analyze_position",
+            "compare_moves",
+            "review_move",
+            "review_last_move",
+            "analyze_threats",
+            "analyze_tactics",
+            "analyze_strategy",
+        }
         if opening_route.path == "direct_lookup":
-            disabled.update(
-                {
-                    "analyze_position",
-                    "compare_moves",
-                    "review_move",
-                    "review_last_move",
-                    "analyze_threats",
-                    "analyze_tactics",
-                    "analyze_strategy",
-                    "review_game",
-                }
-            )
-        elif opening_route.path == "conceptual_synthesis":
-            disabled.update(
-                {
-                    "analyze_position",
-                    "compare_moves",
-                    "review_move",
-                    "review_last_move",
-                    "analyze_threats",
-                    "analyze_tactics",
-                    "analyze_strategy",
-                }
-            )
+            disabled.update(engine_heavy | {"review_game"})
+        elif opening_route.path == "conceptual_synthesis" and not opening_route.allow_engine_tools:
+            disabled.update(engine_heavy)
         if disabled:
             tool_defs = [t for t in TOOL_DEFINITIONS if t["name"] not in disabled]
         max_rounds = self.settings.max_tool_rounds
         if opening_route.path == "conceptual_synthesis":
             max_rounds = min(max_rounds, self.settings.opening_max_tool_rounds)
+            if opening_route.allow_engine_tools:
+                max_rounds = min(self.settings.max_tool_rounds, max(max_rounds, 3))
         elif opening_route.path == "direct_lookup":
             max_rounds = min(max_rounds, 2)
         common = dict(
@@ -410,18 +413,26 @@ class CoachAgent:
             opening_block = "\n" + (opening_payload.get("prompt_text") or "") + "\n"
             meta = opening_payload.get("meta") or {}
             if opening_route.path == "conceptual_synthesis":
-                opening_block += (
-                    "\nOrchestration hint: Opening Mode Path B (conceptual synthesis). "
-                    "Answer from opening evidence + board summary. Do not call Stockfish skills. "
-                    "Explain distinctive ideas and trade-offs; separate current facts from future typical plans.\n"
-                )
+                if opening_route.allow_engine_tools:
+                    opening_block += (
+                        "\nOrchestration hint: Opening Mode Path B with bounded escalation. "
+                        f"Reuse opening evidence for ideas/structures; at most {opening_route.max_skill_calls} "
+                        "engine skill call(s) only for concrete soundness/tactics that concepts cannot settle. "
+                        "Do not run multi-skill orchestration for ordinary teaching.\n"
+                    )
+                else:
+                    opening_block += (
+                        "\nOrchestration hint: Opening Mode Path B (conceptual synthesis). "
+                        "Answer from opening evidence + board summary. Do not call Stockfish skills. "
+                        "Explain distinctive ideas and trade-offs; separate current facts from future typical plans.\n"
+                    )
             elif opening_route.path == "active_investigation":
                 opening_block += (
                     "\nOrchestration hint: Opening Mode Path C (active investigation). "
                     f"At most {opening_route.max_skill_calls} engine skill call(s). "
                     "Investigate the concrete tactical/soundness question; reuse opening evidence for framing.\n"
                 )
-            if meta.get("needs_live_investigation") and opening_route.path != "active_investigation":
+            if meta.get("needs_live_investigation") and not opening_route.allow_engine_tools:
                 opening_block += (
                     "Note: some concepts flag needs_live_investigation — acknowledge uncertainty rather than "
                     "asserting soundness without tools.\n"
