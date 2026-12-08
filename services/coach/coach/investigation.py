@@ -51,9 +51,10 @@ class HypothesisRecord:
 @dataclass
 class InvestigationState:
     question: str
-    fen: str
+    fen: str  # displayed board FEN (UI); not necessarily the active investigation root
     hypotheses: list[HypothesisRecord] = field(default_factory=list)
-    reviews: dict[str, dict[str, Any]] = field(default_factory=dict)  # san → payload (keyed by reviewed SAN; match by _uci)
+    # Cache keys MUST include FEN — same UCI in different positions must not collide (Phase 8E).
+    reviews: dict[str, dict[str, Any]] = field(default_factory=dict)  # f"{fen}|{uci}" → payload
     analyzes: int = 0
     compares: int = 0
     explores: int = 0
@@ -65,6 +66,9 @@ class InvestigationState:
     reuse_notes: list[str] = field(default_factory=list)
     knowledge_retrieved: list[str] = field(default_factory=list)
     knowledge_ignored: list[str] = field(default_factory=list)
+    # Phase 8E multi-position
+    active_position_id: str = "displayed"
+    position_notes: list[str] = field(default_factory=list)
     # Phase 7C opening-mode budgets
     opening_path: str | None = None
     opening_fetches: int = 0

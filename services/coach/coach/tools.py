@@ -15,8 +15,17 @@ from .chess_client import ChessApiError, ChessClient
 from .investigation import InvestigationState, relationship_digest, sufficiency_checklist
 from .knowledge import retrieve_knowledge
 from .knowledge.retrieve import format_retrieval_block
+from .positions import DISPLAYED_ID, PositionRegistry, RegisteredPosition
 
 SAN_LIST = {"type": "array", "items": {"type": "string"}}
+POSITION_ID_PROP = {
+    "type": ["string", "null"],
+    "description": (
+        "Registered investigation position id (default null = active root, usually 'displayed'). "
+        "Register historical/branch roots with register_game_position or register_line first. "
+        "Do not invent ids."
+    ),
+}
 
 TOOL_DEFINITIONS: list[dict[str, Any]] = [
     {
@@ -548,8 +557,113 @@ def describe_difference(d: dict[str, Any]) -> str:
     return json.dumps(d)
 
 
+def _inject_position_id(tool_defs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Add optional investigation_id to position-dependent tools (Phase 8E).
+
+    Named investigation_id (not position_id) so endgame teaching ``position_id`` stays distinct.
+    """
+    skip = {
+        "review_game",  # whole game from displayed history
+        "list_investigation_positions",
+        "register_game_position",
+        "register_line",
+        "set_active_investigation",
+        "request_endgame_escalation",
+        "consult_knowledge",
+    }
+    out: list[dict[str, Any]] = []
+    for tool in tool_defs:
+        name = tool["name"]
+        if name in skip:
+            out.append(tool)
+            continue
+        params = dict(tool.get("parameters") or {})
+        props = dict(params.get("properties") or {})
+        if "investigation_id" not in props:
+            props["investigation_id"] = POSITION_ID_PROP
+            req = list(params.get("required") or [])
+            if "investigation_id" not in req:
+                req.append("investigation_id")
+            params = {**params, "properties": props, "required": req}
+            tool = {**tool, "parameters": params}
+        out.append(tool)
+    return out
+
+
+# Re-bind definitions with position_id (keeps a single TOOL_DEFINITIONS export).
+TOOL_DEFINITIONS = _inject_position_id(TOOL_DEFINITIONS)
+
+# Scope-management tools (not position-bound).
+TOOL_DEFINITIONS = TOOL_DEFINITIONS + [
+    {
+        "name": "list_investigation_positions",
+        "description": (
+            "List registered investigation positions for this request (displayed board, historical plies, "
+            "branches, teaching refs). Use before analyzing a non-displayed root."
+        ),
+        "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
+    },
+    {
+        "name": "register_game_position",
+        "description": (
+            "Register an earlier position from the ACTUAL supplied game history by ply count "
+            "(0 = start, k = after k moves). Use for 'what should I have played on move N', "
+            "'go back after exf4', or another trap from an earlier branch. Does not change the displayed board."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "ply": {"type": "integer", "description": "Number of half-moves from the game start_fen (0..len(moves))."},
+                "description": {"type": ["string", "null"], "description": "Short label, e.g. 'after 3...exf4'."},
+                "set_active": {"type": ["boolean", "null"], "description": "If true, make this the active investigation root."},
+            },
+            "required": ["ply", "description", "set_active"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "register_line",
+        "description": (
+            "Play a SAN line from a registered root and register the resulting position "
+            "(alternative branch / hypothetical / trap continuation). Never treat this as the player's actual game."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "from_position_id": {
+                    "type": ["string", "null"],
+                    "description": "Root id (null/active = current active investigation root).",
+                },
+                "moves": {**SAN_LIST, "description": "SAN plies from that root."},
+                "description": {"type": ["string", "null"], "description": "Label for the resulting position."},
+                "origin": {
+                    "type": ["string", "null"],
+                    "description": "alternative_branch | hypothetical | opening_reference | line_result (default alternative_branch).",
+                },
+                "set_active": {"type": ["boolean", "null"], "description": "If true, set result as active investigation root."},
+            },
+            "required": ["from_position_id", "moves", "description", "origin", "set_active"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "set_active_investigation",
+        "description": (
+            "Set the active investigation root for subsequent tools that omit position_id. "
+            "Does not change the player's displayed board."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {"position_id": {"type": "string", "description": "Registered position id."}},
+            "required": ["position_id"],
+            "additionalProperties": False,
+        },
+    },
+]
+
+
 class ChessTools:
-    """Executes tool calls for one coach request, against one position."""
+    """Executes tool calls for one coach request; supports multiple investigation roots (Phase 8E)."""
 
     def __init__(
         self,
@@ -572,10 +686,11 @@ class ChessTools:
         endgame_max_tb_probes: int = 4,
         endgame_path: str | None = None,
         endgame_tablebase_review: bool = True,
+        prefer_branch_ply: int | None = None,
     ):
         self.client = client
-        self.position = position
-        self.fen = fen
+        self.position = position  # displayed PositionRef (UI)
+        self.fen = fen  # displayed FEN
         self.limits = limits
         self.engine_real = engine_real  # from /v1/health; False against the mock
         self.used: list[str] = []  # chess API endpoints called, shown in the UI
@@ -592,7 +707,11 @@ class ChessTools:
         self.opening_enabled = opening_enabled
         self.endgame_enabled = endgame_enabled
         self.endgame_tablebase_review = endgame_tablebase_review
+        self.prefer_branch_ply = prefer_branch_ply
+        self.registry = PositionRegistry()
+        self.registry.register_displayed(position, fen)
         self.investigation = InvestigationState(question=self.question, fen=fen)
+        self.investigation.active_position_id = DISPLAYED_ID
         if opening_path:
             self.investigation.opening_path = opening_path
             self.investigation.opening_max_skill_calls = opening_max_skill_calls
@@ -680,6 +799,18 @@ class ChessTools:
     def _white_to_move(self) -> bool:
         return self.fen.split()[1] == "w"
 
+    def resolve_position_ref(self, investigation_id: str | None = None) -> dict[str, Any]:
+        """PositionRef for verification / tools. Raises KeyError if unknown."""
+        rec = self.registry.require(investigation_id)
+        return {"start_fen": rec.position["start_fen"], "moves": list(rec.position.get("moves") or [])}
+
+    def _target(self, investigation_id: str | None = None) -> RegisteredPosition:
+        return self.registry.require(investigation_id)
+
+    def _fen_meta(self, fen: str) -> tuple[int, bool]:
+        parts = fen.split()
+        return int(parts[5]), parts[1] == "w"
+
     async def run(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
         self.called.append(name)
         handler = getattr(self, f"_tool_{name}", None)
@@ -687,18 +818,133 @@ class ChessTools:
             return {"error": f"unknown tool {name}"}
         try:
             return await handler(**args)
+        except KeyError as exc:
+            return {"error": f"unknown or unavailable investigation position: {exc}"}
         except ChessApiError as exc:
             return {"error": f"chess API: {exc}"}
         except TypeError as exc:  # wrong arguments from the model
             return {"error": f"bad arguments for {name}: {exc}"}
+        except RuntimeError as exc:
+            return {"error": str(exc)}
 
     # ---------------------------------------------------------------- tools
+
+    async def _tool_list_investigation_positions(self) -> dict[str, Any]:
+        return {
+            "active_id": self.registry.active_id,
+            "displayed_fen": self.fen,
+            "positions": self.registry.list(),
+            "hint": (
+                "Use register_game_position for earlier game plies; register_line for alternatives. "
+                "Displayed board stays fixed in the UI."
+            ),
+        }
+
+    async def _tool_register_game_position(
+        self,
+        ply: int,
+        description: str | None = None,
+        set_active: bool | None = None,
+    ) -> dict[str, Any]:
+        moves = list(self.position.get("moves") or [])
+        ply = int(ply)
+        if ply < 0 or ply > len(moves):
+            return {
+                "error": f"ply {ply} out of range for supplied game history (0..{len(moves)})",
+                "history_complete": True,
+                "available_plies": len(moves),
+            }
+        pref = {"start_fen": self.position["start_fen"], "moves": moves[:ply]}
+        self._note("position")
+        data = await self.client.position(pref)
+        fen = data["position"]["fen"]
+        pid = self.registry.historical_id(ply)
+        rec = self.registry.register(
+            RegisteredPosition(
+                id=pid,
+                position=pref,
+                fen=fen,
+                origin="historical_game",
+                description=(description or f"game ply {ply}").strip()[:120],
+                parent_id=DISPLAYED_ID if ply < len(moves) else None,
+                game_ply=ply,
+                history_complete=True,
+                provenance="request.position.moves prefix",
+            )
+        )
+        if set_active:
+            self.registry.set_active(pid)
+            self.investigation.active_position_id = pid
+        self.investigation.position_notes.append(f"register_game_position:{pid}")
+        return {"registered": rec.wire(), "active_id": self.registry.active_id}
+
+    async def _tool_register_line(
+        self,
+        from_investigation_id: str | None = None,
+        moves: list[str] | None = None,
+        description: str | None = None,
+        origin: str | None = None,
+        set_active: bool | None = None,
+    ) -> dict[str, Any]:
+        root = self._target(from_position_id)
+        pref = self.resolve_position_ref(root.id)
+        pos = {"start_fen": pref["start_fen"], "moves": list(pref["moves"])}
+        played: list[str] = []
+        self._note("move")
+        for san in list(moves or [])[:40]:
+            data = await self.client.move(pos, san, "san")
+            if not data["legal"]:
+                return {
+                    "error": f"illegal at {san}",
+                    "played": played,
+                    "reason": (data.get("reason") or {}).get("message", "illegal"),
+                    "from_position_id": root.id,
+                }
+            played.append(data["move"]["san"])
+            pos = data["next"]
+        self._note("position")
+        after = await self.client.position(pos)
+        fen = after["position"]["fen"]
+        origin_s = (origin or "alternative_branch").strip()
+        if origin_s not in {"alternative_branch", "hypothetical", "opening_reference", "line_result", "endgame_reference"}:
+            origin_s = "alternative_branch"
+        pid = self.registry.new_id("line")
+        rec = self.registry.register(
+            RegisteredPosition(
+                id=pid,
+                position={"start_fen": pos["start_fen"], "moves": list(pos["moves"])},
+                fen=fen,
+                origin=origin_s,  # type: ignore[arg-type]
+                description=(description or " ".join(played)[:80] or "line").strip()[:120],
+                parent_id=root.id,
+                game_ply=len(pos["moves"]),
+                continuation_sans=played,
+                history_complete=True,
+                provenance=f"register_line from {root.id}",
+            )
+        )
+        if set_active:
+            self.registry.set_active(pid)
+            self.investigation.active_position_id = pid
+        self.investigation.position_notes.append(f"register_line:{pid}")
+        return {
+            "registered": rec.wire(),
+            "active_id": self.registry.active_id,
+            "played": played,
+            "note": "This continuation is not the player's actual game unless constructed only from historical moves.",
+        }
+
+    async def _tool_set_active_investigation(self, position_id: str) -> dict[str, Any]:
+        rec = self.registry.set_active(position_id)
+        self.investigation.active_position_id = rec.id
+        return {"active_id": rec.id, "fen": rec.fen, "description": rec.description, "origin": rec.origin}
 
     async def _tool_opening_context(
         self,
         opening_query: str | None = None,
         contrast_with: str | None = None,
         projection: str | None = None,
+        investigation_id: str | None = None,
     ) -> dict[str, Any]:
         if not self.opening_enabled:
             return {"error": "opening_context disabled"}
@@ -709,8 +955,10 @@ class ChessTools:
             }
         self.investigation.opening_fetches += 1
         self._note("opening-context")
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
         body: dict[str, Any] = {
-            "position": self.position,
+            "position": pref,
             "question": self.question,
             "projection": projection or "general_opening_explanation",
             "execution_path": self.investigation.opening_path or "conceptual_synthesis",
@@ -720,6 +968,8 @@ class ChessTools:
         }
         data = await self.client.opening_context(body)
         return {
+            "position_id": target.id,
+            "fen": target.fen,
             "prompt_text": data.get("prompt_text"),
             "prompt_context": data.get("prompt_context"),
             "direct_answer": data.get("direct_answer"),
@@ -736,6 +986,7 @@ class ChessTools:
         position_id: str | None = None,
         include_tablebase: bool | None = None,
         include_candidates: bool | None = None,
+        investigation_id: str | None = None,
     ) -> dict[str, Any]:
         if not self.endgame_enabled:
             return {"error": "endgame_context disabled"}
@@ -747,12 +998,14 @@ class ChessTools:
         self.investigation.endgame_fetches += 1
         self._note("endgame-context")
         want_tb = bool(include_tablebase)
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
         body: dict[str, Any] = {
-            "position": self.position,
+            "position": pref,
             "question": self.question,
             "projection": projection or "position_technique",
             "technique_ids": technique_ids or None,
-            "position_id": position_id,
+            "position_id": position_id,  # curated teaching reference id (API), not investigation registry
             "include_tablebase": want_tb,
             "include_candidates": bool(include_candidates),
             "include_trajectories": True,
@@ -785,17 +1038,19 @@ class ChessTools:
         include_moves: bool | None = None,
         moves: list[str] | None = None,
         compare_only: bool | None = None,
+        investigation_id: str | None = None,
     ) -> dict[str, Any]:
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
         if not self.endgame_enabled:
             return {"error": "tablebase_probe disabled"}
-        fen_key = self.fen
-        cached = self.investigation.tablebase_cache.get(fen_key)
-        # Reuse exact same request shape when possible
+        fen_key = target.fen
+        # Reuse exact same request shape when possible (FEN-scoped — Phase 8E)
         cache_key = fen_key + "|" + str(bool(include_moves)) + "|" + ",".join(moves or []) + "|" + str(bool(compare_only))
         cached = self.investigation.tablebase_cache.get(cache_key)
         if cached is not None:
             self.investigation.reuse_notes.append("Reusing prior tablebase_probe for this position/request.")
-            return {**cached, "reused": True, "orchestration_note": "Reuse cached tablebase evidence; do not re-probe."}
+            return {**cached, "reused": True, "orchestration_note": "Reuse cached tablebase evidence; do not re-probe.", "investigation_id": target.id}
         if not self.investigation.tb_probe_allowed():
             return {
                 "error": "tablebase probe budget exhausted for this request",
@@ -807,7 +1062,7 @@ class ChessTools:
         self.investigation.record_tb_probe(fen_key, "tablebase_probe_tool")
         self._note("tablebase-probe")
         body: dict[str, Any] = {
-            "position": self.position,
+            "position": pref,
             "include_moves": bool(include_moves),
             "compare_only": bool(compare_only),
             "max_probes": max(1, self.investigation.endgame_max_tb_probes - self.investigation.endgame_tb_probes + 1),
@@ -864,7 +1119,9 @@ class ChessTools:
             ),
         }
 
-    async def _attach_tablebase_review(self, uci: str, payload: dict[str, Any]) -> dict[str, Any]:
+    async def _attach_tablebase_review(
+        self, uci: str, payload: dict[str, Any], *, investigation_id: str | None = None
+    ) -> dict[str, Any]:
         """Optional TB overlay for ReviewMove — does not replace engine verdicts."""
         if not self.endgame_tablebase_review:
             return payload
@@ -877,7 +1134,9 @@ class ChessTools:
             piece_count = sum(1 for c in self.fen.split()[0] if c.isalpha())
             if piece_count > 7:
                 return payload
-        cache_key = self.fen + "|True|" + uci + "|True"
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
+        cache_key = target.fen + "|True|" + uci + "|True"
         probe = self.investigation.tablebase_cache.get(cache_key)
         if probe is None:
             if not self.investigation.tb_probe_allowed():
@@ -887,12 +1146,12 @@ class ChessTools:
                     "note": "Engine ReviewMove unchanged; tablebase overlay skipped.",
                 }
                 return payload
-            self.investigation.record_tb_probe(self.fen, "review_move_tb_overlay")
+            self.investigation.record_tb_probe(target.fen, "review_move_tb_overlay")
             self._note("tablebase-probe")
             try:
                 data = await self.client.tablebase_probe(
                     {
-                        "position": self.position,
+                        "position": pref,
                         "include_moves": True,
                         "compare_only": True,
                         "moves": [uci],
@@ -953,11 +1212,14 @@ class ChessTools:
         }
         return payload
 
-    async def _tool_analyze_position(self, multipv: int = 3) -> dict[str, Any]:
+    async def _tool_analyze_position(self, multipv: int = 3, investigation_id: str | None = None) -> dict[str, Any]:
         blocked = self._skill_gate("analyze_position")
         if blocked:
             return blocked
         self._record_domain_skill("analyze_position")
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
+        fullmove, white = self._fen_meta(target.fen)
         multipv = max(1, min(5, int(multipv)))
         self.investigation.analyzes += 1
         if self.investigation.analyzes > 1 and self.investigation.reviews:
@@ -970,10 +1232,12 @@ class ChessTools:
         else:
             note = None
         self._note("analyze")
-        data = await self.client.analyze(self.position, {**self.limits, "multipv": multipv})
+        data = await self.client.analyze(pref, {**self.limits, "multipv": multipv})
         a = data["analysis"]
         self.engine_is_mock |= a["engine"]["name"] == "mock"
         out = {
+            "position_id": target.id,
+            "fen": target.fen,
             "engine": a["engine"]["name"],
             "engine_note": _mock_note(a["engine"]["name"]),
             "depth": a["depth"],
@@ -982,7 +1246,7 @@ class ChessTools:
                     "rank": c["rank"],
                     "move": c["move"]["san"],
                     "score": fmt_score(c["score"]),
-                    "line": numbered([m["san"] for m in c["pv"][:10]], self._fullmove, self._white_to_move),
+                    "line": numbered([m["san"] for m in c["pv"][:10]], fullmove, white),
                 }
                 for c in a["candidates"]
             ],
@@ -992,37 +1256,31 @@ class ChessTools:
             out["orchestration_note"] = note
         return out
 
-    async def _tool_compare_moves(self, moves: list[str]) -> dict[str, Any]:
+    async def _tool_compare_moves(self, moves: list[str], investigation_id: str | None = None) -> dict[str, Any]:
         blocked = self._skill_gate("compare_moves")
         if blocked:
             return blocked
         self._record_domain_skill("compare_moves")
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
+        fullmove, white = self._fen_meta(target.fen)
         moves = list(moves)[:5]
         self.investigation.compares += 1
         self._note("move")
         ucis, illegal = [], []
         for san in moves:
-            uci, reason = await self.client.to_uci(self.position, san)
+            uci, reason = await self.client.to_uci(pref, san)
             (ucis.append(uci) if uci else illegal.append({"move": san, "reason": reason}))
-        result: dict[str, Any] = {"illegal": illegal}
+        result: dict[str, Any] = {"illegal": illegal, "position_id": target.id, "fen": target.fen}
         if not ucis:
             return result
-        # Prefer pointing at cached reviews when comparing the same SANs.
-        reused = [m for m in moves if m in self.investigation.reviews]
-        if reused and len(reused) == len(moves):
-            self.investigation.reuse_notes.append(f"compare_moves overlaps cached reviews: {reused}")
-            result["orchestration_note"] = (
-                "review_move results are already cached for these moves; reuse those verdicts/licenses "
-                "and investigate mechanisms with inspect_relationships / explore_line unless you need "
-                "structured difference facts from compare."
-            )
         self._note("compare")
-        data = await self.client.compare(self.position, ucis, self.limits)
+        data = await self.client.compare(pref, ucis, self.limits)
         best = data["best"]
         result["best"] = {
             "move": best["move"]["san"],
             "score": fmt_score(best["score"]),
-            "line": numbered([m["san"] for m in best["pv"][:10]], self._fullmove, self._white_to_move),
+            "line": numbered([m["san"] for m in best["pv"][:10]], fullmove, white),
         }
         result["lines"] = [
             {
@@ -1030,24 +1288,28 @@ class ChessTools:
                 "score": fmt_score(ln["score"]),
                 "loss_cp": ln["loss_cp"],
                 "verdict": "best" if ln["is_best"] else classify_loss(ln["loss_cp"]),
-                "line": numbered([m["san"] for m in ln["pv"][:10]], self._fullmove, self._white_to_move),
+                "line": numbered([m["san"] for m in ln["pv"][:10]], fullmove, white),
                 "differences": [describe_difference(d) for d in ln["differences"]],
             }
             for ln in data["lines"]
         ]
         return result
 
-    async def _tool_explore_line(self, moves: list[str]) -> dict[str, Any]:
+    async def _tool_explore_line(self, moves: list[str], investigation_id: str | None = None) -> dict[str, Any]:
         self.investigation.explores += 1
         self._note("move")
-        pos = {**self.position, "moves": list(self.position["moves"])}
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
+        fullmove, white = self._fen_meta(target.fen)
+        pos = {"start_fen": pref["start_fen"], "moves": list(pref["moves"])}
         played: list[str] = []
         for san in list(moves)[:40]:
             data = await self.client.move(pos, san, "san")
             if not data["legal"]:
                 return {
                     "legal": False,
-                    "played": numbered(played, self._fullmove, self._white_to_move),
+                    "position_id": target.id,
+                    "played": numbered(played, fullmove, white),
                     "illegal_move": san,
                     "reason": (data.get("reason") or {}).get("message", "illegal"),
                 }
@@ -1057,8 +1319,11 @@ class ChessTools:
         after = await self.client.position(pos)
         result: dict[str, Any] = {
             "legal": True,
-            "line": numbered(played, self._fullmove, self._white_to_move),
+            "position_id": target.id,
+            "root_fen": target.fen,
+            "line": numbered(played, fullmove, white),
             "resulting_position": position_brief(after, played[-1] if played else None),
+            "note": "Hypothetical/alternative lines are not the player's actual game unless origin is historical_game.",
         }
         if not after["status"]["is_game_over"]:
             self._note("analyze")
@@ -1076,31 +1341,36 @@ class ChessTools:
             }
         return result
 
-    async def _tool_review_move(self, move: str) -> dict[str, Any]:
+    async def _tool_review_move(self, move: str, investigation_id: str | None = None) -> dict[str, Any]:
         blocked = self._skill_gate("review_move")
         if blocked:
             return blocked
         self._record_domain_skill("review_move")
         self._note("move")
-        uci, reason = await self.client.to_uci(self.position, move)
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
+        uci, reason = await self.client.to_uci(pref, move)
         if not uci:
-            return {"error": reason or f"{move} is not legal here"}
+            return {"error": reason or f"{move} is not legal here", "position_id": target.id}
         san_key = move.strip()
-        # Cache by UCI so SAN aliases reuse the same search.
-        for cached in self.investigation.reviews.values():
-            if cached.get("_uci") == uci:
-                note = f"Reusing prior review_move for {cached.get('reviewed_move') or san_key}; do not search again."
-                self.investigation.reuse_notes.append(note)
-                return {**{k: v for k, v in cached.items() if not k.startswith("_")}, "reused": True, "orchestration_note": note}
+        cache_key = f"{target.fen}|{uci}"
+        cached = self.investigation.reviews.get(cache_key)
+        if cached:
+            note = f"Reusing prior review_move for {cached.get('reviewed_move') or san_key} at {target.id}; do not search again."
+            self.investigation.reuse_notes.append(note)
+            return {**{k: v for k, v in cached.items() if not k.startswith("_")}, "reused": True, "orchestration_note": note, "position_id": target.id}
         self._note("review-move")
-        data = await self.client.review_move(self.position, uci)
+        data = await self.client.review_move(pref, uci)
         mode = (data.get("explanation") or {}).get("mode")
         anchor = (data.get("explanation") or {}).get("anchor")
         gap = data.get("gap") or {}
         ref = data.get("refutation_line") or []
         verdict = data.get("verdict")
         reviewed_san = (data.get("reviewed_move") or {}).get("san") or san_key
+        fullmove, white = self._fen_meta(target.fen)
         payload = {
+            "position_id": target.id,
+            "fen": target.fen,
             "reviewed_move": reviewed_san,
             "best_move": (data.get("best_move") or {}).get("san"),
             "verdict": verdict,
@@ -1119,8 +1389,8 @@ class ChessTools:
             },
             "refutation_line": numbered(
                 [m["san"] for m in ref[:8]],
-                self._fullmove,
-                self._white_to_move,
+                fullmove,
+                white,
             )
             if ref
             else None,
@@ -1133,11 +1403,11 @@ class ChessTools:
             "investigation_hints": sufficiency_checklist(verdict, mode, self.question),
             "_uci": uci,
         }
-        payload = await self._attach_tablebase_review(uci, payload)
+        payload = await self._attach_tablebase_review(uci, payload, investigation_id=target.id)
         from .evidence_precedence import reconcile_review_move_evidence
 
         payload = reconcile_review_move_evidence(payload)
-        self.investigation.reviews[reviewed_san] = payload
+        self.investigation.reviews[cache_key] = payload
         return {k: v for k, v in payload.items() if not k.startswith("_")}
 
     async def _tool_inspect_relationships(
@@ -1145,10 +1415,13 @@ class ChessTools:
         after: list[str] | None = None,
         focus_squares: list[str] | None = None,
         hypothesis: str | None = None,
+        investigation_id: str | None = None,
     ) -> dict[str, Any]:
         """Deterministic relationship scan — composes /v1/position facts (no new Core skill)."""
         self.investigation.relationship_inspects += 1
-        pos = {**self.position, "moves": list(self.position["moves"])}
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
+        pos = {"start_fen": pref["start_fen"], "moves": list(pref["moves"])}
         played: list[str] = []
         for san in list(after or [])[:8]:
             self._note("move")
@@ -1156,6 +1429,7 @@ class ChessTools:
             if not data["legal"]:
                 return {
                     "legal": False,
+                    "position_id": target.id,
                     "illegal_move": san,
                     "played": played,
                     "reason": (data.get("reason") or {}).get("message", "illegal"),
@@ -1186,6 +1460,8 @@ class ChessTools:
             )
         return {
             "legal": True,
+            "position_id": target.id,
+            "fen": target.fen,
             "after": played or None,
             "relationships": relationships,
             "relationship_count": len(relationships),
@@ -1247,7 +1523,10 @@ class ChessTools:
         candidate_move: str | None = None,
         focus_squares: list[str] | None = None,
         hypothesis: str | None = None,
+        investigation_id: str | None = None,
     ) -> dict[str, Any]:
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
         blocked = self._skill_gate("analyze_threats")
         if blocked:
             return blocked
@@ -1257,12 +1536,12 @@ class ChessTools:
         candidate_uci = None
         if proposed_move:
             self._note("move")
-            proposed_uci, reason = await self.client.to_uci(self.position, proposed_move)
+            proposed_uci, reason = await self.client.to_uci(pref, proposed_move)
             if not proposed_uci:
                 return {"error": reason or f"{proposed_move} is not legal here"}
         if candidate_move:
             # For after_move, candidate is relative to the after-move board — resolve at root for investigate_candidate.
-            pos = self.position
+            pos = pref
             if objective == "after_move" and proposed_uci:
                 # Candidate would be after proposed; leave as-is for investigate at root only.
                 pass
@@ -1289,7 +1568,7 @@ class ChessTools:
         self._note("analyze-threats")
         try:
             data = await self.client.analyze_threats(
-                self.position,
+                pref,
                 objective=objective,
                 proposed_move=proposed_uci,
                 candidate_move=candidate_uci,
@@ -1363,7 +1642,10 @@ class ChessTools:
         comparison_move: str | None = None,
         mechanism_hypothesis: str | None = None,
         focus_squares: list[str] | None = None,
+        investigation_id: str | None = None,
     ) -> dict[str, Any]:
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
         blocked = self._skill_gate("analyze_tactics")
         if blocked:
             return blocked
@@ -1373,18 +1655,18 @@ class ChessTools:
         cmp_uci = None
         if candidate_move:
             self._note("move")
-            cand_uci, reason = await self.client.to_uci(self.position, candidate_move)
+            cand_uci, reason = await self.client.to_uci(pref, candidate_move)
             if not cand_uci:
                 return {"error": reason or f"{candidate_move} is not legal here"}
         if comparison_move:
             self._note("move")
-            cmp_uci, reason = await self.client.to_uci(self.position, comparison_move)
+            cmp_uci, reason = await self.client.to_uci(pref, comparison_move)
             if not cmp_uci:
                 return {"error": reason or f"{comparison_move} is not legal here"}
         self._note("analyze-tactics")
         try:
             data = await self.client.analyze_tactics(
-                self.position,
+                pref,
                 objective=objective,
                 candidate_move=cand_uci,
                 comparison_move=cmp_uci,
@@ -1446,7 +1728,10 @@ class ChessTools:
         technique_id: str | None = None,
         strategic_hypothesis: str | None = None,
         include_tablebase: bool | None = True,
+        investigation_id: str | None = None,
     ) -> dict[str, Any]:
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
         blocked = self._skill_gate("analyze_endgame")
         if blocked:
             return blocked
@@ -1455,18 +1740,18 @@ class ChessTools:
         cmp_uci = None
         if candidate_move:
             self._note("move")
-            cand_uci, reason = await self.client.to_uci(self.position, candidate_move)
+            cand_uci, reason = await self.client.to_uci(pref, candidate_move)
             if not cand_uci:
                 return {"error": reason or f"{candidate_move} is not legal here"}
         if comparison_move:
             self._note("move")
-            cmp_uci, reason = await self.client.to_uci(self.position, comparison_move)
+            cmp_uci, reason = await self.client.to_uci(pref, comparison_move)
             if not cmp_uci:
                 return {"error": reason or f"{comparison_move} is not legal here"}
         self._note("analyze-endgame")
         try:
             data = await self.client.analyze_endgame(
-                self.position,
+                pref,
                 objective=objective,
                 candidate_move=cand_uci,
                 comparison_move=cmp_uci,
@@ -1552,7 +1837,10 @@ class ChessTools:
         comparison_move: str | None = None,
         strategic_hypothesis: str | None = None,
         focus_squares: list[str] | None = None,
+        investigation_id: str | None = None,
     ) -> dict[str, Any]:
+        target = self._target(investigation_id)
+        pref = self.resolve_position_ref(target.id)
         blocked = self._skill_gate("analyze_strategy")
         if blocked:
             return blocked
@@ -1562,18 +1850,18 @@ class ChessTools:
         cmp_uci = None
         if candidate_move:
             self._note("move")
-            cand_uci, reason = await self.client.to_uci(self.position, candidate_move)
+            cand_uci, reason = await self.client.to_uci(pref, candidate_move)
             if not cand_uci:
                 return {"error": reason or f"{candidate_move} is not legal here"}
         if comparison_move:
             self._note("move")
-            cmp_uci, reason = await self.client.to_uci(self.position, comparison_move)
+            cmp_uci, reason = await self.client.to_uci(pref, comparison_move)
             if not cmp_uci:
                 return {"error": reason or f"{comparison_move} is not legal here"}
         self._note("analyze-strategy")
         try:
             data = await self.client.analyze_strategy(
-                self.position,
+                pref,
                 objective=objective,
                 candidate_move=cand_uci,
                 comparison_move=cmp_uci,

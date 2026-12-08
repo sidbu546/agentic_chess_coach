@@ -32,6 +32,7 @@ from .prompts import ANSWER_SCHEMA, revision_request, system_prompt
 from .schemas import BoardAnnotations, BoardArrow, BoardHighlight, CheckedClaim, CoachLine, CoachRequest, CoachResponse, Usage
 from .tools import TOOL_DEFINITIONS, ChessTools
 from .verification import ClaimChecker
+from .working_context import WORKING_CONTEXT, game_key_for
 
 log = logging.getLogger("coach.agent")
 
@@ -144,6 +145,8 @@ class CoachAgent:
         task = mate_task(req.question, side_to_move)
         ply_count = len(req.position.moves)
         status = pos.get("status") or {}
+        gkey = game_key_for(position)
+        work = WORKING_CONTEXT.get(req.player_id, req.session_id, gkey)
         opening_route, endgame_route, active_domain = (
             resolve_domain_routes(
                 req.question,
@@ -153,6 +156,8 @@ class CoachAgent:
                 status_state=status.get("state"),
                 opening_enabled=self.settings.opening_context_enabled and not task,
                 endgame_enabled=self.settings.endgame_context_enabled and not task,
+                inherited_opening_query=work.opening_query,
+                inherited_branch_ply=work.branch_ply,
             )
             if not task
             else (
@@ -277,6 +282,31 @@ class CoachAgent:
         if endgame_route.path == "engine_assisted" and endgame_skill_budget <= 0:
             endgame_skill_budget = self.settings.endgame_max_skill_calls
 
+        # Seed working-context branch from catalog identity before tool loop (Phase 8E).
+        if opening_payload and work.branch_ply is None:
+            identity = ((opening_payload.get("prompt_context") or {}).get("identity") or {})
+            last = identity.get("last_historical") or {}
+            if isinstance(last, dict) and last.get("name"):
+                work.opening_query = work.opening_query or last["name"]
+                work.topic = "opening"
+            entry_id = last.get("entry_id") if isinstance(last, dict) else None
+            if entry_id:
+                try:
+                    from .opening_catalog import catalog_entry_ply
+
+                    depth = catalog_entry_ply(entry_id)
+                    if depth is not None and depth <= ply_count:
+                        qlow = req.question.lower()
+                        if any(w in qlow for w in ("accept", "took the", "takes the", "exf4", "another trap", "another variation")):
+                            work.branch_ply = min(ply_count, depth + 1)
+                            work.branch_description = f"after acceptance (~ply {work.branch_ply})"
+                        elif opening_route.prefer_branch_ply is None and "trap" in qlow:
+                            work.branch_ply = min(ply_count, depth + 1)
+                            work.branch_description = last.get("name") or f"opening branch ply {work.branch_ply}"
+                except Exception:  # noqa: BLE001
+                    pass
+
+        branch_ply = opening_route.prefer_branch_ply if opening_route.prefer_branch_ply is not None else work.branch_ply
         tools = ChessTools(
             self.chess, position, fen, limits,
             engine_real=await self._engine_is_real(), player_color=req.player_color, game_sans=game_sans,
@@ -292,7 +322,18 @@ class CoachAgent:
             endgame_max_tb_probes=self.settings.endgame_max_tb_probes,
             endgame_path=endgame_route.path if endgame_route.path != "none" else None,
             endgame_tablebase_review=self.settings.endgame_tablebase_review,
+            prefer_branch_ply=branch_ply,
         )
+        # Prefetch historical branch when opening follow-up / trap asks point at an earlier ply.
+        if branch_ply is not None and branch_ply < ply_count:
+            try:
+                await tools._tool_register_game_position(
+                    ply=int(branch_ply),
+                    description=work.branch_description or f"branch ply {branch_ply}",
+                    set_active=True,
+                )
+            except Exception as exc:  # noqa: BLE001
+                log.warning("prefer_branch_ply register failed: %s", exc)
         tools.used.append("position")
         if opening_payload:
             tools.used.append("opening-context")
@@ -348,6 +389,11 @@ class CoachAgent:
             endgame_route=endgame_route,
             tablebase_payload=tablebase_payload,
             active_domain=active_domain,
+            working_block=work.prompt_block(),
+            scope_hint=(
+                f"Registered investigation roots available via list_investigation_positions; "
+                f"active={tools.registry.active_id}. Displayed FEN remains {fen}."
+            ),
         )
         if task:
             context += f"\n\nTask: give a line that ends in {task.text()}."
@@ -418,7 +464,7 @@ class CoachAgent:
         usage = LLMUsage()
         result: LLMResult = await self.llm.run(messages=messages, **common)
         usage.add(result.usage)
-        checked, steps = await self._verify(result.output.get("claims", []), position, limits, tools)
+        checked, steps, line_roots = await self._verify(result.output.get("claims", []), position, limits, tools)
 
         # A checkmate-in-N request gets one extra round to find the mate.
         for _ in range(self.settings.max_revisions + (1 if task else 0)):
@@ -428,14 +474,14 @@ class CoachAgent:
                 if c.result["verdict"] != "supported"
             ]
             if task:
-                missing = mate_problem(task, self._lines(checked, steps, fen), fen)
+                missing = mate_problem(task, self._lines(checked, steps, fen, line_roots), fen)
                 if missing:
                     problems.append(missing)
             if not problems:
                 break
             result = await self.llm.run(messages=[{"role": "user", "content": revision_request(problems)}], state=result.state, **common)
             usage.add(result.usage)
-            checked, steps = await self._verify(result.output.get("claims", []), position, limits, tools)
+            checked, steps, line_roots = await self._verify(result.output.get("claims", []), position, limits, tools)
 
         refuted = [c for c in checked if c.result["verdict"] == "refuted"]
         model_name = result.model
@@ -450,7 +496,7 @@ class CoachAgent:
                 tools_used=tools.used,
                 model=model_name,
                 tier=tier,
-                lines=self._lines(checked, steps, fen),
+                lines=self._lines(checked, steps, fen, line_roots),
             )
         response.level, response.explanation_depth = level, depth
         response.tools_called = list(tools.called)
@@ -468,6 +514,47 @@ class CoachAgent:
             )
             for m in tools.mistakes:
                 self.memory.record_mistakes(req.player_id, m["fen"], m["move"], m["color"], m["patterns"])
+        # Update conversational working context (bounded; not Player Model).
+        if opening_route.path != "none" and (opening_route.opening_query or work.opening_query):
+            work.opening_query = opening_route.opening_query or work.opening_query
+            work.topic = work.topic or "opening"
+        if opening_payload:
+            identity = ((opening_payload.get("prompt_context") or {}).get("identity") or {})
+            last = identity.get("last_historical") or {}
+            if isinstance(last, dict) and last.get("name"):
+                work.opening_query = work.opening_query or last["name"]
+                work.topic = "opening"
+            # Catalog defining length → suggested earlier branch (not Vienna-specific).
+            entry_id = last.get("entry_id") if isinstance(last, dict) else None
+            if entry_id and work.branch_ply is None:
+                try:
+                    from .opening_catalog import catalog_entry_ply
+
+                    depth = catalog_entry_ply(entry_id)
+                    if depth is not None and depth <= ply_count:
+                        # If the user talks about accepting a gambit pawn, prefer one ply past defining moves.
+                        qlow = req.question.lower()
+                        if any(w in qlow for w in ("accept", "took the", "takes the", "exf4", "axb", "dxc")):
+                            work.branch_ply = min(ply_count, depth + 1)
+                            work.branch_description = work.branch_description or f"after acceptance (~ply {work.branch_ply})"
+                        else:
+                            work.branch_ply = depth
+                            work.branch_description = work.branch_description or last.get("name")
+                except Exception:  # noqa: BLE001
+                    pass
+        if opening_route.prefer_branch_ply is not None:
+            work.branch_ply = opening_route.prefer_branch_ply
+        # Heuristic: if tools registered a historical ply, remember it as branch.
+        for note in tools.investigation.position_notes:
+            if note.startswith("register_game_position:hist_ply_"):
+                try:
+                    work.branch_ply = int(note.rsplit("_", 1)[-1])
+                except ValueError:
+                    pass
+        if response.answer:
+            work.last_variation_summary = response.answer[:240]
+        work.investigated_ids = [p["id"] for p in tools.registry.list()][-8:]
+        WORKING_CONTEXT.save(req.player_id, req.session_id, gkey, work)
         verdicts = [c.result["verdict"] for c in response.claims]
         log.info(
             "answer tier=%s model=%s calls=%d in=%d cached=%d out=%d reasoning=%d cost=$%.4f claims=%s tools=%s %.1fs",
@@ -569,6 +656,8 @@ class CoachAgent:
         endgame_route: EndgameRoute | None = None,
         tablebase_payload: dict[str, Any] | None = None,
         active_domain: str = "neither",
+        working_block: str = "",
+        scope_hint: str = "",
     ) -> str:
         last = req.last_move.san if req.last_move else None
         game = numbered_game(game_sans, req.position.start_fen) if game_sans else "none yet"
@@ -697,11 +786,17 @@ class CoachAgent:
         if knowledge_block:
             knowledge_block = "\n" + knowledge_block + "\n"
         domain_note = f"\nActive coaching domain for this question: {active_domain}.\n" if active_domain != "neither" else ""
+        scope = ""
+        if working_block:
+            scope += working_block + "\n\n"
+        if scope_hint:
+            scope += scope_hint + "\n\n"
         return (
             (f"{memory_note}\n\n" if memory_note else "")
             + side
+            + scope
             + f"Game so far ({len(req.position.moves)} plies, from the rules engine): {game}\n\n"
-            "Current position (ground truth from the rules engine):\n"
+            "Displayed board (ground truth from the rules engine; default investigation root unless you register another):\n"
             f"{position_brief(pos, last)}\n"
             f"{rel_block}"
             f"{domain_note}"
@@ -717,24 +812,37 @@ class CoachAgent:
 
     async def _verify(
         self, raw_claims: list[dict[str, Any]], position: dict[str, Any], limits: dict[str, Any], tools: ChessTools
-    ) -> tuple[list[CheckedClaim], dict[str, list[dict[str, Any]]]]:
+    ) -> tuple[list[CheckedClaim], dict[str, list[dict[str, Any]]], dict[str, str]]:
         if raw_claims and "verify" not in tools.used:
             tools.used.append("verify")
-        checker = ClaimChecker(self.chess, position, limits)
+        checker = ClaimChecker(
+            self.chess,
+            position,
+            limits,
+            resolve_root=tools.resolve_position_ref,
+            default_start_fen=position.get("start_fen"),
+        )
         checked = await checker.check(raw_claims)
-        return checked, checker.lines
+        return checked, checker.lines, checker.line_start_fen
 
     @staticmethod
-    def _lines(checked: list[CheckedClaim], steps: dict[str, list[dict[str, Any]]], start_fen: str) -> list[CoachLine]:
+    def _lines(
+        checked: list[CheckedClaim],
+        steps: dict[str, list[dict[str, Any]]],
+        start_fen: str,
+        line_start_fen: dict[str, str] | None = None,
+    ) -> list[CoachLine]:
         """Supported line and move claims as playable lines (longest first, no duplicates or prefixes, at most 3)."""
         out: dict[tuple[str, ...], CoachLine] = {}
         for c in checked:
-            line = steps.get(c.result.get("id", ""))
+            cid = c.result.get("id", "")
+            line = steps.get(cid)
             if not line or c.result.get("verdict") != "supported":
                 continue
             key = tuple(s["uci"] for s in line)
+            root_fen = (line_start_fen or {}).get(cid) or start_fen
             if key not in out:
-                out[key] = CoachLine(title=c.text, start_fen=start_fen, steps=line)
+                out[key] = CoachLine(title=c.text, start_fen=root_fen, steps=line)
         # A move that is just the start of a longer line adds nothing to play back.
         keys = list(out)
         kept = [out[k] for k in keys if not any(len(o) > len(k) and o[: len(k)] == k for o in keys)]

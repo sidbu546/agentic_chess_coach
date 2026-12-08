@@ -361,6 +361,8 @@ def resolve_domain_routes(
     status_state: str | None = None,
     opening_enabled: bool = True,
     endgame_enabled: bool = True,
+    inherited_opening_query: str | None = None,
+    inherited_branch_ply: int | None = None,
 ) -> tuple[OpeningRoute, EndgameRoute, str]:
     """Pick opening vs endgame vs neither based on question evidence, not fixed domain priority.
 
@@ -369,7 +371,12 @@ def resolve_domain_routes(
     ``both`` is rare: mixed questions keep both prefetches when each has a real path.
     """
     opening = (
-        route_opening_intent(question, ply_count=ply_count)
+        route_opening_intent(
+            question,
+            ply_count=ply_count,
+            inherited_opening_query=inherited_opening_query,
+            inherited_branch_ply=inherited_branch_ply,
+        )
         if opening_enabled
         else OpeningRoute("none", None, reasons=("disabled",))
     )

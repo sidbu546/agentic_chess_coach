@@ -62,42 +62,84 @@ class Unresolved(Exception):
 
 
 class ClaimChecker:
-    def __init__(self, chess: ChessClient, position: dict[str, Any], limits: dict[str, Any]):
+    def __init__(
+        self,
+        chess: ChessClient,
+        position: dict[str, Any],
+        limits: dict[str, Any],
+        *,
+        resolve_root: Any | None = None,
+        default_start_fen: str | None = None,
+    ):
         self.chess = chess
-        self.position = position
+        self.position = position  # displayed / default root PositionRef
         self.limits = limits
-        self._after_cache: dict[tuple[str, ...], tuple[dict[str, Any], list[str]]] = {}
+        # Optional: (position_id|None) -> PositionRef dict. Unknown ids must raise KeyError.
+        self.resolve_root = resolve_root
+        self.default_start_fen = default_start_fen or (position.get("start_fen") if isinstance(position, dict) else None)
+        self._after_cache: dict[tuple[Any, ...], tuple[dict[str, Any], list[str]]] = {}
         self._line_san: dict[str, list[str]] = {}
-        self._after_steps: dict[tuple[str, ...], list[dict[str, Any]]] = {}
+        self._after_steps: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
         # legal_line / legal_move / best_move claims, step by step (uci, san, fen and status after each move), keyed by claim id.
         # Only the ones /v1/verify supports are shown to the player as playable lines.
         self.lines: dict[str, list[dict[str, Any]]] = {}
+        # claim id → start FEN of the investigation root used for that claim (Phase 8E).
+        self.line_start_fen: dict[str, str] = {}
+        self._current_root_id: str = ""
+
+    def _root_position(self, position_id: str | None) -> dict[str, Any]:
+        pid = position_id if position_id not in (None, "", "null") else None
+        if pid is None:
+            return self.position
+        if self.resolve_root is None:
+            raise Unresolved("unverifiable", f"position_id {pid!r} was set but no investigation registry is available")
+        try:
+            return self.resolve_root(pid)
+        except KeyError as exc:
+            raise Unresolved("unverifiable", f"unknown or unavailable investigation position_id {pid!r}") from exc
 
     async def check(self, raw_claims: list[dict[str, Any]]) -> list[CheckedClaim]:
         raw_claims = raw_claims[:20]
         out: list[CheckedClaim | None] = [None] * len(raw_claims)
-        groups: dict[tuple[str, ...], list[tuple[int, dict[str, Any]]]] = {}
+        # Group by (root_id, after_line) so multi-root claims verify against the correct board.
+        groups: dict[tuple[Any, ...], list[tuple[int, dict[str, Any]]]] = {}
 
         for i, raw in enumerate(raw_claims):
             cid = f"c{i}"
             text = raw.get("text", "")
             try:
-                pos, line = await self._position_after(raw.get("after"))
+                root_id = raw.get("position_id") if isinstance(raw.get("position_id"), str) else None
+                self._current_root_id = root_id or ""
+                root = self._root_position(root_id)
+                pos, line = await self._position_after(raw.get("after"), root=root, root_id=root_id)
+                root_fen = root.get("start_fen") or self.default_start_fen or ""
+                # Prefer FEN of the root position itself when moves already applied in the PositionRef.
+                try:
+                    root_fen = (await self.chess.position(root))["position"]["fen"]
+                except ChessApiError:
+                    pass
+                self.line_start_fen[cid] = root_fen
                 checked = describe(raw, line)
+                if root_id:
+                    checked = f"[position_id={root_id}] {checked}"
                 if raw.get("type") == "checkmate":
                     out[i] = CheckedClaim(text=text, checked=checked, result=await self._checkmate(pos, raw, cid))
                     continue
                 claim = await self._to_contract(raw, pos, cid)
                 if claim.pop("_san", None) is not None:  # legal_line: describe it with the API's SAN
                     checked = describe({**raw, "moves": self._line_san[cid]}, line)
-                groups.setdefault(tuple(line), []).append((i, claim))
+                    if root_id:
+                        checked = f"[position_id={root_id}] {checked}"
+                group_key = (root_id or "", tuple(line))
+                groups.setdefault(group_key, []).append((i, claim))
                 out[i] = CheckedClaim(text=text, checked=checked, result={})
             except Unresolved as u:
                 out[i] = CheckedClaim(text=text, checked=describe(raw, raw.get("after") or []), result={"id": cid, "verdict": u.verdict, "reason": u.reason})
 
-        for line, items in groups.items():
-            pos, _ = self._after_cache[line]
+        for group_key, items in groups.items():
+            pos, _ = self._after_cache[group_key]
             results = await self._verify(pos, [c for _, c in items])
+            line = list(group_key[1])
             for (i, claim), res in zip(items, results):
                 raw = raw_claims[i]
                 res = await self._postcheck_material(raw, claim, res, pos)
@@ -156,14 +198,22 @@ class ClaimChecker:
 
     # ------------------------------------------------------------------ helpers
 
-    async def _position_after(self, after: list[str] | None) -> tuple[dict[str, Any], list[str]]:
-        key = tuple(after or [])
+    async def _position_after(
+        self,
+        after: list[str] | None,
+        *,
+        root: dict[str, Any] | None = None,
+        root_id: str | None = None,
+    ) -> tuple[dict[str, Any], list[str]]:
+        base = root if root is not None else self.position
+        after_t = tuple(after or [])
+        key = (root_id or "", after_t)
         if key in self._after_cache:
             return self._after_cache[key]
-        pos = {**self.position, "moves": list(self.position["moves"])}
+        pos = {"start_fen": base["start_fen"], "moves": list(base.get("moves") or [])}
         sans: list[str] = []
         steps: list[dict[str, Any]] = []
-        for san in key[:40]:
+        for san in after_t[:40]:
             data = await self.chess.move(pos, san, "san")
             if not data["legal"]:
                 raise Unresolved("refuted", f"the line is illegal at {san}: {(data.get('reason') or {}).get('message', 'illegal')}")
@@ -233,7 +283,8 @@ class ClaimChecker:
             uci = await self._uci(pos, raw["move"])
             # A suggested move is playable on the board too (one step, or after its `after` line).
             data = await self.chess.move(pos, uci, "uci")
-            self.lines[cid] = self._after_steps.get(tuple(raw.get("after") or []), []) + [_step(data)]
+            after_key = (self._current_root_id, tuple(raw.get("after") or []))
+            self.lines[cid] = self._after_steps.get(after_key, []) + [_step(data)]
             return {"id": cid, "type": t, "move": uci}
         if t == "better_than":
             need("move", "than")
@@ -250,7 +301,8 @@ class ClaimChecker:
                 steps.append(_step(data))
                 p = data["next"]
             self._line_san[cid] = sans
-            self.lines[cid] = self._after_steps.get(tuple(raw.get("after") or []), []) + steps
+            after_key = (self._current_root_id, tuple(raw.get("after") or []))
+            self.lines[cid] = self._after_steps.get(after_key, []) + steps
             return {"id": cid, "type": t, "moves": ucis, "_san": True}
         if t == "mate_in":
             need("mate_in_moves", "winner")
