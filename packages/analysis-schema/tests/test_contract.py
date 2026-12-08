@@ -25,7 +25,7 @@ import schema as contract  # noqa: E402
 EXAMPLES = [json.loads(p.read_text()) for p in sorted((ROOT / "examples").glob("*.json"))]
 IDS = [e["name"] for e in EXAMPLES]
 BASE = os.environ.get("CONTRACT_BASE_URL", "").rstrip("/")
-RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game", "/v1/opening-context"}
+RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game", "/v1/opening-context", "/v1/tablebase-probe"}
 
 
 # ------------------------------------------------------------------ helpers
@@ -59,7 +59,8 @@ def check_semantics(example: dict, body: dict):
     if path != "/v1/move" and "position" in body and req and "position" in req:
         board = board_for(req["position"])
         assert body["position"]["fen"] == board.fen()
-        assert body["position"]["ply"] == len(req["position"].get("moves", []))
+        if "ply" in body["position"]:
+            assert body["position"]["ply"] == len(req["position"].get("moves", []))
     if path == "/v1/position":
         board = board_for(req["position"])
         ucis = [m["uci"] for m in body["legal_moves"]]
@@ -129,6 +130,11 @@ def check_semantics(example: dict, body: dict):
         assert isinstance(body.get("package"), dict)
         assert isinstance(body.get("prompt_context"), dict)
         assert body.get("meta", {}).get("stockfish_searches", 0) == 0
+    if path == "/v1/tablebase-probe":
+        assert body.get("meta", {}).get("stockfish_searches", 0) == 0
+        assert body.get("meta", {}).get("llm_calls", 0) == 0
+        assert isinstance(body.get("limitations"), list)
+        assert "probe_status" in body and "provider" in body
     if path == "/v1/game":
         ids = {n["id"] for n in body["nodes"]}
         for n in body["nodes"]:

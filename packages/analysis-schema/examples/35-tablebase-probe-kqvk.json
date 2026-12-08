@@ -1,0 +1,91 @@
+{
+  "name": "tablebase-probe-kqvk",
+  "method": "POST",
+  "path": "/v1/tablebase-probe",
+  "status": 200,
+  "request": {
+    "position": {
+      "start_fen": "8/8/8/8/8/4k3/8/4KQ2 w - - 0 1",
+      "moves": []
+    },
+    "include_moves": false
+  },
+  "response": {
+    "schema_version": "0.5.0",
+    "position": {
+      "start_fen": "8/8/8/8/8/4k3/8/4KQ2 w - - 0 1",
+      "moves": [],
+      "fen": "8/8/8/8/8/4k3/8/4KQ2 w - - 0 1",
+      "ply": 0,
+      "piece_count": 3,
+      "material_key": "KQvK"
+    },
+    "game_status": {
+      "state": "ongoing",
+      "is_game_over": false,
+      "in_check": false,
+      "winner": null,
+      "claimable_draws": [],
+      "halfmove_clock": 0,
+      "fullmove_number": 1
+    },
+    "history": {
+      "has_move_list": false,
+      "start_fen_provided": true,
+      "repetition_detectable": true,
+      "note": "Repetition history cannot be inferred from a bare FEN alone."
+    },
+    "eligibility": {
+      "geometrically_valid": true,
+      "piece_count": 3,
+      "within_configured_limit": true,
+      "castling_rights": false,
+      "has_en_passant": false,
+      "ep_capture_legal": false,
+      "syzygy_castling_ineligible": false,
+      "eligible_for_probe": true,
+      "reasons": ["example fixture; actual coverage depends on installed tables"]
+    },
+    "coverage": { "status": "not_configured", "detail": "fixture_placeholder" },
+    "probe_status": "provider_unavailable",
+    "provider": "none",
+    "raw_outcome": {
+      "wdl": null,
+      "dtz": null,
+      "precise_dtz": null,
+      "dtm": null,
+      "category": null,
+      "dtz_rounded": null
+    },
+    "normalized_outcome": {
+      "outcome_class": "unavailable",
+      "perspective": "side_to_move",
+      "claim_license": "unavailable",
+      "notes": ["Fixture placeholder when no tables are installed in CI."]
+    },
+    "perspective": { "provider": "side_to_move", "side_to_move": "white" },
+    "metrics_available": { "wdl": false, "dtz": false, "precise_dtz": false, "dtm": false },
+    "clock": {
+      "halfmove_clock": 0,
+      "fifty_move_sensitive": false,
+      "fresh_counter_semantics": false,
+      "actual_clock_interpretation": "unresolved",
+      "note": "Exact clock-aware outcome is not manufactured from rounded DTZ and halfmove."
+    },
+    "moves": [],
+    "completeness": "none",
+    "unique_winning_move": null,
+    "provenance": { "providers_attempted": ["fixture"], "evidence_id": "fixture:35" },
+    "limitations": [
+      "Tablebase evidence is optional and distinct from Stockfish estimates.",
+      "Example fixture does not claim an exact WDL without installed tables."
+    ],
+    "failure": "provider_unavailable",
+    "meta": {
+      "stockfish_searches": 0,
+      "llm_calls": 0,
+      "timing_ms": 0,
+      "fixture": true
+    }
+  }
+}

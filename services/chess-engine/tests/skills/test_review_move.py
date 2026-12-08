@@ -28,7 +28,7 @@ def _case(cid: str) -> dict:
 def _run(engine_pool, fen: str, move: str):
     board = chess.Board(fen)
     out = review_move(board, move, engine_pool)
-    wire = {"schema_version": "0.4.0", **out}
+    wire = {"schema_version": "0.5.0", **out}
     assert not schema_errors("ReviewMoveResponse", wire), schema_errors("ReviewMoveResponse", wire)
     return out
 
@@ -88,7 +88,7 @@ def test_http_review_move_endpoint(client):
     r = client.post("/v1/review-move", json=body)
     assert r.status_code == 200, r.text
     data = r.json()
-    assert data["schema_version"] == "0.4.0"
+    assert data["schema_version"] == "0.5.0"
     assert data["policy"]["nodes"] == 150_000
     assert data["policy"]["epsilon"] == EPSILON
     assert data["policy"]["delta"] == DELTA

@@ -87,5 +87,5 @@ def test_http_analyze_tactics(client):
     r = client.post("/v1/analyze-tactics", json=body)
     assert r.status_code == 200, r.text
     data = r.json()
-    assert data["schema_version"] == "0.4.0"
+    assert data["schema_version"] == "0.5.0"
     assert any(m.get("kind") == "hanging_capture" for m in data["mechanisms"])

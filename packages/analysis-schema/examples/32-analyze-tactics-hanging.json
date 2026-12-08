@@ -16,7 +16,7 @@
   },
   "status": 200,
   "response": {
-    "schema_version": "0.4.0",
+    "schema_version": "0.5.0",
     "objective": "explain_move",
     "position": {
       "fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/P7/1PPP1PPP/RNBQKBNR w KQkq - 0 3",

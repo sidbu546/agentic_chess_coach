@@ -1,4 +1,4 @@
-# analysis-schema — the Think64 shared contract (v0.4.0)
+# analysis-schema — the Think64 shared contract (v0.5.0)
 
 This package is the only thing the two halves of Think64 share. Person 1 (chess truth
 service) implements it; Person 2 (coach and product) calls it. Once both of you sign off
@@ -108,6 +108,10 @@ kinds they don't know. Renaming or removing anything is a breaking change; agree
 
 ## Changes
 
+**v0.5.0** — additive `POST /v1/tablebase-probe` (Phase 8A optional exact endgame evidence) and
+tablebase-backed `/v1/verify` claim types (`tablebase_wdl`, `outcome_preserving_move`,
+`outcome_worsening_move`, `tablebase_unique_winning_move`).
+
 **v0.4.0** — additive `POST /v1/review-move` (explanation-discipline evidence).
 
 **v0.4.0 (Phase 6D.1 additive)** — `POST /v1/analyze-threats` (bounded threat investigation evidence).
@@ -131,7 +135,7 @@ Example 21 covers each one with true and false cases.
 | `passed_pawn` | `square` | A pawn there, and no enemy pawn in front of it on its own or an adjacent file |
 
 Person 1: the real `/v1/verify` must support these; `_verify_structural` in `tools/chessref.py` is
-the reference. `schema_version` is now `0.4.0` in every response.
+the reference. `schema_version` is now `0.5.0` in every response.
 
 ## Not yet in the contract (planned)
 

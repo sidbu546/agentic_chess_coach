@@ -38,6 +38,7 @@ REQUEST_SCHEMA = {"/v1/position": "PositionRequest", "/v1/move": "MoveRequest", 
                   "/v1/analyze-tactics": "AnalyzeTacticsRequest",
                   "/v1/analyze-strategy": "AnalyzeStrategyRequest",
                   "/v1/opening-context": "OpeningContextRequest",
+                  "/v1/tablebase-probe": "TablebaseProbeRequest",
                   "/v1/verify": "VerifyRequest", "/v1/game": "GameRequest"}
 
 
@@ -59,7 +60,7 @@ for f in sorted((ROOT / "examples").glob("*.json")):
     if ex["status"] == 200 and ex["path"] in (
         "/v1/analyze", "/v1/compare", "/v1/verify", "/v1/review-move",
         "/v1/analyze-threats", "/v1/analyze-tactics", "/v1/analyze-strategy",
-        "/v1/opening-context",
+        "/v1/opening-context", "/v1/tablebase-probe",
     ):
         FIXTURES[key(ex["path"], ex["request"])] = ex["response"]
 
@@ -311,6 +312,52 @@ ENGINE = {"/v1/analyze": fake_analyze, "/v1/compare": fake_compare, "/v1/verify"
           "/v1/analyze-tactics": fake_analyze_tactics, "/v1/analyze-strategy": fake_analyze_strategy}
 
 
+def fake_tablebase_probe(req: dict) -> dict:
+    """Unavailable tablebase placeholder (mock installs no Syzygy files)."""
+    board = ref.build_board(req["position"])
+    return {
+        "schema_version": ref.SCHEMA_VERSION,
+        "position": {
+            "start_fen": (req.get("position") or {}).get("start_fen") or ref.STARTPOS,
+            "moves": list((req.get("position") or {}).get("moves") or []),
+            "fen": board.fen(),
+            "piece_count": len(board.piece_map()),
+            "material_key": "mock",
+        },
+        "game_status": ref.status(board),
+        "history": {"has_move_list": bool((req.get("position") or {}).get("moves")), "note": "mock"},
+        "eligibility": {
+            "geometrically_valid": True,
+            "piece_count": len(board.piece_map()),
+            "eligible_for_probe": len(board.piece_map()) <= 7 and not board.castling_rights,
+            "reasons": ["mock eligibility"],
+        },
+        "coverage": {"status": "not_configured", "detail": "mock"},
+        "probe_status": "provider_unavailable",
+        "provider": "none",
+        "raw_outcome": {"wdl": None, "dtz": None, "precise_dtz": None, "dtm": None, "category": None, "dtz_rounded": None},
+        "normalized_outcome": {
+            "outcome_class": "unavailable",
+            "perspective": "side_to_move",
+            "claim_license": "unavailable",
+            "notes": ["Mock tablebase-probe: configure CHESS_SYZYGY_PATH or CHESS_TABLEBASE_REMOTE on the real service."],
+        },
+        "perspective": {
+            "provider": "side_to_move",
+            "side_to_move": "white" if board.turn == ref.chess.WHITE else "black",
+        },
+        "metrics_available": {"wdl": False, "dtz": False, "precise_dtz": False, "dtm": False},
+        "clock": {"halfmove_clock": board.halfmove_clock, "actual_clock_interpretation": "unresolved"},
+        "moves": [],
+        "completeness": "none",
+        "unique_winning_move": None,
+        "provenance": {"providers_attempted": ["mock"], "mock": True},
+        "limitations": ["Mock has no local/remote tablebases."],
+        "failure": "provider_unavailable",
+        "meta": {"stockfish_searches": 0, "llm_calls": 0, "timing_ms": 0, "mock": True},
+    }
+
+
 def fake_opening_context(req: dict) -> dict:
     """Minimal valid opening-context payload (mock has no catalog graph)."""
     q = req.get("opening_query") or req.get("question") or "unknown opening"
@@ -370,6 +417,11 @@ def handle(path: str, body: dict) -> tuple[int, dict, str]:
             return 422, {"error": {"code": "invalid_request", "message": problems[0],
                                    "details": {"problems": problems[:10]}}}, "live"
     try:
+        if path == "/v1/tablebase-probe":
+            hit = FIXTURES.get(key(path, body))
+            if hit is not None:
+                return 200, hit, "fixture"
+            return 200, fake_tablebase_probe(body), "fake"
         if path == "/v1/opening-context":
             hit = FIXTURES.get(key(path, body))
             if hit is not None:

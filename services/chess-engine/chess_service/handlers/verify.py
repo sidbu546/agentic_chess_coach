@@ -22,6 +22,14 @@ from .boards import board_from_ref
 from .scoring import MATE_CP, mover_cp
 
 ENGINE_BACKED = frozenset({"mate_in", "best_move", "better_than"})
+TABLEBASE_BACKED = frozenset(
+    {
+        "tablebase_wdl",
+        "outcome_preserving_move",
+        "outcome_worsening_move",
+        "tablebase_unique_winning_move",
+    }
+)
 
 
 def _square(name: str) -> chess.Square:
@@ -132,6 +140,11 @@ def _result(board: chess.Board, claim: dict, pool: EnginePool | None, limits: di
         if pool is None or pool.degraded:
             return {"verdict": "unverifiable", "reason": "engine unavailable"}
         return _engine_claim(board, claim, pool, limits)
+    if kind in TABLEBASE_BACKED:
+        # Service-layer probe (local/remote); not rules and not Stockfish.
+        from ..endgames.verify_claims import verify_tablebase_claim
+
+        return verify_tablebase_claim(board, claim)
     check = RULES_BACKED.get(kind)
     if check is None:
         return {"verdict": "unverifiable", "reason": f"unknown claim type {kind}"}

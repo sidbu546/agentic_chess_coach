@@ -53,7 +53,7 @@
   },
   "status": 200,
   "response": {
-    "schema_version": "0.4.0",
+    "schema_version": "0.5.0",
     "results": [
       {
         "id": "c1",

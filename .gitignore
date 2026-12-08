@@ -9,3 +9,8 @@ dist/
 node_modules/
 third_party/
 venv/
+# Optional Syzygy tablebases (Phase 8A) — never commit binaries
+*.rtbw
+*.rtbz
+services/chess-engine/data/tablebases/**
+!services/chess-engine/data/tablebases/README.md

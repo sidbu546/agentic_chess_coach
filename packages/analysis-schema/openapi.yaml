@@ -1,12 +1,16 @@
 openapi: 3.1.0
 info:
   title: Think64 chess truth API
-  version: 0.4.0
+  version: 0.5.0
   summary: The contract between the chess truth service (Person 1) and the coach and product (Person 2).
   description: |
     Everything that crosses the boundary between the two halves of Think64 is defined here.
     This file is the single source of truth: the TypeScript and Python types, the mock server
     and the contract tests are all derived from it.
+
+    v0.5.0 is additive: existing v0.4 endpoints keep their shapes. Adds `POST /v1/tablebase-probe`
+    (Phase 8A optional exact endgame evidence: local Syzygy and/or remote Lichess; no Stockfish)
+    and tablebase-backed verification claim types.
 
     v0.4.0 is additive: existing v0.3 endpoints keep their shapes. Adds `POST /v1/opening-context`
     (Phase 7C deterministic opening identity, conceptual knowledge, trajectories; no Stockfish).
@@ -240,6 +244,26 @@ paths:
               schema: { $ref: "#/components/schemas/OpeningContextResponse" }
         "422": { $ref: "#/components/responses/Unprocessable" }
 
+  /v1/tablebase-probe:
+    post:
+      operationId: tablebaseProbe
+      tags: [rules]
+      summary: |
+        Optional exact endgame tablebase evidence (Phase 8A). Local Syzygy and/or remote
+        Lichess when configured. No Stockfish. No LLM. Graceful unavailable results.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TablebaseProbeRequest" }
+      responses:
+        "200":
+          description: Tablebase probe finished (may be unavailable/unsupported)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TablebaseProbeResponse" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+
   /v1/verify:
     post:
       operationId: verifyClaims
@@ -294,7 +318,7 @@ components:
     # ---------- primitives ----------
     SchemaVersion:
       type: string
-      pattern: "^0\\.4\\.\\d+$"
+      pattern: "^0\\.[45]\\.\\d+$"
       description: Contract version. Minor bumps may add fields; anything else is a breaking change.
     Square:
       type: string
@@ -662,6 +686,10 @@ components:
         - { $ref: "#/components/schemas/DoubledPawnsClaim" }
         - { $ref: "#/components/schemas/IsolatedPawnClaim" }
         - { $ref: "#/components/schemas/PassedPawnClaim" }
+        - { $ref: "#/components/schemas/TablebaseWdlClaim" }
+        - { $ref: "#/components/schemas/OutcomePreservingMoveClaim" }
+        - { $ref: "#/components/schemas/OutcomeWorseningMoveClaim" }
+        - { $ref: "#/components/schemas/TablebaseUniqueWinningMoveClaim" }
       discriminator:
         propertyName: type
         mapping:
@@ -683,6 +711,10 @@ components:
           doubled_pawns: "#/components/schemas/DoubledPawnsClaim"
           isolated_pawn: "#/components/schemas/IsolatedPawnClaim"
           passed_pawn: "#/components/schemas/PassedPawnClaim"
+          tablebase_wdl: "#/components/schemas/TablebaseWdlClaim"
+          outcome_preserving_move: "#/components/schemas/OutcomePreservingMoveClaim"
+          outcome_worsening_move: "#/components/schemas/OutcomeWorseningMoveClaim"
+          tablebase_unique_winning_move: "#/components/schemas/TablebaseUniqueWinningMoveClaim"
     LegalMoveClaim:
       type: object
       additionalProperties: false
@@ -864,6 +896,47 @@ components:
         id: { type: string }
         type: { const: passed_pawn }
         square: { $ref: "#/components/schemas/Square" }
+    TablebaseWdlClaim:
+      type: object
+      description: >
+        Exact tablebase WDL under provider conventions for the side to move
+        (+2 win, +1 cursed win, 0 draw, -1 blessed loss, -2 loss). Not an engine estimate.
+      additionalProperties: false
+      required: [id, type, wdl]
+      properties:
+        id: { type: string }
+        type: { const: tablebase_wdl }
+        wdl: { type: integer, enum: [-2, -1, 0, 1, 2] }
+        perspective: { type: string, enum: [side_to_move], default: side_to_move }
+    OutcomePreservingMoveClaim:
+      type: object
+      description: A legal UCI move that preserves the root side-to-move theoretical outcome bucket.
+      additionalProperties: false
+      required: [id, type, move]
+      properties:
+        id: { type: string }
+        type: { const: outcome_preserving_move }
+        move: { $ref: "#/components/schemas/UciMove" }
+    OutcomeWorseningMoveClaim:
+      type: object
+      description: A legal UCI move that worsens the root side-to-move theoretical outcome bucket.
+      additionalProperties: false
+      required: [id, type, move]
+      properties:
+        id: { type: string }
+        type: { const: outcome_worsening_move }
+        move: { $ref: "#/components/schemas/UciMove" }
+    TablebaseUniqueWinningMoveClaim:
+      type: object
+      description: >
+        Assert that `move` is the unique outcome-preserving win among all legal moves.
+        Only verifiable when move classification completeness is all_legal.
+      additionalProperties: false
+      required: [id, type, move]
+      properties:
+        id: { type: string }
+        type: { const: tablebase_unique_winning_move }
+        move: { $ref: "#/components/schemas/UciMove" }
     MaterialClaimEvidence:
       type: object
       description: >
@@ -1521,6 +1594,74 @@ components:
         meta:
           type: object
           additionalProperties: true
+
+    TablebaseProbeRequest:
+      type: object
+      additionalProperties: false
+      required: [position]
+      properties:
+        position: { $ref: "#/components/schemas/PositionRef" }
+        include_moves: { type: boolean, description: "Include candidate move evidence when possible." }
+        compare_only: { type: boolean, description: "Prefer comparing requested moves only." }
+        moves:
+          type: array
+          description: Optional UCI candidates to classify (subset).
+          maxItems: 64
+          items: { $ref: "#/components/schemas/UciMove" }
+        max_probes: { type: integer, minimum: 1, maximum: 64 }
+    TablebaseProbeResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - schema_version
+        - position
+        - game_status
+        - history
+        - eligibility
+        - coverage
+        - probe_status
+        - provider
+        - raw_outcome
+        - normalized_outcome
+        - perspective
+        - metrics_available
+        - clock
+        - moves
+        - completeness
+        - provenance
+        - limitations
+        - meta
+      properties:
+        schema_version: { $ref: "#/components/schemas/SchemaVersion" }
+        position: { type: object, additionalProperties: true }
+        game_status: { type: object, additionalProperties: true }
+        history: { type: object, additionalProperties: true }
+        eligibility: { type: object, additionalProperties: true }
+        coverage: { type: object, additionalProperties: true }
+        probe_status: { type: string }
+        provider: { type: string }
+        raw_outcome: { type: object, additionalProperties: true }
+        normalized_outcome: { type: object, additionalProperties: true }
+        perspective: { type: object, additionalProperties: true }
+        metrics_available: { type: object, additionalProperties: true }
+        clock: { type: object, additionalProperties: true }
+        moves:
+          type: array
+          items: { type: object, additionalProperties: true }
+        completeness: { type: string }
+        unique_winning_move:
+          oneOf:
+            - { type: boolean }
+            - { type: "null" }
+        provenance: { type: object, additionalProperties: true }
+        limitations:
+          type: array
+          items: { type: string }
+        failure:
+          oneOf:
+            - { type: string }
+            - { type: "null" }
+        meta: { type: object, additionalProperties: true }
 
     GameRequest:
       type: object

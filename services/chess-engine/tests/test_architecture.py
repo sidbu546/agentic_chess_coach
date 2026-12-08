@@ -51,7 +51,7 @@ def sources(layer: str) -> list[pathlib.Path]:
 
 def test_layers_exist_as_expected():
     assert {p.name for p in PACKAGE.iterdir() if p.is_dir() and not p.name.startswith("__")} == {
-        "api", "handlers", "rules", "engine", "skills", "openings"}
+        "api", "handlers", "rules", "engine", "skills", "openings", "endgames"}
     assert {p.stem for p in sources("skills")} >= {
         "policy", "anchor", "forcedness", "review_move", "threat_analysis",
         "tactical_mechanism", "shared_budget", "strategic_reasoning",
@@ -129,4 +129,19 @@ def test_openings_layer_avoids_engine_stockfish_and_web():
         "anthropic",
     }
     for path in sorted((PACKAGE / "openings").rglob("*.py")):
+        assert not uses(imports_of(path), forbidden), path
+
+
+def test_endgames_layer_avoids_web_framework_stockfish_pool_and_llm():
+    """Phase 8A tablebase evidence: may use chess.syzygy / stdlib urllib; not FastAPI/SF pool/LLM."""
+    forbidden = WEB_FRAMEWORKS | {
+        "chess.engine",
+        "stockfish",
+        "chess_service.engine",
+        "chess_service.api",
+        "openai",
+        "anthropic",
+        "httpx",
+    }
+    for path in sorted((PACKAGE / "endgames").rglob("*.py")):
         assert not uses(imports_of(path), forbidden), path

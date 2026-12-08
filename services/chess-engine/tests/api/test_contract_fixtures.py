@@ -12,7 +12,7 @@ _spec = importlib.util.spec_from_file_location("shared_contract_tests", CONTRACT
 shared = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(shared)
 
-RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game", "/v1/opening-context"}
+RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game", "/v1/opening-context", "/v1/tablebase-probe"}
 DETERMINISTIC = [e for e in EXAMPLES if e["name"] not in ENGINE_FIXTURES]
 NEEDS_ENGINE = [e for e in EXAMPLES if e["name"] in ENGINE_FIXTURES]
 
@@ -24,7 +24,7 @@ def call(client, example: dict):
 
 
 def test_fixture_inventory():
-    assert len(EXAMPLES) == 34 and len(DETERMINISTIC) == 21 and len(NEEDS_ENGINE) == 13
+    assert len(EXAMPLES) == 35 and len(DETERMINISTIC) == 22 and len(NEEDS_ENGINE) == 13
     assert shared.RULES_PATHS == RULES_PATHS
 
 
@@ -47,6 +47,25 @@ def test_deterministic_fixture(client, example):
         assert body["meta"]["stockfish_searches"] == 0
         assert body["meta"]["llm_calls"] == 0
         assert body.get("direct_answer") == expected.get("direct_answer")
+        return
+    if example["path"] == "/v1/tablebase-probe":
+        # Coverage depends on installed tables / remote; assert contract + no Stockfish.
+        assert body["schema_version"] == expected["schema_version"]
+        assert body["meta"]["stockfish_searches"] == 0
+        assert body["meta"]["llm_calls"] == 0
+        assert body["position"]["piece_count"] == expected["position"]["piece_count"]
+        assert body["probe_status"] in {
+            "ok",
+            "terminal_no_probe",
+            "ineligible",
+            "unsupported_piece_count",
+            "tables_missing",
+            "provider_unavailable",
+            "provider_error",
+            "budget_exhausted",
+            "uncertain",
+        }
+        assert isinstance(body["limitations"], list) and body["limitations"]
         return
     if example["path"] in RULES_PATHS:
         assert shared.same_unordered(body.get("facts", []), expected.get("facts", []))

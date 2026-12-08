@@ -4,6 +4,7 @@ from __future__ import annotations
 import time
 from typing import Any, Sequence
 
+from .. import SCHEMA_VERSION
 from .conceptual_context import QUESTION_PROJECTIONS, conceptual_opening_context
 from .contrast import contrast_entries, find_entries_by_name_substr
 from .graph import get_graph, replay_sans
@@ -223,7 +224,7 @@ def build_opening_context_response(request: dict[str, Any]) -> dict[str, Any]:
         direct_answer = _format_direct_identity_answer(package, requested)
 
     return {
-        "schema_version": "0.4.0",
+        "schema_version": SCHEMA_VERSION,
         "package": package,
         "prompt_context": prompt_ctx,
         "prompt_text": prompt_text,
