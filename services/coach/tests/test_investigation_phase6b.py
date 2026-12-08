@@ -45,12 +45,13 @@ def test_relationship_digest_filters():
 
 def test_prompts_include_phase6b_policy():
     text = system_prompt("intermediate")
-    assert "Phase 6B" in text or "Hypotheses" in text
+    # Phase 8E.1: ReviewMove licenses live in the compact runtime attachment.
     assert "EFFECTIVELY_EQUAL" in text
-    assert "false universal" in text.lower() or "local reason" in text.lower()
-    assert "inspect_relationships" in text
+    assert "ReviewMove" in text or "license" in text.lower()
+    assert "inspect_relationships" in teaching_policy_block()
     assert license_policy_block()
     assert teaching_policy_block()
+    assert "CONCRETE" in license_policy_block()
 
 
 def test_investigation_state_records_hypotheses():

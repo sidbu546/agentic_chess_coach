@@ -88,9 +88,21 @@ class ClaimChecker:
         self._current_root_id: str = ""
 
     def _root_position(self, position_id: str | None) -> dict[str, Any]:
+        """Resolve claim root. Omitted/null position_id → displayed board only (not active tool root)."""
         pid = position_id if position_id not in (None, "", "null") else None
         if pid is None:
-            return self.position
+            return self.position  # displayed PositionRef from the request
+        if pid in ("displayed", "active") and self.resolve_root is not None:
+            # "displayed" is allowed as an explicit alias; "active" is rejected — claims must not use active root silently.
+            if pid == "active":
+                raise Unresolved(
+                    "unverifiable",
+                    "claim position_id 'active' is not allowed; omit for the displayed board or use an explicit registered id",
+                )
+            try:
+                return self.resolve_root("displayed")
+            except KeyError:
+                return self.position
         if self.resolve_root is None:
             raise Unresolved("unverifiable", f"position_id {pid!r} was set but no investigation registry is available")
         try:

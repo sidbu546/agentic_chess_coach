@@ -65,8 +65,10 @@ def test_level_and_depth_reach_the_prompt_and_engine_limits(chess_api_url):
     body = c.ask("What's the best move?")
     assert (body["level"], body["explanation_depth"]) == ("beginner", "short")
     system = llm.calls[0]["system"]
-    assert "The player is a beginner" in system and "prefers short answers" in system
-    assert "knight to f3" in system  # beginners get notation explained
+    # Phase 8E.1: level/depth are teaching preferences injected into the canonical prompt.
+    assert "Teaching preference for this player:" in system
+    assert "Use clear, accessible language" in system  # beginner LEVEL_GUIDE
+    assert "Prefer a concise direct answer" in system  # short DEPTH_GUIDE
     c.close()
 
 

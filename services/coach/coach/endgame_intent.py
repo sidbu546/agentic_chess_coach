@@ -404,6 +404,10 @@ def resolve_domain_routes(
     if "endgame" in q or "ending" in q or "tablebase" in q:
         endgame_weight += 2
 
+    # Named endgame techniques beat same-named openings (e.g. Philidor technique vs Philidor Defence).
+    if TECHNIQUE_NAME.search(q) and endgame_weight >= opening_weight:
+        return OpeningRoute("none", None, reasons=("technique_name_precedence",)), endgame, "endgame"
+
     # Mixed: keep both when teaching opening ideas while asking an endgame fact, etc.
     if WHY_HOW.search(q) and endgame_weight >= 1 and opening_weight >= 1:
         return opening, endgame, "both"
@@ -412,7 +416,4 @@ def resolve_domain_routes(
         return OpeningRoute("none", None, reasons=("deferred_to_endgame",)), endgame, "endgame"
     if opening_weight > endgame_weight:
         return opening, EndgameRoute("none", None, reasons=("deferred_to_opening",)), "opening"
-    # Tie: technique names beat generic opening tokens for endgame techniques.
-    if TECHNIQUE_NAME.search(q):
-        return OpeningRoute("none", None, reasons=("technique_name_precedence",)), endgame, "endgame"
     return opening, EndgameRoute("none", None, reasons=("opening_tie_break",)), "opening"

@@ -21,9 +21,10 @@ SAN_LIST = {"type": "array", "items": {"type": "string"}}
 POSITION_ID_PROP = {
     "type": ["string", "null"],
     "description": (
-        "Registered investigation position id (default null = active root, usually 'displayed'). "
-        "Register historical/branch roots with register_game_position or register_line first. "
-        "Do not invent ids."
+        "Registered investigation position id for this tool call "
+        "(default null = active investigation root, usually 'displayed' until changed). "
+        "Results stamp the actual id used. Register roots with register_game_position / register_line. "
+        "Do not invent ids. Note: claim position_id omitted means the displayed board only — not this active root."
     ),
 }
 

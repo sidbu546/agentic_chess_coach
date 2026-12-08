@@ -291,27 +291,22 @@ def sufficiency_checklist(verdict: str | None, explanation_mode: str | None, que
 
 
 def teaching_policy_block() -> str:
-    """DEV-motivated teaching guidance (L001–L007). Patterns, not rigid templates."""
-    return """Investigation and teaching (Phase 6B)
-- Hypotheses: when explaining a move, form a short operational hypothesis (e.g. "exploit hanging Nd4", "add pressure to pinned Nc6", "clear the 8th rank then take Ra8"), optionally motivated by retrieved knowledge cards. Treat it as a proposal — verify with tools before asserting it as fact. Distinguish: observed relationship → proposed mechanism → evidence → supported_in_scope / refuted / unresolved. Relationships or engine preference alone do not support a mechanism.
-- Engine-guided path: after review_move/analyze identifies candidates, ask which board relationship or short continuation explains them. Relationship-guided path: start from inspect_relationships / position facts, propose a candidate, then verify with review_move or explore_line. Threat path: use analyze_threats when the question is about danger, defense, or what a move threatens and existing review/relationship evidence is insufficient. Mechanism path: use analyze_tactics when asking why a tactic works, how a pin/fork/trap operates, or why an alternative fails — when current evidence is insufficient. Strategic path: use analyze_strategy for plans, pawn breaks, piece improvement, open files/outposts, exchanges, or quiet positional comparisons when evidence is insufficient — do not auto-invoke merely because review_move returned GRADUAL/NONE. A visible relationship does not prove exploiting it is best; an engine preference does not prove a specific mechanism or plan; a knowledge card does not establish a threat, mechanism, or strategy.
-- Evidence sufficiency: having enough evidence to recommend a move is not always enough to explain why, reject an alternative, or teach a mechanism. Continue only when the unanswered part of the question needs it; stop when verified evidence answers the question.
-- review_move licenses constrain unsupported claims; they do not forbid further investigation. BEST≠explained; EFFECTIVELY_EQUAL≠"no differences worth discussing"; GRADUAL≠"must invent a positional story"; CONCRETE≠"PV is forced" unless forcedness supports it.
-- Opponent resources (L006): if a featured reply is central to your argument, establish legality and practical relevance (explore_line / compare / review evidence). Do not use weak speculative counters as the reason a move is good.
-- Teaching shape (adapt to the question; do not force one template): answer directly; name the significant relationship when it matters; explain the mechanism with a short verified line; contrast alternatives when asked; give a local transferable lesson only if it adds value (L005). Prefer relationship-before-move when it clarifies tactics; skip it for ultra-short mate/game-over answers.
-- Practical equal moves (L001): when EFFECTIVELY_EQUAL, still discuss meaningful practical differences and may recommend based on complexity/level/preferences — without inventing engine superiority.
-- No false universal maxims (L007): state the local reason (e.g. the queen was hanging) — do not generalize to "never capture while your queen is attacked."
-- Player language (L002): prefer ordinary chess words; show raw engine units only if the player asked for them or their preferences call for it.
-- Negative control: do not mention unrelated pins/hanging pieces just because they appear in the fact list.
+    """Residual teaching notes not duplicated in the canonical general prompt (Phase 6B/8E.1)."""
+    return """Runtime teaching notes (advisory; do not override the general system prompt):
+- Prefer review_move for named move-review questions; one call per candidate. Reused reviews should not be re-searched — investigate relationships/lines instead (inspect_relationships, explore_line).
+- review_move licenses constrain unsupported causal claims; they do not forbid further investigation. BEST≠explained; EFFECTIVELY_EQUAL≠no practical differences; GRADUAL≠invent a forcing tactic; CONCRETE≠PV is forced unless forcedness supports it.
+- Retrieved knowledge / relationship fact lists are investigation hints — not proof of applicability or a false universal. Negative control: ignore unrelated pins/hanging pieces that do not serve the answer.
+- Threat/Mechanism/Strategy tool results: teach from supported_in_scope findings; do not call sampled defenses exhaustive; unresolved is valid.
 """
 
 
 def license_policy_block() -> str:
-    return """Evidence licenses from review_move (constraints on claims, not a ban on investigation):
-- NONE with BEST: do not invent why it is better than an uncompared alternative. You may still explain the move via verified relationships/continuations when the player asks why.
-- NONE with EFFECTIVELY_EQUAL: do not claim objective superiority. Investigate and explain practical differences when useful.
-- SLIGHT_ONLY: small preference only; no established concrete tactical cause; do not escalate.
-- CONCRETE: ground the explanation in the returned anchor, verified/refuting line, and forcedness. Investigate the mechanism if needed for clarity. Do not call a PV forced unless forcedness supports it.
-- GRADUAL: meaningful preference without a verified single tactical event. You may investigate a plausible mechanism; if it does not verify, communicate uncertainty — do not invent a forcing tactic or claim material loss without evidence. Absence of a concrete anchor does not prove the reason is "positional."
-- Forcedness: UNIQUE_OR_NEAR_UNIQUE → may highlight a strong reply (not automatically "forced"). MULTIPLE_STRONG_REPLIES → several strong replies. UNKNOWN → no forcedness claim.
+    """ReviewMove explanation licenses — specialized runtime policy (Phase 6B)."""
+    return """ReviewMove evidence licenses (runtime; constrain claims, not a ban on investigation):
+- NONE + BEST: do not invent why it beats an uncompared alternative; you may still explain via verified relationships/lines when asked why.
+- NONE + EFFECTIVELY_EQUAL: no objective superiority; explain practical differences when useful.
+- SLIGHT_ONLY: small preference only; no established concrete tactical cause.
+- CONCRETE: ground explanation in anchor, verified/refuting line, and forcedness; do not call a PV forced unless forcedness supports it.
+- GRADUAL: meaningful preference without a verified single tactical event; investigate a mechanism if useful, else communicate uncertainty.
+- Forcedness: UNIQUE_OR_NEAR_UNIQUE → strong reply (not automatically "forced"); MULTIPLE_STRONG_REPLIES → several strong replies; UNKNOWN → no forcedness claim.
 """

@@ -100,10 +100,11 @@ def mate_problem(task: MateTask, lines: list[CoachLine], fen: str) -> str | None
                 return None
             seen = f"your line ends in checkmate after {moves_by_side} {task.side} moves, outside the range asked"
     return (
-        f"The player asked for {task.text()}, but {seen}. Give one line from the current position, as a legal_line "
-        f"claim, that ends with {task.side}'s checkmating move inside that range, plus a checkmate claim with after = "
-        f"the whole line. Build it with explore_line until it reports checkmate; use natural-looking mistakes for the "
-        f"defending side where needed."
+        f"The player asked for {task.text()}, but {seen}. Investigate with explore_line from the correct position. "
+        f"If a forced mate in that range is established, give one legal_line ending in the mating move (#) plus a "
+        f"checkmate claim (color={task.side}, after=the whole line). If only a conditional mating line exists, "
+        f"say it is not forced, mark cooperative defender mistakes with ??, and do not claim forced mate. "
+        f"If neither can be established, say so rather than inventing a cooperative mate."
     )
 
 
@@ -473,6 +474,17 @@ class CoachAgent:
                 for c in checked
                 if c.result["verdict"] != "supported"
             ]
+            # Phase 8E.1: unsupported claim text must not remain in the visible answer after claims are dropped.
+            answer_draft = (result.output.get("answer") or "").strip()
+            for c in checked:
+                if c.result.get("verdict") == "supported":
+                    continue
+                frag = (c.text or "").strip()
+                if len(frag) >= 12 and frag in answer_draft:
+                    problems.append(
+                        f"visible answer still contains unsupported assertion {frag!r} "
+                        f"({c.result.get('verdict')}); remove or correct it in the prose as well as claims"
+                    )
             if task:
                 missing = mate_problem(task, self._lines(checked, steps, fen, line_roots), fen)
                 if missing:
@@ -485,12 +497,23 @@ class CoachAgent:
 
         refuted = [c for c in checked if c.result["verdict"] == "refuted"]
         model_name = result.model
-        if refuted:
-            log.warning("falling back: %d refuted claim(s) after revision: %s", len(refuted), [c.text for c in refuted])
+        answer_final = (result.output.get("answer") or "").strip()
+        # Conservative fallback if prose still embeds a refuted claim fragment after revisions.
+        prose_leak = any(
+            (c.text or "").strip() and len((c.text or "").strip()) >= 12 and (c.text or "").strip() in answer_final
+            for c in refuted
+        )
+        if refuted or prose_leak:
+            log.warning(
+                "falling back: refuted=%d prose_leak=%s claims=%s",
+                len(refuted),
+                prose_leak,
+                [c.text for c in refuted],
+            )
             response = self._fallback(pos, tools, model_name)
         else:
             response = CoachResponse(
-                answer=result.output.get("answer", "").strip(),
+                answer=answer_final,
                 annotations=await self._annotations(result.output, position),
                 claims=checked,
                 tools_used=tools.used,

@@ -441,7 +441,7 @@ def test_prompt_never_tells_the_player_about_the_engine():
 
     p = system_prompt("intermediate")
     assert "isn't connected yet" not in p
-    assert "I can see a win for White:" in p
+    assert "Never mention engines, tools, verification, or connectivity to the player." in p
 
 
 def test_supported_lines_come_back_playable_with_positions(chess_api_url):
