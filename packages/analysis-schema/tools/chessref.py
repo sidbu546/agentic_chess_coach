@@ -346,10 +346,12 @@ def game(req: dict) -> dict:
         for i, child in enumerate(node.variations):
             counter[0] += 1
             nid = f"n{counter[0]}"
+            comment = getattr(child, "comment", None) or None
+            nags = sorted(getattr(child, "nags", ()) or ())
             entry = {"id": nid, "parent_id": parent_id, "ply": child.ply(),
                      "move": move_obj(node.board(), child.move), "fen_after": child.board().fen(),
                      "position": ref_of(child.board()), "is_mainline": mainline and i == 0,
-                     "children": [], "comment": child.comment or None, "nags": sorted(child.nags)}
+                     "children": [], "comment": comment, "nags": nags}
             nodes.append(entry)
             if parent_id is not None:
                 next(n for n in nodes if n["id"] == parent_id)["children"].append(nid)

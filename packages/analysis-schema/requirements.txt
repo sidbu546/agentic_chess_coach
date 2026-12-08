@@ -1,4 +1,5 @@
-chess>=1.10
+# Pin with the chess-engine service: chess 2.x removed ChildNode.comment and breaks /v1/game.
+chess==1.11.2
 jsonschema>=4.21
 referencing>=0.35
 PyYAML>=6.0

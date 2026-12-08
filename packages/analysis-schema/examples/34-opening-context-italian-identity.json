@@ -334,15 +334,14 @@
       ],
       "llm_calls": 0,
       "stockfish_searches": 0,
-      "timing_ms": 1.98,
       "fingerprint_cache": {
-        "size": 1,
+        "size": 12,
         "max_items": 512,
         "hits": 0,
-        "misses": 1
+        "misses": 0
       },
       "phase_7a_available": false,
-      "serialized_bytes": 7736,
+      "serialized_bytes": 7739,
       "board_opening": {
         "status": "exact_named",
         "exact": [
@@ -411,8 +410,7 @@
     "meta": {
       "llm_calls": 0,
       "stockfish_searches": 0,
-      "timing_ms": 1227.86,
-      "package_bytes": 7736,
+      "package_bytes": 7739,
       "prompt_context_bytes": 1304,
       "projection": "opening_identification",
       "execution_path": "direct_lookup",

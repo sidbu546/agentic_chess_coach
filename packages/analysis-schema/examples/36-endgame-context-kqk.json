@@ -18,7 +18,515 @@
     "package": {
       "schema": "endgame_context_v8b",
       "projection": "position_technique",
-      "fixture": true
+      "errors": [],
+      "displayed_position": {
+        "fen": "4k3/8/8/8/8/4K3/8/7Q w - - 0 1",
+        "piece_count": 3,
+        "side_to_move": "white",
+        "game_status": {
+          "state": "ongoing",
+          "is_game_over": false,
+          "in_check": false,
+          "winner": null,
+          "claimable_draws": []
+        }
+      },
+      "requested_theoretical_reference": null,
+      "recognition": {
+        "signature": {
+          "piece_count": 3,
+          "white_code": "KQ",
+          "black_code": "K",
+          "absolute_key": "KQvK",
+          "attacker_color": "white",
+          "attacker_code": "KQ",
+          "defender_code": "K",
+          "relative_key": "KQvK",
+          "is_pawnless": true,
+          "only_kings": false
+        },
+        "roles": {
+          "attacker": "white",
+          "defender": "black",
+          "side_to_move_is_attacker": true,
+          "signature": {
+            "piece_count": 3,
+            "white_code": "KQ",
+            "black_code": "K",
+            "absolute_key": "KQvK",
+            "attacker_color": "white",
+            "attacker_code": "KQ",
+            "defender_code": "K",
+            "relative_key": "KQvK",
+            "is_pawnless": true,
+            "only_kings": false
+          }
+        },
+        "patterns": [
+          {
+            "pattern_id": "kqk_basic",
+            "title": "Kqk Basic",
+            "tier": "exact_canonical",
+            "evidence": {
+              "matched_fen": "4k3/8/8/8/8/4K3/8/7Q w - -"
+            },
+            "failed_preconditions": [],
+            "notes": "Exact curated teaching reference FEN match."
+          },
+          {
+            "pattern_id": "kq_mate",
+            "title": "King and Queen Mate",
+            "tier": "verified_pattern",
+            "evidence": {
+              "material": "KQvK",
+              "defender_edge": {
+                "square": "e8",
+                "on_edge": true,
+                "on_corner": false,
+                "file": 4,
+                "rank": 7
+              }
+            },
+            "failed_preconditions": [],
+            "notes": "KQ vs K material present. Technique progress is separate."
+          },
+          {
+            "pattern_id": "lucena",
+            "title": "Lucena",
+            "tier": "no_match",
+            "evidence": {},
+            "failed_preconditions": [
+              "material_not_KRPvKR"
+            ],
+            "notes": "Material signature alone is never Lucena."
+          },
+          {
+            "pattern_id": "philidor",
+            "title": "Philidor",
+            "tier": "no_match",
+            "evidence": {},
+            "failed_preconditions": [
+              "material_not_KRPvKR"
+            ],
+            "notes": ""
+          },
+          {
+            "pattern_id": "opposition",
+            "title": "Opposition",
+            "tier": "no_match",
+            "evidence": {
+              "applicable": true,
+              "kings_on_same_file": true,
+              "kings_on_same_rank": false,
+              "file_distance": 0,
+              "rank_distance": 5,
+              "chebyshev": 5,
+              "direct_opposition": false,
+              "distant_opposition": false,
+              "side_to_move": "white",
+              "notes": "Opposition geometry only; key-square access and tempi decide conversion."
+            },
+            "failed_preconditions": [
+              "no_opposition_geometry"
+            ],
+            "notes": ""
+          },
+          {
+            "pattern_id": "key_squares",
+            "title": "Key Squares",
+            "tier": "no_match",
+            "evidence": {},
+            "failed_preconditions": [
+              "not_kpk"
+            ],
+            "notes": ""
+          },
+          {
+            "pattern_id": "square_rule",
+            "title": "Square Rule",
+            "tier": "no_match",
+            "evidence": {},
+            "failed_preconditions": [
+              "no_passed_pawn"
+            ],
+            "notes": ""
+          },
+          {
+            "pattern_id": "wrong_bishop_rook_pawn",
+            "title": "Wrong-Colored Bishop & Rook Pawn",
+            "tier": "no_match",
+            "evidence": {},
+            "failed_preconditions": [
+              "material"
+            ],
+            "notes": ""
+          }
+        ],
+        "opposition": {
+          "applicable": true,
+          "kings_on_same_file": true,
+          "kings_on_same_rank": false,
+          "file_distance": 0,
+          "rank_distance": 5,
+          "chebyshev": 5,
+          "direct_opposition": false,
+          "distant_opposition": false,
+          "side_to_move": "white",
+          "notes": "Opposition geometry only; key-square access and tempi decide conversion."
+        },
+        "passed_pawns_attacker": [],
+        "connected_passed_attacker": [],
+        "wrong_bishop": null,
+        "limitations": [
+          "Recognition alone does not imply a theoretical win/draw/loss.",
+          "Approximate pattern matches must not be treated as exact named-position claims.",
+          "Tablebase outcomes are separate from named pattern claims."
+        ],
+        "notes": "Recognition is geometric/material only. It does not establish theoretical outcomes or technique success against best defense."
+      },
+      "retrieval": {
+        "displayed_board": [
+          {
+            "kind": "current_board_applicable",
+            "match_tier": "verified_pattern",
+            "reasons": [
+              "hard_predicates_satisfied"
+            ],
+            "failed_hard_predicates": [],
+            "technique": {
+              "id": "kq_mate",
+              "title": "King and Queen Mate",
+              "summary": "Drive the defending king to the edge/corner, coordinate king support, deliver mate.",
+              "category": "elementary_mate",
+              "applicability_band": "current_board",
+              "conceptual_explanation": "With king and queen versus lone king, the winning plan is to restrict the defending king with the queen (often cutting ranks/files), bring the attacking king up to support, and mate on the edge. Avoid stalemate when the defender has no legal moves but is not in check.",
+              "overall_objective": "Checkmate the lone king with king and queen.",
+              "material_constraints": [
+                "KQvK"
+              ],
+              "required_pattern_ids": [
+                "kq_mate"
+              ],
+              "required_pattern_min_tier": "verified_pattern",
+              "forbidden_pattern_notes": [],
+              "attacker_role": "material_advantage_side",
+              "defender_role": "defending_side",
+              "subgoals": [
+                {
+                  "id": "restrict_king",
+                  "title": "Restrict defending king",
+                  "description": "Cut ranks/files to shrink the box.",
+                  "progress_predicate": "kq_restrict",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                },
+                {
+                  "id": "coordinate_king",
+                  "title": "Coordinate attacking king",
+                  "description": "Bring king close enough to support mate.",
+                  "progress_predicate": "kq_king_near",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                },
+                {
+                  "id": "avoid_stalemate",
+                  "title": "Maintain rook-safe / avoid stalemate",
+                  "description": "Keep the defender legal moves or in check.",
+                  "progress_predicate": "kq_not_stalemate_risk",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                },
+                {
+                  "id": "edge_confinement",
+                  "title": "Establish edge confinement",
+                  "description": "Defender on edge or corner.",
+                  "progress_predicate": "kq_on_edge",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                },
+                {
+                  "id": "deliver_mate",
+                  "title": "Execute mate",
+                  "description": "Mating configuration available or delivered.",
+                  "progress_predicate": "kq_mate_ready",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                }
+              ],
+              "prerequisites": [],
+              "candidate_maneuver_classes": [
+                "queen_cutoff_moves",
+                "king_approach",
+                "mating_checks"
+              ],
+              "progress_indicators": [
+                "defender_edge",
+                "queen_cutoff",
+                "king_proximity"
+              ],
+              "defensive_resources": [
+                "stalemate_traps",
+                "centralize_while_possible"
+              ],
+              "alternative_approaches": [],
+              "invalidating_conditions": [],
+              "common_mistakes": [
+                "stalemate_with_queen_too_close",
+                "queen_checks_without_king"
+              ],
+              "illustrative_position_ids": [
+                "pos_kqk_basic",
+                "pos_kqk_edge"
+              ],
+              "trajectory_ids": [
+                "traj_kqk_restrict"
+              ],
+              "question_tags": [
+                "queen mate",
+                "KQK",
+                "king and queen"
+              ],
+              "needs_live_investigation": false,
+              "tier": 1,
+              "has_deterministic_progress": true,
+              "provenance": {
+                "type": "established_conceptual",
+                "notes": "Standard elementary mating technique."
+              },
+              "validation_status": "ESTABLISHED_CONCEPTUAL",
+              "version": "1"
+            }
+          }
+        ],
+        "requested_reference": [
+          {
+            "kind": "current_board_applicable",
+            "match_tier": "verified_pattern",
+            "reasons": [
+              "question_tag_and_board_match"
+            ],
+            "failed_hard_predicates": [],
+            "technique": {
+              "id": "kq_mate",
+              "title": "King and Queen Mate",
+              "summary": "Drive the defending king to the edge/corner, coordinate king support, deliver mate.",
+              "category": "elementary_mate",
+              "applicability_band": "current_board",
+              "conceptual_explanation": "With king and queen versus lone king, the winning plan is to restrict the defending king with the queen (often cutting ranks/files), bring the attacking king up to support, and mate on the edge. Avoid stalemate when the defender has no legal moves but is not in check.",
+              "overall_objective": "Checkmate the lone king with king and queen.",
+              "material_constraints": [
+                "KQvK"
+              ],
+              "required_pattern_ids": [
+                "kq_mate"
+              ],
+              "required_pattern_min_tier": "verified_pattern",
+              "forbidden_pattern_notes": [],
+              "attacker_role": "material_advantage_side",
+              "defender_role": "defending_side",
+              "subgoals": [
+                {
+                  "id": "restrict_king",
+                  "title": "Restrict defending king",
+                  "description": "Cut ranks/files to shrink the box.",
+                  "progress_predicate": "kq_restrict",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                },
+                {
+                  "id": "coordinate_king",
+                  "title": "Coordinate attacking king",
+                  "description": "Bring king close enough to support mate.",
+                  "progress_predicate": "kq_king_near",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                },
+                {
+                  "id": "avoid_stalemate",
+                  "title": "Maintain rook-safe / avoid stalemate",
+                  "description": "Keep the defender legal moves or in check.",
+                  "progress_predicate": "kq_not_stalemate_risk",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                },
+                {
+                  "id": "edge_confinement",
+                  "title": "Establish edge confinement",
+                  "description": "Defender on edge or corner.",
+                  "progress_predicate": "kq_on_edge",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                },
+                {
+                  "id": "deliver_mate",
+                  "title": "Execute mate",
+                  "description": "Mating configuration available or delivered.",
+                  "progress_predicate": "kq_mate_ready",
+                  "prerequisites": [],
+                  "revisit_allowed": true
+                }
+              ],
+              "prerequisites": [],
+              "candidate_maneuver_classes": [
+                "queen_cutoff_moves",
+                "king_approach",
+                "mating_checks"
+              ],
+              "progress_indicators": [
+                "defender_edge",
+                "queen_cutoff",
+                "king_proximity"
+              ],
+              "defensive_resources": [
+                "stalemate_traps",
+                "centralize_while_possible"
+              ],
+              "alternative_approaches": [],
+              "invalidating_conditions": [],
+              "common_mistakes": [
+                "stalemate_with_queen_too_close",
+                "queen_checks_without_king"
+              ],
+              "illustrative_position_ids": [
+                "pos_kqk_basic",
+                "pos_kqk_edge"
+              ],
+              "trajectory_ids": [
+                "traj_kqk_restrict"
+              ],
+              "question_tags": [
+                "queen mate",
+                "KQK",
+                "king and queen"
+              ],
+              "needs_live_investigation": false,
+              "tier": 1,
+              "has_deterministic_progress": true,
+              "provenance": {
+                "type": "established_conceptual",
+                "notes": "Standard elementary mating technique."
+              },
+              "validation_status": "ESTABLISHED_CONCEPTUAL",
+              "version": "1"
+            }
+          }
+        ],
+        "general": [],
+        "notes": [
+          "Question tags never override failed hard board predicates for current_board claims.",
+          "Named pattern claims are separate from tablebase outcomes."
+        ]
+      },
+      "milestones": [
+        {
+          "technique_id": "kq_mate",
+          "applicable": true,
+          "milestones": [
+            {
+              "subgoal_id": "restrict_king",
+              "title": "Restrict defending king",
+              "status": "pending",
+              "evidence": {
+                "queen": "h1",
+                "square": "e8",
+                "on_edge": true,
+                "on_corner": false,
+                "file": 4,
+                "rank": 7
+              },
+              "notes": "No queen rank/file cut yet."
+            },
+            {
+              "subgoal_id": "coordinate_king",
+              "title": "Coordinate attacking king",
+              "status": "pending",
+              "evidence": {
+                "distance": 5
+              },
+              "notes": "King still far."
+            },
+            {
+              "subgoal_id": "avoid_stalemate",
+              "title": "Maintain rook-safe / avoid stalemate",
+              "status": "achieved",
+              "evidence": {
+                "stalemate": false
+              },
+              "notes": "No immediate stalemate flag."
+            },
+            {
+              "subgoal_id": "edge_confinement",
+              "title": "Establish edge confinement",
+              "status": "achieved",
+              "evidence": {
+                "square": "e8",
+                "on_edge": true,
+                "on_corner": false,
+                "file": 4,
+                "rank": 7
+              },
+              "notes": "Defender on edge/corner."
+            },
+            {
+              "subgoal_id": "deliver_mate",
+              "title": "Execute mate",
+              "status": "pending",
+              "evidence": {},
+              "notes": "No immediate mate found among legal moves."
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "tablebase": null,
+      "candidates": null,
+      "trajectories": [
+        {
+          "id": "traj_kqk_restrict",
+          "start_fen": "4k3/8/8/8/8/4K3/8/7Q w - - 0 1",
+          "moves_uci": [
+            "h1e4",
+            "e8d8",
+            "e4d4"
+          ],
+          "label": "illustrative_teaching",
+          "title": "Queen approaches to cut ranks",
+          "technique_id": "kq_mate",
+          "stops_at_milestone": "restrict_king",
+          "alternative_defense_uci": null,
+          "notes": "Illustrative only \u2014 not a complete forced mate line.",
+          "provenance": {
+            "type": "independently_checked_example"
+          },
+          "replay_errors": [],
+          "legal_replay_ok": true
+        }
+      ],
+      "uncertainty": [
+        "Recognition \u2260 theoretical outcome.",
+        "Named pattern \u2260 tablebase WDL.",
+        "WDL preservation \u2260 unconditional actual-game win under 50-move rules.",
+        "Actual-clock interpretation for DTZ remains unresolved unless history is complete.",
+        "Incomplete move coverage cannot establish uniqueness."
+      ],
+      "provenance_policy": {
+        "library": {
+          "technique_count": 28,
+          "tier1": 14,
+          "tier2": 11,
+          "tier3": 3,
+          "with_deterministic_progress": 8
+        },
+        "notes": [
+          "Mechanical legality and WDL agreement do not prove a technique explanation is correct.",
+          "Provenance types are record-level; do not invent citations or expert review."
+        ]
+      },
+      "probe_budget": {
+        "max_probes": 8,
+        "used": 0,
+        "notes": []
+      }
     },
     "prompt_context": {
       "schema": "endgame_context_prompt_v8b",
@@ -26,24 +534,297 @@
       "displayed_position": {
         "fen": "4k3/8/8/8/8/4K3/8/7Q w - - 0 1",
         "piece_count": 3,
-        "side_to_move": "white"
+        "side_to_move": "white",
+        "game_status": {
+          "state": "ongoing",
+          "is_game_over": false,
+          "in_check": false,
+          "winner": null,
+          "claimable_draws": []
+        }
       },
-      "signature": {
-        "relative_key": "KQvK",
-        "piece_count": 3
-      },
+      "requested_theoretical_reference": null,
       "uncertainty": [
-        "Recognition ≠ theoretical outcome.",
-        "Named pattern ≠ tablebase WDL."
+        "Recognition \u2260 theoretical outcome.",
+        "Named pattern \u2260 tablebase WDL.",
+        "WDL preservation \u2260 unconditional actual-game win under 50-move rules.",
+        "Actual-clock interpretation for DTZ remains unresolved unless history is complete.",
+        "Incomplete move coverage cannot establish uniqueness."
+      ],
+      "probe_budget": {
+        "max_probes": 8,
+        "used": 0,
+        "notes": []
+      },
+      "errors": [],
+      "signature": {
+        "piece_count": 3,
+        "white_code": "KQ",
+        "black_code": "K",
+        "absolute_key": "KQvK",
+        "attacker_color": "white",
+        "attacker_code": "KQ",
+        "defender_code": "K",
+        "relative_key": "KQvK",
+        "is_pawnless": true,
+        "only_kings": false
+      },
+      "roles": {
+        "attacker": "white",
+        "defender": "black",
+        "side_to_move_is_attacker": true,
+        "signature": {
+          "piece_count": 3,
+          "white_code": "KQ",
+          "black_code": "K",
+          "absolute_key": "KQvK",
+          "attacker_color": "white",
+          "attacker_code": "KQ",
+          "defender_code": "K",
+          "relative_key": "KQvK",
+          "is_pawnless": true,
+          "only_kings": false
+        }
+      },
+      "patterns": [
+        {
+          "pattern_id": "kqk_basic",
+          "title": "Kqk Basic",
+          "tier": "exact_canonical",
+          "evidence": {
+            "matched_fen": "4k3/8/8/8/8/4K3/8/7Q w - -"
+          },
+          "failed_preconditions": [],
+          "notes": "Exact curated teaching reference FEN match."
+        },
+        {
+          "pattern_id": "kq_mate",
+          "title": "King and Queen Mate",
+          "tier": "verified_pattern",
+          "evidence": {
+            "material": "KQvK",
+            "defender_edge": {
+              "square": "e8",
+              "on_edge": true,
+              "on_corner": false,
+              "file": 4,
+              "rank": 7
+            }
+          },
+          "failed_preconditions": [],
+          "notes": "KQ vs K material present. Technique progress is separate."
+        }
+      ],
+      "techniques": [
+        {
+          "kind": "current_board_applicable",
+          "match_tier": "verified_pattern",
+          "reasons": [
+            "hard_predicates_satisfied"
+          ],
+          "failed_hard_predicates": [],
+          "technique": {
+            "id": "kq_mate",
+            "title": "King and Queen Mate",
+            "summary": "Drive the defending king to the edge/corner, coordinate king support, deliver mate.",
+            "category": "elementary_mate",
+            "applicability_band": "current_board",
+            "conceptual_explanation": "With king and queen versus lone king, the winning plan is to restrict the defending king with the queen (often cutting ranks/files), bring the attacking king up to support, and mate on the edge. Avoid stalemate when the defender has no legal moves but is not in check.",
+            "overall_objective": "Checkmate the lone king with king and queen.",
+            "material_constraints": [
+              "KQvK"
+            ],
+            "required_pattern_ids": [
+              "kq_mate"
+            ],
+            "required_pattern_min_tier": "verified_pattern",
+            "forbidden_pattern_notes": [],
+            "attacker_role": "material_advantage_side",
+            "defender_role": "defending_side",
+            "subgoals": [
+              {
+                "id": "restrict_king",
+                "title": "Restrict defending king",
+                "description": "Cut ranks/files to shrink the box.",
+                "progress_predicate": "kq_restrict",
+                "prerequisites": [],
+                "revisit_allowed": true
+              },
+              {
+                "id": "coordinate_king",
+                "title": "Coordinate attacking king",
+                "description": "Bring king close enough to support mate.",
+                "progress_predicate": "kq_king_near",
+                "prerequisites": [],
+                "revisit_allowed": true
+              },
+              {
+                "id": "avoid_stalemate",
+                "title": "Maintain rook-safe / avoid stalemate",
+                "description": "Keep the defender legal moves or in check.",
+                "progress_predicate": "kq_not_stalemate_risk",
+                "prerequisites": [],
+                "revisit_allowed": true
+              },
+              {
+                "id": "edge_confinement",
+                "title": "Establish edge confinement",
+                "description": "Defender on edge or corner.",
+                "progress_predicate": "kq_on_edge",
+                "prerequisites": [],
+                "revisit_allowed": true
+              },
+              {
+                "id": "deliver_mate",
+                "title": "Execute mate",
+                "description": "Mating configuration available or delivered.",
+                "progress_predicate": "kq_mate_ready",
+                "prerequisites": [],
+                "revisit_allowed": true
+              }
+            ],
+            "prerequisites": [],
+            "candidate_maneuver_classes": [
+              "queen_cutoff_moves",
+              "king_approach",
+              "mating_checks"
+            ],
+            "progress_indicators": [
+              "defender_edge",
+              "queen_cutoff",
+              "king_proximity"
+            ],
+            "defensive_resources": [
+              "stalemate_traps",
+              "centralize_while_possible"
+            ],
+            "alternative_approaches": [],
+            "invalidating_conditions": [],
+            "common_mistakes": [
+              "stalemate_with_queen_too_close",
+              "queen_checks_without_king"
+            ],
+            "illustrative_position_ids": [
+              "pos_kqk_basic",
+              "pos_kqk_edge"
+            ],
+            "trajectory_ids": [
+              "traj_kqk_restrict"
+            ],
+            "question_tags": [
+              "queen mate",
+              "KQK",
+              "king and queen"
+            ],
+            "needs_live_investigation": false,
+            "tier": 1,
+            "has_deterministic_progress": true,
+            "provenance": {
+              "type": "established_conceptual",
+              "notes": "Standard elementary mating technique."
+            },
+            "validation_status": "ESTABLISHED_CONCEPTUAL",
+            "version": "1"
+          }
+        }
+      ],
+      "milestones": [
+        {
+          "technique_id": "kq_mate",
+          "applicable": true,
+          "milestones": [
+            {
+              "subgoal_id": "restrict_king",
+              "title": "Restrict defending king",
+              "status": "pending",
+              "evidence": {
+                "queen": "h1",
+                "square": "e8",
+                "on_edge": true,
+                "on_corner": false,
+                "file": 4,
+                "rank": 7
+              },
+              "notes": "No queen rank/file cut yet."
+            },
+            {
+              "subgoal_id": "coordinate_king",
+              "title": "Coordinate attacking king",
+              "status": "pending",
+              "evidence": {
+                "distance": 5
+              },
+              "notes": "King still far."
+            },
+            {
+              "subgoal_id": "avoid_stalemate",
+              "title": "Maintain rook-safe / avoid stalemate",
+              "status": "achieved",
+              "evidence": {
+                "stalemate": false
+              },
+              "notes": "No immediate stalemate flag."
+            },
+            {
+              "subgoal_id": "edge_confinement",
+              "title": "Establish edge confinement",
+              "status": "achieved",
+              "evidence": {
+                "square": "e8",
+                "on_edge": true,
+                "on_corner": false,
+                "file": 4,
+                "rank": 7
+              },
+              "notes": "Defender on edge/corner."
+            },
+            {
+              "subgoal_id": "deliver_mate",
+              "title": "Execute mate",
+              "status": "pending",
+              "evidence": {},
+              "notes": "No immediate mate found among legal moves."
+            }
+          ],
+          "notes": []
+        }
+      ],
+      "tablebase": null,
+      "trajectories": [
+        {
+          "id": "traj_kqk_restrict",
+          "start_fen": "4k3/8/8/8/8/4K3/8/7Q w - - 0 1",
+          "moves_uci": [
+            "h1e4",
+            "e8d8",
+            "e4d4"
+          ],
+          "label": "illustrative_teaching",
+          "title": "Queen approaches to cut ranks",
+          "technique_id": "kq_mate",
+          "stops_at_milestone": "restrict_king",
+          "alternative_defense_uci": null,
+          "notes": "Illustrative only \u2014 not a complete forced mate line.",
+          "provenance": {
+            "type": "independently_checked_example"
+          },
+          "replay_errors": [],
+          "legal_replay_ok": true
+        }
+      ],
+      "limitations": [
+        "Recognition alone does not imply a theoretical win/draw/loss.",
+        "Approximate pattern matches must not be treated as exact named-position claims.",
+        "Tablebase outcomes are separate from named pattern claims."
       ]
     },
-    "prompt_text": "Endgame context projection: position_technique\nFEN: 4k3/8/8/8/8/4K3/8/7Q w - - 0 1\nMaterial: KQvK",
+    "prompt_text": "Endgame context projection: position_technique\nFEN: 4k3/8/8/8/8/4K3/8/7Q w - - 0 1\nMaterial: KQvK\n- King and Queen Mate: Drive the defending king to the edge/corner, coordinate king support, deliver mate.\nUncertainty: Recognition \u2260 theoretical outcome.; Named pattern \u2260 tablebase WDL.; WDL preservation \u2260 unconditional actual-game win under 50-move rules.",
     "meta": {
       "stockfish_searches": 0,
       "llm_calls": 0,
-      "timing_ms": 0,
       "projection": "position_technique",
-      "fixture": true
+      "serialized_prompt_bytes": 6471,
+      "serialized_package_bytes": 11645
     }
   }
 }

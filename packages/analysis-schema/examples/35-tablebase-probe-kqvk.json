@@ -44,9 +44,14 @@
       "ep_capture_legal": false,
       "syzygy_castling_ineligible": false,
       "eligible_for_probe": true,
-      "reasons": ["example fixture; actual coverage depends on installed tables"]
+      "reasons": [
+        "geometrically eligible under configured limit; coverage still depends on installed/remote tables"
+      ]
     },
-    "coverage": { "status": "not_configured", "detail": "fixture_placeholder" },
+    "coverage": {
+      "status": "not_configured",
+      "detail": "local_not_configured; remote_disabled"
+    },
     "probe_status": "provider_unavailable",
     "provider": "none",
     "raw_outcome": {
@@ -61,10 +66,21 @@
       "outcome_class": "unavailable",
       "perspective": "side_to_move",
       "claim_license": "unavailable",
-      "notes": ["Fixture placeholder when no tables are installed in CI."]
+      "notes": [
+        "local_not_configured",
+        "remote_disabled"
+      ]
     },
-    "perspective": { "provider": "side_to_move", "side_to_move": "white" },
-    "metrics_available": { "wdl": false, "dtz": false, "precise_dtz": false, "dtm": false },
+    "perspective": {
+      "provider": "side_to_move",
+      "side_to_move": "white"
+    },
+    "metrics_available": {
+      "wdl": false,
+      "dtz": false,
+      "precise_dtz": false,
+      "dtm": false
+    },
     "clock": {
       "halfmove_clock": 0,
       "fifty_move_sensitive": false,
@@ -75,17 +91,38 @@
     "moves": [],
     "completeness": "none",
     "unique_winning_move": null,
-    "provenance": { "providers_attempted": ["fixture"], "evidence_id": "fixture:35" },
+    "provenance": {
+      "providers_attempted": [
+        "local_not_configured",
+        "remote_disabled"
+      ],
+      "evidence_id": "tb:none:8/8/8/8/8/4k3/8/4KQ2 w - - 0 1"
+    },
     "limitations": [
       "Tablebase evidence is optional and distinct from Stockfish estimates.",
-      "Example fixture does not claim an exact WDL without installed tables."
+      "DTZ is not distance to checkmate.",
+      "Raw WDL is not automatically the actual-game outcome under the current halfmove clock / history.",
+      "local_not_configured",
+      "remote_disabled"
     ],
     "failure": "provider_unavailable",
     "meta": {
       "stockfish_searches": 0,
       "llm_calls": 0,
-      "timing_ms": 0,
-      "fixture": true
+      "probe_budget": {
+        "max_probes": 16,
+        "used": 0,
+        "notes": []
+      },
+      "cache": {
+        "size": 0,
+        "hits": 0,
+        "misses": 0,
+        "max": 512
+      },
+      "configured_local_piece_limit": 5,
+      "remote_enabled": false,
+      "serialized_hint_bytes": null
     }
   }
 }

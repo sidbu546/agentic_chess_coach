@@ -81,8 +81,8 @@ def parse_pgn(text: str) -> ParsedGame:
             fen_after=after.fen(),
             history=history,
             is_mainline=parent_on_mainline and index == 0,
-            comment=child.comment or None,
-            nags=tuple(sorted(child.nags)),
+            comment=(getattr(child, "comment", None) or None),
+            nags=tuple(sorted(getattr(child, "nags", ()) or ())),
         )
         nodes.append(node)
         by_id[node.id] = node

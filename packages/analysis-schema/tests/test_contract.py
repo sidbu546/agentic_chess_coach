@@ -25,7 +25,10 @@ import schema as contract  # noqa: E402
 EXAMPLES = [json.loads(p.read_text()) for p in sorted((ROOT / "examples").glob("*.json"))]
 IDS = [e["name"] for e in EXAMPLES]
 BASE = os.environ.get("CONTRACT_BASE_URL", "").rstrip("/")
-RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game", "/v1/opening-context", "/v1/endgame-context", "/v1/tablebase-probe"}
+# Exact byte-for-byte match only for pure rules endpoints. Opening/endgame/tablebase
+# responses include volatile meta (timings, cache hits, serialized sizes); those are
+# covered by check_semantics + schema validation instead.
+RULES_PATHS = {"/v1/position", "/v1/move", "/v1/game"}
 
 
 # ------------------------------------------------------------------ helpers
@@ -200,6 +203,23 @@ def same_unordered(a: list, b: list) -> bool:
     return sorted(map(key, a)) == sorted(map(key, b))
 
 
+def strip_volatile(obj):
+    """Drop non-deterministic timing/cache counters before exact rules comparisons."""
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if k in ("timing_ms", "timings_ms", "provider_latency_ms"):
+                continue
+            if k in ("hits", "misses") and isinstance(v, int):
+                # fingerprint_cache / probe cache counters accumulate across requests
+                continue
+            out[k] = strip_volatile(v)
+        return out
+    if isinstance(obj, list):
+        return [strip_volatile(x) for x in obj]
+    return obj
+
+
 live = pytest.mark.skipif(not BASE, reason="set CONTRACT_BASE_URL to test a running server")
 
 
@@ -217,7 +237,7 @@ def test_live_server(example):
     expected = example["response"]
     if example["path"] in RULES_PATHS:
         # rules output is deterministic: it must match the example (facts in any order)
-        exp, got = dict(expected), dict(body)
+        exp, got = strip_volatile(dict(expected)), strip_volatile(dict(body))
         if "facts" in exp:
             assert same_unordered(got.pop("facts"), exp.pop("facts")), "facts differ from the example"
         assert got == exp
