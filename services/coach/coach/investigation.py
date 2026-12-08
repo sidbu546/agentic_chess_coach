@@ -72,6 +72,18 @@ class InvestigationState:
     opening_skill_calls: int = 0
     opening_max_skill_calls: int = 2
     opening_budget_notes: list[str] = field(default_factory=list)
+    # Phase 8C endgame-mode budgets (shared request-level; nested TB reuses ProbeBudget server-side)
+    endgame_path: str | None = None
+    endgame_fetches: int = 0
+    endgame_max_fetches: int = 1
+    endgame_tb_probes: int = 0
+    endgame_max_tb_probes: int = 4
+    endgame_skill_calls: int = 0
+    endgame_max_skill_calls: int = 2
+    endgame_budget_notes: list[str] = field(default_factory=list)
+    endgame_escalations: list[str] = field(default_factory=list)
+    endgame_escalation_granted: bool = False
+    tablebase_cache: dict[str, dict[str, Any]] = field(default_factory=dict)  # fen → probe body
 
     def opening_skill_allowed(self) -> bool:
         """Enforce opening-mode skill budgets.
@@ -95,6 +107,65 @@ class InvestigationState:
     def record_opening_skill(self, name: str) -> None:
         self.opening_skill_calls += 1
         self.opening_budget_notes.append(f"skill:{name}")
+
+    def endgame_skill_allowed(self) -> bool:
+        """Enforce endgame-mode skill budgets.
+
+        - ``factual_direct`` / ``conceptual_technique``: only after explicit escalation grant
+        - ``tablebase_supported``: skills only if escalated or max_skill_calls > 0
+        - ``engine_assisted``: up to endgame_max_skill_calls
+        - unset/none: no endgame-specific gate
+        """
+        if self.endgame_path in {None, "none"}:
+            return True
+        if self.endgame_path == "factual_direct" and not self.endgame_escalation_granted:
+            return False
+        if self.endgame_path == "conceptual_technique" and self.endgame_max_skill_calls <= 0 and not self.endgame_escalation_granted:
+            return False
+        if self.endgame_skill_calls >= self.endgame_max_skill_calls:
+            self.endgame_budget_notes.append("endgame skill budget exhausted")
+            return False
+        return True
+
+    def record_endgame_skill(self, name: str) -> None:
+        self.endgame_skill_calls += 1
+        self.endgame_budget_notes.append(f"skill:{name}")
+
+    def grant_endgame_escalation(self, reason: str, *, skill_calls: int = 1) -> bool:
+        """Bounded one-shot escalation; refuses loops / empty reasons / exhausted budgets."""
+        if not reason or not reason.strip():
+            self.endgame_budget_notes.append("escalation refused: empty reason")
+            return False
+        if self.endgame_escalation_granted:
+            self.endgame_budget_notes.append("escalation refused: already granted")
+            return False
+        if len(self.endgame_escalations) >= 1:
+            self.endgame_budget_notes.append("escalation refused: loop guard")
+            return False
+        # Provisional concept flags alone are not sufficient — caller must pass a concrete reason code.
+        provisional_only = reason.strip().lower() in {
+            "provisional",
+            "needs_live_investigation",
+            "uncertain",
+        }
+        if provisional_only:
+            self.endgame_budget_notes.append("escalation refused: provisional flag alone")
+            return False
+        self.endgame_escalation_granted = True
+        self.endgame_escalations.append(reason.strip()[:200])
+        self.endgame_max_skill_calls = max(self.endgame_max_skill_calls, max(1, skill_calls))
+        self.endgame_budget_notes.append(f"escalation_granted:{reason.strip()[:120]}")
+        return True
+
+    def tb_probe_allowed(self) -> bool:
+        if self.endgame_tb_probes >= self.endgame_max_tb_probes:
+            self.endgame_budget_notes.append("tablebase probe budget exhausted")
+            return False
+        return True
+
+    def record_tb_probe(self, fen_key: str, note: str = "") -> None:
+        self.endgame_tb_probes += 1
+        self.endgame_budget_notes.append(note or f"tb_probe:{fen_key[:24]}")
 
     def note_hypothesis(
         self,

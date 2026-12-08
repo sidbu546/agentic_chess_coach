@@ -292,6 +292,16 @@ class ClaimChecker:
                 return {"id": cid, "type": t, "file": raw["file"], "open_for": raw.get("open_for")}
             need("color")
             return {"id": cid, "type": t, "color": raw["color"], "file": raw["file"]}
+        if t == "tablebase_wdl":
+            need("wdl")
+            wdl = int(raw["wdl"])
+            if wdl not in (-2, -1, 0, 1, 2):
+                raise Unresolved("unverifiable", f"wdl must be in -2..2, got {wdl}")
+            return {"id": cid, "type": t, "wdl": wdl, "perspective": "side_to_move"}
+        if t in ("outcome_preserving_move", "outcome_worsening_move", "tablebase_unique_winning_move"):
+            need("move")
+            uci = await self._uci(pos, raw["move"])
+            return {"id": cid, "type": t, "move": uci}
         raise Unresolved("unverifiable", f"unknown claim type {t!r}")
 
 
@@ -331,6 +341,10 @@ def describe(raw: dict[str, Any], line: list[str]) -> str:
         "doubled_pawns": lambda: f"{g('color')} has doubled {g('file')}-pawns",
         "isolated_pawn": lambda: f"the pawn on {g('square')} is isolated",
         "passed_pawn": lambda: f"the pawn on {g('square')} is passed",
+        "tablebase_wdl": lambda: f"tablebase WDL for the side to move is {g('wdl')}",
+        "outcome_preserving_move": lambda: f"{g('move')} preserves the theoretical outcome",
+        "outcome_worsening_move": lambda: f"{g('move')} worsens the theoretical outcome",
+        "tablebase_unique_winning_move": lambda: f"{g('move')} is the unique outcome-preserving win among all legal moves",
         "checkmate": lambda: f"it is checkmate; {g('color')} wins",
     }.get(t)
     text = what() if what else f"{t} claim"

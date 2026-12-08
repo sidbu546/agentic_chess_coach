@@ -353,6 +353,99 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "endgame_context",
+        "description": (
+            "Fetch deterministic endgame recognition, technique knowledge, milestones, and optional "
+            "illustrative trajectories (Phase 8B/8C). Prefer the prefetched endgame block when present. "
+            "Use for teaching techniques, assessing Lucena/Philidor applicability, milestones, or defense. "
+            "Do not treat recognition as a theoretical outcome. Distinguish the requested teaching reference "
+            "from the actual board."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "projection": {
+                    "type": ["string", "null"],
+                    "description": (
+                        "material_factual | general_technique | named_theoretical | position_technique | "
+                        "outcome_inquiry | candidate_comparison | defensive_technique | endgame_transition"
+                    ),
+                },
+                "technique_ids": {
+                    "type": ["array", "null"],
+                    "items": {"type": "string"},
+                    "description": "Optional technique ids (e.g. lucena, philidor, kr_mate).",
+                },
+                "position_id": {
+                    "type": ["string", "null"],
+                    "description": "Optional curated teaching position id (not a substitute for evaluating the player's move).",
+                },
+                "include_tablebase": {
+                    "type": ["boolean", "null"],
+                    "description": "Request optional tablebase evidence when projection needs outcomes.",
+                },
+                "include_candidates": {
+                    "type": ["boolean", "null"],
+                    "description": "Include bounded candidate comparisons when useful.",
+                },
+            },
+            "required": ["projection", "technique_ids", "position_id", "include_tablebase", "include_candidates"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "tablebase_probe",
+        "description": (
+            "Optional exact tablebase probe (Syzygy/Lichess when configured). Use for theoretical outcomes, "
+            "outcome-preserving moves, or forfeited wins/draws. Prefer cached/prefetched evidence. "
+            "Do not invent WDL when unavailable. DTZ is not mate distance. Raw WDL is not an automatic "
+            "actual-game result under the halfmove clock."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "include_moves": {
+                    "type": ["boolean", "null"],
+                    "description": "Include move classifications when available.",
+                },
+                "moves": {
+                    "type": ["array", "null"],
+                    "items": {"type": "string"},
+                    "description": "Optional UCI candidates to classify (subset).",
+                },
+                "compare_only": {
+                    "type": ["boolean", "null"],
+                    "description": "Prefer comparing only the requested moves.",
+                },
+            },
+            "required": ["include_moves", "moves", "compare_only"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "request_endgame_escalation",
+        "description": (
+            "Request bounded escalation from conceptual/tablebase teaching to selective engine investigation "
+            "when essential evidence is missing (e.g. unresolved tactic invalidating a heuristic). "
+            "Provide a concrete reason. Provisional concept flags alone are refused. At most one grant per request."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "reason": {
+                    "type": "string",
+                    "description": "Concrete missing-evidence reason (not merely 'uncertain').",
+                },
+                "need_engine_skills": {
+                    "type": ["boolean", "null"],
+                    "description": "Whether Stockfish-backed skills are required after escalation.",
+                },
+            },
+            "required": ["reason", "need_engine_skills"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -411,6 +504,11 @@ class ChessTools:
         opening_enabled: bool = True,
         opening_max_skill_calls: int = 2,
         opening_path: str | None = None,
+        endgame_enabled: bool = True,
+        endgame_max_skill_calls: int = 2,
+        endgame_max_tb_probes: int = 4,
+        endgame_path: str | None = None,
+        endgame_tablebase_review: bool = True,
     ):
         self.client = client
         self.position = position
@@ -429,10 +527,16 @@ class ChessTools:
         self.knowledge_limit = knowledge_limit
         self.initial_facts = list(initial_facts or [])
         self.opening_enabled = opening_enabled
+        self.endgame_enabled = endgame_enabled
+        self.endgame_tablebase_review = endgame_tablebase_review
         self.investigation = InvestigationState(question=self.question, fen=fen)
         if opening_path:
             self.investigation.opening_path = opening_path
             self.investigation.opening_max_skill_calls = opening_max_skill_calls
+        if endgame_path:
+            self.investigation.endgame_path = endgame_path
+            self.investigation.endgame_max_skill_calls = endgame_max_skill_calls
+            self.investigation.endgame_max_tb_probes = endgame_max_tb_probes
 
     def _opening_skill_gate(self, name: str) -> dict[str, Any] | None:
         """Gate engine skills in opening mode; Path B may escalate with a small budget."""
@@ -460,6 +564,46 @@ class ChessTools:
                 },
             }
         return None
+
+    def _endgame_skill_gate(self, name: str) -> dict[str, Any] | None:
+        """Gate engine skills in endgame mode; escalation may grant a small budget."""
+        path = self.investigation.endgame_path
+        if path is None or path == "none":
+            return None
+        if not self.investigation.endgame_skill_allowed():
+            if path in {"factual_direct", "conceptual_technique", "tablebase_supported"} and not self.investigation.endgame_escalation_granted:
+                return {
+                    "error": (
+                        f"Endgame path {path} forbids engine skill {name} without escalation. "
+                        "Use endgame_context / tablebase_probe evidence, or call request_endgame_escalation "
+                        "with a concrete missing-evidence reason."
+                    ),
+                    "orchestration_note": (
+                        "Endgame Mode: ordinary conceptual teaching stays inexpensive. Escalate only when "
+                        "essential tactical/concrete evidence is missing."
+                    ),
+                }
+            return {
+                "error": "Endgame investigation skill budget exhausted for this request.",
+                "budget": {
+                    "skill_calls": self.investigation.endgame_skill_calls,
+                    "max": self.investigation.endgame_max_skill_calls,
+                    "notes": self.investigation.endgame_budget_notes[-4:],
+                    "escalations": self.investigation.endgame_escalations,
+                },
+            }
+        return None
+
+    def _skill_gate(self, name: str) -> dict[str, Any] | None:
+        return self._opening_skill_gate(name) or self._endgame_skill_gate(name)
+
+    def _record_domain_skill(self, name: str) -> None:
+        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
+            self.investigation.record_opening_skill(name)
+        eg = self.investigation.endgame_path
+        if eg in {"engine_assisted", "tablebase_supported", "conceptual_technique", "factual_direct"}:
+            if eg == "engine_assisted" or self.investigation.endgame_escalation_granted or self.investigation.endgame_max_skill_calls > 0:
+                self.investigation.record_endgame_skill(name)
 
     def _note(self, endpoint: str) -> None:
         if endpoint not in self.used:
@@ -522,12 +666,235 @@ class ChessTools:
             "note": "Catalog/concept evidence only — not engine evaluation or historical frequency.",
         }
 
+    async def _tool_endgame_context(
+        self,
+        projection: str | None = None,
+        technique_ids: list[str] | None = None,
+        position_id: str | None = None,
+        include_tablebase: bool | None = None,
+        include_candidates: bool | None = None,
+    ) -> dict[str, Any]:
+        if not self.endgame_enabled:
+            return {"error": "endgame_context disabled"}
+        if self.investigation.endgame_fetches >= self.investigation.endgame_max_fetches:
+            return {
+                "error": "endgame_context already fetched for this request; reuse the context block.",
+                "orchestration_note": "Do not refetch identical endgame evidence.",
+            }
+        self.investigation.endgame_fetches += 1
+        self._note("endgame-context")
+        want_tb = bool(include_tablebase)
+        body: dict[str, Any] = {
+            "position": self.position,
+            "question": self.question,
+            "projection": projection or "position_technique",
+            "technique_ids": technique_ids or None,
+            "position_id": position_id,
+            "include_tablebase": want_tb,
+            "include_candidates": bool(include_candidates),
+            "include_trajectories": True,
+            "max_probes": self.investigation.endgame_max_tb_probes,
+        }
+        data = await self.client.endgame_context(body)
+        # Count TB usage from package budget when present (shared server ProbeBudget).
+        pkg = data.get("package") or {}
+        budget = pkg.get("probe_budget") or (data.get("prompt_context") or {}).get("probe_budget") or {}
+        used = int(budget.get("used") or 0)
+        if used:
+            self.investigation.endgame_tb_probes += used
+            self.investigation.endgame_budget_notes.append(f"endgame_context_tb_used:{used}")
+        return {
+            "prompt_text": data.get("prompt_text"),
+            "prompt_context": data.get("prompt_context"),
+            "meta": data.get("meta"),
+            "uncertainty": (data.get("prompt_context") or {}).get("uncertainty")
+            or (pkg.get("uncertainty") if isinstance(pkg, dict) else None),
+            "stockfish_searches": (data.get("meta") or {}).get("stockfish_searches", 0),
+            "llm_calls": (data.get("meta") or {}).get("llm_calls", 0),
+            "note": (
+                "Recognition and technique evidence only unless tablebase was requested. "
+                "Named patterns ≠ WDL. Do not substitute a teaching reference for evaluating the player's move."
+            ),
+        }
+
+    async def _tool_tablebase_probe(
+        self,
+        include_moves: bool | None = None,
+        moves: list[str] | None = None,
+        compare_only: bool | None = None,
+    ) -> dict[str, Any]:
+        if not self.endgame_enabled:
+            return {"error": "tablebase_probe disabled"}
+        fen_key = self.fen
+        cached = self.investigation.tablebase_cache.get(fen_key)
+        # Reuse exact same request shape when possible
+        cache_key = fen_key + "|" + str(bool(include_moves)) + "|" + ",".join(moves or []) + "|" + str(bool(compare_only))
+        cached = self.investigation.tablebase_cache.get(cache_key)
+        if cached is not None:
+            self.investigation.reuse_notes.append("Reusing prior tablebase_probe for this position/request.")
+            return {**cached, "reused": True, "orchestration_note": "Reuse cached tablebase evidence; do not re-probe."}
+        if not self.investigation.tb_probe_allowed():
+            return {
+                "error": "tablebase probe budget exhausted for this request",
+                "budget": {
+                    "used": self.investigation.endgame_tb_probes,
+                    "max": self.investigation.endgame_max_tb_probes,
+                },
+            }
+        self.investigation.record_tb_probe(fen_key, "tablebase_probe_tool")
+        self._note("tablebase-probe")
+        body: dict[str, Any] = {
+            "position": self.position,
+            "include_moves": bool(include_moves),
+            "compare_only": bool(compare_only),
+            "max_probes": max(1, self.investigation.endgame_max_tb_probes - self.investigation.endgame_tb_probes + 1),
+        }
+        if moves:
+            body["moves"] = moves[:32]
+        data = await self.client.tablebase_probe(body)
+        slim = {
+            "probe_status": data.get("probe_status"),
+            "provider": data.get("provider"),
+            "raw_outcome": data.get("raw_outcome"),
+            "normalized_outcome": data.get("normalized_outcome"),
+            "perspective": data.get("perspective"),
+            "clock": data.get("clock"),
+            "completeness": data.get("completeness"),
+            "unique_winning_move": data.get("unique_winning_move"),
+            "moves": (data.get("moves") or [])[:24],
+            "limitations": data.get("limitations"),
+            "failure": data.get("failure"),
+            "game_status": data.get("game_status"),
+            "meta": data.get("meta"),
+            "note": (
+                "Exact evidence under provider conventions when available. "
+                "Do not treat Stockfish scores as tablebase WDL. "
+                "Outcome-preserving ≠ pedagogically best; DTZ ≠ mate distance."
+            ),
+        }
+        self.investigation.tablebase_cache[cache_key] = slim
+        return slim
+
+    async def _tool_request_endgame_escalation(
+        self,
+        reason: str,
+        need_engine_skills: bool | None = None,
+    ) -> dict[str, Any]:
+        if not self.endgame_enabled:
+            return {"error": "endgame escalation disabled"}
+        ok = self.investigation.grant_endgame_escalation(
+            reason,
+            skill_calls=2 if need_engine_skills else 1,
+        )
+        return {
+            "granted": ok,
+            "reason": reason,
+            "need_engine_skills": bool(need_engine_skills),
+            "endgame_path": self.investigation.endgame_path,
+            "max_skill_calls": self.investigation.endgame_max_skill_calls,
+            "escalations": list(self.investigation.endgame_escalations),
+            "notes": self.investigation.endgame_budget_notes[-6:],
+            "orchestration_note": (
+                "Escalation granted — you may use a bounded engine skill if still needed."
+                if ok
+                else "Escalation refused — continue with existing endgame evidence or acknowledge uncertainty."
+            ),
+        }
+
+    async def _attach_tablebase_review(self, uci: str, payload: dict[str, Any]) -> dict[str, Any]:
+        """Optional TB overlay for ReviewMove — does not replace engine verdicts."""
+        if not self.endgame_tablebase_review:
+            return payload
+        if self.investigation.endgame_path in {None, "none"} and not self.endgame_enabled:
+            return payload
+        # Only attach when endgame path wants TB or low-material engine-assisted review.
+        path = self.investigation.endgame_path
+        if path not in {"tablebase_supported", "engine_assisted", "factual_direct"} and path != "conceptual_technique":
+            # Still allow when explicitly enabled and piece count low
+            piece_count = sum(1 for c in self.fen.split()[0] if c.isalpha())
+            if piece_count > 7:
+                return payload
+        cache_key = self.fen + "|True|" + uci + "|True"
+        probe = self.investigation.tablebase_cache.get(cache_key)
+        if probe is None:
+            if not self.investigation.tb_probe_allowed():
+                payload["tablebase_evidence"] = {
+                    "available": False,
+                    "reason": "probe_budget_exhausted",
+                    "note": "Engine ReviewMove unchanged; tablebase overlay skipped.",
+                }
+                return payload
+            self.investigation.record_tb_probe(self.fen, "review_move_tb_overlay")
+            self._note("tablebase-probe")
+            try:
+                data = await self.client.tablebase_probe(
+                    {
+                        "position": self.position,
+                        "include_moves": True,
+                        "compare_only": True,
+                        "moves": [uci],
+                        "max_probes": 8,
+                    }
+                )
+            except ChessApiError as exc:
+                payload["tablebase_evidence"] = {"available": False, "reason": str(exc)}
+                return payload
+            probe = {
+                "probe_status": data.get("probe_status"),
+                "raw_outcome": data.get("raw_outcome"),
+                "normalized_outcome": data.get("normalized_outcome"),
+                "clock": data.get("clock"),
+                "completeness": data.get("completeness"),
+                "moves": data.get("moves") or [],
+                "failure": data.get("failure"),
+                "limitations": data.get("limitations"),
+            }
+            self.investigation.tablebase_cache[cache_key] = probe
+
+        root_wdl = (probe.get("raw_outcome") or {}).get("wdl")
+        move_ev = None
+        for m in probe.get("moves") or []:
+            if m.get("uci") == uci:
+                move_ev = m
+                break
+        relation = (move_ev or {}).get("relation_to_root")
+        root_player_class = (move_ev or {}).get("root_player_outcome_class")
+        transition = None
+        if relation == "preserves":
+            transition = "outcome_preserved"
+        elif relation == "worsens":
+            transition = "outcome_worsened"
+        elif relation == "improves":
+            transition = "outcome_improved"
+        elif relation == "unavailable":
+            transition = "outcome_unavailable"
+        payload["tablebase_evidence"] = {
+            "available": probe.get("probe_status") == "ok" and root_wdl is not None,
+            "probe_status": probe.get("probe_status"),
+            "root_wdl": root_wdl,
+            "normalized": probe.get("normalized_outcome"),
+            "clock": probe.get("clock"),
+            "completeness": probe.get("completeness"),
+            "reviewed_uci": uci,
+            "relation_to_root": relation,
+            "root_player_outcome_class": root_player_class,
+            "outcome_transition": transition,
+            "failure": probe.get("failure"),
+            "note": (
+                "Tablebase overlay is separate from engine ReviewMove verdicts. "
+                "Preserving a theoretical win is not a mistake solely for missing a teaching milestone; "
+                "apparent geometric progress is not sound if outcome evidence worsens. "
+                "Raw WDL ≠ automatic actual-game result; cursed/blessed remain distinct."
+            ),
+            "limitations": (probe.get("limitations") or [])[:3],
+        }
+        return payload
+
     async def _tool_analyze_position(self, multipv: int = 3) -> dict[str, Any]:
-        blocked = self._opening_skill_gate("analyze_position")
+        blocked = self._skill_gate("analyze_position")
         if blocked:
             return blocked
-        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
-            self.investigation.record_opening_skill("analyze_position")
+        self._record_domain_skill("analyze_position")
         multipv = max(1, min(5, int(multipv)))
         self.investigation.analyzes += 1
         if self.investigation.analyzes > 1 and self.investigation.reviews:
@@ -563,11 +930,10 @@ class ChessTools:
         return out
 
     async def _tool_compare_moves(self, moves: list[str]) -> dict[str, Any]:
-        blocked = self._opening_skill_gate("compare_moves")
+        blocked = self._skill_gate("compare_moves")
         if blocked:
             return blocked
-        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
-            self.investigation.record_opening_skill("compare_moves")
+        self._record_domain_skill("compare_moves")
         moves = list(moves)[:5]
         self.investigation.compares += 1
         self._note("move")
@@ -648,11 +1014,10 @@ class ChessTools:
         return result
 
     async def _tool_review_move(self, move: str) -> dict[str, Any]:
-        blocked = self._opening_skill_gate("review_move")
+        blocked = self._skill_gate("review_move")
         if blocked:
             return blocked
-        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
-            self.investigation.record_opening_skill("review_move")
+        self._record_domain_skill("review_move")
         self._note("move")
         uci, reason = await self.client.to_uci(self.position, move)
         if not uci:
@@ -705,6 +1070,7 @@ class ChessTools:
             "investigation_hints": sufficiency_checklist(verdict, mode, self.question),
             "_uci": uci,
         }
+        payload = await self._attach_tablebase_review(uci, payload)
         self.investigation.reviews[reviewed_san] = payload
         return {k: v for k, v in payload.items() if not k.startswith("_")}
 
@@ -816,11 +1182,10 @@ class ChessTools:
         focus_squares: list[str] | None = None,
         hypothesis: str | None = None,
     ) -> dict[str, Any]:
-        blocked = self._opening_skill_gate("analyze_threats")
+        blocked = self._skill_gate("analyze_threats")
         if blocked:
             return blocked
-        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
-            self.investigation.record_opening_skill("analyze_threats")
+        self._record_domain_skill("analyze_threats")
         self.investigation.threat_analyses += 1
         proposed_uci = None
         candidate_uci = None
@@ -933,11 +1298,10 @@ class ChessTools:
         mechanism_hypothesis: str | None = None,
         focus_squares: list[str] | None = None,
     ) -> dict[str, Any]:
-        blocked = self._opening_skill_gate("analyze_tactics")
+        blocked = self._skill_gate("analyze_tactics")
         if blocked:
             return blocked
-        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
-            self.investigation.record_opening_skill("analyze_tactics")
+        self._record_domain_skill("analyze_tactics")
         self.investigation.tactical_mechanisms += 1
         cand_uci = None
         cmp_uci = None
@@ -1016,11 +1380,10 @@ class ChessTools:
         strategic_hypothesis: str | None = None,
         focus_squares: list[str] | None = None,
     ) -> dict[str, Any]:
-        blocked = self._opening_skill_gate("analyze_strategy")
+        blocked = self._skill_gate("analyze_strategy")
         if blocked:
             return blocked
-        if self.investigation.opening_path in {"active_investigation", "conceptual_synthesis"}:
-            self.investigation.record_opening_skill("analyze_strategy")
+        self._record_domain_skill("analyze_strategy")
         self.investigation.strategic_analyses += 1
         cand_uci = None
         cmp_uci = None

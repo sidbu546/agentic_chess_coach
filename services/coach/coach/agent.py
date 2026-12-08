@@ -25,7 +25,9 @@ from .pricing import cost_usd
 from .investigation import is_move_review_question, relationship_digest
 from .knowledge import retrieve_knowledge
 from .knowledge.retrieve import format_retrieval_block
-from .opening_intent import OpeningRoute, route_opening_intent
+from .endgame_factual import format_material_factual, format_tablebase_factual, format_terminal_factual
+from .endgame_intent import EndgameRoute, resolve_domain_routes
+from .opening_intent import OpeningRoute
 from .prompts import ANSWER_SCHEMA, revision_request, system_prompt
 from .schemas import BoardAnnotations, BoardArrow, BoardHighlight, CheckedClaim, CoachLine, CoachRequest, CoachResponse, Usage
 from .tools import TOOL_DEFINITIONS, ChessTools
@@ -141,15 +143,31 @@ class CoachAgent:
         side_to_move = "white" if fen.split()[1] == "w" else "black"
         task = mate_task(req.question, side_to_move)
         ply_count = len(req.position.moves)
-        opening_route = (
-            route_opening_intent(req.question, ply_count=ply_count)
-            if self.settings.opening_context_enabled and not task
-            else OpeningRoute("none", None, reasons=("disabled_or_mate",))
+        status = pos.get("status") or {}
+        opening_route, endgame_route, active_domain = (
+            resolve_domain_routes(
+                req.question,
+                fen=fen,
+                ply_count=ply_count,
+                game_over=bool(status.get("is_game_over")),
+                status_state=status.get("state"),
+                opening_enabled=self.settings.opening_context_enabled and not task,
+                endgame_enabled=self.settings.endgame_context_enabled and not task,
+            )
+            if not task
+            else (
+                OpeningRoute("none", None, reasons=("mate_task",)),
+                EndgameRoute("none", None, reasons=("mate_task",)),
+                "neither",
+            )
         )
         tier = "deep" if task and req.depth != "fast" else route(req)
-        if opening_route.path == "direct_lookup":
+        if opening_route.path == "direct_lookup" or endgame_route.path == "factual_direct":
             tier = "fast" if req.depth == "auto" else tier
-        elif opening_route.path in {"conceptual_synthesis", "active_investigation"} and req.depth == "auto":
+        elif (
+            opening_route.path in {"conceptual_synthesis", "active_investigation"}
+            or endgame_route.path in {"conceptual_technique", "tablebase_supported", "engine_assisted"}
+        ) and req.depth == "auto":
             tier = "deep"
         tier_cfg: TierConfig = self.settings.deep if tier == "deep" else self.settings.fast
         remember = self.memory is not None and req.player_id != ANONYMOUS
@@ -162,7 +180,7 @@ class CoachAgent:
         opening_payload: dict[str, Any] | None = None
         if opening_route.path != "none":
             opening_payload = await self._fetch_opening_context(req, position, opening_route)
-            # Path A: complete deterministic answer when available (zero LLM).
+            # Opening Path A: complete deterministic answer when available (zero LLM).
             if (
                 opening_route.path == "direct_lookup"
                 and opening_payload
@@ -192,19 +210,72 @@ class CoachAgent:
                     time.monotonic() - started,
                 )
                 return response
-            # Path B stays conceptual by default. Hybrid soundness questions are routed to
-            # Path C by route_opening_intent. Concept needs_live_investigation is provisional
-            # caution (uncertainty notes), not an automatic Stockfish mandate — escalating on
-            # that flag alone would make ordinary teaching engine-heavy.
-            # Gate still allows Path B skill use when max_skill_calls > 0 (explicit grant).
 
-        skill_budget = (
-            opening_route.max_skill_calls
-            if opening_route.path != "none"
-            else 0
+        endgame_payload: dict[str, Any] | None = None
+        tablebase_payload: dict[str, Any] | None = None
+        if endgame_route.path != "none":
+            # Endgame Path A: factual complete answers with zero LLM when evidence resolves the question.
+            if endgame_route.path == "factual_direct" and endgame_route.factual_complete:
+                factual = format_terminal_factual(pos)
+                tools_used = ["position"]
+                tools_called: list[str] = []
+                if factual is None and endgame_route.projection == "material_factual":
+                    factual = format_material_factual(pos)
+                if factual is None and endgame_route.include_tablebase:
+                    tablebase_payload = await self._fetch_tablebase(position, include_moves=False)
+                    if tablebase_payload:
+                        tools_used.append("tablebase-probe")
+                        tools_called.append("tablebase_probe")
+                        factual = format_tablebase_factual(tablebase_payload)
+                if factual:
+                    response = CoachResponse(
+                        answer=factual.strip(),
+                        annotations=BoardAnnotations(),
+                        claims=[],
+                        tools_used=tools_used,
+                        model="deterministic-endgame",
+                        tier="fast",
+                    )
+                    response.level, response.explanation_depth = level, depth
+                    response.tools_called = tools_called or ["position"]
+                    response.usage = Usage(
+                        input_tokens=0,
+                        cached_tokens=0,
+                        output_tokens=0,
+                        reasoning_tokens=0,
+                        llm_calls=0,
+                        cost_usd=0.0,
+                    )
+                    log.info(
+                        "answer tier=fast model=deterministic-endgame calls=0 endgame_path=factual_direct domain=%s %.1fs",
+                        active_domain,
+                        time.monotonic() - started,
+                    )
+                    return response
+                # Incomplete factual — fall through to prefetch + synthesis / investigation.
+
+            endgame_payload = await self._fetch_endgame_context(req, position, endgame_route)
+            if endgame_route.include_tablebase and tablebase_payload is None:
+                # Prefer reuse from endgame package; optional dedicated probe only when needed for moves.
+                if endgame_route.include_candidates or endgame_route.projection in {
+                    "outcome_inquiry",
+                    "candidate_comparison",
+                }:
+                    tablebase_payload = await self._fetch_tablebase(
+                        position,
+                        include_moves=endgame_route.include_candidates,
+                    )
+
+        opening_skill_budget = (
+            opening_route.max_skill_calls if opening_route.path != "none" else 0
         )
-        if opening_route.path == "active_investigation" and skill_budget <= 0:
-            skill_budget = self.settings.opening_max_skill_calls
+        if opening_route.path == "active_investigation" and opening_skill_budget <= 0:
+            opening_skill_budget = self.settings.opening_max_skill_calls
+        endgame_skill_budget = (
+            endgame_route.max_skill_calls if endgame_route.path != "none" else 0
+        )
+        if endgame_route.path == "engine_assisted" and endgame_skill_budget <= 0:
+            endgame_skill_budget = self.settings.endgame_max_skill_calls
 
         tools = ChessTools(
             self.chess, position, fen, limits,
@@ -214,13 +285,40 @@ class CoachAgent:
             knowledge_limit=self.settings.knowledge_limit,
             initial_facts=pos.get("facts") or [],
             opening_enabled=self.settings.opening_context_enabled,
-            opening_max_skill_calls=skill_budget,
+            opening_max_skill_calls=opening_skill_budget,
             opening_path=opening_route.path if opening_route.path != "none" else None,
+            endgame_enabled=self.settings.endgame_context_enabled,
+            endgame_max_skill_calls=endgame_skill_budget,
+            endgame_max_tb_probes=self.settings.endgame_max_tb_probes,
+            endgame_path=endgame_route.path if endgame_route.path != "none" else None,
+            endgame_tablebase_review=self.settings.endgame_tablebase_review,
         )
         tools.used.append("position")
         if opening_payload:
             tools.used.append("opening-context")
             tools.investigation.opening_fetches = 1
+        if endgame_payload:
+            tools.used.append("endgame-context")
+            tools.investigation.endgame_fetches = 1
+            pkg = endgame_payload.get("package") or {}
+            used = int(((pkg.get("probe_budget") or {}).get("used")) or 0)
+            if used:
+                tools.investigation.endgame_tb_probes += used
+        if tablebase_payload:
+            if "tablebase-probe" not in tools.used:
+                tools.used.append("tablebase-probe")
+            tools.investigation.record_tb_probe(fen, "prefetch_tablebase")
+            tools.investigation.tablebase_cache[fen + "|False||False"] = {
+                "probe_status": tablebase_payload.get("probe_status"),
+                "raw_outcome": tablebase_payload.get("raw_outcome"),
+                "normalized_outcome": tablebase_payload.get("normalized_outcome"),
+                "clock": tablebase_payload.get("clock"),
+                "moves": tablebase_payload.get("moves") or [],
+                "completeness": tablebase_payload.get("completeness"),
+                "failure": tablebase_payload.get("failure"),
+                "limitations": tablebase_payload.get("limitations"),
+                "game_status": tablebase_payload.get("game_status"),
+            }
 
         messages = [
             {
@@ -246,6 +344,10 @@ class CoachAgent:
             knowledge_hits=knowledge_hits,
             opening_payload=opening_payload,
             opening_route=opening_route,
+            endgame_payload=endgame_payload,
+            endgame_route=endgame_route,
+            tablebase_payload=tablebase_payload,
+            active_domain=active_domain,
         )
         if task:
             context += f"\n\nTask: give a line that ends in {task.text()}."
@@ -260,6 +362,8 @@ class CoachAgent:
             disabled.add("analyze_strategy")
         if not self.settings.opening_context_enabled:
             disabled.add("opening_context")
+        if not self.settings.endgame_context_enabled:
+            disabled.update({"endgame_context", "tablebase_probe", "request_endgame_escalation"})
         # Path A: strip engine-heavy tools. Path B: strip unless escalated (budget > 0).
         engine_heavy = {
             "analyze_position",
@@ -274,6 +378,13 @@ class CoachAgent:
             disabled.update(engine_heavy | {"review_game"})
         elif opening_route.path == "conceptual_synthesis" and not opening_route.allow_engine_tools:
             disabled.update(engine_heavy)
+        if endgame_route.path == "factual_direct":
+            disabled.update(engine_heavy | {"review_game"})
+        elif endgame_route.path == "conceptual_technique" and not endgame_route.allow_engine_tools:
+            disabled.update(engine_heavy)
+        elif endgame_route.path == "tablebase_supported" and not endgame_route.allow_engine_tools:
+            # TB path: keep tablebase tools; strip engine unless escalated later via tool.
+            disabled.update(engine_heavy)
         if disabled:
             tool_defs = [t for t in TOOL_DEFINITIONS if t["name"] not in disabled]
         max_rounds = self.settings.max_tool_rounds
@@ -283,6 +394,14 @@ class CoachAgent:
                 max_rounds = min(self.settings.max_tool_rounds, max(max_rounds, 3))
         elif opening_route.path == "direct_lookup":
             max_rounds = min(max_rounds, 2)
+        if endgame_route.path == "conceptual_technique":
+            max_rounds = min(max_rounds, self.settings.endgame_max_tool_rounds)
+        elif endgame_route.path == "factual_direct":
+            max_rounds = min(max_rounds, 2)
+        elif endgame_route.path == "tablebase_supported":
+            max_rounds = min(max_rounds, self.settings.endgame_max_tool_rounds)
+        elif endgame_route.path == "engine_assisted":
+            max_rounds = min(self.settings.max_tool_rounds, max(max_rounds, 3))
         common = dict(
             model=tier_cfg.model,
             effort=tier_cfg.effort,
@@ -372,6 +491,66 @@ class CoachAgent:
             log.warning("opening_context fetch failed: %s", exc)
             return None
 
+    async def _fetch_endgame_context(
+        self, req: CoachRequest, position: dict[str, Any], endgame_route: EndgameRoute
+    ) -> dict[str, Any] | None:
+        technique_ids = None
+        if endgame_route.technique_query:
+            # Map common names to library ids
+            raw = endgame_route.technique_query.lower().replace(" ", "_")
+            aliases = {
+                "king_and_rook_mate": "kr_mate",
+                "rook_mate": "kr_mate",
+                "king_and_queen_mate": "kq_mate",
+                "queen_mate": "kq_mate",
+                "key_square": "key_squares",
+                "key_squares": "key_squares",
+                "square_rule": "square_rule",
+                "rule_of_the_square": "square_rule",
+                "wrong_bishop": "wrong_bishop_rook_pawn",
+                "wrong_colored_bishop": "wrong_bishop_rook_pawn",
+                "wrong_coloured_bishop": "wrong_bishop_rook_pawn",
+            }
+            tid = aliases.get(raw, raw)
+            technique_ids = [tid]
+        body: dict[str, Any] = {
+            "position": position,
+            "question": req.question,
+            "projection": endgame_route.projection or "position_technique",
+            "technique_ids": technique_ids,
+            "position_id": endgame_route.position_id,
+            "include_tablebase": bool(endgame_route.include_tablebase),
+            "include_candidates": bool(endgame_route.include_candidates),
+            "include_trajectories": endgame_route.path != "factual_direct",
+            "max_probes": self.settings.endgame_max_tb_probes,
+        }
+        try:
+            return await self.chess.endgame_context(body)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("endgame_context fetch failed: %s", exc)
+            return None
+
+    async def _fetch_tablebase(
+        self,
+        position: dict[str, Any],
+        *,
+        include_moves: bool = False,
+        moves: list[str] | None = None,
+    ) -> dict[str, Any] | None:
+        body: dict[str, Any] = {
+            "position": position,
+            "include_moves": include_moves,
+            "max_probes": self.settings.endgame_max_tb_probes,
+        }
+        if moves:
+            body["moves"] = moves
+            body["compare_only"] = True
+        try:
+            return await self.chess.tablebase_probe(body)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("tablebase_probe fetch failed: %s", exc)
+            return None
+
     # ---------------------------------------------------------------- context
 
     @staticmethod
@@ -383,6 +562,10 @@ class CoachAgent:
         knowledge_hits: list | None = None,
         opening_payload: dict[str, Any] | None = None,
         opening_route: OpeningRoute | None = None,
+        endgame_payload: dict[str, Any] | None = None,
+        endgame_route: EndgameRoute | None = None,
+        tablebase_payload: dict[str, Any] | None = None,
+        active_domain: str = "neither",
     ) -> str:
         last = req.last_move.san if req.last_move else None
         game = numbered_game(game_sans, req.position.start_fen) if game_sans else "none yet"
@@ -403,7 +586,9 @@ class CoachAgent:
                 + "\n"
             )
         review_hint = ""
-        if is_move_review_question(req.question) and (not opening_route or opening_route.path == "none"):
+        eg_none = not endgame_route or endgame_route.path == "none"
+        op_none = not opening_route or opening_route.path == "none"
+        if is_move_review_question(req.question) and op_none and eg_none:
             review_hint = (
                 "\nOrchestration hint: this looks like a move-review question — prefer review_move "
                 "(once per candidate), then inspect_relationships / explore_line if you still need a mechanism.\n"
@@ -437,12 +622,76 @@ class CoachAgent:
                     "Note: some concepts flag needs_live_investigation — acknowledge uncertainty rather than "
                     "asserting soundness without tools.\n"
                 )
-            pc_bytes = meta.get("prompt_context_bytes")
+            pc_bytes = meta.get("prompt_context_bytes") or meta.get("serialized_prompt_bytes")
             if pc_bytes:
                 opening_block += f"(Opening prompt context ~{pc_bytes} bytes; catalog/concepts only.)\n"
+
+        endgame_block = ""
+        if endgame_payload and endgame_route and endgame_route.path != "none":
+            endgame_block = "\nEndgame evidence (deterministic recognition/technique package):\n"
+            endgame_block += (endgame_payload.get("prompt_text") or "") + "\n"
+            meta = endgame_payload.get("meta") or {}
+            prompt_ctx = endgame_payload.get("prompt_context") or {}
+            if endgame_route.path == "conceptual_technique":
+                endgame_block += (
+                    "\nOrchestration hint: Endgame Path B (conceptual technique). "
+                    "Teach the technique with objectives/milestones/defense from this evidence. "
+                    "Distinguish general theory from the actual displayed board. "
+                    "Do not call Stockfish or tablebases by default. "
+                    "If a concrete unanswered tactic blocks teaching, call request_endgame_escalation with a concrete reason.\n"
+                )
+            elif endgame_route.path == "tablebase_supported":
+                endgame_block += (
+                    "\nOrchestration hint: Endgame Path C (tablebase-supported). "
+                    "Use exact outcome evidence when available; prefer cached probes. "
+                    "Explain technique progress separately from outcome preservation. "
+                    "Do not rank moves solely by DTZ/DTM. Escalate to engine skills only if TB fails or tactics remain unresolved.\n"
+                )
+            elif endgame_route.path == "engine_assisted":
+                endgame_block += (
+                    "\nOrchestration hint: Endgame Path D (engine-assisted). "
+                    f"At most {endgame_route.max_skill_calls} engine skill call(s). "
+                    "Prefer review_move for move questions; attach tablebase overlay when present. "
+                    "Keep theoretical outcome, engine quality, milestone evidence, and teaching preference separate.\n"
+                )
+            elif endgame_route.path == "factual_direct":
+                endgame_block += (
+                    "\nOrchestration hint: Endgame Path A (factual). Answer from exact evidence; "
+                    "do not invent WDL when unavailable.\n"
+                )
+            if prompt_ctx.get("requested_theoretical_reference"):
+                endgame_block += (
+                    "Requested teaching reference is separate from the player's actual board — "
+                    "do not evaluate the player's move on the illustrative position.\n"
+                )
+            unc = prompt_ctx.get("uncertainty") or []
+            if unc:
+                endgame_block += "Uncertainty: " + "; ".join(unc[:3]) + "\n"
+            pc_bytes = meta.get("serialized_prompt_bytes")
+            if pc_bytes:
+                endgame_block += f"(Endgame prompt context ~{pc_bytes} bytes.)\n"
+
+        tb_block = ""
+        if tablebase_payload:
+            raw = tablebase_payload.get("raw_outcome") or {}
+            norm = tablebase_payload.get("normalized_outcome") or {}
+            clock = tablebase_payload.get("clock") or {}
+            tb_block = (
+                "\nTablebase evidence (optional exact):\n"
+                f"- probe_status: {tablebase_payload.get('probe_status')}\n"
+                f"- provider: {tablebase_payload.get('provider')}\n"
+                f"- WDL (side to move): {raw.get('wdl')}\n"
+                f"- normalized: {norm.get('outcome_class')} license={norm.get('claim_license')}\n"
+                f"- clock interpretation: {clock.get('actual_clock_interpretation')}\n"
+                f"- completeness: {tablebase_payload.get('completeness')}\n"
+                "Do not treat this as mate distance; do not claim actual-game wins from raw WDL alone "
+                "when clock interpretation is unresolved.\n"
+            )
+
         knowledge_block = format_retrieval_block(knowledge_hits or [])
         if knowledge_block:
             knowledge_block = "\n" + knowledge_block + "\n"
+        domain_note = f"\nActive coaching domain for this question: {active_domain}.\n" if active_domain != "neither" else ""
         return (
             (f"{memory_note}\n\n" if memory_note else "")
             + side
@@ -450,7 +699,10 @@ class CoachAgent:
             "Current position (ground truth from the rules engine):\n"
             f"{position_brief(pos, last)}\n"
             f"{rel_block}"
+            f"{domain_note}"
             f"{opening_block}"
+            f"{endgame_block}"
+            f"{tb_block}"
             f"{knowledge_block}"
             f"{review_hint}\n"
             f"Question: {req.question.strip()}"

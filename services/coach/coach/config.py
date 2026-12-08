@@ -60,6 +60,16 @@ class Settings:
     )
     opening_max_skill_calls: int = field(default_factory=lambda: int(_env("COACH_OPENING_MAX_SKILLS", "2")))
     opening_max_tool_rounds: int = field(default_factory=lambda: int(_env("COACH_OPENING_MAX_TOOL_ROUNDS", "4")))
+    # Phase 8C endgame intelligence (prefetch + tools + optional TB-aware ReviewMove).
+    endgame_context_enabled: bool = field(
+        default_factory=lambda: _env("COACH_ENDGAME_CONTEXT", "1") not in ("0", "false", "False", "no")
+    )
+    endgame_max_skill_calls: int = field(default_factory=lambda: int(_env("COACH_ENDGAME_MAX_SKILLS", "2")))
+    endgame_max_tool_rounds: int = field(default_factory=lambda: int(_env("COACH_ENDGAME_MAX_TOOL_ROUNDS", "4")))
+    endgame_max_tb_probes: int = field(default_factory=lambda: int(_env("COACH_ENDGAME_MAX_TB_PROBES", "4")))
+    endgame_tablebase_review: bool = field(
+        default_factory=lambda: _env("COACH_ENDGAME_TB_REVIEW", "1") not in ("0", "false", "False", "no")
+    )
 
     def resolved_llm(self) -> str:
         if self.llm == "auto":

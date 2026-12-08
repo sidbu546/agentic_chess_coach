@@ -132,6 +132,14 @@ class ChessClient:
         """POST /v1/opening-context. Deterministic; no Stockfish."""
         return await self._post("/v1/opening-context", body)
 
+    async def endgame_context(self, body: dict[str, Any]) -> dict[str, Any]:
+        """POST /v1/endgame-context. Deterministic technique/recognition package; optional TB."""
+        return await self._post("/v1/endgame-context", body)
+
+    async def tablebase_probe(self, body: dict[str, Any]) -> dict[str, Any]:
+        """POST /v1/tablebase-probe. Optional exact endgame evidence; no Stockfish."""
+        return await self._post("/v1/tablebase-probe", body)
+
     async def to_uci(self, position: dict[str, Any], san: str) -> tuple[str | None, str | None]:
         """SAN (as the LLM writes it) -> UCI, decided by the chess API. Returns (uci, None) or (None, reason)."""
         san = san.strip()
