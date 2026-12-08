@@ -199,5 +199,5 @@ Primary additions/changes:
 - `services/coach/coach/evidence_precedence.py` + tools/agent/intent/prompts wiring
 - Tests + `scripts/phase8d_diagnostics.py` + this report + `phase8d_diagnostics.json`
 
-**Feature commit:** _(filled after commit)_  
-**Report commit:** _(optional follow-up recording hash)_
+**Feature commit:** `a60bc5d`  
+**Report commit:** _(this file records the feature hash; follow-up may pin itself)_
