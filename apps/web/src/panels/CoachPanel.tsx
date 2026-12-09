@@ -316,7 +316,7 @@ function Message({
           </Tooltip>
         )}
       </Group>
-      <Collapse in={techOpen}>
+      <Collapse expanded={techOpen}>
         <Group gap={4} mt={6} className="tech-details">
           {m.tier && (
             <Badge size="xs" variant="light" color={m.tier === "deep" ? "violet" : m.tier === "fallback" ? "orange" : "blue"}>
