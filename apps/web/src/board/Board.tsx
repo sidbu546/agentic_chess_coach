@@ -8,13 +8,15 @@ import { useCallback, useMemo, useRef, useState, type CSSProperties } from "reac
 import { useShallow } from "zustand/react/shallow";
 import type { GameStatus, Score } from "@schema";
 import { positionKey } from "@/api/chessApi";
-import { useAnalysis, usePositionInfo } from "@/api/hooks";
+import { usePositionInfo } from "@/api/hooks";
+import { useLiveAnalysisSession } from "@/api/useLiveAnalysisSession";
 import { useCoach } from "@/coach/coachStore";
 import { isPromotion, localPosition } from "@/lib/chess";
 import { coachShapes, engineShapes } from "@/lib/shapes";
 import { playMove } from "@/state/actions";
 import { useEditor } from "@/state/editor";
 import { useCurrentNode, useGameTree } from "@/state/gameTree";
+import { useLiveAnalysis } from "@/state/liveAnalysis";
 import { useLinePlayer, usePreviewPosition } from "@/state/linePlayer";
 import { BOARD_THEMES, useSettings } from "@/state/settings";
 import { useUi } from "@/state/ui";
@@ -83,7 +85,8 @@ export function Board() {
   const viewPosition = preview ? preview.position : node.position;
 
   const local = useMemo(() => localPosition(viewFen), [viewFen]);
-  const analysis = useAnalysis(viewPosition);
+  useLiveAnalysisSession(viewPosition, ui.engineOn && !ui.editing);
+  const live = useLiveAnalysis();
   const info = usePositionInfo(viewPosition);
   const status = info.data?.data.status;
 
@@ -128,10 +131,10 @@ export function Board() {
   };
 
   // ----- shapes: hover preview wins; otherwise the shown coach answer, else engine arrows -----
-  const candidates = analysis.data?.data.analysis.candidates ?? [];
+  const candidates = live.pending ? [] : live.candidates;
   const coachHere = shownCoach && shownCoach.positionKey === positionKey(node.position) ? shownCoach : undefined;
   let autoShapes: DrawShape[] = [];
-  const engineReal = analysis.data?.data.analysis.engine.name !== "mock";
+  const engineReal = live.engine?.name !== "mock";
   if (preview) {
     const next = preview.line.steps[preview.index];
     if (lp.ideas && engineReal && ui.engineOn) autoShapes = engineShapes(candidates, turn);
@@ -139,7 +142,7 @@ export function Board() {
   } else if (!ui.editing) {
     if (ui.hoverShapes.length) autoShapes = ui.hoverShapes;
     else if (st.showCoachArrows && coachHere) autoShapes = coachShapes(coachHere.annotations);
-    else if (st.showEngineArrows && ui.engineOn) autoShapes = engineShapes(candidates.slice(0, 3), turn);
+    else if (st.showEngineArrows && ui.engineOn) autoShapes = engineShapes(candidates.slice(0, 4), turn);
   }
 
   const gameOver = status?.is_game_over ?? false;
@@ -207,12 +210,21 @@ export function Board() {
     "--coord-size": `${Math.max(9, Math.round(size / 52))}px`,
   } as CSSProperties;
 
-  // ----- eval bar -----
-  let score: Score | null = candidates[0]?.score ?? null;
+  // ----- eval bar: prefer live candidates; keep displayCandidates while pending -----
+  const display = live.pending ? live.displayCandidates : live.candidates;
+  let score: Score | null = display[0]?.score ?? null;
   if (status?.state === "checkmate") score = { type: "mate", value: status.winner === "white" ? 1 : -1, pov: "white" };
   else if (gameOver) score = { type: "cp", value: 0, pov: "white" };
-  const engine = analysis.data?.data.analysis.engine;
-  const evalNote = engine ? (engine.name === "mock" ? "mock engine" : `depth ${analysis.data?.data.analysis.depth}`) : undefined;
+  const engine = live.engine;
+  const evalNote = engine
+    ? engine.name === "mock"
+      ? "mock engine"
+      : live.pending
+        ? "updating…"
+        : `depth ${live.depth}`
+    : live.pending
+      ? "updating…"
+      : undefined;
 
   const topColor = orientation === "white" ? "black" : "white";
   const bottomColor = orientation;
@@ -243,6 +255,7 @@ export function Board() {
                   score={ui.engineOn || gameOver ? score : null}
                   orientation={orientation}
                   note={evalNote}
+                  pending={ui.engineOn && live.pending && !gameOver}
                   result={gameOver ? (status?.winner === "white" ? "1-0" : status?.winner === "black" ? "0-1" : "½-½") : undefined}
                 />
               </Box>

@@ -2,8 +2,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 
 export const BOARD_THEMES = {
-  // Classic wood (default) — muted, high contrast with pieces and arrows.
-  brown: { label: "Wood", light: "#e8d0a9", dark: "#b58863" },
+  // Classic wood (default) — cream / brown squares.
+  brown: { label: "Wood", light: "#f0d9b5", dark: "#b58863" },
   // Muted olive / study-board green.
   green: { label: "Olive", light: "#e3eec8", dark: "#769656" },
   gray: { label: "Gray", light: "#e9ecef", dark: "#7a828a" },

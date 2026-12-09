@@ -1,5 +1,6 @@
 /**
- * Minimal safe Markdown subset for coach answers: **bold**, *italic*, `code`, newlines.
+ * Minimal safe Markdown subset for coach answers:
+ * paragraphs, **bold**, *italic*, `code`, numbered lists, bullet lists.
  * No raw HTML, links, or images — prevents XSS from model output.
  */
 import type { ReactNode } from "react";
@@ -30,15 +31,82 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
+type Block =
+  | { kind: "p"; lines: string[] }
+  | { kind: "ul"; items: string[] }
+  | { kind: "ol"; items: string[] };
+
+function parseBlocks(text: string): Block[] {
+  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  const blocks: Block[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) {
+      i += 1;
+      continue;
+    }
+    const ul = line.match(/^\s*[-*•]\s+(.*)$/);
+    if (ul) {
+      const items: string[] = [];
+      while (i < lines.length) {
+        const m = lines[i].match(/^\s*[-*•]\s+(.*)$/);
+        if (!m) break;
+        items.push(m[1]);
+        i += 1;
+      }
+      blocks.push({ kind: "ul", items });
+      continue;
+    }
+    const ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (ol) {
+      const items: string[] = [];
+      while (i < lines.length) {
+        const m = lines[i].match(/^\s*\d+[.)]\s+(.*)$/);
+        if (!m) break;
+        items.push(m[1]);
+        i += 1;
+      }
+      blocks.push({ kind: "ol", items });
+      continue;
+    }
+    const para: string[] = [];
+    while (i < lines.length && lines[i].trim()) {
+      if (/^\s*[-*•]\s+/.test(lines[i]) || /^\s*\d+[.)]\s+/.test(lines[i])) break;
+      para.push(lines[i]);
+      i += 1;
+    }
+    blocks.push({ kind: "p", lines: para });
+  }
+  return blocks;
+}
+
 export function SafeMarkdown({ text }: { text: string }) {
-  const blocks = text.split(/\n{2,}/);
+  const blocks = parseBlocks(text);
   return (
     <div className="coach-md">
       {blocks.map((block, bi) => {
-        const lines = block.split("\n");
+        if (block.kind === "ul") {
+          return (
+            <ul key={bi} className="coach-md-ul">
+              {block.items.map((item, ii) => (
+                <li key={ii}>{renderInline(item, `${bi}-${ii}`)}</li>
+              ))}
+            </ul>
+          );
+        }
+        if (block.kind === "ol") {
+          return (
+            <ol key={bi} className="coach-md-ol">
+              {block.items.map((item, ii) => (
+                <li key={ii}>{renderInline(item, `${bi}-${ii}`)}</li>
+              ))}
+            </ol>
+          );
+        }
         return (
           <p key={bi} className="coach-md-p">
-            {lines.map((line, li) => (
+            {block.lines.map((line, li) => (
               <span key={li}>
                 {li > 0 && <br />}
                 {renderInline(line, `${bi}-${li}`)}

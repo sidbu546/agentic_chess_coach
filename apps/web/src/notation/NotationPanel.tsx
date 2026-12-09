@@ -1,4 +1,4 @@
-import { ActionIcon, Group, Paper, ScrollArea, Text, Tooltip } from "@mantine/core";
+import { ActionIcon, Box, Group, Paper, ScrollArea, Text, Tooltip } from "@mantine/core";
 import {
   IconChevronLeft,
   IconChevronRight,
@@ -8,7 +8,7 @@ import {
 import { useGameTree } from "@/state/gameTree";
 import { MoveTree } from "./MoveTree";
 
-export function NotationPanel() {
+export function NotationPanel({ embedded = false }: { embedded?: boolean }) {
   const { start, prev, next, end } = useGameTree.getState();
   const atStart = useGameTree((s) => s.nodes[s.currentId].parentId === null);
   const atEnd = useGameTree((s) => s.nodes[s.currentId].children.length === 0);
@@ -16,8 +16,8 @@ export function NotationPanel() {
   const known = (v?: string) => !!v && v !== "?";
   const title = known(headers.White) && known(headers.Black) ? `${headers.White} – ${headers.Black}` : "Game notation";
 
-  return (
-    <Paper className="panel notation-panel" withBorder>
+  const body = (
+    <>
       <Group className="panel-header" justify="space-between" wrap="nowrap">
         <Text fw={600} size="sm" truncate>
           {title}
@@ -37,6 +37,15 @@ export function NotationPanel() {
         <Control label="Next (→)" onClick={next} disabled={atEnd} icon={<IconChevronRight size={18} />} />
         <Control label="End (↓)" onClick={end} disabled={atEnd} icon={<IconChevronsRight size={18} />} />
       </Group>
+    </>
+  );
+
+  if (embedded) {
+    return <Box className="notation-embedded">{body}</Box>;
+  }
+  return (
+    <Paper className="panel notation-panel" withBorder>
+      {body}
     </Paper>
   );
 }

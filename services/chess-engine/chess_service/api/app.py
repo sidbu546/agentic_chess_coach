@@ -23,12 +23,16 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from fastapi.responses import StreamingResponse
+
 from .. import SCHEMA_VERSION
 from ..config import EXPECTED_ENGINE_VERSION, Settings
+from ..engine.interactive import InteractiveEngine
 from ..engine.pool import EnginePool
 from ..engine.types import EngineUnavailable
 from ..errors import ContractError
 from ..handlers.analyze import analyze
+from ..handlers.analyze_live import analyze_live_events
 from ..handlers.compare import compare
 from ..handlers.game import game
 from ..handlers.health import health
@@ -122,6 +126,35 @@ def _build_pool(settings: Settings) -> EnginePool | None:
     return pool
 
 
+def _build_interactive(settings: Settings) -> InteractiveEngine | None:
+    """Second Stockfish process for continuous UI analysis (isolated from coach FIFO)."""
+    if not settings.stockfish_path:
+        return None
+    interactive = InteractiveEngine(
+        settings.stockfish_path,
+        threads=settings.interactive_threads,
+        hash_mb=settings.interactive_hash_mb,
+    )
+    try:
+        engine_id = interactive.start()
+    except EngineUnavailable as exc:
+        log.error("interactive_engine_start_failed err=%s", exc)
+        interactive.shutdown()
+        return None
+    if settings.require_stockfish_17_1 and engine_id.version != EXPECTED_ENGINE_VERSION:
+        log.error(
+            "interactive_engine_version_mismatch got=%r expected=%r",
+            engine_id.version, EXPECTED_ENGINE_VERSION,
+        )
+        interactive.shutdown()
+        return None
+    log.info(
+        "interactive_engine_ready name=%s version=%s threads=%s hash=%s",
+        engine_id.name, engine_id.version, settings.interactive_threads, settings.interactive_hash_mb,
+    )
+    return interactive
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     contract = Contract(settings.contract_path)
@@ -131,9 +164,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.pool = _build_pool(settings)
+        app.state.interactive = _build_interactive(settings)
         try:
             yield
         finally:
+            interactive = getattr(app.state, "interactive", None)
+            if interactive is not None:
+                interactive.shutdown()
+            app.state.interactive = None
             pool = getattr(app.state, "pool", None)
             if pool is not None:
                 pool.stop()
@@ -150,6 +188,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.contract = contract
     app.state.pool = None
+    app.state.interactive = None
 
     cors: dict = {"allow_methods": ["GET", "POST", "OPTIONS"], "allow_headers": ["*"]}
     if settings.cors_origins:
@@ -164,6 +203,40 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     for path, (schema, handler) in POST_ROUTES.items():
         app.add_api_route(path, _endpoint(contract, schema, handler), methods=["POST"], response_model=None)
+
+    @app.post("/v1/analyze-live", response_model=None)
+    async def analyze_live_endpoint(request: Request):
+        """Server-Sent Events stream of continuous MultiPV analysis.
+
+        Body: { position, multipv?, max_depth?, reset_game? }.
+        Not part of the published OpenAPI contract (UI-only interactive session).
+        """
+        raw = await request.body()
+        try:
+            body = json.loads(raw or b"{}")
+        except (ValueError, RecursionError):
+            return _error(400, "invalid_request", "Body is not valid JSON")
+        if not isinstance(body, dict) or "position" not in body:
+            return _error(422, "invalid_request", "Missing required property: position")
+        interactive: InteractiveEngine | None = getattr(request.app.state, "interactive", None)
+        if interactive is None:
+            return _error(503, "engine_unavailable", "Interactive Stockfish is not available")
+
+        def event_stream():
+            # Cleanup is owned by InteractiveEngine.stream(); a newer /v1/analyze-live
+            # call stops the prior search via generation bump. Do not stop_search() here
+            # or a reconnect would kill the replacement session.
+            yield from analyze_live_events(body, interactive)
+
+        return StreamingResponse(
+            event_stream(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
+            },
+        )
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:

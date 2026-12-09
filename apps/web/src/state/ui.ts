@@ -20,7 +20,8 @@ export const useUi = create<UiState>()((set) => ({
   hoverShapes: [],
   engineOn: true,
   multipv: 3,
-  depth: 16,
+  /** Max search depth for continuous interactive analysis (99 ≈ infinite). */
+  depth: 40,
   moveInFlight: false,
   importOpen: false,
   settingsOpen: false,
