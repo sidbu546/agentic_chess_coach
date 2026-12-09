@@ -1,5 +1,7 @@
-import { ActionIcon, Alert, Badge, Box, Button, Group, Loader, ScrollArea, Stack, Switch, Text, Textarea, Tooltip } from "@mantine/core";
+import { ActionIcon, Alert, Badge, Box, Button, Collapse, Group, Loader, ScrollArea, Stack, Switch, Text, Textarea, Tooltip, UnstyledButton } from "@mantine/core";
 import {
+  IconChevronDown,
+  IconChevronRight,
   IconCircleCheck,
   IconCircleX,
   IconEye,
@@ -16,6 +18,7 @@ import { askCoach, CoachApiError, COACH_API_URL } from "@/coach/coachApi";
 import { playerId, sessionId, useCoach, type ChatMessage } from "@/coach/coachStore";
 import { usePlayer } from "@/coach/playerStore";
 import type { CheckedClaim, CoachLine } from "@/coach/types";
+import { SafeMarkdown } from "@/lib/safeMarkdown";
 import { moveNumber, pathTo, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
 import { lineText, useLinePlayer } from "@/state/linePlayer";
 import { useSettings } from "@/state/settings";
@@ -36,7 +39,7 @@ export function CoachPanel() {
   const node = useCurrentNode();
   const nodes = useGameTree((s) => s.nodes);
   const rootFen = nodes[ROOT_ID].fen;
-  const { messages, shownId, add, update, show, clear } = useCoach();
+  const { messages, shownId, add, update, show, clear, registerVariations, rememberShownVariation } = useCoach();
   const [draft, setDraft] = useState("");
   const [thinkHarder, setThinkHarder] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -91,7 +94,14 @@ export function CoachPanel() {
           path_length: Math.max(0, pathTo(tree.nodes, node.id).length - 1),
         },
       });
-      const applied = applyWorkspaceActions(res.workspace_actions, res.lines ?? []);
+      registerVariations(res.lines);
+      const known = useCoach.getState().knownVariations;
+      const applied = applyWorkspaceActions(res.workspace_actions, res.lines ?? [], known);
+      for (const r of applied) {
+        if (r.ok && r.action.type === "show_line" && (r.action.variation_id || r.action.line?.variation_id)) {
+          rememberShownVariation(r.action.variation_id || r.action.line?.variation_id || null);
+        }
+      }
       update(id, {
         status: "ok",
         text: res.answer,
@@ -125,8 +135,7 @@ export function CoachPanel() {
             <Stack gap="xs" mt="md">
               <Text fw={600}>Ask your coach about this position</Text>
               <Text size="sm" c="dimmed">
-                Answers are grounded in the chess service, and every chess claim is checked by <code>/v1/verify</code> before you see
-                it.
+                Get grounded coaching on plans, tactics, and openings. Ask to move the board or replay a variation you discussed.
               </Text>
               <Group gap={6} mt={4}>
                 {SUGGESTIONS.map((s) => (
@@ -190,10 +199,12 @@ export function CoachPanel() {
           </Group>
         </Group>
         <Textarea
-          placeholder="Ask about the position… (Enter to send, Shift+Enter for a new line)"
+          className="coach-input"
+          placeholder="Ask about the position…"
+          description="Enter to send · Shift+Enter for a new line"
           autosize
-          minRows={1}
-          maxRows={5}
+          minRows={2}
+          maxRows={6}
           maxLength={4000}
           value={draft}
           onChange={(e) => setDraft(e.currentTarget.value)}
@@ -203,7 +214,7 @@ export function CoachPanel() {
               send(draft);
             }
           }}
-          rightSectionWidth={70}
+          rightSectionWidth={72}
           rightSection={
             <Group gap={2} wrap="nowrap">
               {messages.length > 0 && (
@@ -272,11 +283,10 @@ function Message({
     );
   }
   const hasShapes = !!m.annotations && (m.annotations.arrows.length > 0 || m.annotations.highlights.length > 0);
+  const [techOpen, setTechOpen] = useState(false);
   return (
     <Box className="msg msg-coach">
-      <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-        {m.text}
-      </Text>
+      <SafeMarkdown text={m.text} />
       {m.workspaceFeedback && m.workspaceFeedback.length > 0 && (
         <Stack gap={4} mt={6}>
           {m.workspaceFeedback.map((f, i) => (
@@ -290,19 +300,33 @@ function Message({
       {m.lines && m.lines.length > 0 && <Lines lines={m.lines} onPlay={onPlay} />}
       {m.claims && m.claims.length > 0 && <Claims claims={m.claims} />}
       <Group gap={6} mt={6} justify="space-between">
-        <Group gap={4}>
+        <UnstyledButton className="tech-toggle" onClick={() => setTechOpen((o) => !o)} aria-expanded={techOpen}>
+          <Group gap={4}>
+            {techOpen ? <IconChevronDown size={12} /> : <IconChevronRight size={12} />}
+            <Text size="xs" c="dimmed">
+              Technical details
+            </Text>
+          </Group>
+        </UnstyledButton>
+        {hasShapes && (
+          <Tooltip label={here ? (shown ? "Hide coach arrows" : "Show coach arrows") : `Go to the position (${where})`}>
+            <ActionIcon size="sm" variant={shown && here ? "light" : "subtle"} onClick={here ? onToggleShow : onJump} aria-label="Toggle arrows">
+              {shown && here ? <IconEye size={14} /> : <IconEyeOff size={14} />}
+            </ActionIcon>
+          </Tooltip>
+        )}
+      </Group>
+      <Collapse in={techOpen}>
+        <Group gap={4} mt={6} className="tech-details">
           {m.tier && (
-            <Tooltip
-              label={
-                m.usage
-                  ? `${m.usage.llm_calls} model call(s) · ${m.usage.input_tokens.toLocaleString()} in (${m.usage.cached_tokens.toLocaleString()} cached) · ${m.usage.output_tokens.toLocaleString()} out (${m.usage.reasoning_tokens.toLocaleString()} reasoning)`
-                  : m.model
-              }
-            >
-              <Badge size="xs" variant="light" color={m.tier === "deep" ? "violet" : m.tier === "fallback" ? "orange" : "blue"}>
-                {m.tier} · {m.model}
-              </Badge>
-            </Tooltip>
+            <Badge size="xs" variant="light" color={m.tier === "deep" ? "violet" : m.tier === "fallback" ? "orange" : "blue"}>
+              {m.tier} · {m.model}
+            </Badge>
+          )}
+          {m.usage && (
+            <Text size="xs" c="dimmed">
+              {m.usage.llm_calls} call(s) · {m.usage.input_tokens.toLocaleString()} in · {m.usage.output_tokens.toLocaleString()} out
+            </Text>
           )}
           {m.toolsUsed?.map((t) => (
             <Badge key={t} size="xs" variant="outline" color="gray">
@@ -310,14 +334,7 @@ function Message({
             </Badge>
           ))}
         </Group>
-        {hasShapes && (
-          <Tooltip label={here ? (shown ? "Hide arrows" : "Show arrows on board") : `Go to the position (${where})`}>
-            <ActionIcon size="sm" variant={shown && here ? "light" : "subtle"} onClick={here ? onToggleShow : onJump} aria-label="Toggle arrows">
-              {shown && here ? <IconEye size={14} /> : <IconEyeOff size={14} />}
-            </ActionIcon>
-          </Tooltip>
-        )}
-      </Group>
+      </Collapse>
     </Box>
   );
 }

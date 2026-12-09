@@ -18,3 +18,4 @@ services/coach/evaluation/results/
 *.rtbz
 services/chess-engine/data/tablebases/**
 !services/chess-engine/data/tablebases/README.md
+apps/web/node_modules/

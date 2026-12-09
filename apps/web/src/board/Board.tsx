@@ -65,6 +65,7 @@ export function Board() {
       scrollToNavigate: s.scrollToNavigate,
       showEvalBar: s.showEvalBar,
       showEngineArrows: s.showEngineArrows,
+      showCoachArrows: s.showCoachArrows,
       autoQueen: s.autoQueen,
       orientation: s.orientation,
     })),
@@ -137,8 +138,8 @@ export function Board() {
     if (next) autoShapes = [...autoShapes, { orig: next.uci.slice(0, 2) as Key, dest: next.uci.slice(2, 4) as Key, brush: "green" }];
   } else if (!ui.editing) {
     if (ui.hoverShapes.length) autoShapes = ui.hoverShapes;
-    else if (coachHere) autoShapes = coachShapes(coachHere.annotations);
-    else if (st.showEngineArrows && ui.engineOn) autoShapes = engineShapes(candidates, turn);
+    else if (st.showCoachArrows && coachHere) autoShapes = coachShapes(coachHere.annotations);
+    else if (st.showEngineArrows && ui.engineOn) autoShapes = engineShapes(candidates.slice(0, 3), turn);
   }
 
   const gameOver = status?.is_game_over ?? false;

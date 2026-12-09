@@ -9,7 +9,9 @@ const TOGGLES = [
   ["highlightLastMove", "Highlight last move"],
   ["animation", "Piece animation"],
   ["showEvalBar", "Evaluation bar"],
-  ["showEngineArrows", "Engine arrows"],
+  ["showEngineArrows", "Engine candidate arrows"],
+  ["showFullEnginePvArrows", "Full engine line arrows on hover"],
+  ["showCoachArrows", "Coach annotation arrows"],
   ["scrollToNavigate", "Scroll on the board to move through the game"],
   ["autoQueen", "Always promote to a queen (Ctrl to choose)"],
 ] as const;

@@ -35,7 +35,12 @@ ExplanationDepth = Literal["short", "normal", "detailed"]
 
 
 class WorkspaceContext(BaseModel):
-    """Client board/workspace snapshot for stale-action rejection (Phase 9)."""
+    """Client board/workspace snapshot for stale-action rejection (Phase 9).
+
+    `game_version` is a game *revision* (new game / import / reset), not the
+    selected-node cursor. Relative navigation resolves to absolute targets using
+    `current_node_id` / `current_ply` from request time.
+    """
 
     game_version: int = 0
     current_node_id: str | None = None
@@ -61,6 +66,13 @@ class WorkspaceAction(BaseModel):
     color: Literal["white", "black"] | None = None
     when: Literal["after", "before"] = "after"
     line_index: int | None = Field(default=None, ge=0, le=20)
+    # Absolute anchors (Phase 9.0): prefer these over stepping from whatever node is selected when the reply arrives.
+    from_node_id: str | None = None
+    target_node_id: str | None = None
+    target_ply: int | None = None
+    # Stable playable variation (not merely line_index in the current answer).
+    variation_id: str | None = None
+    line: dict[str, Any] | None = None
     expected_game_version: int | None = None
     label: str | None = None
 

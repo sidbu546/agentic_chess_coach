@@ -579,8 +579,10 @@ class CoachAgent:
         if response.answer:
             work.last_variation_summary = response.answer[:240]
         work.investigated_ids = [p["id"] for p in tools.registry.list()][-8:]
+        if response.lines:
+            work.register_lines(response.lines, game_key=gkey, session_id=req.session_id, provenance="hypothetical")
         WORKING_CONTEXT.save(req.player_id, req.session_id, gkey, work)
-        response = self._with_workspace_actions(req, response)
+        response = self._with_workspace_actions(req, response, work=work, gkey=gkey)
         verdicts = [c.result["verdict"] for c in response.claims]
         log.info(
             "answer tier=%s model=%s calls=%d in=%d cached=%d out=%d reasoning=%d cost=$%.4f claims=%s tools=%s workspace=%s %.1fs",
@@ -897,21 +899,53 @@ class CoachAgent:
 
     # ---------------------------------------------------------------- workspace (Phase 9)
 
-    def _with_workspace_actions(self, req: CoachRequest, response: CoachResponse) -> CoachResponse:
+    def _with_workspace_actions(
+        self,
+        req: CoachRequest,
+        response: CoachResponse,
+        *,
+        work: Any | None = None,
+        gkey: str | None = None,
+    ) -> CoachResponse:
         """Attach deterministic board-navigation actions for explicit player requests."""
         from .schemas import WorkspaceContext
+        from .working_context import PlayableVariation, WORKING_CONTEXT, game_key_for
 
         ws = req.workspace or WorkspaceContext()
-        actions = resolve_navigation_intent(
+        key = gkey if gkey is not None else game_key_for(req.position.model_dump() if hasattr(req.position, "model_dump") else {"start_fen": getattr(req.position, "start_fen", ""), "moves": getattr(req.position, "moves", [])})
+        ctx = work or WORKING_CONTEXT.get(req.player_id, req.session_id, key)
+        answer_vars = [
+            PlayableVariation.from_line(ln, game_key=key, session_id=req.session_id, ordinal=i)
+            for i, ln in enumerate(response.lines or [], start=1)
+            if ln.steps
+        ]
+        # Ensure current-answer lines are visible to the resolver even on early return paths.
+        if answer_vars and work is None:
+            ctx.register_lines(response.lines, game_key=key, session_id=req.session_id)
+
+        actions, clarify = resolve_navigation_intent(
             req.question,
             workspace=ws,
-            has_lines=bool(response.lines),
+            answer_variations=answer_vars,
+            known_variations=list(ctx.playable_variations),
+            last_shown_variation_id=ctx.last_shown_variation_id,
         )
         response.workspace_actions = actions
-        if actions and actions[0].label:
+        if clarify:
+            note = f"\n\n{clarify}"
+            if note.strip() not in (response.answer or ""):
+                response.answer = (response.answer or "").rstrip() + note
+        elif actions and actions[0].label:
             # Confirm destination in the visible answer without claiming success before the UI runs.
-            note = f"\n\nI'll move the board to {actions[0].label}."
-            if note.strip() not in response.answer:
+            act = actions[0]
+            if act.type == "show_line":
+                note = f"\n\nI'll show this variation on the board: {act.label}."
+                if act.variation_id:
+                    ctx.last_shown_variation_id = act.variation_id
+                    WORKING_CONTEXT.save(req.player_id, req.session_id, key, ctx)
+            else:
+                note = f"\n\nI'll move the board to {act.label}."
+            if note.strip() not in (response.answer or ""):
                 response.answer = (response.answer or "").rstrip() + note
         return response
 

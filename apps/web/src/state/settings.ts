@@ -2,13 +2,14 @@ import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 
 export const BOARD_THEMES = {
-  // Think64 default: white light squares, orange dark squares.
+  // Classic wood (default) — muted, high contrast with pieces and arrows.
+  brown: { label: "Wood", light: "#e8d0a9", dark: "#b58863" },
+  // Muted olive / study-board green.
+  green: { label: "Olive", light: "#e3eec8", dark: "#769656" },
+  gray: { label: "Gray", light: "#e9ecef", dark: "#7a828a" },
+  blue: { label: "Blue", light: "#d8e2e8", dark: "#6f8796" },
+  // Legacy bright theme kept for configurability.
   orange: { label: "Orange", light: "#ffffff", dark: "#f28c28" },
-  // En Croissant's default board.
-  gray: { label: "Gray", light: "#e9ecef", dark: "#868e96" },
-  brown: { label: "Brown", light: "#f0d9b5", dark: "#b58863" },
-  blue: { label: "Blue", light: "#dee3e6", dark: "#8ca2ad" },
-  green: { label: "Green", light: "#ffffdd", dark: "#86a666" },
 } as const;
 export type BoardTheme = keyof typeof BOARD_THEMES;
 
@@ -27,6 +28,9 @@ interface Settings {
   scrollToNavigate: boolean;
   showEvalBar: boolean;
   showEngineArrows: boolean;
+  /** When true, hovering an engine PV draws the full multi-move sequence; default is first move only. */
+  showFullEnginePvArrows: boolean;
+  showCoachArrows: boolean;
   autoQueen: boolean;
   orientation: Orientation;
   set: (patch: Partial<Omit<Settings, "set">>) => void;
@@ -60,7 +64,7 @@ const safeStorage: StateStorage = {
 export const useSettings = create<Settings>()(
   persist(
     (set) => ({
-      boardTheme: "orange",
+      boardTheme: "brown",
       pieceSet: "staunty",
       showCoordinates: true,
       showDests: true,
@@ -69,10 +73,28 @@ export const useSettings = create<Settings>()(
       scrollToNavigate: true,
       showEvalBar: true,
       showEngineArrows: true,
+      showFullEnginePvArrows: false,
+      showCoachArrows: true,
       autoQueen: false,
       orientation: "white",
       set: (patch) => set(patch),
     }),
-    { name: "think64-settings", storage: createJSONStorage(() => safeStorage), version: 1 },
+    {
+      name: "think64-settings",
+      storage: createJSONStorage(() => safeStorage),
+      version: 2,
+      migrate: (persisted, version) => {
+        const p = (persisted ?? {}) as Partial<Settings>;
+        if (version < 2) {
+          return {
+            ...p,
+            boardTheme: p.boardTheme === "orange" || !p.boardTheme ? "brown" : p.boardTheme,
+            showFullEnginePvArrows: p.showFullEnginePvArrows ?? false,
+            showCoachArrows: p.showCoachArrows ?? true,
+          };
+        }
+        return p as Settings;
+      },
+    },
   ),
 );

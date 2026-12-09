@@ -29,6 +29,7 @@ export interface ChatTurn {
 
 /** Client board/workspace snapshot for stale-action rejection (Phase 9). */
 export interface WorkspaceContext {
+  /** Game revision (import/reset/new), not selected-node cursor. */
   game_version: number;
   current_node_id?: string | null;
   current_ply: number;
@@ -53,6 +54,14 @@ export interface WorkspaceAction {
   color?: "white" | "black" | null;
   when?: "after" | "before";
   line_index?: number | null;
+  /** Node where the question was asked (selected-node state at request time). */
+  from_node_id?: string | null;
+  target_node_id?: string | null;
+  /** Absolute ply resolved at request time (preferred over stepping from the live cursor). */
+  target_ply?: number | null;
+  variation_id?: string | null;
+  /** Embedded verified line for show_line (stable across answers). */
+  line?: (CoachLine & { variation_id?: string; label?: string; provenance?: string }) | null;
   expected_game_version?: number | null;
   label?: string | null;
 }
@@ -172,4 +181,7 @@ export interface CoachLine {
   title: string;
   start_fen: string;
   steps: LineStep[];
+  variation_id?: string;
+  label?: string;
+  provenance?: string;
 }

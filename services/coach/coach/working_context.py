@@ -2,13 +2,80 @@
 
 Not long-term Player Model memory — short-lived topic/branch references for follow-ups
 like "another", "instead", "that variation", "go back".
+Phase 9.0: also holds stable playable variation references from verified lines.
 """
 from __future__ import annotations
 
+import hashlib
 import threading
 import time
 from dataclasses import dataclass, field
 from typing import Any
+
+
+def variation_id_for(start_fen: str, ucis: list[str]) -> str:
+    """Stable id for a playable line (start FEN + UCI sequence)."""
+    raw = f"{start_fen}|{' '.join(ucis)}"
+    return "var_" + hashlib.sha1(raw.encode()).hexdigest()[:12]
+
+
+@dataclass
+class PlayableVariation:
+    """A verified line the player can later ask to show on the board."""
+
+    variation_id: str
+    title: str
+    label: str
+    start_fen: str
+    steps: list[dict[str, Any]]
+    provenance: str = "hypothetical"  # actual | hypothetical
+    game_key: str | None = None
+    session_id: str | None = None
+    created_at: float = field(default_factory=time.time)
+
+    def to_wire(self) -> dict[str, Any]:
+        return {
+            "variation_id": self.variation_id,
+            "title": self.title,
+            "label": self.label,
+            "start_fen": self.start_fen,
+            "steps": list(self.steps),
+            "provenance": self.provenance,
+            "game_key": self.game_key,
+            "session_id": self.session_id,
+        }
+
+    @classmethod
+    def from_line(
+        cls,
+        line: Any,
+        *,
+        game_key: str | None,
+        session_id: str | None,
+        provenance: str = "hypothetical",
+        ordinal: int = 1,
+    ) -> PlayableVariation:
+        steps = []
+        for s in getattr(line, "steps", None) or []:
+            if hasattr(s, "model_dump"):
+                steps.append(s.model_dump())
+            elif isinstance(s, dict):
+                steps.append(s)
+        ucis = [str(s.get("uci") or "") for s in steps]
+        sans = [str(s.get("san") or "") for s in steps if s.get("san")]
+        start_fen = getattr(line, "start_fen", "") or ""
+        title = (getattr(line, "title", None) or "").strip()
+        label = title or (" ".join(sans[:8]) if sans else f"variation {ordinal}")
+        return cls(
+            variation_id=variation_id_for(start_fen, ucis),
+            title=title or label,
+            label=label,
+            start_fen=start_fen,
+            steps=steps,
+            provenance=provenance,
+            game_key=game_key,
+            session_id=session_id,
+        )
 
 
 @dataclass
@@ -23,7 +90,40 @@ class WorkingContext:
     investigated_ids: list[str] = field(default_factory=list)  # prior request position ids (descriptive)
     unresolved: str | None = None
     game_key: str | None = None  # start_fen|move_count fingerprint
+    # Phase 9.0: stable playable variations (newest last); capped.
+    playable_variations: list[PlayableVariation] = field(default_factory=list)
+    last_shown_variation_id: str | None = None
     updated_at: float = field(default_factory=time.time)
+
+    def register_lines(
+        self,
+        lines: list[Any],
+        *,
+        game_key: str | None,
+        session_id: str | None,
+        provenance: str = "hypothetical",
+        max_keep: int = 12,
+    ) -> list[PlayableVariation]:
+        """Upsert verified lines; return the registered refs in answer order."""
+        registered: list[PlayableVariation] = []
+        for i, line in enumerate(lines or [], start=1):
+            if not getattr(line, "steps", None):
+                continue
+            ref = PlayableVariation.from_line(
+                line, game_key=game_key, session_id=session_id, provenance=provenance, ordinal=i
+            )
+            self.playable_variations = [v for v in self.playable_variations if v.variation_id != ref.variation_id]
+            self.playable_variations.append(ref)
+            registered.append(ref)
+        if len(self.playable_variations) > max_keep:
+            self.playable_variations = self.playable_variations[-max_keep:]
+        return registered
+
+    def find_variation(self, variation_id: str) -> PlayableVariation | None:
+        for v in reversed(self.playable_variations):
+            if v.variation_id == variation_id:
+                return v
+        return None
 
     def prompt_block(self) -> str:
         bits: list[str] = []
@@ -39,6 +139,10 @@ class WorkingContext:
             bits.append(f"relevant branch ply: {self.branch_ply}" + (f" ({self.branch_description})" if self.branch_description else ""))
         if self.last_variation_summary:
             bits.append(f"last discussed variation: {self.last_variation_summary[:240]}")
+        if self.playable_variations:
+            recent = self.playable_variations[-5:]
+            listed = "; ".join(f"{i}. [{v.variation_id}] {v.label}" for i, v in enumerate(recent, start=1))
+            bits.append(f"playable variations the player can ask to show: {listed}")
         if self.unresolved:
             bits.append(f"unresolved: {self.unresolved[:200]}")
         if not bits:
@@ -61,6 +165,8 @@ class WorkingContext:
             "investigated_ids": list(self.investigated_ids)[-8:],
             "unresolved": self.unresolved,
             "game_key": self.game_key,
+            "playable_variations": [v.to_wire() for v in self.playable_variations[-8:]],
+            "last_shown_variation_id": self.last_shown_variation_id,
         }
 
 
@@ -112,6 +218,9 @@ WORKING_CONTEXT = WorkingContextStore()
 
 
 def game_key_for(position: dict[str, Any]) -> str:
-    start = position.get("start_fen") or ""
-    n = len(position.get("moves") or [])
-    return f"{start}|{n}"
+    """Stable game association for working context (start FEN only).
+
+    Ply changes during navigation must not isolate follow-ups like
+    "show that variation" from earlier answers in the same imported game.
+    """
+    return str(position.get("start_fen") or "")

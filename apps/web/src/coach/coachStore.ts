@@ -27,19 +27,52 @@ interface CoachState {
   messages: ChatMessage[];
   /** Coach message whose arrows/highlights are drawn on the board (only on its own position). */
   shownId: string | null;
+  /** Session-scoped verified variations (Phase 9.0); not long-term player memory. */
+  knownVariations: CoachLine[];
+  lastShownVariationId: string | null;
   add: (m: ChatMessage) => void;
   update: (id: string, patch: Partial<ChatMessage>) => void;
   show: (id: string | null) => void;
+  registerVariations: (lines: CoachLine[] | undefined) => void;
+  rememberShownVariation: (id: string | null) => void;
   clear: () => void;
+}
+
+function withIds(lines: CoachLine[]): CoachLine[] {
+  return lines
+    .filter((l) => l.steps?.length)
+    .map((l) => ({
+      ...l,
+      variation_id: l.variation_id,
+      label: l.label || l.title || l.steps.map((s) => s.san).join(" "),
+    }));
 }
 
 export const useCoach = create<CoachState>()((set) => ({
   messages: [],
   shownId: null,
+  knownVariations: [],
+  lastShownVariationId: null,
   add: (m) => set((s) => ({ messages: [...s.messages, m] })),
   update: (id, patch) => set((s) => ({ messages: s.messages.map((m) => (m.id === id ? { ...m, ...patch } : m)) })),
   show: (id) => set({ shownId: id }),
-  clear: () => set({ messages: [], shownId: null }),
+  registerVariations: (lines) =>
+    set((s) => {
+      if (!lines?.length) return s;
+      const incoming = withIds(lines);
+      const byKey = new Map<string, CoachLine>();
+      for (const v of s.knownVariations) {
+        const k = v.variation_id || `${v.start_fen}|${v.steps.map((x) => x.uci).join(" ")}`;
+        byKey.set(k, v);
+      }
+      for (const v of incoming) {
+        const k = v.variation_id || `${v.start_fen}|${v.steps.map((x) => x.uci).join(" ")}`;
+        byKey.set(k, { ...byKey.get(k), ...v });
+      }
+      return { knownVariations: [...byKey.values()].slice(-12) };
+    }),
+  rememberShownVariation: (id) => set({ lastShownVariationId: id }),
+  clear: () => set({ messages: [], shownId: null, knownVariations: [], lastShownVariationId: null }),
 }));
 
 /** Stable per-browser player id; player memory is keyed by it (no accounts yet). */
