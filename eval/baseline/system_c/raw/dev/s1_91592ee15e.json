@@ -1,0 +1,358 @@
+{
+  "id": "s1_91592ee15e",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxb2.",
+  "position": {
+    "moves": [],
+    "start_fen": "2r2rk1/pp1nbpp1/1qp1p2p/4P1Nb/3PQ3/P1B4P/1P2BPP1/R4RK1 b - - 1 18"
+  },
+  "ground_truth": {
+    "contrast_uci": "b6b2",
+    "expected_san": "Bg6",
+    "expected_uci": "h5g6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h5g6",
+      "e4g6",
+      "f7g6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 25139.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.64
+    },
+    {
+      "kind": "analyze",
+      "ms": 112.99,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 151607,
+      "engine_time_ms": 109,
+      "best_uci": "h5g6"
+    },
+    {
+      "kind": "review-move",
+      "ms": 89.87,
+      "move": "h5g6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 210.93,
+      "move": "b6b2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 0.738531
+    },
+    {
+      "kind": "move",
+      "ms": 5.5
+    },
+    {
+      "kind": "move",
+      "ms": 7.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.6
+    },
+    {
+      "kind": "position",
+      "ms": 2.76
+    },
+    {
+      "kind": "move",
+      "ms": 2.6
+    },
+    {
+      "kind": "position",
+      "ms": 2.6
+    },
+    {
+      "kind": "analyze",
+      "ms": 18.91,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 23199,
+      "engine_time_ms": 16,
+      "best_uci": "g5e6"
+    },
+    {
+      "kind": "move",
+      "ms": 2.52
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.27
+    },
+    {
+      "kind": "verify",
+      "ms": 48.79,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.88,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 2.27
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "position",
+      "ms": 1.72
+    },
+    {
+      "kind": "verify",
+      "ms": 2.59,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.61,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 432.7,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 89.87,
+      "move": "h5g6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 210.93,
+      "move": "b6b2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 0.738531
+    }
+  ],
+  "error": null,
+  "answer": "The strongest move is 18...Bg6! If White takes it, 19.Qxg6 fxg6 leaves Black with a queen for the bishop. By contrast, 18...Qxb2?? allows 19.Qh7#, checkmate\u2014so don\u2019t grab the b2-pawn while your bishop is exposed.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "18...Bg6 is the strongest move.",
+      "checked": "Bg6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 307 cp, h5g6 307 cp (mover's view)"
+      }
+    },
+    {
+      "text": "If White takes the bishop, the line 18...Bg6 19.Qxg6 fxg6 is legal.",
+      "checked": "the moves Bg6 Qxg6 fxg6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 18...Bg6 19.Qxg6 fxg6, Black is up the equivalent of a queen for a bishop.",
+      "checked": "after Bg6 Qxg6 fxg6: Black is 6 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is -600 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "The line 18...Qxb2 19.Qh7# is legal.",
+      "checked": "the moves Qxb2 Qh7# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 18...Qxb2 19.Qh7#, White checkmates Black.",
+      "checked": "after Qxb2 Qh7#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "If White takes the bishop, the line 18...Bg6 19.Qxg6 fxg6 is legal.",
+      "sans": [
+        "Bg6",
+        "Qxg6",
+        "fxg6"
+      ],
+      "ucis": [
+        "h5g6",
+        "e4g6",
+        "f7g6"
+      ]
+    },
+    {
+      "title": "The line 18...Qxb2 19.Qh7# is legal.",
+      "sans": [
+        "Qxb2",
+        "Qh7#"
+      ],
+      "ucis": [
+        "b6b2",
+        "e4h7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 26283,
+    "cached_tokens": 21299,
+    "output_tokens": 3098,
+    "reasoning_tokens": 1702,
+    "llm_calls": 5,
+    "cost_usd": 0.00226
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 556.4,
+  "approx_model_ms": 24583.5
+}

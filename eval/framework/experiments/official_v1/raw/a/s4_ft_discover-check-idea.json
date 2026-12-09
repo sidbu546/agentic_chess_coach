@@ -1,0 +1,55 @@
+{
+  "id": "s4_ft_discover-check-idea",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Is there a useful discovered check idea for White here?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "f7",
+          "Qxf7",
+          "Bxf7"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 24192.9,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 241,
+    "cached_tokens": 0,
+    "output_tokens": 3505,
+    "reasoning_tokens": 3438,
+    "calls": 1,
+    "cost_usd": 0.001777
+  },
+  "error": null,
+  "answer": "There\u2019s no discovered check needed: 4. Qxf7# is checkmate. The queen checks the king on e8 and is protected by the bishop on c4, so the king cannot capture it; its other escape squares are occupied or controlled.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

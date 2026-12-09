@@ -1,0 +1,57 @@
+{
+  "id": "s2_3fe9469b6f",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between Qxc5 and dxc5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbq2kr/p4p1p/2p1pnpB/1pbp4/1QPP3P/2N5/PP2PPPN/1R2KB1R w K - 2 11"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Qxc5",
+    "move_a_uci": "b4c5",
+    "move_b_san": "dxc5",
+    "move_b_uci": "d4c5",
+    "ref_cp": [
+      438,
+      393
+    ],
+    "ref_gap_expected": 0.02425,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 32969.3,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 253,
+    "cached_tokens": 0,
+    "output_tokens": 4647,
+    "reasoning_tokens": 4524,
+    "calls": 1,
+    "cost_usd": 0.002349
+  },
+  "error": null,
+  "answer": "I slightly prefer dxc5: it wins the bishop while keeping your queen on b4, so ...Nbd7 doesn\u2019t gain a tempo by attacking it. The trade-off is that your d-pawn leaves the center and becomes an advanced c-pawn; Qxc5 keeps your c4\u2013d4 pawn center intact, but allows ...Nbd7 to hit the queen (you can retreat, for example, to b4). Both captures are playable\u2014the choice is between preserving the central pawn structure and avoiding that developing tempo.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

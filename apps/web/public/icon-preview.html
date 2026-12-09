@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>All review badges</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #1a1b1e;
+        color: #eee;
+        padding: 28px;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 6px;
+        font-weight: 650;
+      }
+      .note {
+        font-size: 12px;
+        color: #888;
+        margin: 0 0 22px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 18px;
+        max-width: 900px;
+      }
+      .card {
+        background: #25262b;
+        border-radius: 12px;
+        padding: 16px 12px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .sizes {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+      }
+      .disc {
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 800;
+        line-height: 1;
+        flex: 0 0 auto;
+      }
+      .disc img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        object-fit: cover;
+      }
+      .name {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .key {
+        font-size: 11px;
+        color: #888;
+      }
+      .bar {
+        margin-top: 28px;
+        background: #25262b;
+        border-radius: 12px;
+        padding: 14px 16px;
+        max-width: 900px;
+      }
+      .bar-title {
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 12px;
+      }
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;
+      }
+      .bar-row .label {
+        width: 100px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>All Game Review badges</h1>
+    <p class="note">UI size 22 · board size 32 · large 64. Excellent &amp; Book use raster badges; others are glyph discs.</p>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="bar">
+      <div class="bar-title">Class bar strip (22px)</div>
+      <div id="strip"></div>
+    </div>
+
+    <script>
+      const CLASSES = [
+        { key: "brilliant", label: "Brilliant", glyph: "!!", color: "#2ec4b6" },
+        { key: "great", label: "Great", glyph: "!", color: "#3b82f6" },
+        { key: "best", label: "Best Move", glyph: "★", color: "#26c281" },
+        { key: "excellent", label: "Excellent", glyph: "", color: "#8db55b", img: "/review/excellent.png" },
+        { key: "good", label: "Good", glyph: "✓", color: "#a3b891" },
+        { key: "inaccuracy", label: "Inaccuracy", glyph: "?!", color: "#f2c94c" },
+        { key: "mistake", label: "Mistake", glyph: "?", color: "#f2994a" },
+        { key: "miss", label: "Miss", glyph: "✕", color: "#eb5757" },
+        { key: "blunder", label: "Blunder", glyph: "??", color: "#eb5757" },
+        { key: "book", label: "Book Move", glyph: "", color: "#cea683", img: "/review/book.png" },
+      ];
+
+      function disc(c, size) {
+        const fs = size * (c.glyph.length > 1 ? 0.52 : 0.62);
+        if (c.img) {
+          return `<span class="disc" style="width:${size}px;height:${size}px"><img src="${c.img}" alt="${c.label}" width="${size}" height="${size}" /></span>`;
+        }
+        return `<span class="disc" style="width:${size}px;height:${size}px;background:${c.color};font-size:${fs}px">${c.glyph}</span>`;
+      }
+
+      document.getElementById("grid").innerHTML = CLASSES.map(
+        (c) => `
+        <div class="card">
+          <div class="sizes">
+            ${disc(c, 64)}
+            ${disc(c, 32)}
+            ${disc(c, 22)}
+          </div>
+          <div class="name">${c.label}</div>
+          <div class="key">${c.key}</div>
+        </div>`,
+      ).join("");
+
+      document.getElementById("strip").innerHTML = CLASSES.map(
+        (c) => `
+        <div class="bar-row">
+          ${disc(c, 22)}
+          <span class="label">${c.label}</span>
+        </div>`,
+      ).join("");
+    </script>
+  </body>
+</html>

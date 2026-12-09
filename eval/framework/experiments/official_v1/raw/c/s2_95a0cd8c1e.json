@@ -1,0 +1,159 @@
+{
+  "id": "s2_95a0cd8c1e",
+  "system": "C",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between g5 and gxh5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "1rbqk2r/p1pp1pp1/1pnb1n2/1B2p2p/N1P1P1P1/5N2/PPQP1P1P/R1B1K2R w KQk - 5 11"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "g5",
+    "move_a_uci": "g4g5",
+    "move_b_san": "gxh5",
+    "move_b_uci": "g4h5",
+    "ref_cp": [
+      -253,
+      -273
+    ],
+    "ref_gap_expected": 0.01469,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 9024.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 3.15
+    },
+    {
+      "kind": "review-move",
+      "ms": 117.57,
+      "move": "g4g5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 148.56,
+      "move": "g4h5",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.057234
+    },
+    {
+      "kind": "move",
+      "ms": 2.4
+    },
+    {
+      "kind": "verify",
+      "ms": 129.21,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 266.1,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 117.57,
+      "move": "g4g5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 148.56,
+      "move": "g4h5",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.057234
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Play  g5. It is preferred, but only slightly: gxh5 is not a major mistake, just a small downgrade. So there is a difference, but not a meaningful one in practical terms.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "g5 is the best move.",
+      "checked": "g5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -229 cp, g4g5 -229 cp (mover's view)"
+      }
+    },
+    {
+      "text": "g5 is slightly better than gxh5.",
+      "checked": "g5 scores better than gxh5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "g4g5: -204 cp, g4h5: -275 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "g5 is the best move.",
+      "sans": [
+        "g5"
+      ],
+      "ucis": [
+        "g4g5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11279,
+    "cached_tokens": 10299,
+    "output_tokens": 787,
+    "reasoning_tokens": 498,
+    "llm_calls": 3,
+    "cost_usd": 0.000594
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 400.9,
+  "approx_model_ms": 8623.3
+}

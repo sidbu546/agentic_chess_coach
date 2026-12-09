@@ -1,0 +1,441 @@
+{
+  "id": "s1_7eb2646db1",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qa1.",
+  "position": {
+    "moves": [],
+    "start_fen": "q3kb1r/2p2ppp/2n1pn2/1B6/3P4/4PN2/5PPP/2BQK2R b Kk - 2 13"
+  },
+  "ground_truth": {
+    "contrast_uci": "a8a1",
+    "expected_san": "Qa5+",
+    "expected_uci": "a8a5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "a8a5",
+      "f3d2",
+      "a5b5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 42734.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.44
+    },
+    {
+      "kind": "analyze",
+      "ms": 105.42,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 108316,
+      "engine_time_ms": 101,
+      "best_uci": "a8a5"
+    },
+    {
+      "kind": "analyze",
+      "ms": 5.79,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 108316,
+      "engine_time_ms": 101,
+      "best_uci": "a8a5"
+    },
+    {
+      "kind": "review-move",
+      "ms": 111.05,
+      "move": "a8a5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 415.46,
+      "move": "a8a1",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.733378
+    },
+    {
+      "kind": "move",
+      "ms": 4.88
+    },
+    {
+      "kind": "move",
+      "ms": 6.49
+    },
+    {
+      "kind": "move",
+      "ms": 2.44
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "position",
+      "ms": 2.56
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 2.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "position",
+      "ms": 2.69
+    },
+    {
+      "kind": "analyze",
+      "ms": 23.62,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 21922,
+      "engine_time_ms": 20,
+      "best_uci": "d1a1"
+    },
+    {
+      "kind": "analyze",
+      "ms": 27.89,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 26069,
+      "engine_time_ms": 14,
+      "best_uci": "a1a6"
+    },
+    {
+      "kind": "move",
+      "ms": 2.4
+    },
+    {
+      "kind": "move",
+      "ms": 2.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "verify",
+      "ms": 80.4,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.4,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.19,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.27,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 6,
+  "engine_wall_ms": 689.2,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 111.05,
+      "move": "a8a5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 415.46,
+      "move": "a8a1",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.733378
+    }
+  ],
+  "error": null,
+  "answer": "13...Qa5+ is the strongest move. After 14.Bd2, Black can play 14...Qxb5 and win White\u2019s bishop. By contrast, 13...Qa1? allows 14.Bxc6+ Nd7 15.O-O Bd6 16.Ba4 O-O 17.Bxd7, where White\u2019s bishop takes both knights and survives\u2014Black is left materially far behind.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "13...Qa5+ is the strongest move.",
+      "checked": "Qa5+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 447 cp, a8a5 447 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 13...Qa5+, White is in check.",
+      "checked": "after Qa5+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "13...Qa5+ 14.Bd2 Qxb5 is a legal line.",
+      "checked": "the moves Qa5+ Bd2 Qxb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 13...Qa5+ 14.Bd2 Qxb5, Black is a bishop ahead in material.",
+      "checked": "after Qa5+ Bd2 Qxb5: Black is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is -300 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "13...Qa1 14.Bxc6+ Nd7 15.O-O Bd6 16.Ba4 O-O 17.Bxd7 is a legal line.",
+      "checked": "the moves Qa1 Bxc6+ Nd7 O-O Bd6 Ba4 O-O Bxd7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    },
+    {
+      "text": "After the shown Qa1 line, White is a bishop and a knight ahead in material.",
+      "checked": "after Qa1 Bxc6+ Nd7 O-O Bd6 Ba4 O-O Bxd7: White is 6 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is 600 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "13...Qa1 14.Bxc6+ Nd7 15.O-O Bd6 16.Ba4 O-O 17.Bxd7 is a legal line.",
+      "sans": [
+        "Qa1",
+        "Bxc6+",
+        "Nd7",
+        "O-O",
+        "Bd6",
+        "Ba4",
+        "O-O",
+        "Bxd7"
+      ],
+      "ucis": [
+        "a8a1",
+        "b5c6",
+        "f6d7",
+        "e1g1",
+        "f8d6",
+        "c6a4",
+        "e8g8",
+        "a4d7"
+      ]
+    },
+    {
+      "title": "13...Qa5+ 14.Bd2 Qxb5 is a legal line.",
+      "sans": [
+        "Qa5+",
+        "Bd2",
+        "Qxb5"
+      ],
+      "ucis": [
+        "a8a5",
+        "c1d2",
+        "a5b5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 19564,
+    "cached_tokens": 15309,
+    "output_tokens": 5511,
+    "reasoning_tokens": 4561,
+    "llm_calls": 4,
+    "cost_usd": 0.003334
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 849.6,
+  "approx_model_ms": 41885.2
+}

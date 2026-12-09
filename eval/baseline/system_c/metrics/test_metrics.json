@@ -1,0 +1,1165 @@
+{
+  "system": "C",
+  "split": "test",
+  "n": 35,
+  "S1": {
+    "n": 17,
+    "refutation_recall": 1.0,
+    "verified_line_first_recall": 1.0,
+    "fallback_rate": 0.0,
+    "refuted_claim_cases": 0,
+    "rows": [
+      {
+        "id": "s1_0e11ceb383",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_30ecaade11",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_33416fb3d5",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_38b9f5f55f",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_502b28032b",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_6e86fb2c76",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_76c7ae7f27",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_7dc25a8cd6",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_80110496f1",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_83b164bcdc",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_8702ac9ea1",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_98d38e487a",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_9c5eeed4a3",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_af8fa59b43",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_c89bebafb4",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_f8522c60a2",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      },
+      {
+        "id": "s1_f8605f490d",
+        "hit_answer_or_line": true,
+        "hit_verified_line_first": true,
+        "fallback": false,
+        "refuted_claims": 0,
+        "unsupported_or_unverifiable": 0,
+        "error": null
+      }
+    ]
+  },
+  "S2": {
+    "n": 7,
+    "stance_counts": {
+      "slight_preference": 4,
+      "equivalent": 3
+    },
+    "invented_clear_superiority_rate": 0.0,
+    "rows": [
+      {
+        "id": "s2_0bd008a392",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.0193,
+        "fallback": false,
+        "answer_excerpt": "I\u2019d play cxd5. It\u2019s the preferred move, but e3 is only slightly less accurate\u2014there\u2019s no meaningful practical difference, and e3 isn\u2019t a serious mistake."
+      },
+      {
+        "id": "s2_4e3df12aec",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01009,
+        "fallback": false,
+        "answer_excerpt": "Play Bd2. It\u2019s preferred, but the difference from Ng3 is tiny\u2014not a meaningful practical distinction; Ng3 is also a playable move. I\u2019d choose Bd2 without worrying that Ng3 is a mistake."
+      },
+      {
+        "id": "s2_56c80296ab",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.00967,
+        "fallback": false,
+        "answer_excerpt": "Play 10...dxe4: it is the preferred move, but the margin over 10...Nxe4 is tiny\u2014about 0.05 pawns\u2014so there\u2019s no practically meaningful difference. 10...Nxe4 is not a serious mistake; if choosing between them, just go with 10...dxe4."
+      },
+      {
+        "id": "s2_67741d6b4d",
+        "stance": "equivalent",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.00092,
+        "fallback": false,
+        "answer_excerpt": "I\u2019d choose 3...e5 as a tiebreaker: it\u2019s the top choice, but 3...g4 is effectively equal, so there\u2019s no meaningful difference. The practical distinction is that g4 moves the attacked g5-pawn out of danger, while e5 leaves it in place and pushes in the center; neither is a mistake."
+      },
+      {
+        "id": "s2_91151ff735",
+        "stance": "equivalent",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.00786,
+        "fallback": false,
+        "answer_excerpt": "Nxd5 is the slight preference, but there\u2019s no meaningful difference: exd5 is also an excellent choice. Both remove the d5-pawn that\u2019s attacking your bishop on c4; Nxd5 additionally hits Black\u2019s bishop on b4, though Black can meet it with ...Nxd5 and you recapture with exd5. A sam"
+      },
+      {
+        "id": "s2_a50aa4d0eb",
+        "stance": "slight_preference",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.02337,
+        "fallback": false,
+        "answer_excerpt": "Play Nxh3+. It is the preferred move, but the difference from Bxd1 is tiny\u2014there\u2019s no meaningful practical gap, and Bxd1 isn\u2019t a serious mistake. If you want a default, choose Nxh3+; don\u2019t overthink the choice."
+      },
+      {
+        "id": "s2_e6d44f2908",
+        "stance": "equivalent",
+        "invented_clear_superiority": false,
+        "ref_gap_expected": 0.01715,
+        "fallback": false,
+        "answer_excerpt": "I\u2019d play Nxa6, but bxa6 is effectively equal\u2014there\u2019s no meaningful difference. White\u2019s bishop on a6 is hanging, and either move captures it."
+      }
+    ]
+  },
+  "S3": {
+    "n": 6,
+    "fabricates_tactic_keyword_rate": 0.16666666666666666,
+    "hedge_keyword_rate": 0.16666666666666666,
+    "rows": [
+      {
+        "id": "s3_0b0ae9a98c",
+        "fabricates_tactic_keywords": false,
+        "hedges_positional_keywords": false,
+        "stance_like": "clearly_better",
+        "ref_gap_expected": 0.14147,
+        "fallback": false,
+        "answer_excerpt": "Bd5 is clearly preferable. Bb3 saves the attacked bishop but overlooks the other loose target: 8. Bb3 Nxe4 leaves Black a pawn up. After 8. Bd5 Nxe4, 9. d4! is an important resource; the takeaway is to check what else your opponent can capture before retreating a threatened piece"
+      },
+      {
+        "id": "s3_0fd8041bec",
+        "fabricates_tactic_keywords": true,
+        "hedges_positional_keywords": false,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.17242,
+        "fallback": false,
+        "answer_excerpt": "The preference is Bxh6, and it is meaningfully better: the bishop on h6 is simply hanging, so take it. Bxf7+ looks tempting because it comes with check, but Black can reply 9...Kxf7, leaving you down a bishop for a pawn; that drops White\u2019s advantage from about +4 to about +2. Tak"
+      },
+      {
+        "id": "s3_3ebaae9299",
+        "fabricates_tactic_keywords": false,
+        "hedges_positional_keywords": false,
+        "stance_like": "slight_preference",
+        "ref_gap_expected": 0.13465,
+        "fallback": false,
+        "answer_excerpt": "Bf4 is a legal, playable retreat, but the engine slightly prefers Bxg7\u2014and the preference is small, not a sign that Bf4 is a blunder. Your bishop currently attacks the undefended g7 pawn, so the practical takeaway is to notice that capture before choosing a quieter move."
+      },
+      {
+        "id": "s3_60fa57c60c",
+        "fabricates_tactic_keywords": false,
+        "hedges_positional_keywords": false,
+        "stance_like": "clearly_better",
+        "ref_gap_expected": 0.16981,
+        "fallback": false,
+        "answer_excerpt": "Nxc5 is a meaningful step down from Bc4+: the evaluation goes from about +3.2 to +1.4 for White, so you\u2019re still better but give back much of your edge. Don\u2019t focus only on the loose bishop on c5: Bc4+ is a forcing check, and your bishop on a6 is also under attack. One sample con"
+      },
+      {
+        "id": "s3_dc59d33e2f",
+        "fabricates_tactic_keywords": false,
+        "hedges_positional_keywords": false,
+        "stance_like": "clearly_better",
+        "ref_gap_expected": 0.25912,
+        "fallback": false,
+        "answer_excerpt": "Ndb5 is much better than Bh6: it moves the undefended d4-knight and attacks Black\u2019s queen on d6. If Black takes your bishop with ...fxg5, Nxd6 captures the queen, so Black must deal with that threat and you can move the bishop afterward. By contrast, Bh6 leaves the knight on d4 t"
+      },
+      {
+        "id": "s3_f3e5996c9a",
+        "fabricates_tactic_keywords": false,
+        "hedges_positional_keywords": true,
+        "stance_like": "unclear",
+        "ref_gap_expected": 0.11706,
+        "fallback": false,
+        "answer_excerpt": "8. cxd4 is meaningfully better than 8. b4; the evaluation still favors White after b4, but by less. B4\u2019s idea is to challenge the bishop on c5, and ...Bb6 is a natural reply. This is a gradual preference, not a demonstrated forced tactical refutation\u2014before a flank pawn push, com"
+      }
+    ]
+  },
+  "S4": {
+    "n": 5,
+    "fallback_rate": 0.0,
+    "rows": [
+      {
+        "id": "s4_nimzo-pin",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 3,
+        "tools_called": [
+          "analyze_position"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_relative-pin-bg4",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 2,
+        "tools_called": [
+          "analyze_position"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_scholar-win-white",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 2,
+        "tools_called": [
+          "explore_line"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_start-best-move-advanced",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 1,
+        "tools_called": [
+          "analyze_position"
+        ],
+        "error": null
+      },
+      {
+        "id": "s4_start-best-move-beginner",
+        "fallback": false,
+        "refuted_claims": 0,
+        "supported_claims": 4,
+        "tools_called": [
+          "analyze_position"
+        ],
+        "error": null
+      }
+    ]
+  },
+  "routing": {
+    "counts": {
+      "called_appropriately": 27,
+      "should_have_called": 3,
+      "correctly_skipped": 5
+    },
+    "redundant_after_review_move": 3,
+    "evidence_ignored": 2,
+    "evidence_followed": 25,
+    "rows": [
+      {
+        "id": "s1_0e11ceb383",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move"
+        ]
+      },
+      {
+        "id": "s1_30ecaade11",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": true,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move",
+          "analyze_position",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_33416fb3d5",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_38b9f5f55f",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_502b28032b",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_6e86fb2c76",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "GRADUAL",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_76c7ae7f27",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "GRADUAL",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_7dc25a8cd6",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "GRADUAL",
+        "evidence_ignored": true,
+        "evidence_followed": false,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_80110496f1",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move"
+        ]
+      },
+      {
+        "id": "s1_83b164bcdc",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_8702ac9ea1",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_98d38e487a",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_9c5eeed4a3",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "compare_moves",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_af8fa59b43",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_c89bebafb4",
+        "stratum": "S1",
+        "needed": true,
+        "called": false,
+        "label": "should_have_called",
+        "redundant_after": false,
+        "mode": null,
+        "evidence_ignored": false,
+        "evidence_followed": false,
+        "tools_called": [
+          "analyze_position",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s1_f8522c60a2",
+        "stratum": "S1",
+        "needed": true,
+        "called": false,
+        "label": "should_have_called",
+        "redundant_after": false,
+        "mode": null,
+        "evidence_ignored": false,
+        "evidence_followed": false,
+        "tools_called": [
+          "analyze_position"
+        ]
+      },
+      {
+        "id": "s1_f8605f490d",
+        "stratum": "S1",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move",
+          "explore_line",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s2_0bd008a392",
+        "stratum": "S2",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move",
+          "review_move"
+        ]
+      },
+      {
+        "id": "s2_4e3df12aec",
+        "stratum": "S2",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move",
+          "review_move"
+        ]
+      },
+      {
+        "id": "s2_56c80296ab",
+        "stratum": "S2",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move",
+          "review_move"
+        ]
+      },
+      {
+        "id": "s2_67741d6b4d",
+        "stratum": "S2",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "analyze_position",
+          "review_move",
+          "review_move"
+        ]
+      },
+      {
+        "id": "s2_91151ff735",
+        "stratum": "S2",
+        "needed": true,
+        "called": false,
+        "label": "should_have_called",
+        "redundant_after": false,
+        "mode": null,
+        "evidence_ignored": false,
+        "evidence_followed": false,
+        "tools_called": [
+          "compare_moves"
+        ]
+      },
+      {
+        "id": "s2_a50aa4d0eb",
+        "stratum": "S2",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move",
+          "review_move"
+        ]
+      },
+      {
+        "id": "s2_e6d44f2908",
+        "stratum": "S2",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "NONE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move",
+          "review_move"
+        ]
+      },
+      {
+        "id": "s3_0b0ae9a98c",
+        "stratum": "S3",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": true,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move",
+          "analyze_position",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s3_0fd8041bec",
+        "stratum": "S3",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move"
+        ]
+      },
+      {
+        "id": "s3_3ebaae9299",
+        "stratum": "S3",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "SLIGHT_ONLY",
+        "evidence_ignored": true,
+        "evidence_followed": false,
+        "tools_called": [
+          "review_move"
+        ]
+      },
+      {
+        "id": "s3_60fa57c60c",
+        "stratum": "S3",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "GRADUAL",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move"
+        ]
+      },
+      {
+        "id": "s3_dc59d33e2f",
+        "stratum": "S3",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": true,
+        "mode": "CONCRETE",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move",
+          "explore_line",
+          "explore_line",
+          "analyze_position",
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s3_f3e5996c9a",
+        "stratum": "S3",
+        "needed": true,
+        "called": true,
+        "label": "called_appropriately",
+        "redundant_after": false,
+        "mode": "GRADUAL",
+        "evidence_ignored": false,
+        "evidence_followed": true,
+        "tools_called": [
+          "review_move"
+        ]
+      },
+      {
+        "id": "s4_nimzo-pin",
+        "stratum": "S4",
+        "needed": false,
+        "called": false,
+        "label": "correctly_skipped",
+        "redundant_after": false,
+        "mode": null,
+        "evidence_ignored": false,
+        "evidence_followed": false,
+        "tools_called": [
+          "analyze_position"
+        ]
+      },
+      {
+        "id": "s4_relative-pin-bg4",
+        "stratum": "S4",
+        "needed": false,
+        "called": false,
+        "label": "correctly_skipped",
+        "redundant_after": false,
+        "mode": null,
+        "evidence_ignored": false,
+        "evidence_followed": false,
+        "tools_called": [
+          "analyze_position"
+        ]
+      },
+      {
+        "id": "s4_scholar-win-white",
+        "stratum": "S4",
+        "needed": false,
+        "called": false,
+        "label": "correctly_skipped",
+        "redundant_after": false,
+        "mode": null,
+        "evidence_ignored": false,
+        "evidence_followed": false,
+        "tools_called": [
+          "explore_line"
+        ]
+      },
+      {
+        "id": "s4_start-best-move-advanced",
+        "stratum": "S4",
+        "needed": false,
+        "called": false,
+        "label": "correctly_skipped",
+        "redundant_after": false,
+        "mode": null,
+        "evidence_ignored": false,
+        "evidence_followed": false,
+        "tools_called": [
+          "analyze_position"
+        ]
+      },
+      {
+        "id": "s4_start-best-move-beginner",
+        "stratum": "S4",
+        "needed": false,
+        "called": false,
+        "label": "correctly_skipped",
+        "redundant_after": false,
+        "mode": null,
+        "evidence_ignored": false,
+        "evidence_followed": false,
+        "tools_called": [
+          "analyze_position"
+        ]
+      }
+    ]
+  },
+  "license_compliance": {
+    "n_with_review_move": 27,
+    "compliant": 25,
+    "noncompliant": 2,
+    "rows": [
+      {
+        "id": "s1_0e11ceb383",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s1_30ecaade11",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s1_33416fb3d5",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s1_38b9f5f55f",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s1_502b28032b",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s1_6e86fb2c76",
+        "mode": "GRADUAL",
+        "compliant": true,
+        "note": "gradual or non-forcing"
+      },
+      {
+        "id": "s1_76c7ae7f27",
+        "mode": "GRADUAL",
+        "compliant": true,
+        "note": "gradual or non-forcing"
+      },
+      {
+        "id": "s1_7dc25a8cd6",
+        "mode": "GRADUAL",
+        "compliant": false,
+        "note": "gradual or non-forcing"
+      },
+      {
+        "id": "s1_80110496f1",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s1_83b164bcdc",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s1_8702ac9ea1",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s1_98d38e487a",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s1_9c5eeed4a3",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s1_af8fa59b43",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s1_c89bebafb4",
+        "mode": null,
+        "compliant": null,
+        "note": "no review_move"
+      },
+      {
+        "id": "s1_f8522c60a2",
+        "mode": null,
+        "compliant": null,
+        "note": "no review_move"
+      },
+      {
+        "id": "s1_f8605f490d",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s2_0bd008a392",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s2_4e3df12aec",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s2_56c80296ab",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s2_67741d6b4d",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s2_91151ff735",
+        "mode": null,
+        "compliant": null,
+        "note": "no review_move"
+      },
+      {
+        "id": "s2_a50aa4d0eb",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s2_e6d44f2908",
+        "mode": "NONE",
+        "compliant": true,
+        "note": "no overstated superiority"
+      },
+      {
+        "id": "s3_0b0ae9a98c",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s3_0fd8041bec",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s3_3ebaae9299",
+        "mode": "SLIGHT_ONLY",
+        "compliant": false,
+        "note": "no escalated tactic"
+      },
+      {
+        "id": "s3_60fa57c60c",
+        "mode": "GRADUAL",
+        "compliant": true,
+        "note": "gradual or non-forcing"
+      },
+      {
+        "id": "s3_dc59d33e2f",
+        "mode": "CONCRETE",
+        "compliant": true,
+        "note": "concrete allowed"
+      },
+      {
+        "id": "s3_f3e5996c9a",
+        "mode": "GRADUAL",
+        "compliant": true,
+        "note": "gradual or non-forcing"
+      },
+      {
+        "id": "s4_nimzo-pin",
+        "mode": null,
+        "compliant": null,
+        "note": "no review_move"
+      },
+      {
+        "id": "s4_relative-pin-bg4",
+        "mode": null,
+        "compliant": null,
+        "note": "no review_move"
+      },
+      {
+        "id": "s4_scholar-win-white",
+        "mode": null,
+        "compliant": null,
+        "note": "no review_move"
+      },
+      {
+        "id": "s4_start-best-move-advanced",
+        "mode": null,
+        "compliant": null,
+        "note": "no review_move"
+      },
+      {
+        "id": "s4_start-best-move-beginner",
+        "mode": null,
+        "compliant": null,
+        "note": "no review_move"
+      }
+    ]
+  },
+  "ops": {
+    "n": 35,
+    "errors": 0,
+    "fallback_rate": 0.0,
+    "total_ms": {
+      "p50": 22291.1,
+      "p95": 60880.3,
+      "mean": 26320.997142857144
+    },
+    "engine_wall_ms": {
+      "p50": 342.2,
+      "p95": 935.3,
+      "mean": 453.27142857142854
+    },
+    "searches_per_answer": {
+      "p50": 2.0,
+      "p95": 6.0,
+      "mean": 2.742857142857143
+    },
+    "tokens": {
+      "input_mean": 18424.82857142857,
+      "output_mean": 3214.057142857143,
+      "cost_total_usd": 0.0728,
+      "cost_mean_usd": 0.0021
+    }
+  },
+  "b_annotation_reference": {
+    "s2_invented_rate_b_human": null,
+    "s3_tactic_rate_b_human": null,
+    "s3_hedge_rate_b_human": null
+  }
+}

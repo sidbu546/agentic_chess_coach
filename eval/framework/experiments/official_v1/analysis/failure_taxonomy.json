@@ -1,0 +1,275 @@
+{
+  "n_cases": 23,
+  "categories": {
+    "critical_chess_or_grounding_error": {
+      "count_mentions": 17,
+      "examples": [
+        {
+          "id": "s3_77853fd724",
+          "system": "B",
+          "notes": "The lesson at the end looks wrong. There was also no need for a lesson there. "
+        },
+        {
+          "id": "s2_0eb8fda073",
+          "system": "B",
+          "notes": "Not a clear choice. The bishop pair thing must be clear explained. "
+        },
+        {
+          "id": "s2_0eb8fda073",
+          "system": "C",
+          "notes": "Not a clear choice. Both moves capture a free bishop. Taking with the pawn and keeping the bishop on c1 and closing its diagonal is not a good thing like you say it in the answer"
+        },
+        {
+          "id": "s4_ft_en-passant-legal",
+          "system": "C",
+          "notes": "Explaining what en passant is was not needed. And it doesnt explain how the player should proceed forward in making active developing moves moves."
+        },
+        {
+          "id": "s3_52d2e3c5c7",
+          "system": "B",
+          "notes": "Mentions engine evaluation in the answer which should. never happen. The lesson is also not correct. "
+        },
+        {
+          "id": "s3_e21a675f80",
+          "system": "B",
+          "notes": "very complex explanation. intermediate players will not see a line this advanced. explain the clear idea of winning the pawn in the center and adding pressure to c7 square before going into the most advanced engine lines. Also, critical mistake of mentioning evaluation with pawns instead of just saying value. "
+        },
+        {
+          "id": "s2_8401e8f9f5",
+          "system": "B",
+          "notes": "dont mention evaluation value in answer"
+        },
+        {
+          "id": "s1_fb74c2bfad",
+          "system": "B",
+          "notes": "engine evaluation should be mentioned in the answer. mention that after Qb1, if white chooses to save ts Queen, it cannot go anywhere without leaving the defence of the Rook and leave it hanging."
+        }
+      ],
+      "note": "Counts are mention events (system\u00d7case), not independent samples."
+    },
+    "excessive_conservatism_or_shallow_teaching": {
+      "count_mentions": 6,
+      "examples": [
+        {
+          "id": "s3_77853fd724",
+          "system": "B",
+          "notes": "The lesson at the end looks wrong. There was also no need for a lesson there. "
+        },
+        {
+          "id": "s3_77853fd724",
+          "system": "C",
+          "notes": "The lesson given is not really helpful. No. need for that takeaway at the end."
+        },
+        {
+          "id": "s3_52d2e3c5c7",
+          "system": "B",
+          "notes": "Mentions engine evaluation in the answer which should. never happen. The lesson is also not correct. "
+        },
+        {
+          "id": "s3_e21a675f80",
+          "system": "B",
+          "notes": "very complex explanation. intermediate players will not see a line this advanced. explain the clear idea of winning the pawn in the center and adding pressure to c7 square before going into the most advanced engine lines. Also, critical mistake of mentioning evaluation with pawns instead of just saying value. "
+        },
+        {
+          "id": "s3_3c2fd64f50",
+          "system": "B",
+          "notes": "You mentioned the engine evaluation in the answer which is wrong. Also, Logic was just that Bxg2 threatens to capture the traped Rook on h1. Not moving the Bishop will result in it being captured. "
+        },
+        {
+          "id": "s3_3c2fd64f50",
+          "system": "C",
+          "notes": "Logic was just that Bxg2 threatens to capture the traped Rook on h1. Not moving the Bishop will result in it being captured. "
+        }
+      ],
+      "note": "Counts are mention events (system\u00d7case), not independent samples."
+    },
+    "personalization_or_level_mismatch": {
+      "count_mentions": 9,
+      "examples": [
+        {
+          "id": "s3_77853fd724",
+          "system": "B"
+        },
+        {
+          "id": "s2_0eb8fda073",
+          "system": "B"
+        },
+        {
+          "id": "s2_0eb8fda073",
+          "system": "C"
+        },
+        {
+          "id": "s4_ft_en-passant-legal",
+          "system": "C"
+        },
+        {
+          "id": "s3_e21a675f80",
+          "system": "B"
+        },
+        {
+          "id": "s3_3c2fd64f50",
+          "system": "B"
+        },
+        {
+          "id": "s3_3c2fd64f50",
+          "system": "C"
+        },
+        {
+          "id": "s1_901d39e6e4",
+          "system": "C"
+        }
+      ],
+      "note": "Counts are mention events (system\u00d7case), not independent samples."
+    },
+    "question_resolution_failure": {
+      "count_mentions": 6,
+      "examples": [
+        {
+          "id": "s3_77853fd724",
+          "system": "B"
+        },
+        {
+          "id": "s3_77853fd724",
+          "system": "C"
+        },
+        {
+          "id": "s2_0eb8fda073",
+          "system": "B"
+        },
+        {
+          "id": "s2_0eb8fda073",
+          "system": "C"
+        },
+        {
+          "id": "s4_ft_en-passant-legal",
+          "system": "C"
+        },
+        {
+          "id": "s3_e21a675f80",
+          "system": "B"
+        }
+      ],
+      "note": "Counts are mention events (system\u00d7case), not independent samples."
+    },
+    "pedagogical_takeaway_failure": {
+      "count_mentions": 1,
+      "examples": [
+        {
+          "id": "s3_77853fd724",
+          "system": "B",
+          "notes": "The lesson at the end looks wrong. There was also no need for a lesson there. "
+        }
+      ],
+      "note": "Counts are mention events (system\u00d7case), not independent samples."
+    },
+    "chess_insight_gap": {
+      "count_mentions": 10,
+      "examples": [
+        {
+          "id": "s3_77853fd724",
+          "system": "C"
+        },
+        {
+          "id": "s2_0eb8fda073",
+          "system": "B"
+        },
+        {
+          "id": "s2_0eb8fda073",
+          "system": "C"
+        },
+        {
+          "id": "s4_ft_en-passant-legal",
+          "system": "B"
+        },
+        {
+          "id": "s4_ft_en-passant-legal",
+          "system": "C"
+        },
+        {
+          "id": "s3_e21a675f80",
+          "system": "B"
+        },
+        {
+          "id": "s3_3c2fd64f50",
+          "system": "B"
+        },
+        {
+          "id": "s3_3c2fd64f50",
+          "system": "C"
+        }
+      ],
+      "note": "Counts are mention events (system\u00d7case), not independent samples."
+    },
+    "evidence_interpretation_or_insufficient_grounding": {
+      "count_mentions": 5,
+      "examples": [
+        {
+          "id": "s2_0eb8fda073",
+          "system": "B"
+        },
+        {
+          "id": "s2_0eb8fda073",
+          "system": "C"
+        },
+        {
+          "id": "s4_ft_en-passant-legal",
+          "system": "C"
+        },
+        {
+          "id": "s1_901d39e6e4",
+          "system": "C"
+        },
+        {
+          "id": "s2_72fd099146",
+          "system": "C"
+        }
+      ],
+      "note": "Counts are mention events (system\u00d7case), not independent samples."
+    },
+    "verification_or_material_language_hypothesis": {
+      "count_mentions": 2,
+      "examples": [
+        {
+          "id": "s3_126d3eb7d3",
+          "system": "C",
+          "notes": "White is not up two pawns. It is up two points of material which comes from the fact that Black is up a Bishop for a pawn"
+        },
+        {
+          "id": "s4_ft_endgame-king-opposition",
+          "system": "B",
+          "notes": "First line is wrong. King stays with the pawn and you are making the e3 square open for the pawn. "
+        }
+      ],
+      "note": "Counts are mention events (system\u00d7case), not independent samples."
+    }
+  },
+  "architecture_known_issues": [
+    {
+      "category": "verification_failures",
+      "status": "confirmed_in_DEV_architecture",
+      "detail": "Material-description verifier gap (false-supported material claims).",
+      "phase6_source": "DEV"
+    },
+    {
+      "category": "excessive_conservatism",
+      "status": "hypothesis_supported_by_DEV_and_check_official_PV",
+      "detail": "C safer but sometimes shallower teaching vs B.",
+      "phase6_source": "DEV + official PV paired delta"
+    },
+    {
+      "category": "evaluation_reference_problems",
+      "status": "confirmed",
+      "detail": "s4_ft_underpromotion-need illegal FEN excluded from human packet.",
+      "phase6_source": "dataset"
+    }
+  ],
+  "isolation_warning": "FINAL_TEST qualitative/Ideal Reasoning must not become learning records.",
+  "severity": {
+    "B_CE_rate": 0.4782608695652174,
+    "C_CE_rate": 0.2608695652173913,
+    "B_acceptable_rate": 0.5652173913043478,
+    "C_acceptable_rate": 0.6521739130434783,
+    "mean_PV_delta_C_minus_B": 0.21739130434782608,
+    "mean_EG_delta_C_minus_B": -0.17391304347826086
+  }
+}

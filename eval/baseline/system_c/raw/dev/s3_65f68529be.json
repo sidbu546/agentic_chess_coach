@@ -1,0 +1,231 @@
+{
+  "id": "s3_65f68529be",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am White and I am considering Nf5. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1b1qrk1/ppp2ppp/1bn2n2/1B1pp3/1P1NP3/2NPB3/P1P2PPP/R2Q1RK1 w - - 3 12"
+  },
+  "ground_truth": {
+    "best_san": "Nxd5",
+    "best_uci": "c3d5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Nf5",
+    "played_uci": "d4f5",
+    "ref_cp": [
+      -38,
+      -321
+    ],
+    "ref_gap_expected": 0.23038,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 30340.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.77
+    },
+    {
+      "kind": "review-move",
+      "ms": 357.59,
+      "move": "d4f5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.170347
+    },
+    {
+      "kind": "analyze",
+      "ms": 270.75,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 366378,
+      "engine_time_ms": 266,
+      "best_uci": "c3d5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "verify",
+      "ms": 334.58,
+      "n_claims": 3
+    },
+    {
+      "kind": "move",
+      "ms": 2.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "verify",
+      "ms": 3.19,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 628.3,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 357.59,
+      "move": "d4f5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.170347
+    }
+  ],
+  "error": null,
+  "answer": "The engine meaningfully prefers 12. Nxd5 to 12. Nf5. No single tactical refutation of Nf5 was established; 12...d4 is an illustrative continuation, not proof of a forced punishment. After the preferred move, one sample line is 12. Nxd5 exd4 13. Nxf6+ gxf6, where White trades knights. Practical takeaway: prefer the immediate central action over the tempting knight hop.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The engine\u2019s preferred move is 12. Nxd5.",
+      "checked": "Nxd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -52 cp, c3d5 -52 cp (mover's view)"
+      }
+    },
+    {
+      "text": "12. Nxd5 is meaningfully better than 12. Nf5.",
+      "checked": "Nxd5 scores better than Nf5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c3d5: -56 cp, d4f5: -309 cp (mover's view)"
+      }
+    },
+    {
+      "text": "12. Nf5 d4 is a legal continuation.",
+      "checked": "the moves Nf5 d4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "One sample line after 12. Nxd5 is 12...exd4 13. Nxf6+ gxf6.",
+      "checked": "the moves Nxd5 exd4 Nxf6+ gxf6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "One sample line after 12. Nxd5 is 12...exd4 13. Nxf6+ gxf6.",
+      "sans": [
+        "Nxd5",
+        "exd4",
+        "Nxf6+",
+        "gxf6"
+      ],
+      "ucis": [
+        "c3d5",
+        "e5d4",
+        "d5f6",
+        "g7f6"
+      ]
+    },
+    {
+      "title": "12. Nf5 d4 is a legal continuation.",
+      "sans": [
+        "Nf5",
+        "d4"
+      ],
+      "ucis": [
+        "d4f5",
+        "d5d4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 19060,
+    "cached_tokens": 15014,
+    "output_tokens": 3849,
+    "reasoning_tokens": 2748,
+    "llm_calls": 4,
+    "cost_usd": 0.002479
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 991.3,
+  "approx_model_ms": 29349.2
+}

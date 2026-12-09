@@ -1,0 +1,58 @@
+{
+  "id": "s4_stalemate",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "What's Black's best move here?",
+  "position": {
+    "moves": [],
+    "start_fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "stalemate",
+          "draw"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 0,
+    "teammate_id": "stalemate"
+  },
+  "level": "intermediate",
+  "total_ms": 3492.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.3
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "answer": "Black has no move to play: the position is stalemate, so the game is drawn. Black\u2019s king is not in check, but has no legal move.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [],
+  "tools_used": [
+    "position",
+    "verify"
+  ],
+  "claims": [],
+  "lines": [],
+  "usage": {
+    "input_tokens": 6716,
+    "cached_tokens": 3231,
+    "output_tokens": 196,
+    "reasoning_tokens": 0,
+    "llm_calls": 2,
+    "cost_usd": 0.000479
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 2.3,
+  "approx_model_ms": 3490.5
+}

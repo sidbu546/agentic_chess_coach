@@ -32,6 +32,7 @@ from .prompts import ANSWER_SCHEMA, revision_request, system_prompt
 from .schemas import BoardAnnotations, BoardArrow, BoardHighlight, CheckedClaim, CoachLine, CoachRequest, CoachResponse, Usage
 from .tools import TOOL_DEFINITIONS, ChessTools
 from .verification import ClaimChecker
+from .workspace import resolve_navigation_intent, workspace_policy_note
 from .working_context import WORKING_CONTEXT, game_key_for
 
 log = logging.getLogger("coach.agent")
@@ -119,11 +120,19 @@ def route(req: CoachRequest) -> str:
 
 
 class CoachAgent:
-    def __init__(self, settings: Settings, chess: ChessClient, llm: LLMAdapter, memory: PlayerMemory | None = None):
+    def __init__(
+        self,
+        settings: Settings,
+        chess: ChessClient,
+        llm: LLMAdapter,
+        memory: PlayerMemory | None = None,
+        explanation_store: Any | None = None,
+    ):
         self.settings = settings
         self.chess = chess
         self.llm = llm
         self.memory = memory
+        self.explanation_store = explanation_store
         self.replay = GameReplay(chess)
         self._engine_real: bool | None = None
 
@@ -146,7 +155,7 @@ class CoachAgent:
         task = mate_task(req.question, side_to_move)
         ply_count = len(req.position.moves)
         status = pos.get("status") or {}
-        gkey = game_key_for(position)
+        gkey = game_key_for(position, req.workspace)
         work = WORKING_CONTEXT.get(req.player_id, req.session_id, gkey)
         opening_route, endgame_route, active_domain = (
             resolve_domain_routes(
@@ -215,7 +224,7 @@ class CoachAgent:
                     "answer tier=fast model=deterministic-opening calls=0 opening_path=direct_lookup %.1fs",
                     time.monotonic() - started,
                 )
-                return response
+                return self._with_workspace_actions(req, response)
 
         endgame_payload: dict[str, Any] | None = None
         tablebase_payload: dict[str, Any] | None = None
@@ -257,7 +266,7 @@ class CoachAgent:
                         active_domain,
                         time.monotonic() - started,
                     )
-                    return response
+                    return self._with_workspace_actions(req, response)
                 # Incomplete factual — fall through to prefetch + synthesis / investigation.
 
             endgame_payload = await self._fetch_endgame_context(req, position, endgame_route)
@@ -398,6 +407,13 @@ class CoachAgent:
         )
         if task:
             context += f"\n\nTask: give a line that ends in {task.text()}."
+        if req.explanation_id and self.explanation_store is not None:
+            ex_job = self.explanation_store.get(req.explanation_id)
+            if ex_job and ex_job.get("artifact"):
+                context += "\n\n" + self._explanation_followup_block(ex_job["artifact"])
+        if req.review_session_id or req.review_stage == "interactive":
+            context += "\n\n" + self._review_session_block(req)
+        context += f"\n\n{workspace_policy_note()}"
         messages.append({"role": "user", "content": context})
         tool_defs = TOOL_DEFINITIONS
         disabled = set()
@@ -577,12 +593,16 @@ class CoachAgent:
         if response.answer:
             work.last_variation_summary = response.answer[:240]
         work.investigated_ids = [p["id"] for p in tools.registry.list()][-8:]
+        if response.lines:
+            work.register_lines(response.lines, game_key=gkey, session_id=req.session_id, provenance="hypothetical")
         WORKING_CONTEXT.save(req.player_id, req.session_id, gkey, work)
+        response = self._with_workspace_actions(req, response, work=work, gkey=gkey)
         verdicts = [c.result["verdict"] for c in response.claims]
         log.info(
-            "answer tier=%s model=%s calls=%d in=%d cached=%d out=%d reasoning=%d cost=$%.4f claims=%s tools=%s %.1fs",
+            "answer tier=%s model=%s calls=%d in=%d cached=%d out=%d reasoning=%d cost=$%.4f claims=%s tools=%s workspace=%s %.1fs",
             response.tier, response.model, usage.calls, usage.input_tokens, usage.cached_tokens, usage.output_tokens,
-            usage.reasoning_tokens, response.usage.cost_usd, verdicts, tools.used, time.monotonic() - started,
+            usage.reasoning_tokens, response.usage.cost_usd, verdicts, tools.used,
+            [a.type for a in response.workspace_actions], time.monotonic() - started,
         )
         return response
 
@@ -890,6 +910,97 @@ class CoachAgent:
             if SQUARE.match(h.get("square") or "")
         ]
         return BoardAnnotations(arrows=arrows, highlights=highlights)
+
+    def _review_session_block(self, req: CoachRequest) -> str:
+        """Compact Game Review session cues for the shared conversational agent."""
+        lines = [
+            "Active Game Review session (interactive study of an imported game):",
+            f"- review_session_id={req.review_session_id or '(none)'}",
+            f"- review_perspective={req.review_perspective or '(unspecified)'}",
+            f"- review_stage={req.review_stage or 'interactive'}",
+            "- Prefer historical game-tree roots via register_game_position when the user asks about a past move.",
+            "- Do not silently rewrite deterministic Game Review classifications or accuracy stats.",
+            "- Distinguish the actual mainline from hypothetical / engine variations.",
+        ]
+        return "\n".join(lines)
+
+    def _explanation_followup_block(self, artifact: dict[str, Any]) -> str:
+        """Compact Game Explanations context for conversational follow-ups."""
+        moments = artifact.get("selected_moments") or []
+        lines = [
+            "Active Game Explanations artifact (follow-up context):",
+            f"- explanation_id={artifact.get('explanation_id')} status={artifact.get('status')}",
+            f"- perspective={artifact.get('perspective')}",
+            f"- narrative={(artifact.get('narrative') or {}).get('summary') or '(none)'}",
+            "- Selected moments (labels are signals only):",
+        ]
+        for m in moments[:8]:
+            lines.append(
+                f"  • {m.get('moment_id')} ply={m.get('ply')} {m.get('san')} "
+                f"label={m.get('classification_label')} q={m.get('investigation_question')}"
+            )
+        lessons = artifact.get("lessons") or []
+        if lessons:
+            lines.append("- Lessons:")
+            for L in lessons[:5]:
+                lines.append(f"  • {L.get('title')}: {L.get('what_to_notice')}")
+        lines.append(
+            "Use register_game_position for the relevant ply before analyzing. "
+            "Do not silently alter stored Game Review classifications."
+        )
+        return "\n".join(lines)
+
+    # ---------------------------------------------------------------- workspace (Phase 9)
+
+    def _with_workspace_actions(
+        self,
+        req: CoachRequest,
+        response: CoachResponse,
+        *,
+        work: Any | None = None,
+        gkey: str | None = None,
+    ) -> CoachResponse:
+        """Attach deterministic board-navigation actions for explicit player requests."""
+        from .schemas import WorkspaceContext
+        from .working_context import PlayableVariation, WORKING_CONTEXT, game_key_for
+
+        ws = req.workspace or WorkspaceContext()
+        key = gkey if gkey is not None else game_key_for(req.position.model_dump() if hasattr(req.position, "model_dump") else {"start_fen": getattr(req.position, "start_fen", ""), "moves": getattr(req.position, "moves", [])})
+        ctx = work or WORKING_CONTEXT.get(req.player_id, req.session_id, key)
+        answer_vars = [
+            PlayableVariation.from_line(ln, game_key=key, session_id=req.session_id, ordinal=i)
+            for i, ln in enumerate(response.lines or [], start=1)
+            if ln.steps
+        ]
+        # Ensure current-answer lines are visible to the resolver even on early return paths.
+        if answer_vars and work is None:
+            ctx.register_lines(response.lines, game_key=key, session_id=req.session_id)
+
+        actions, clarify = resolve_navigation_intent(
+            req.question,
+            workspace=ws,
+            answer_variations=answer_vars,
+            known_variations=list(ctx.playable_variations),
+            last_shown_variation_id=ctx.last_shown_variation_id,
+        )
+        response.workspace_actions = actions
+        if clarify:
+            note = f"\n\n{clarify}"
+            if note.strip() not in (response.answer or ""):
+                response.answer = (response.answer or "").rstrip() + note
+        elif actions and actions[0].label:
+            # Confirm destination in the visible answer without claiming success before the UI runs.
+            act = actions[0]
+            if act.type == "show_line":
+                note = f"\n\nI'll show this variation on the board: {act.label}."
+                if act.variation_id:
+                    ctx.last_shown_variation_id = act.variation_id
+                    WORKING_CONTEXT.save(req.player_id, req.session_id, key, ctx)
+            else:
+                note = f"\n\nI'll move the board to {act.label}."
+            if note.strip() not in (response.answer or ""):
+                response.answer = (response.answer or "").rstrip() + note
+        return response
 
     # ---------------------------------------------------------------- fallback
 

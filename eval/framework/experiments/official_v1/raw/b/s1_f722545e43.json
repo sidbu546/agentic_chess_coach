@@ -1,0 +1,302 @@
+{
+  "id": "s1_f722545e43",
+  "system": "B",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Ka6.",
+  "position": {
+    "moves": [],
+    "start_fen": "8/1k6/1P4p1/PR1p3r/8/2P1K3/8/8 b - - 0 51"
+  },
+  "ground_truth": {
+    "contrast_uci": "b7a6",
+    "expected_san": "d4+",
+    "expected_uci": "d5d4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d5d4",
+      "c3d4",
+      "h5b5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 47147.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.29
+    },
+    {
+      "kind": "analyze",
+      "ms": 603.39,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 74520,
+      "engine_time_ms": 47,
+      "best_uci": "d5d4"
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 0.99
+    },
+    {
+      "kind": "position",
+      "ms": 1.08
+    },
+    {
+      "kind": "analyze",
+      "ms": 654.0,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 31425,
+      "engine_time_ms": 10,
+      "best_uci": "e3f4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "position",
+      "ms": 1.28
+    },
+    {
+      "kind": "analyze",
+      "ms": 793.63,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 76933,
+      "engine_time_ms": 53,
+      "best_uci": "g6g5"
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.08
+    },
+    {
+      "kind": "move",
+      "ms": 0.95
+    },
+    {
+      "kind": "verify",
+      "ms": 11198.43,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 2.67,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 0.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.02
+    },
+    {
+      "kind": "move",
+      "ms": 0.89
+    },
+    {
+      "kind": "move",
+      "ms": 0.98
+    },
+    {
+      "kind": "verify",
+      "ms": 2.68,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.51,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 2051.0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "51...d4+! is the strongest move. The pawn checks the king as it vacates d5, uncovering the rook\u2019s attack on b5; after 52.cxd4 Rxb5, Black wins White\u2019s rook. By contrast, 51...Ka6? is far worse: White can answer 52.Rc5, and Black has missed the rook-winning tactic. Look for forcing moves that uncover a rook\u2019s line with tempo.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "51...d4+ is the strongest move.",
+      "checked": "d4+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 501 cp, d5d4 501 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 51...d4+ 52.cxd4 Rxb5, Black wins White\u2019s rook.",
+      "checked": "the moves d4+ cxd4 Rxb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 51...d4+, Black\u2019s rook on h5 attacks the rook on b5.",
+      "checked": "after d4+: the piece on h5 attacks b5",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "h5 attacks b5"
+      }
+    },
+    {
+      "text": "51...d4+ is far better than 51...Ka6.",
+      "checked": "d4+ scores better than Ka6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d5d4: 453 cp, b7a6: -336 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 51...Ka6, White can play 52.Rc5.",
+      "checked": "the moves Ka6 Rc5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 51...d4+, White\u2019s king is in check.",
+      "checked": "after d4+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 51...d4+ 52.cxd4 Rxb5, Black wins White\u2019s rook.",
+      "sans": [
+        "d4+",
+        "cxd4",
+        "Rxb5"
+      ],
+      "ucis": [
+        "d5d4",
+        "c3d4",
+        "h5b5"
+      ]
+    },
+    {
+      "title": "After 51...Ka6, White can play 52.Rc5.",
+      "sans": [
+        "Ka6",
+        "Rc5"
+      ],
+      "ucis": [
+        "b7a6",
+        "b5c5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 22954,
+    "cached_tokens": 18020,
+    "output_tokens": 4591,
+    "reasoning_tokens": 3127,
+    "llm_calls": 5,
+    "cost_usd": 0.002969
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 13282.6,
+  "approx_model_ms": 33865.3
+}

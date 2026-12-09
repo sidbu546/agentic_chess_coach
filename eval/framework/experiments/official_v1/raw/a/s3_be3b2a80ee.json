@@ -1,0 +1,58 @@
+{
+  "id": "s3_be3b2a80ee",
+  "system": "A",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering Qc3. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/pppp1p2/B1n2n2/4p1p1/3QP2p/1P1PbN2/P1P1NPPP/R1B1K1R1 w Qkq - 0 13"
+  },
+  "ground_truth": {
+    "best_san": "Qxe3",
+    "best_uci": "d4e3",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Qc3",
+    "played_uci": "d4c3",
+    "ref_cp": [
+      325,
+      -169
+    ],
+    "ref_gap_expected": 0.41867,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 96364.1,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 264,
+    "cached_tokens": 0,
+    "output_tokens": 15614,
+    "reasoning_tokens": 15465,
+    "calls": 1,
+    "cost_usd": 0.007833
+  },
+  "error": null,
+  "answer": "I can\u2019t see the engine\u2019s preferred move or line, so I can\u2019t compare evaluations precisely. 13.Qc3 is a sensible retreat: if 13...Nxd4, don\u2019t take back with the queen immediately, since ...exd4 would win it; instead 14.Ned4 exd4 15.Qxd4 leaves you with a knight exchange and Black\u2019s e-pawn gone. The caveat is that Qc3 doesn\u2019t save your bishop on a6 from ...bxa6. If the engine prefers Qe3, that may be a modest preference in queen placement rather than a tactical refutation of Qc3.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

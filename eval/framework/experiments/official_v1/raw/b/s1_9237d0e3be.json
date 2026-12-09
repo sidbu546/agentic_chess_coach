@@ -1,0 +1,464 @@
+{
+  "id": "s1_9237d0e3be",
+  "system": "B",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxe3+.",
+  "position": {
+    "moves": [],
+    "start_fen": "r3k2r/1pp2p2/p1np4/2b3P1/2P1pN2/1P2P1Pb/PB1P1KBq/1R1Q1R2 b kq - 3 17"
+  },
+  "ground_truth": {
+    "contrast_uci": "c5e3",
+    "expected_san": "Bxg2",
+    "expected_uci": "h3g2",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h3g2",
+      "f4g2",
+      "c6b4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 59449.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.79
+    },
+    {
+      "kind": "analyze",
+      "ms": 2040.92,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 253599,
+      "engine_time_ms": 154,
+      "best_uci": "h3g2"
+    },
+    {
+      "kind": "compare",
+      "ms": 7151.45,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.22
+    },
+    {
+      "kind": "verify",
+      "ms": 3185.1,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 2.56,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.45,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "position",
+      "ms": 1.42
+    },
+    {
+      "kind": "analyze",
+      "ms": 1404.4,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 73901,
+      "engine_time_ms": 42,
+      "best_uci": "b3b4"
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.09
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.04
+    },
+    {
+      "kind": "move",
+      "ms": 0.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.07
+    },
+    {
+      "kind": "move",
+      "ms": 0.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.03
+    },
+    {
+      "kind": "move",
+      "ms": 0.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "verify",
+      "ms": 2.62,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.27,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.3,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.17,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 10596.8,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "17...Bxg2! is strongest. After 18.Nxg2, ...Nb4! sets up ...Nd3+: for example, 19.Qe2 Nd3+ 20.Qxd3 exd3 leaves Black about five pawns ahead materially. Even if White then takes the rook with 21.Bxh8, ...Qxh8 recaptures the bishop and Black remains about three pawns ahead. By contrast, 17...Bxe3+? 18.dxe3 leaves White about three pawns ahead\u2014the check just lets White take your c5-bishop.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "17...Bxg2 is the strongest move.",
+      "checked": "Bxg2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 307 cp, h3g2 307 cp (mover's view)"
+      }
+    },
+    {
+      "text": "17...Bxg2 is stronger than 17...Bxe3+.",
+      "checked": "Bxg2 scores better than Bxe3+ for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "h3g2: 386 cp, c5e3: -366 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The moves in this continuation are legal.",
+      "checked": "the moves Bxg2 Nxg2 Nb4 Qe2 Nd3+ Qxd3 exd3 Bxh8 Qxh8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 9 moves are legal"
+      }
+    },
+    {
+      "text": "After 20...exd3, Black is about five pawns ahead materially.",
+      "checked": "after Bxg2 Nxg2 Nb4 Qe2 Nd3+ Qxd3 exd3: Black is 5 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is -500 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "After 21...Qxh8, Black remains about three pawns ahead materially.",
+      "checked": "after Bxg2 Nxg2 Nb4 Qe2 Nd3+ Qxd3 exd3 Bxh8 Qxh8: Black is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is -300 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "The moves 17...Bxe3+ 18.dxe3 are legal.",
+      "checked": "the moves Bxe3+ dxe3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 18.dxe3, White is about three pawns ahead materially.",
+      "checked": "after Bxe3+ dxe3: White is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is 300 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The moves in this continuation are legal.",
+      "sans": [
+        "Bxg2",
+        "Nxg2",
+        "Nb4",
+        "Qe2",
+        "Nd3+",
+        "Qxd3",
+        "exd3",
+        "Bxh8",
+        "Qxh8"
+      ],
+      "ucis": [
+        "h3g2",
+        "f4g2",
+        "c6b4",
+        "d1e2",
+        "b4d3",
+        "e2d3",
+        "e4d3",
+        "b2h8",
+        "h2h8"
+      ]
+    },
+    {
+      "title": "The moves 17...Bxe3+ 18.dxe3 are legal.",
+      "sans": [
+        "Bxe3+",
+        "dxe3"
+      ],
+      "ucis": [
+        "c5e3",
+        "d2e3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 29153,
+    "cached_tokens": 21536,
+    "output_tokens": 6749,
+    "reasoning_tokens": 4995,
+    "llm_calls": 5,
+    "cost_usd": 0.004352
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 13859.4,
+  "approx_model_ms": 45589.6
+}

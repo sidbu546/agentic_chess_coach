@@ -1,0 +1,58 @@
+{
+  "id": "s3_34593b49cf",
+  "system": "A",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am Black and I am considering Ne3. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "2bqkb1r/r1pp2pp/ppn2p2/1B1np3/4P3/5N2/PPPPQPPP/RNB1K2R b KQk - 1 9"
+  },
+  "ground_truth": {
+    "best_san": "Nf4",
+    "best_uci": "d5f4",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Ne3",
+    "played_uci": "d5e3",
+    "ref_cp": [
+      -487,
+      -89
+    ],
+    "ref_gap_expected": 0.27611,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 20193.6,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 255,
+    "cached_tokens": 0,
+    "output_tokens": 2687,
+    "reasoning_tokens": 2588,
+    "calls": 1,
+    "cost_usd": 0.001369
+  },
+  "error": null,
+  "answer": "\u2026Ne3? simply loses the knight: 10.Qxe3, with no useful recapture. The strong alternative is \u2026Nf4, which gets the attacked knight off d5, attacks the queen on e2, and is supported by the e5-pawn. The key lesson is to look for forcing moves with tempo: \u2026Nf4 improves the knight while making White respond to the queen attack.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

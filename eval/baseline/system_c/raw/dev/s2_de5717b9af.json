@@ -1,0 +1,162 @@
+{
+  "id": "s2_de5717b9af",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between axb3 and cxb3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnb1kb1r/pp1nppp1/2p4p/3p4/3PPPQP/1q6/PPP3P1/RNBK1BNR w kq - 1 8"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "axb3",
+    "move_a_uci": "a2b3",
+    "move_b_san": "cxb3",
+    "move_b_uci": "c2b3",
+    "ref_cp": [
+      663,
+      652
+    ],
+    "ref_gap_expected": 0.00304,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 12281.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.73
+    },
+    {
+      "kind": "review-move",
+      "ms": 76.61,
+      "move": "a2b3",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 70.76,
+      "move": "c2b3",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.011474
+    },
+    {
+      "kind": "move",
+      "ms": 2.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "verify",
+      "ms": 46.85,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 147.4,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 76.61,
+      "move": "a2b3",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 70.76,
+      "move": "c2b3",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.011474
+    }
+  ],
+  "error": null,
+  "answer": "Play axb3 if you want the top choice, but cxb3 is effectively just as good\u2014there\u2019s no meaningful practical difference. I\u2019d simply choose axb3.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "axb3 is the top choice.",
+      "checked": "axb3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 682 cp, a2b3 682 cp (mover's view)"
+      }
+    },
+    {
+      "text": "cxb3 is legal.",
+      "checked": "cxb3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c2b3 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "axb3 is the top choice.",
+      "sans": [
+        "axb3"
+      ],
+      "ucis": [
+        "a2b3"
+      ]
+    },
+    {
+      "title": "cxb3 is legal.",
+      "sans": [
+        "cxb3"
+      ],
+      "ucis": [
+        "c2b3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11501,
+    "cached_tokens": 10450,
+    "output_tokens": 1330,
+    "reasoning_tokens": 1034,
+    "llm_calls": 3,
+    "cost_usd": 0.000875
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 200.3,
+  "approx_model_ms": 12081.6
+}

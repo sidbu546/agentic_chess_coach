@@ -1,0 +1,227 @@
+{
+  "id": "s1_9531d8113b",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxf7.",
+  "position": {
+    "moves": [],
+    "start_fen": "4rk2/3Q1pp1/p6p/1p6/3Nq3/1B5P/PP3P2/5K2 w - - 4 30"
+  },
+  "ground_truth": {
+    "contrast_uci": "b3f7",
+    "expected_san": "Qxf7#",
+    "expected_uci": "d7f7",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d7f7"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 12104.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.81
+    },
+    {
+      "kind": "analyze",
+      "ms": 41.9,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 28897,
+      "engine_time_ms": 38,
+      "best_uci": "d7f7"
+    },
+    {
+      "kind": "review-move",
+      "ms": 173.56,
+      "move": "b3f7",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 1.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "verify",
+      "ms": 9.0,
+      "n_claims": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.46
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "position",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "position",
+      "ms": 1.48
+    },
+    {
+      "kind": "verify",
+      "ms": 2.68,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 215.5,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 173.56,
+      "move": "b3f7",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 1.0
+    }
+  ],
+  "error": null,
+  "answer": "The strongest move is 30. Qxf7#: it checkmates immediately. By contrast, 30. Bxf7?? allows 30...Qh1#, so taking the pawn with the bishop turns a winning position into mate against you.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "30. Qxf7# is the strongest move.",
+      "checked": "Qxf7# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, d7f7 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "30. Qxf7# checkmates Black.",
+      "checked": "after Qxf7#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    },
+    {
+      "text": "30. Bxf7 Qh1# is a legal line.",
+      "checked": "the moves Bxf7 Qh1# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 30. Bxf7 Qh1#, Black checkmates White.",
+      "checked": "after Bxf7 Qh1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "30. Bxf7 Qh1# is a legal line.",
+      "sans": [
+        "Bxf7",
+        "Qh1#"
+      ],
+      "ucis": [
+        "b3f7",
+        "e4h1"
+      ]
+    },
+    {
+      "title": "30. Qxf7# is the strongest move.",
+      "sans": [
+        "Qxf7#"
+      ],
+      "ucis": [
+        "d7f7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 15904,
+    "cached_tokens": 14046,
+    "output_tokens": 1371,
+    "reasoning_tokens": 379,
+    "llm_calls": 4,
+    "cost_usd": 0.001012
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 255.2,
+  "approx_model_ms": 11849.6
+}

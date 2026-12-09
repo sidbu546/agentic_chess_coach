@@ -1,67 +1,122 @@
-import { Box, Paper, Stack, Tabs, Tooltip } from "@mantine/core";
-import { IconChartLine, IconChess, IconInfoCircle, IconMessageCircle, IconSettings } from "@tabler/icons-react";
-import { useState } from "react";
+import { Box, Paper, Stack, Tooltip } from "@mantine/core";
+import { IconChess, IconChessBishop, IconReportAnalytics, IconSettings } from "@tabler/icons-react";
+import { useCallback, useRef } from "react";
 import { Board } from "@/board/Board";
 import { BoardControls } from "@/board/BoardControls";
 import { LinePlayerBar } from "@/board/LinePlayerBar";
 import { useBoardHotkeys } from "@/lib/useHotkeys";
 import { NotationPanel } from "@/notation/NotationPanel";
-import { AnalysisPanel } from "@/panels/AnalysisPanel";
 import { CoachPanel } from "@/panels/CoachPanel";
 import { EditPanel } from "@/panels/EditPanel";
+import { EnginePanel } from "@/panels/EnginePanel";
+import { GameReviewImportModal } from "@/panels/GameReviewImportModal";
+import { GameReviewPanel } from "@/panels/GameReviewPanel";
 import { ImportModal } from "@/panels/ImportModal";
-import { InfoPanel, useHealth } from "@/panels/InfoPanel";
+import { useHealth } from "@/panels/InfoPanel";
 import { SettingsModal } from "@/panels/SettingsModal";
+import { enginePanelHeightPx, FIXED_LAYOUT, LAYOUT_LIMITS, useLayout } from "@/state/layout";
 import { useLinePlayer } from "@/state/linePlayer";
+import { enterGameReviewFromRail, useReviewSession } from "@/state/reviewSession";
 import { useUi } from "@/state/ui";
 
 export default function App() {
   useBoardHotkeys();
   const editing = useUi((s) => s.editing);
+  const multipv = useUi((s) => s.multipv);
+  const workspaceMode = useUi((s) => s.workspaceMode);
+  const reviewStage = useReviewSession((s) => s.stage);
+  const reviewInteractive = workspaceMode === "review" && reviewStage === "interactive";
+  const showEngine = workspaceMode === "analysis" || reviewInteractive;
   const playingLine = useLinePlayer((s) => s.line !== null);
-  const [tab, setTab] = useState<string | null>("coach");
+  const rightPct = useLayout((s) => s.rightPct);
+  const setLayout = useLayout((s) => s.set);
+
+  const workspaceRef = useRef<HTMLElement>(null);
+
+  const startColResize = useCallback(
+    (e: React.PointerEvent) => {
+      e.preventDefault();
+      const root = workspaceRef.current;
+      if (!root) return;
+      const rect = root.getBoundingClientRect();
+      const onMove = (ev: PointerEvent) => {
+        const fromRight = ((rect.right - ev.clientX) / rect.width) * 100;
+        setLayout({ rightPct: fromRight });
+      };
+      const onUp = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    },
+    [setLayout],
+  );
 
   return (
     <Box className="app-shell">
       <Rail />
-      <main className="workspace">
+      <main
+        className="workspace"
+        ref={workspaceRef}
+        style={{
+          gridTemplateColumns: `minmax(0, 1fr) 6px minmax(${LAYOUT_LIMITS.rightPct.min}%, ${rightPct}%)`,
+        }}
+      >
         <section className="board-pane" aria-label="Board">
           <Board />
-          {playingLine && !editing ? <LinePlayerBar /> : <BoardControls />}
-        </section>
-        <section className="side-pane" aria-label="Panels">
           {editing ? (
-            <EditPanel />
+            <Paper className="panel edit-panel-inline" withBorder>
+              <EditPanel />
+            </Paper>
           ) : (
-            <Paper className="panel tabs-panel" withBorder>
-              <Tabs value={tab} onChange={setTab} keepMounted={false} className="side-tabs">
-                <Tabs.List>
-                  <Tabs.Tab value="coach" leftSection={<IconMessageCircle size={16} />}>
-                    Coach
-                  </Tabs.Tab>
-                  <Tabs.Tab value="analysis" leftSection={<IconChartLine size={16} />}>
-                    Analysis
-                  </Tabs.Tab>
-                  <Tabs.Tab value="info" leftSection={<IconInfoCircle size={16} />}>
-                    Info
-                  </Tabs.Tab>
-                </Tabs.List>
-                <Tabs.Panel value="coach" className="tab-body">
-                  <CoachPanel />
-                </Tabs.Panel>
-                <Tabs.Panel value="analysis" className="tab-body">
-                  <AnalysisPanel />
-                </Tabs.Panel>
-                <Tabs.Panel value="info" className="tab-body">
-                  <InfoPanel />
-                </Tabs.Panel>
-              </Tabs>
+            <>
+              <Paper
+                className="panel notation-panel"
+                withBorder
+                style={{ height: FIXED_LAYOUT.notationPx, flex: "none" }}
+              >
+                <NotationPanel embedded />
+              </Paper>
+              {playingLine ? <LinePlayerBar /> : <BoardControls />}
+            </>
+          )}
+        </section>
+
+        <div
+          className="pane-resizer pane-resizer-v"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize coach column"
+          onPointerDown={startColResize}
+        />
+
+        <section
+          className={`side-pane${workspaceMode === "review" && !reviewInteractive ? " side-pane--review-report" : ""}`}
+          aria-label={
+            reviewInteractive
+              ? "Engine and interactive game review"
+              : workspaceMode === "review"
+                ? "Game review report"
+                : "Engine and coach"
+          }
+        >
+          {showEngine && (
+            <Paper
+              className="panel engine-panel"
+              withBorder
+              style={{ height: enginePanelHeightPx(multipv), flex: "none" }}
+            >
+              <EnginePanel />
             </Paper>
           )}
-          <NotationPanel />
+          <Paper className="panel coach-shell" withBorder style={{ flex: "1 1 auto", minHeight: 0 }}>
+            {workspaceMode === "review" ? <GameReviewPanel /> : <CoachPanel />}
+          </Paper>
         </section>
       </main>
       <ImportModal />
+      <GameReviewImportModal />
       <SettingsModal />
     </Box>
   );
@@ -69,14 +124,42 @@ export default function App() {
 
 function Rail() {
   const health = useHealth();
+  const workspaceMode = useUi((s) => s.workspaceMode);
+  const setUi = useUi((s) => s.set);
   const status = health.loading ? "checking" : health.data ? (health.data.data.engine?.name === "mock" ? "mock" : "ok") : "offline";
   const label = { checking: "Checking chess API…", mock: "Chess API: mock server", ok: "Chess API connected", offline: "Chess API offline" }[status];
   return (
     <nav className="rail" aria-label="App">
       <Stack gap="md" align="center">
-        <Tooltip label="Think64" position="right">
-          <Box className="rail-logo" aria-label="Think64">
+        <Tooltip label="KnightLife · Think64" position="right">
+          <Box className="rail-logo" aria-label="KnightLife">
             <IconChess size={22} />
+          </Box>
+        </Tooltip>
+        <Tooltip label="Analysis" position="right">
+          <Box
+            component="button"
+            type="button"
+            className="rail-btn"
+            data-active={workspaceMode === "analysis" || undefined}
+            aria-label="Analysis"
+            aria-pressed={workspaceMode === "analysis"}
+            onClick={() => setUi({ workspaceMode: "analysis" })}
+          >
+            <IconChessBishop size={20} />
+          </Box>
+        </Tooltip>
+        <Tooltip label="Game Review" position="right">
+          <Box
+            component="button"
+            type="button"
+            className="rail-btn"
+            data-active={workspaceMode === "review" || undefined}
+            aria-label="Game Review"
+            aria-pressed={workspaceMode === "review"}
+            onClick={() => enterGameReviewFromRail()}
+          >
+            <IconReportAnalytics size={20} />
           </Box>
         </Tooltip>
       </Stack>
@@ -85,7 +168,7 @@ function Rail() {
           <Box className="status-dot" data-status={status} aria-label={label} />
         </Tooltip>
         <Tooltip label="Board settings" position="right">
-          <Box component="button" type="button" className="rail-btn" aria-label="Board settings" onClick={() => useUi.getState().set({ settingsOpen: true })}>
+          <Box component="button" type="button" className="rail-btn" aria-label="Board settings" onClick={() => setUi({ settingsOpen: true })}>
             <IconSettings size={20} />
           </Box>
         </Tooltip>

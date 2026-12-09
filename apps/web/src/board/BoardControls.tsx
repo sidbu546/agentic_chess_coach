@@ -7,17 +7,20 @@ import {
   IconPlus,
   IconSettings,
   IconSwitchVertical,
+  IconChartBar,
 } from "@tabler/icons-react";
 import { useEditor } from "@/state/editor";
+import { clearBoardSession } from "@/state/actions";
 import { useCurrentNode, useGameTree } from "@/state/gameTree";
+import { enterGameReviewFromRail } from "@/state/reviewSession";
 import { useSettings } from "@/state/settings";
 import { useUi } from "@/state/ui";
-import { useCoach } from "@/coach/coachStore";
 
 /** Toolbar under the board, like En Croissant's board controls. */
 export function BoardControls() {
   const node = useCurrentNode();
   const editing = useUi((s) => s.editing);
+  const workspaceMode = useUi((s) => s.workspaceMode);
   const orientation = useSettings((s) => s.orientation);
   const setSettings = useSettings((s) => s.set);
   const setUi = useUi((s) => s.set);
@@ -51,11 +54,14 @@ export function BoardControls() {
         label="New game"
         disabled={editing}
         onClick={() => {
+          clearBoardSession();
           useGameTree.getState().reset();
-          useCoach.getState().show(null);
         }}
       >
         <IconPlus size={18} />
+      </Btn>
+      <Btn label="Game Review" disabled={editing} active={workspaceMode === "review"} onClick={() => enterGameReviewFromRail()}>
+        <IconChartBar size={18} />
       </Btn>
       <Btn label="Board settings" onClick={() => setUi({ settingsOpen: true })}>
         <IconSettings size={18} />

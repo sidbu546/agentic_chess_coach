@@ -1,0 +1,260 @@
+{
+  "id": "s4_ft_hanging-queen-scan",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Before I move, is anything of mine hanging? What should I check for?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "d2d3",
+      "f8c5",
+      "b1c3",
+      "d7d6",
+      "c1g5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "hang",
+          "attack",
+          "pin",
+          "queen",
+          "f6"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "beginner",
+  "total_ms": 10370.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.96
+    },
+    {
+      "kind": "move",
+      "ms": 2.44
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "analyze",
+      "ms": 74.33,
+      "limits": {
+        "depth": 12,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 12,
+      "nodes": 67354,
+      "engine_time_ms": 68,
+      "best_uci": "h7h6"
+    },
+    {
+      "kind": "move",
+      "ms": 4.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "verify",
+      "ms": 36.63,
+      "n_claims": 2
+    },
+    {
+      "kind": "move",
+      "ms": 3.95
+    },
+    {
+      "kind": "move",
+      "ms": 2.76
+    },
+    {
+      "kind": "move",
+      "ms": 2.35
+    },
+    {
+      "kind": "position",
+      "ms": 2.99
+    },
+    {
+      "kind": "analyze",
+      "ms": 62.36,
+      "limits": {
+        "depth": 12,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 12,
+      "nodes": 63464,
+      "engine_time_ms": 59,
+      "best_uci": "c3d5"
+    },
+    {
+      "kind": "move",
+      "ms": 5.84
+    },
+    {
+      "kind": "move",
+      "ms": 3.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.75
+    },
+    {
+      "kind": "move",
+      "ms": 2.27
+    },
+    {
+      "kind": "verify",
+      "ms": 4.3,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 136.7,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Your pieces aren\u2019t immediately hanging, but your knight on f6 is pinned to your queen on d8: moving it would let White\u2019s bishop on g5 take your queen. White can capture the knight with Bxf6 (bishop takes the knight), but you can recapture with Qxf6 (queen takes the bishop). So don\u2019t move the knight casually, and check whether a move exposes your queen or leaves another piece undefended. A practical choice is h6 (pawn to h6), challenging the bishop.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify",
+    "move"
+  ],
+  "claims": [
+    {
+      "text": "Your knight on f6 is pinned to your queen on d8: moving it would let White\u2019s bishop on g5 take your queen.",
+      "checked": "the piece on f6 is pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "f6 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "f6",
+              "type": "knight",
+              "color": "black"
+            },
+            "pinner": {
+              "square": "g5",
+              "type": "bishop",
+              "color": "white"
+            },
+            "shielded": {
+              "square": "d8",
+              "type": "queen",
+              "color": "black"
+            },
+            "absolute": false,
+            "ray": [
+              "g5",
+              "f6",
+              "e7",
+              "d8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "White can capture the knight with Bxf6 (bishop takes the knight), but you can recapture with Qxf6 (queen takes the bishop).",
+      "checked": "the moves h6 Bxf6 Qxf6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "A practical choice is h6 (pawn to h6), challenging the bishop.",
+      "checked": "h6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "best 13 cp, h7h6 13 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "White can capture the knight with Bxf6 (bishop takes the knight), but you can recapture with Qxf6 (queen takes the bishop).",
+      "sans": [
+        "h6",
+        "Bxf6",
+        "Qxf6"
+      ],
+      "ucis": [
+        "h7h6",
+        "g5f6",
+        "d8f6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 15145,
+    "cached_tokens": 12926,
+    "output_tokens": 1167,
+    "reasoning_tokens": 0,
+    "llm_calls": 4,
+    "cost_usd": 0.000935
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 226.6,
+  "approx_model_ms": 10144.3
+}

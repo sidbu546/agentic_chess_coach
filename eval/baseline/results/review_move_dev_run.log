@@ -1,0 +1,72 @@
+  10/83 done
+  20/83 done
+  30/83 done
+  40/83 done
+  50/83 done
+  60/83 done
+  70/83 done
+{
+  "split": "dev",
+  "n_reviewed": 70,
+  "verdict_by_stratum": {
+    "S1": {
+      "MEANINGFULLY_WORSE": 39
+    },
+    "S2": {
+      "EFFECTIVELY_EQUAL": 9,
+      "BEST": 3,
+      "SLIGHTLY_WORSE": 5
+    },
+    "S3": {
+      "MEANINGFULLY_WORSE": 13,
+      "SLIGHTLY_WORSE": 1
+    }
+  },
+  "mode_by_stratum": {
+    "S1": {
+      "CONCRETE": 29,
+      "GRADUAL": 10
+    },
+    "S2": {
+      "NONE": 12,
+      "SLIGHT_ONLY": 5
+    },
+    "S3": {
+      "GRADUAL": 9,
+      "CONCRETE": 4,
+      "SLIGHT_ONLY": 1
+    }
+  },
+  "s2_false_concrete_count": 0,
+  "s2_false_concrete_ids": [],
+  "s3_n": 14,
+  "s3_gradual_count": 9,
+  "s3_gradual_rate": 0.6428571428571429,
+  "s1_anchor_or_mode": {
+    "MATERIAL_LOSS": 25,
+    "GRADUAL": 10,
+    "MATE": 4
+  },
+  "forcedness": {
+    "UNIQUE_OR_NEAR_UNIQUE": 26,
+    "MULTIPLE_STRONG_REPLIES": 12,
+    "UNKNOWN": 32
+  },
+  "avg_searches": 2.7857142857142856,
+  "latency_ms": {
+    "p50": 242.00462503358722,
+    "p95": 367.79975006356835,
+    "mean": 236.85647029695767
+  },
+  "cache": {
+    "hits": 0,
+    "searches": 195,
+    "hit_rate": 0.0
+  },
+  "policy": {
+    "nodes": 150000,
+    "epsilon": 0.015,
+    "delta": 0.1
+  }
+}
+wrote /Users/jeet/github/agentic_chess_coach/eval/baseline/results/review_move_dev_summary.json

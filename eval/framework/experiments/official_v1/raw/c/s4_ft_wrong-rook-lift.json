@@ -1,0 +1,117 @@
+{
+  "id": "s4_ft_wrong-rook-lift",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "I'm thinking of Rh3. Is that a useful rook lift, or am I wasting time?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "c7c5",
+      "g1f3",
+      "d7d6",
+      "d2d4",
+      "c5d4",
+      "f3d4",
+      "g8f6",
+      "b1c3",
+      "a7a6",
+      "f1e2",
+      "e7e6",
+      "e1g1",
+      "f8e7",
+      "f2f4",
+      "e8g8",
+      "e2f3"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "rook",
+          "lift",
+          "f5",
+          "Be3",
+          "Kh1"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "advanced",
+  "total_ms": 4646.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 4.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 2.09
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Rh3 isn\u2019t available here: it\u2019s Black to move, and even on White\u2019s turn the rook on f1 can\u2019t pass through your king on g1. So you\u2019re not overlooking a useful lift; first you\u2019d need to move the king or use a different rook route.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move"
+  ],
+  "claims": [],
+  "lines": [],
+  "usage": {
+    "input_tokens": 7107,
+    "cached_tokens": 6526,
+    "output_tokens": 238,
+    "reasoning_tokens": 131,
+    "llm_calls": 2,
+    "cost_usd": 0.000242
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 18.9,
+  "approx_model_ms": 4627.6
+}

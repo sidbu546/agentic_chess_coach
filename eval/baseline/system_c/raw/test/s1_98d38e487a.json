@@ -1,0 +1,396 @@
+{
+  "id": "s1_98d38e487a",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxh3.",
+  "position": {
+    "moves": [],
+    "start_fen": "r4rk1/pppqnpp1/3p1n1p/4p3/3PP2Q/2P3NP/PPB2PP1/2R1R1K1 b - - 0 18"
+  },
+  "ground_truth": {
+    "contrast_uci": "d7h3",
+    "expected_san": "Ng6",
+    "expected_uci": "e7g6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e7g6",
+      "h4f6",
+      "g7f6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 40259.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.87
+    },
+    {
+      "kind": "analyze",
+      "ms": 129.93,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 149531,
+      "engine_time_ms": 125,
+      "best_uci": "e7g6"
+    },
+    {
+      "kind": "review-move",
+      "ms": 77.51,
+      "move": "e7g6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 238.47,
+      "move": "d7h3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.727991
+    },
+    {
+      "kind": "move",
+      "ms": 5.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.39
+    },
+    {
+      "kind": "move",
+      "ms": 3.13
+    },
+    {
+      "kind": "position",
+      "ms": 2.97
+    },
+    {
+      "kind": "analyze",
+      "ms": 13.55,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 13556,
+      "engine_time_ms": 10,
+      "best_uci": "e5f6"
+    },
+    {
+      "kind": "move",
+      "ms": 4.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.82
+    },
+    {
+      "kind": "position",
+      "ms": 2.73
+    },
+    {
+      "kind": "analyze",
+      "ms": 14.88,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 18318,
+      "engine_time_ms": 11,
+      "best_uci": "e7g6"
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 2.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "verify",
+      "ms": 43.44,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.52,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 2.21,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.35,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.48
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "verify",
+      "ms": 2.35,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.68,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.65,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.51,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 474.3,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 77.51,
+      "move": "e7g6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 238.47,
+      "move": "d7h3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.727991
+    }
+  ],
+  "error": null,
+  "answer": "The strongest move is 18...Ng6!: the knight attacks White\u2019s queen on h4. If White ignores the attack with 19.dxe5, then 19...Nxh4 leaves Black about eight pawns up in material. By contrast, 18...Qxh3? 19.Qxh3 leaves White about eight pawns up.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The strongest move is 18...Ng6.",
+      "checked": "Ng6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 357 cp, e7g6 357 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 18...Ng6, the knight attacks White\u2019s queen on h4.",
+      "checked": "after Ng6: the piece on g6 attacks h4",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "g6 attacks h4"
+      }
+    },
+    {
+      "text": "The line 18...Ng6 19.dxe5 Nxh4 is legal.",
+      "checked": "the moves Ng6 dxe5 Nxh4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 18...Ng6 19.dxe5 Nxh4, Black is up about eight pawns in material.",
+      "checked": "after Ng6 dxe5 Nxh4: Black is 8 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is -800 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "The line 18...Qxh3 19.Qxh3 is legal.",
+      "checked": "the moves Qxh3 Qxh3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 18...Qxh3 19.Qxh3, White is up about eight pawns in material.",
+      "checked": "after Qxh3 Qxh3: White is 8 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is 800 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 18...Ng6 19.dxe5 Nxh4 is legal.",
+      "sans": [
+        "Ng6",
+        "dxe5",
+        "Nxh4"
+      ],
+      "ucis": [
+        "e7g6",
+        "d4e5",
+        "g6h4"
+      ]
+    },
+    {
+      "title": "The line 18...Qxh3 19.Qxh3 is legal.",
+      "sans": [
+        "Qxh3",
+        "Qxh3"
+      ],
+      "ucis": [
+        "d7h3",
+        "h4h3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 33381,
+    "cached_tokens": 27224,
+    "output_tokens": 5090,
+    "reasoning_tokens": 3506,
+    "llm_calls": 6,
+    "cost_usd": 0.003433
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 593.5,
+  "approx_model_ms": 39665.8
+}

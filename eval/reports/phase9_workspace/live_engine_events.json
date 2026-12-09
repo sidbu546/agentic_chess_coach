@@ -1,0 +1,164 @@
+{
+  "position": "1. e4 e5",
+  "update_count": 12,
+  "depths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "events": [
+    {
+      "depth": 1,
+      "seldepth": 3,
+      "nodes": 134,
+      "nps": 134000,
+      "score": {
+        "type": "cp",
+        "value": 24,
+        "pov": "white"
+      },
+      "pv0": "Nf3"
+    },
+    {
+      "depth": 2,
+      "seldepth": 3,
+      "nodes": 249,
+      "nps": 249000,
+      "score": {
+        "type": "cp",
+        "value": 24,
+        "pov": "white"
+      },
+      "pv0": "Nf3 Nc6"
+    },
+    {
+      "depth": 3,
+      "seldepth": 5,
+      "nodes": 521,
+      "nps": 521000,
+      "score": {
+        "type": "cp",
+        "value": 24,
+        "pov": "white"
+      },
+      "pv0": "Nf3 Nc6 d4"
+    },
+    {
+      "depth": 4,
+      "seldepth": 6,
+      "nodes": 693,
+      "nps": 693000,
+      "score": {
+        "type": "cp",
+        "value": 24,
+        "pov": "white"
+      },
+      "pv0": "Nf3 Nc6 d4 exd4"
+    },
+    {
+      "depth": 5,
+      "seldepth": 8,
+      "nodes": 1030,
+      "nps": 1030000,
+      "score": {
+        "type": "cp",
+        "value": 24,
+        "pov": "white"
+      },
+      "pv0": "Nf3 Nc6 d4 exd4 Nxd4 Nf6"
+    },
+    {
+      "depth": 6,
+      "seldepth": 8,
+      "nodes": 1290,
+      "nps": 1290000,
+      "score": {
+        "type": "cp",
+        "value": 24,
+        "pov": "white"
+      },
+      "pv0": "Nf3 Nc6 d4 exd4 Nxd4 Nf6"
+    },
+    {
+      "depth": 7,
+      "seldepth": 9,
+      "nodes": 1788,
+      "nps": 1788000,
+      "score": {
+        "type": "cp",
+        "value": 21,
+        "pov": "white"
+      },
+      "pv0": "Nf3 Nc6 d4 exd4 Nxd4 Nf6"
+    },
+    {
+      "depth": 8,
+      "seldepth": 10,
+      "nodes": 2617,
+      "nps": 2617000,
+      "score": {
+        "type": "cp",
+        "value": 21,
+        "pov": "white"
+      },
+      "pv0": "Nc3 Nf6 Nf3 Nc6 Bb5 Bd6"
+    },
+    {
+      "depth": 9,
+      "seldepth": 20,
+      "nodes": 12526,
+      "nps": 1789428,
+      "score": {
+        "type": "cp",
+        "value": 22,
+        "pov": "white"
+      },
+      "pv0": "Nf3 Nc6 Bb5 a6 Ba4 Nf6"
+    },
+    {
+      "depth": 10,
+      "seldepth": 27,
+      "nodes": 45858,
+      "nps": 1834320,
+      "score": {
+        "type": "cp",
+        "value": 17,
+        "pov": "white"
+      },
+      "pv0": "Nf3 Nc6 Bb5 a6 Ba4 Nf6"
+    },
+    {
+      "depth": 11,
+      "seldepth": 28,
+      "nodes": 54202,
+      "nps": 1806733,
+      "score": {
+        "type": "cp",
+        "value": 17,
+        "pov": "white"
+      },
+      "pv0": "Nf3 Nc6 Bb5 a6 Ba4 Nf6"
+    },
+    {
+      "depth": 12,
+      "seldepth": 23,
+      "nodes": 70559,
+      "nps": 1763975,
+      "score": {
+        "type": "cp",
+        "value": 17,
+        "pov": "white"
+      },
+      "pv0": "Nc3 Nf6 Nf3 Nc6 Bb5 Bd6"
+    }
+  ]
+}

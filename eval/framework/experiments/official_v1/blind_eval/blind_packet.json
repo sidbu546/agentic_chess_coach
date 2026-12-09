@@ -1,0 +1,440 @@
+{
+  "protocol_version": "1.0",
+  "rubric_version": "human_rubric_v1.0",
+  "experiment_id": "official_v1_final_test_bc24",
+  "dataset_version": "final_test_v1.0",
+  "dataset_role": "FINAL_TEST",
+  "rater_seed": 20261126,
+  "systems_blinded": true,
+  "items": [
+    {
+      "index": 1,
+      "id": "s3_77853fd724",
+      "stratum": "S3",
+      "level": "intermediate",
+      "question": "I am Black and I am considering Bxd4. How does it compare to the engine's preference, and what should I understand?",
+      "fen": "rnbq1rk1/ppp2pp1/4pn2/3pb2p/1PPP4/2N2NP1/P3PP1P/R1BQKBR1 b Q - 2 9",
+      "side_to_move": "b",
+      "position": {
+        "moves": [],
+        "start_fen": "rnbq1rk1/ppp2pp1/4pn2/3pb2p/1PPP4/2N2NP1/P3PP1P/R1BQKBR1 b Q - 2 9"
+      },
+      "reviewed_move": null,
+      "answer_A": "Choose 9...Bd6: it keeps the position roughly equal, while 9...Bxd4 gives White a large advantage (about +2.9). The bishop on e5 is hanging, but taking the d-pawn doesn\u2019t save it\u201410.Qxd4 recaptures. Even after ...Nxb4 wins White\u2019s b-pawn, the sample line leaves White a pawn up: 9...Bxd4 10.Qxd4 Nc6 11.Qd1 Nxb4 12.a3 Nc6 13.Bg5. Takeaway: removing one attacker doesn\u2019t make a hanging piece safe; retreat the bishop instead.",
+      "answer_B": "Prefer 9...Bd6. Your bishop on e5 is attacked by both Nf3 and the d4-pawn; 9...Bxd4 grabs a pawn but allows 10.Qxd4, leaving you a bishop down for that pawn. For example: 9...Bxd4 10.Qxd4 Nc6. The lesson: before taking a pawn with an attacked piece, check whether the capture square is controlled by the opponent\u2019s queen."
+    },
+    {
+      "index": 2,
+      "id": "s2_0eb8fda073",
+      "stratum": "S2",
+      "level": "intermediate",
+      "question": "I am White. Between fxe3 and Bxe3, which should I play, and is there a meaningful difference?",
+      "fen": "r1bqk2r/1ppp1ppp/p4n2/4p3/2BnP3/3PbN2/PPP2PPP/RNBQKR2 w Qkq - 2 8",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "r1bqk2r/1ppp1ppp/p4n2/4p3/2BnP3/3PbN2/PPP2PPP/RNBQKR2 w Qkq - 2 8"
+      },
+      "reviewed_move": null,
+      "answer_A": "Play 8. fxe3. It keeps your c1-bishop and your bishop pair; the trade-off is doubled e-pawns and a semi-open f-file for your rook. Bxe3 gives up that bishop-pair advantage, so the difference is meaningful, though not decisive: fxe3 is better by roughly 0.75 pawn. If Black replies 8...Nxf3+, 9. Qxf3 leaves you with a clear material edge.",
+      "answer_B": "Play 8. fxe3. It\u2019s a clear but modest preference: you keep the bishop on c1 and open the f-file; 8. Bxe3 trades that bishop and lets Black hit the center with ...d5. After 8. fxe3 Nxf3+ 9. Qxf3, you\u2019ve safely dealt with the check. Bxe3 is still playable, so this is a cleaner choice rather than a must-find tactic."
+    },
+    {
+      "index": 3,
+      "id": "s2_a55bb27027",
+      "stratum": "S2",
+      "level": "intermediate",
+      "question": "I am White. Between bxa3 and Nxa3, which should I play, and is there a meaningful difference?",
+      "fen": "rnbqk1nr/2pp1pp1/4p2p/1p6/p3PP2/b5NP/PPPPB1P1/RNBQK2R w KQkq - 0 7",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "rnbqk1nr/2pp1pp1/4p2p/1p6/p3PP2/b5NP/PPPPB1P1/RNBQK2R w KQkq - 0 7"
+      },
+      "reviewed_move": null,
+      "answer_A": "Play Nxa3: it is the slight preference, though the difference is negligible and bxa3 is also good. Nxa3 keeps your queenside pawn structure intact and adds a second attacker to the loose b5-pawn; bxa3 instead leaves you with doubled a-pawns. So Nxa3 is cleaner, but bxa3 is not a serious mistake.",
+      "answer_B": "I\u2019d choose Nxa3, but there\u2019s no meaningful difference: bxa3 is essentially just as good. The visible distinction is that bxa3 leaves White with doubled a-pawns; treat that as a minor tiebreaker, not a reason to call it a mistake."
+    },
+    {
+      "index": 4,
+      "id": "s1_c60f7d45ea",
+      "stratum": "S1",
+      "level": "intermediate",
+      "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxc4.",
+      "fen": "r5k1/3r1p1p/2p1q1p1/2P1P3/1PQ2P2/8/6PP/1RR3K1 b - - 0 28",
+      "side_to_move": "b",
+      "position": {
+        "moves": [],
+        "start_fen": "r5k1/3r1p1p/2p1q1p1/2P1P3/1PQ2P2/8/6PP/1RR3K1 b - - 0 28"
+      },
+      "reviewed_move": null,
+      "answer_A": "The strongest move is 28...Rd1+! It\u2019s an in-between check: after the natural 29.Rxd1, 29...Qxc4 wins White\u2019s queen while Black\u2019s queen survives, leaving Black with a major advantage; White\u2019s f4-pawn is also hanging. By contrast, 28...Qxc4? allows 29.Rxc4, trading queens, and Black has no comparable gain.",
+      "answer_B": "28...Rd1+! is the strongest. The check deflects the rook from c1: after 29.Rxd1 Qxc4, Black has traded a rook for White\u2019s queen and is materially ahead. By contrast, 28...Qxc4? 29.Rxc4 leaves White with the extra pawns and lets the chance to deflect the c1-rook pass."
+    },
+    {
+      "index": 5,
+      "id": "s4_ft_en-passant-legal",
+      "stratum": "S4",
+      "level": "intermediate",
+      "question": "Black just played ...c5. Can White capture en passant, and is it a good idea?",
+      "fen": "rnbqkbnr/pp1ppppp/8/2pP4/8/8/PPP1PPPP/RNBQKBNR w KQkq c6 0 2",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "rnbqkbnr/pp1ppppp/8/2pP4/8/8/PPP1PPPP/RNBQKBNR w KQkq c6 0 2"
+      },
+      "reviewed_move": null,
+      "answer_A": "Yes. 2. dxc6 is legal en passant: White\u2019s d-pawn captures the c-pawn as though it had moved only one square. It\u2019s playable, though the preference for 2. e4 is small; there\u2019s no specific tactical refutation of capturing.",
+      "answer_B": "Yes\u20142. dxc6 is legal en passant: Black\u2019s ...c5 was a two-square pawn move, so White\u2019s pawn on d5 can take it as though it had moved only one square. It\u2019s playable, but not the best idea: 2...Nxc6 recaptures and develops Black\u2019s knight, leaving the material even. I\u2019d prefer 2. Nc3."
+    },
+    {
+      "index": 6,
+      "id": "s3_52d2e3c5c7",
+      "stratum": "S3",
+      "level": "intermediate",
+      "question": "I am White and I am considering cxd5. How does it compare to the engine's preference, and what should I understand?",
+      "fen": "rnbqkr2/2p1bppp/p4n2/1p1pp3/2P1PNP1/1B6/PP1P1PKP/RNB1QR2 w q - 3 14",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "rnbqkr2/2p1bppp/p4n2/1p1pp3/2P1PNP1/1B6/PP1P1PKP/RNB1QR2 w q - 3 14"
+      },
+      "reviewed_move": null,
+      "answer_A": "cxd5 is meaningfully worse than Nxd5. The key point is that cxd5 leaves your f4-knight where Black\u2019s e5-pawn can take it: 14. cxd5 exf4 leaves you a knight down for the pawn you captured. Nxd5 is preferred because it moves the knight out of danger while taking the d5-pawn.",
+      "answer_B": "The preference is 14. Nxd5: it gets the attacked knight out of danger while taking the d5-pawn. By contrast, 14. cxd5? allows 14...exf4, and Black wins your knight; the position swings from about +0.5 for White with Nxd5 to about -1.6 with cxd5. The takeaway: deal with the threat to your f4-knight before making a pawn capture elsewhere."
+    },
+    {
+      "index": 7,
+      "id": "s4_ft_open-file-rook",
+      "stratum": "S4",
+      "level": "intermediate",
+      "question": "Should I put a rook on the open d-file now, and what am I hoping for?",
+      "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1B3/PPPQ1PPP/R3KB1R b KQkq - 3 8",
+      "side_to_move": "b",
+      "position": {
+        "moves": [
+          "e2e4",
+          "c7c5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "c5d4",
+          "f3d4",
+          "g8f6",
+          "b1c3",
+          "a7a6",
+          "c1e3",
+          "e7e5",
+          "d4b3",
+          "c8e6",
+          "d1d2"
+        ],
+        "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "reviewed_move": null,
+      "answer_A": "Yes\u2014after Black\u2019s move, queenside castling is a natural way to put your a1-rook on d1 while bringing your king to safety. The aim is to pressure Black\u2019s d6-pawn: it is pinned to the queen on d8 by your queen on d2, so moving it would expose the queen. Treat that as pressure, not an immediate win; Black can develop and defend, and your rook\u2019s job is to make the pin uncomfortable while you build up.",
+      "answer_B": "Not quite: the d-file is semi-open for White, not open\u2014Black\u2019s pawn is still on d6. Your queen on d2 already pins that pawn to the queen on d8, so the useful idea is to keep pressure on d6 and add a rook only when it can genuinely increase that pressure; with your queen still on d2, it would sit between a rook on d1 and the pawn. Look for a chance to move the queen off the file while preserving the pin, then use the rook to pressure d6. Don\u2019t assume the pawn is doomed: Black can defend it."
+    },
+    {
+      "index": 8,
+      "id": "s3_e21a675f80",
+      "stratum": "S3",
+      "level": "intermediate",
+      "question": "I am White and I am considering Nb5. How does it compare to the engine's preference, and what should I understand?",
+      "fen": "r1bqk1nr/pppnbppp/4p3/3p4/Q1PP1B2/2N5/PP2PPPP/R3KBNR w KQkq - 6 7",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "r1bqk1nr/pppnbppp/4p3/3p4/Q1PP1B2/2N5/PP2PPPP/R3KBNR w KQkq - 6 7"
+      },
+      "reviewed_move": null,
+      "answer_A": "The engine prefers 7. cxd5; it judges 7. Nb5 meaningfully worse, though White remains better. No single tactical refutation is established: cxd5 resolves the central tension, while Nb5 spends a tempo on a flank idea. After 7. Nb5, 7...e5 is a legal reply that attacks your bishop on f4; that gives Black counterplay, but does not prove Nb5 loses by force. Practical takeaway: before a useful-looking knight move, check whether the center offers a more urgent opportunity.",
+      "answer_B": "The engine strongly prefers 7. cxd5: it rates White about 2.5 pawns better, versus about 0.7 after 7. Nb5. The key is Black\u2019s absolutely pinned knight on d7: after 7. cxd5 exd5 8. Nxd5, Black can\u2019t recapture with that knight without exposing the king to your queen, so you\u2019re a pawn up. If Black avoids the exchange with 7. cxd5 Nf6, then 8. dxe6 fxe6 also leaves you a pawn up. By contrast, 7. Nb5 blocks your queen\u2019s diagonal to d7 and removes the pin, allowing ...e5 to hit both Bf4 and d4. Takeaway: exploit the pin before placing your knight on b5."
+    },
+    {
+      "index": 9,
+      "id": "s2_8401e8f9f5",
+      "stratum": "S2",
+      "level": "intermediate",
+      "question": "I am White. Between Bxd2 and Qxd2, which should I play, and is there a meaningful difference?",
+      "fen": "r1bqk2r/p1pp2pp/1pn5/4ppN1/2B1P1n1/P1NP1P2/1PPbK1PP/R1BQ3R w kq - 0 10",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "r1bqk2r/p1pp2pp/1pn5/4ppN1/2B1P1n1/P1NP1P2/1PPbK1PP/R1BQ3R w kq - 0 10"
+      },
+      "reviewed_move": null,
+      "answer_A": "Play Bxd2 as the top choice, but Qxd2 is effectively equal\u2014there\u2019s no meaningful difference. If you want to follow the small engine preference, take with the bishop; Qxd2 isn\u2019t a real mistake.",
+      "answer_B": "Play Bxd2. It\u2019s a small but real improvement\u2014about 0.4 pawns by evaluation, not a dramatic difference. Bxd2 develops your c1-bishop to d2 and keeps your queen on d1; Qxd2 puts the queen on d2 and leaves the bishop on c1. In either case, the g5-knight isn\u2019t simply lost: 10. Bxd2 Qxg5 11. Bxg5 or 10. Qxd2 Qxg5 11. Qxg5. So prefer Bxd2 for the piece activity, but Qxd2 is still strong."
+    },
+    {
+      "index": 10,
+      "id": "s4_ft_hanging-queen-scan",
+      "stratum": "S4",
+      "level": "beginner",
+      "question": "Before I move, is anything of mine hanging? What should I check for?",
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2QK2R b KQkq - 1 6",
+      "side_to_move": "b",
+      "position": {
+        "moves": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g8f6",
+          "d2d3",
+          "f8c5",
+          "b1c3",
+          "d7d6",
+          "c1g5"
+        ],
+        "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "reviewed_move": null,
+      "answer_A": "Your pieces aren\u2019t immediately hanging, but your knight on f6 is pinned to your queen on d8: moving it would let White\u2019s bishop on g5 take your queen. White can capture the knight with Bxf6 (bishop takes the knight), but you can recapture with Qxf6 (queen takes the bishop). So don\u2019t move the knight casually, and check whether a move exposes your queen or leaves another piece undefended. A practical choice is h6 (pawn to h6), challenging the bishop.",
+      "answer_B": "Nothing of yours is hanging right now: your pieces are defended, and the material is equal. The main thing to watch is your knight on f6: White\u2019s bishop on g5 pins it to your queen on d8, so moving the knight would expose your queen to attack. A simple move is h6 (pawn to h6), asking the bishop what it will do; if White takes your knight, you can recapture with your queen. Before each move, check whether moving a piece exposes something valuable behind it."
+    },
+    {
+      "index": 11,
+      "id": "s1_fb74c2bfad",
+      "stratum": "S1",
+      "level": "intermediate",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxc3.",
+      "fen": "r5k1/p2b1pp1/7p/P2P4/1pr5/2q2N2/2Q2PPP/2R1R1K1 w - - 0 25",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "r5k1/p2b1pp1/7p/P2P4/1pr5/2q2N2/2Q2PPP/2R1R1K1 w - - 0 25"
+      },
+      "reviewed_move": null,
+      "answer_A": "25. Qb1! is strongest; White is roughly 2.8 pawns better. It moves your queen off the c-file and clears c2, so Rc1 attacks Qc3 with Black\u2019s rook on c4 lined up behind it. For example, 25. Qb1 Rac8 26. Rxc3 bxc3 27. Rc1 wins Black\u2019s queen for a rook while keeping your queen. By contrast, 25. Qxc3? Rxc3 trades queens; if 26. Rxc3, then 26...bxc3 trades rooks too, and Black\u2019s active position leaves White slightly worse. The takeaway: keep the x-ray rather than cashing it in for a queen trade.",
+      "answer_B": "Qb1! is strongest: it clears c2 and uncovers the rook on c1 against Black\u2019s queen on c3. For example, 25. Qb1 Rac8 26. Rxc3 bxc3 wins Black\u2019s queen for a rook, while White keeps a large advantage. By contrast, 25. Qxc3 Rxc3 26. Rxc3 bxc3 trades queens and rooks but leaves Black with a passed c-pawn and the better position. The takeaway: uncover the rook\u2019s attack before deciding to take the queen."
+    },
+    {
+      "index": 12,
+      "id": "s2_20bfe0ebc0",
+      "stratum": "S2",
+      "level": "intermediate",
+      "question": "I am White. Between Ne5 and cxd5, which should I play, and is there a meaningful difference?",
+      "fen": "r1bqk1r1/1pp2ppp/p1nbpn2/3p4/N1PP1BP1/5N1P/PP2PP2/1R1QKBR1 w q - 0 11",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "r1bqk1r1/1pp2ppp/p1nbpn2/3p4/N1PP1BP1/5N1P/PP2PP2/1R1QKBR1 w q - 0 11"
+      },
+      "reviewed_move": null,
+      "answer_A": "I\u2019d lean toward cxd5, but there\u2019s no meaningful difference: Ne5 is also a sound choice. cxd5 resolves the central tension; Ne5 instead puts your knight on an active square. Choose based on which kind of position you prefer, not because one is clearly better.",
+      "answer_B": "I\u2019d play Ne5, but the difference is small\u2014cxd5 is also sound. Ne5 is the more useful one-move tidy-up: the knight supports c4 and stands between Bd6 and your Bf4, neutralizing the bishop\u2019s pressure while keeping the central tension. With cxd5, you trade that tension; for example, cxd5 exd5 Bxd6 Qxd6, and White gets a semi-open c-file. So choose Ne5 for activity, cxd5 if you prefer the simpler central exchange."
+    },
+    {
+      "index": 13,
+      "id": "s1_c5d8153c07",
+      "stratum": "S1",
+      "level": "intermediate",
+      "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxa6.",
+      "fen": "4r1k1/5pbp/R3r1p1/5pB1/1P1P4/2P5/3Q1PPP/6K1 b - - 0 22",
+      "side_to_move": "b",
+      "position": {
+        "moves": [],
+        "start_fen": "4r1k1/5pbp/R3r1p1/5pB1/1P1P4/2P5/3Q1PPP/6K1 b - - 0 22"
+      },
+      "reviewed_move": null,
+      "answer_A": "The strongest move is 22...Re1+!\u2014it forces mate in two. If 23.Qxe1, the other rook recaptures with 23...Rxe1#; the two rooks use the e-file to turn the check into a mating attack. 22...Rxa6 grabs White\u2019s hanging rook, but misses the forced mate, so prioritize the forcing check over the material.",
+      "answer_B": "Black\u2019s strongest move is 22...Re1+! It checks the king, and if 23.Qxe1, then 23...Rxe1#\u2014the second rook recaptures on the e-file with mate. By contrast, 22...Rxa6 takes the hanging rook but misses this mating opportunity and is much worse."
+    },
+    {
+      "index": 14,
+      "id": "s1_4c6be6b7db",
+      "stratum": "S1",
+      "level": "intermediate",
+      "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with a5.",
+      "fen": "r2qk2r/pp2bppp/2n1bn2/3p2B1/3N4/1QN3P1/PP2PPBP/R3K2R b KQkq - 2 10",
+      "side_to_move": "b",
+      "position": {
+        "moves": [],
+        "start_fen": "r2qk2r/pp2bppp/2n1bn2/3p2B1/3N4/1QN3P1/PP2PPBP/R3K2R b KQkq - 2 10"
+      },
+      "reviewed_move": null,
+      "answer_A": "The strongest move is 10...Nxd4: the knight on d4 is hanging, so take it before making a pawn move. If White checks with 11.Qa4+, 11...Nc6 blocks the queen\u2019s diagonal and the knight returns to safety. By contrast, 10...a5 allows 11.Nxe6! fxe6, and White gets a large advantage.",
+      "answer_B": "10...Nxd4! is strongest: Black takes White\u2019s undefended knight on d4. If 11.Qa4+, the same knight returns with 11...Nc6, interposing on the checking diagonal; Black has won a knight. By contrast, 10...a5 is far too slow: 11.Nxe6 fxe6 trades White\u2019s knight for Black\u2019s bishop while the d4-knight survives. The practical lesson is to resolve the immediate tactical opportunity before making a flank pawn move."
+    },
+    {
+      "index": 15,
+      "id": "s1_fb647d6d71",
+      "stratum": "S1",
+      "level": "intermediate",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Nxe6.",
+      "fen": "6Q1/5p2/p3pk1p/1p4N1/2n3n1/2P3P1/PPq2PP1/3rB1K1 w - - 2 33",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "6Q1/5p2/p3pk1p/1p4N1/2n3n1/2P3P1/PPq2PP1/3rB1K1 w - - 2 33"
+      },
+      "reviewed_move": null,
+      "answer_A": "The strongest move is 33. Qxf7+!: White has mate in two, with 33...Kxg5 34. f4#. By contrast, 33. Nxe6? allows 33...Rxe1#, so the rook\u2019s mating attack on the first rank takes priority over winning the knight.",
+      "answer_B": "The strongest move is **Qxf7+!**\u2014it forces mate in two: **33. Qxf7+ Kxg5 34. f4#**. The key is to attack the exposed king immediately; after it takes your knight, f4 is mate. By contrast, **33. Nxe6?? Rxe1#**: taking the pawn overlooks the mating danger to your king."
+    },
+    {
+      "index": 16,
+      "id": "s3_3c2fd64f50",
+      "stratum": "S3",
+      "level": "intermediate",
+      "question": "I am Black and I am considering dxe4. How does it compare to the engine's preference, and what should I understand?",
+      "fen": "rn1qkbnr/p3pp1p/1pp3p1/3p4/3PP3/3BBP1b/PPP3PP/RN1QK1NR b KQkq - 1 6",
+      "side_to_move": "b",
+      "position": {
+        "moves": [],
+        "start_fen": "rn1qkbnr/p3pp1p/1pp3p1/3p4/3PP3/3BBP1b/PPP3PP/RN1QK1NR b KQkq - 1 6"
+      },
+      "reviewed_move": null,
+      "answer_A": "6...dxe4? is a blunder: it gives up about 3.4 pawns compared with the engine\u2019s choice, 6...Bxg2!. After 6...dxe4, White can play 7.Nxh3; if 7...exd3 8.Qxd3, Black has traded off the bishop on h3 but hasn\u2019t won material. Instead, 6...Bxg2 takes the loose g2-pawn and gets the bishop out of danger; one line is 6...Bxg2 7.exd5 Bg7 8.Nc3 Bxh1, winning the rook on h1. The takeaway: before grabbing in the center, notice that your bishop on h3 is attacked\u2014and that g2 is a tactical target.",
+      "answer_B": "The engine strongly prefers 6...Bxg2 over 6...dxe4. The bishop takes the pawn and attacks the rook on h1, so White has to deal with that threat; dxe4 instead lets White take the bishop with 7.Nxh3. After 7...exd3 8.Qxd3, Black\u2019s counter-capture hasn\u2019t rescued the position: the evaluation swings from a substantial Black advantage after Bxg2 to roughly equal, with White slightly better, after dxe4. The takeaway is to look for a forcing counter-threat when a piece is hanging\u2014in this case, Bxg2 attacks the rook rather than grabbing a pawn."
+    },
+    {
+      "index": 17,
+      "id": "s1_901d39e6e4",
+      "stratum": "S1",
+      "level": "intermediate",
+      "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxc5.",
+      "fen": "1r4k1/5pb1/pp3qp1/2p2P1R/8/5BR1/PPQ3KP/4r3 w - - 1 31",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "1r4k1/5pb1/pp3qp1/2p2P1R/8/5BR1/PPQ3KP/4r3 w - - 1 31"
+      },
+      "reviewed_move": null,
+      "answer_A": "31. fxg6! is strongest; White is about +1.8. The g6-pawn is pinned to the bishop, and a useful continuation is 31. fxg6 Rf8 32. Qd2 Rb1 33. gxf7+ Rxf7; then the g-file is open and the bishop on g7 is pinned to the king. By contrast, 31. Qxc5? bxc5 leaves White about nine pawns down in material.",
+      "answer_B": "31. fxg6! is the strongest move: it captures Black\u2019s relatively pinned g6-pawn. If 31...fxg6, then 32. Rxg6 leaves the bishop on g7 absolutely pinned to the king and attacks the queen on f6. By contrast, 31. Qxc5? allows 31...bxc5, winning your queen."
+    },
+    {
+      "index": 18,
+      "id": "s4_ft_equalize-as-black",
+      "stratum": "S4",
+      "level": "intermediate",
+      "question": "In this quiet Italian position, how does Black equalize without forcing tactics?",
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 b kq - 1 6",
+      "side_to_move": "b",
+      "position": {
+        "moves": [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "d2d3",
+          "d7d6",
+          "e1g1"
+        ],
+        "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      "reviewed_move": null,
+      "answer_A": "The cleanest quiet equalizer is 6...a5. It makes White\u2019s usual b4 break less comfortable, since Black can answer ...axb4; meanwhile, Black can simply finish development: 6...a5 7.Re1 O-O. The position stays roughly level\u2014there\u2019s no need to force anything; just castle and be ready for White\u2019s d4 break.",
+      "answer_B": "The calm equalizing plan is 6...a5, followed by ...O-O; there\u2019s no need to force ...d5. The pawn move makes b4 less attractive: if White tries it, Black can answer ...axb4. After 7.Re1 O-O 8.h3 h6 9.d4, ...Ba7 and ...exd4 meet White\u2019s central break in an orderly way."
+    },
+    {
+      "index": 19,
+      "id": "s2_d465b8f305",
+      "stratum": "S2",
+      "level": "intermediate",
+      "question": "I am Black. Between Nxa6 and Bxa6, which should I play, and is there a meaningful difference?",
+      "fen": "rnbq1knr/p1ppb1pp/Bp3p2/4p3/1PP1P3/P2P4/5PPP/R1BQKNNR b KQ - 0 10",
+      "side_to_move": "b",
+      "position": {
+        "moves": [],
+        "start_fen": "rnbq1knr/p1ppb1pp/Bp3p2/4p3/1PP1P3/P2P4/5PPP/R1BQKNNR b KQ - 0 10"
+      },
+      "reviewed_move": null,
+      "answer_A": "Play 10...Nxa6: it\u2019s the top choice. The practical difference is piece placement: Nxa6 leaves your bishop on c8 and puts the knight on a6; Bxa6 moves the bishop to a6 and leaves the knight on b8. If White tries b5, ...Nc5 is available after Nxa6, while ...Bb7 is a retreat after Bxa6.",
+      "answer_B": "I\u2019d play Nxa6 as the top choice, but Bxa6 is effectively just as good\u2014there\u2019s no meaningful difference in quality. Both capture the loose bishop on a6; the only practical difference is which minor piece does the capturing."
+    },
+    {
+      "index": 20,
+      "id": "s3_89ce130c99",
+      "stratum": "S3",
+      "level": "intermediate",
+      "question": "I am White and I am considering Qh4. How does it compare to the engine's preference, and what should I understand?",
+      "fen": "rnbqkb1r/pp1ppppp/2p5/3n3Q/3PP3/8/PPP2PPP/RNB1KBNR w KQkq - 2 4",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "rnbqkb1r/pp1ppppp/2p5/3n3Q/3PP3/8/PPP2PPP/RNB1KBNR w KQkq - 2 4"
+      },
+      "reviewed_move": null,
+      "answer_A": "4. exd5 is much stronger than 4. Qh4. Qh4 gives Black time to retreat the d5-knight with ...Nc7 and then play ...d5; after 4. Qh4 Nc7 5. Nc3 d5 6. Bd3 dxe4 7. Nxe4 Bf5, Black has opened the d-file and your d4-pawn is hanging. White remains better after Qh4, but gives up most of the advantage (roughly +4.9 to +1.0); the practical lesson is to take the central knight before it can move.",
+      "answer_B": "Play 4. exd5: it is far stronger than 4. Qh4\u2014about +4.9 for White versus roughly +1.1. After 4. exd5 cxd5 5. Qxd5, you\u2019ve won Black\u2019s d5-knight for your e-pawn. Qh4 gives Black time to retreat the knight with ...Nb6, so the takeaway is to check forcing captures before making another queen move; the pins are less important than taking the loose knight now."
+    },
+    {
+      "index": 21,
+      "id": "s2_72fd099146",
+      "stratum": "S2",
+      "level": "intermediate",
+      "question": "I am Black. Between Nd4 and d4, which should I play, and is there a meaningful difference?",
+      "fen": "r1bq1rk1/ppp2ppp/2n2n2/1Bbpp1B1/4P3/2NP1N2/PPP2PPP/R2Q1R1K b - - 5 9",
+      "side_to_move": "b",
+      "position": {
+        "moves": [],
+        "start_fen": "r1bq1rk1/ppp2ppp/2n2n2/1Bbpp1B1/4P3/2NP1N2/PPP2PPP/R2Q1R1K b - - 5 9"
+      },
+      "reviewed_move": null,
+      "answer_A": "I\u2019d play 9...Nd4, but the difference is small rather than meaningful in practice. 9...d4 is still playable\u2014not a serious mistake\u2014so choose Nd4 when deciding fresh, but don\u2019t worry if you played d4.",
+      "answer_B": "Play 9...Nd4. The difference is meaningful but not huge: it keeps the position roughly level, while 9...d4 gives White a little more to work with after 10.Nd5 Be7 11.Nxe7+ Qxe7 12.Bxc6 bxc6, when Black has doubled c-pawns. The pin on f6 doesn\u2019t make ...Nd4 a blunder: 9...Nd4 10.Bxf6 Qxf6 11.Nxd4 exd4 12.Nxd5 Qh6 is a playable way to resolve it."
+    },
+    {
+      "index": 22,
+      "id": "s3_126d3eb7d3",
+      "stratum": "S3",
+      "level": "intermediate",
+      "question": "I am Black and I am considering Bg4. How does it compare to the engine's preference, and what should I understand?",
+      "fen": "r1bqnrk1/ppp1npp1/8/2bpp2p/2B1P2P/1P1P1N2/P1PB1PP1/RN1Q1RK1 b - - 4 10",
+      "side_to_move": "b",
+      "position": {
+        "moves": [],
+        "start_fen": "r1bqnrk1/ppp1npp1/8/2bpp2p/2B1P2P/1P1P1N2/P1PB1PP1/RN1Q1RK1 b - - 4 10"
+      },
+      "reviewed_move": null,
+      "answer_A": "10...Bg4 is playable, but it gives up a large part of Black\u2019s advantage: the preferred 10...dxc4 scores about 5.1 pawns for Black, versus about 1.4 after 10...Bg4. The key is that your d5-pawn can capture White\u2019s bishop on c4. After 10...dxc4 11.Nxe5 cxd3 12.Nxd3, Black has captured the bishop and is two pawns ahead by material. Take the bishop first rather than spending a move on Bg4.",
+      "answer_B": "The engine strongly prefers 10...dxc4; 10...Bg4 is meaningfully worse. After 10...dxc4 11.bxc4, Black has traded the d-pawn for White\u2019s bishop and is about two pawns up in material. By contrast, 10...Bg4 allows 11.Bxd5: White is a pawn up, and the e5-pawn is still attacked by Nf3 and undefended. The practical lesson: take the bishop while the opportunity is there instead of spending a move on a developing idea."
+    },
+    {
+      "index": 23,
+      "id": "s4_ft_endgame-king-opposition",
+      "stratum": "S4",
+      "level": "intermediate",
+      "question": "How should White proceed in this king-and-pawn ending?",
+      "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+      "side_to_move": "w",
+      "position": {
+        "moves": [],
+        "start_fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1"
+      },
+      "reviewed_move": null,
+      "answer_A": "Play 1. Kd3, bringing your king toward the pawn before advancing it. A sensible continuation is 1. Kd3 Kd5 2. e3 Ke5 3. e4 Kd6 4. Kd4 Ke6 5. e5 Kd7; Black can keep the king in front of the pawn, so this is essentially drawn with accurate play. The practical aim is to support the pawn with your king, not to push it forward alone.",
+      "answer_B": "Play 1.Kd3 first. It clears e3 so the pawn can advance while your king stays active; don\u2019t rush the pawn before making room for it. For example, 1.Kd3 Kd5 2.e3 Ke5 3.e4 Kd6 4.Kd4 Ke6 5.e5 Kd7, and Black has kept the king in front of the pawn. With accurate defense, this is a draw, so aim to make Black defend precisely rather than expecting to force a win."
+    }
+  ],
+  "human_subset": "human_eval_subset_24",
+  "human_subset_planned_n": 24,
+  "human_subset_packet_n": 23,
+  "excluded_from_packet": [
+    {
+      "id": "s4_ft_underpromotion-need",
+      "reason": "B/C generation failed: illegal start_fen (OPPOSITE_CHECK); dataset authoring defect"
+    }
+  ],
+  "detailed_annotation_subset": [
+    "s1_fb647d6d71",
+    "s1_fb74c2bfad",
+    "s2_20bfe0ebc0",
+    "s2_72fd099146",
+    "s3_52d2e3c5c7",
+    "s3_77853fd724",
+    "s4_ft_en-passant-legal",
+    "s4_ft_hanging-queen-scan"
+  ],
+  "learning_eligible": false,
+  "instructions": "Sole-rater official baseline. Score CC, EG, CIC, QR, PV, PLA; critical_error + acceptable; preference + confidence; qualitative notes; Ideal Reasoning. Do not open sealed_key.json. Do not try to identify systems. Packet has 23 of 24 planned human_eval cases (excluded: s4_ft_underpromotion-need)."
+}

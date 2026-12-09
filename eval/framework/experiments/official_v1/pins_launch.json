@@ -1,0 +1,38 @@
+{
+  "pinned_at_utc": "2026-11-27T11:10:42.775444+00:00",
+  "eval_git_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+  "coach_git_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+  "chess_engine_git_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+  "chess_health": {
+    "schema_version": "0.3.0",
+    "status": "ok",
+    "engine": {
+      "name": "Stockfish",
+      "version": "17.1"
+    }
+  },
+  "coach_b": {
+    "root": "/tmp/coach-official-b",
+    "prompts_sha256": "48edb3c1bf36dcb3ed58d104128ae623c7546549575adfa64c25291e58c259c7",
+    "tools_sha256": "33b135bb8fb3fe2fe6669a954c52629ec8de835442c8890e25f0ee7bc72aa2ac",
+    "review_move": false
+  },
+  "coach_c": {
+    "root": "/tmp/coach-official-c",
+    "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+    "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+    "review_move": true,
+    "patch": "eval/baseline/system_c/coach_patch/"
+  },
+  "model_alias": "~openai/gpt-luna-latest",
+  "provider": "openrouter",
+  "openai_base_url": "https://openrouter.ai/api/v1",
+  "effort_fast": "low",
+  "effort_deep": "high",
+  "alias_uncertainty": "OpenRouter alias ~openai/gpt-luna-latest; model_resolved recorded per-answer when API exposes it, else null.",
+  "model_resolved_observed": [
+    "openai/gpt-6-luna"
+  ],
+  "model_alias_note": "Alias ~openai/gpt-luna-latest. System A Responses API returned model openai/gpt-6-luna. B/C coach traces often retain the alias string; treat contemporaneous interleaved runs as the primary drift control.",
+  "smoke_ok_utc": "2026-11-27T11:23:11.718892+00:00"
+}

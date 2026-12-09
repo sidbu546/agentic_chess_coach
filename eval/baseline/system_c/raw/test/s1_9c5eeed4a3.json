@@ -1,0 +1,347 @@
+{
+  "id": "s1_9c5eeed4a3",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxh3.",
+  "position": {
+    "moves": [],
+    "start_fen": "r1b2r1k/pp2bpqp/2n2p2/4p3/4N3/P1PB1Q1P/1P3PPN/R4RK1 b - - 1 17"
+  },
+  "ground_truth": {
+    "contrast_uci": "c8h3",
+    "expected_san": "f5",
+    "expected_uci": "f6f5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f6f5",
+      "e4g3",
+      "e5e4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 29322.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.08
+    },
+    {
+      "kind": "analyze",
+      "ms": 152.14,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 170142,
+      "engine_time_ms": 148,
+      "best_uci": "f6f5"
+    },
+    {
+      "kind": "compare",
+      "ms": 317.19,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.93
+    },
+    {
+      "kind": "move",
+      "ms": 9.27
+    },
+    {
+      "kind": "move",
+      "ms": 3.67
+    },
+    {
+      "kind": "move",
+      "ms": 4.39
+    },
+    {
+      "kind": "move",
+      "ms": 3.13
+    },
+    {
+      "kind": "position",
+      "ms": 3.26
+    },
+    {
+      "kind": "move",
+      "ms": 4.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 2.37
+    },
+    {
+      "kind": "position",
+      "ms": 2.59
+    },
+    {
+      "kind": "review-move",
+      "ms": 136.96,
+      "move": "f6f5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "analyze",
+      "ms": 146.87,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 25248,
+      "engine_time_ms": 16,
+      "best_uci": "a8d8"
+    },
+    {
+      "kind": "analyze",
+      "ms": 162.5,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 32028,
+      "engine_time_ms": 24,
+      "best_uci": "g7g6"
+    },
+    {
+      "kind": "review-move",
+      "ms": 402.64,
+      "move": "c8h3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.646669
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "move",
+      "ms": 2.68
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "verify",
+      "ms": 92.21,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 2.22,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 6,
+  "engine_wall_ms": 1318.3,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 136.96,
+      "move": "f6f5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 402.64,
+      "move": "c8h3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.646669
+    }
+  ],
+  "error": null,
+  "answer": "17...f5 is the strongest move. It challenges Ne4 and prepares ...e4; one illustrative line is 17...f5 18.Ng3 e4 19.Bxe4 fxe4 20.Qxe4. By contrast, 17...Bxh3? lets White take the bishop with 18.Qxh3\u2014the bishop on h3 is hanging. Prioritize the central break over grabbing the h-pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "17...f5 is the strongest move.",
+      "checked": "f5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 385 cp, f6f5 385 cp (mover's view)"
+      }
+    },
+    {
+      "text": "17...f5 18.Ng3 e4 19.Bxe4 fxe4 20.Qxe4 is a legal illustrative line.",
+      "checked": "the moves f5 Ng3 e4 Bxe4 fxe4 Qxe4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    },
+    {
+      "text": "17...Bxh3 18.Qxh3 is a legal line.",
+      "checked": "the moves Bxh3 Qxh3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 17...Bxh3, the black bishop on h3 is hanging.",
+      "checked": "after Bxh3: the piece on h3 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "h3 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "h3",
+              "type": "bishop",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "f3",
+                "type": "queen",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "17...f5 18.Ng3 e4 19.Bxe4 fxe4 20.Qxe4 is a legal illustrative line.",
+      "sans": [
+        "f5",
+        "Ng3",
+        "e4",
+        "Bxe4",
+        "fxe4",
+        "Qxe4"
+      ],
+      "ucis": [
+        "f6f5",
+        "e4g3",
+        "e5e4",
+        "d3e4",
+        "f5e4",
+        "f3e4"
+      ]
+    },
+    {
+      "title": "17...Bxh3 18.Qxh3 is a legal line.",
+      "sans": [
+        "Bxh3",
+        "Qxh3"
+      ],
+      "ucis": [
+        "c8h3",
+        "f3h3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 18504,
+    "cached_tokens": 14692,
+    "output_tokens": 3463,
+    "reasoning_tokens": 2785,
+    "llm_calls": 4,
+    "cost_usd": 0.00226
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1477.9,
+  "approx_model_ms": 27844.2
+}

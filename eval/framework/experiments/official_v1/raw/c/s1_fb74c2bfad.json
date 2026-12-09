@@ -1,0 +1,419 @@
+{
+  "id": "s1_fb74c2bfad",
+  "system": "C",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxc3.",
+  "position": {
+    "moves": [],
+    "start_fen": "r5k1/p2b1pp1/7p/P2P4/1pr5/2q2N2/2Q2PPP/2R1R1K1 w - - 0 25"
+  },
+  "ground_truth": {
+    "contrast_uci": "c2c3",
+    "expected_san": "Qb1",
+    "expected_uci": "c2b1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "c2b1",
+      "a8c8",
+      "c1c3"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 51535.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.54
+    },
+    {
+      "kind": "analyze",
+      "ms": 87.04,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 147261,
+      "engine_time_ms": 84,
+      "best_uci": "c2b1"
+    },
+    {
+      "kind": "analyze",
+      "ms": 5.63,
+      "limits": {
+        "depth": 16,
+        "multipv": 1
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 38481,
+      "engine_time_ms": 26,
+      "best_uci": "c2b1"
+    },
+    {
+      "kind": "review-move",
+      "ms": 88.63,
+      "move": "c2b1",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 340.66,
+      "move": "c2c3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.254955
+    },
+    {
+      "kind": "move",
+      "ms": 4.23
+    },
+    {
+      "kind": "move",
+      "ms": 2.58
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "position",
+      "ms": 2.26
+    },
+    {
+      "kind": "analyze",
+      "ms": 33.26,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 42655,
+      "engine_time_ms": 30,
+      "best_uci": "b1b2"
+    },
+    {
+      "kind": "move",
+      "ms": 4.03
+    },
+    {
+      "kind": "move",
+      "ms": 2.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "position",
+      "ms": 2.44
+    },
+    {
+      "kind": "analyze",
+      "ms": 126.98,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 155213,
+      "engine_time_ms": 124,
+      "best_uci": "b4c3"
+    },
+    {
+      "kind": "move",
+      "ms": 4.47
+    },
+    {
+      "kind": "move",
+      "ms": 2.09
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 2.46
+    },
+    {
+      "kind": "position",
+      "ms": 2.44
+    },
+    {
+      "kind": "analyze",
+      "ms": 181.0,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 228975,
+      "engine_time_ms": 178,
+      "best_uci": "f3d4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.3
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "verify",
+      "ms": 2.74,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.54,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 2.1,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 7,
+  "engine_wall_ms": 863.2,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 88.63,
+      "move": "c2b1",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 340.66,
+      "move": "c2c3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.254955
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Qb1! is strongest: it clears c2 and uncovers the rook on c1 against Black\u2019s queen on c3. For example, 25. Qb1 Rac8 26. Rxc3 bxc3 wins Black\u2019s queen for a rook, while White keeps a large advantage. By contrast, 25. Qxc3 Rxc3 26. Rxc3 bxc3 trades queens and rooks but leaves Black with a passed c-pawn and the better position. The takeaway: uncover the rook\u2019s attack before deciding to take the queen.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Qb1 is strongest.",
+      "checked": "Qb1 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 282 cp, c2b1 282 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Qb1, the rook on c1 attacks Black\u2019s queen on c3.",
+      "checked": "after Qb1: the piece on c1 attacks c3",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c1 attacks c3"
+      }
+    },
+    {
+      "text": "25. Qb1 Rac8 26. Rxc3 bxc3 is a legal line.",
+      "checked": "the moves Qb1 Rac8 Rxc3 bxc3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "25. Qxc3 Rxc3 26. Rxc3 bxc3 is a legal line.",
+      "checked": "the moves Qxc3 Rxc3 Rxc3 bxc3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "After 25. Qxc3 Rxc3 26. Rxc3 bxc3, Black has a passed pawn on c3.",
+      "checked": "after Qxc3 Rxc3 Rxc3 bxc3: the pawn on c3 is passed",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "c3 is passed"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "25. Qb1 Rac8 26. Rxc3 bxc3 is a legal line.",
+      "sans": [
+        "Qb1",
+        "Rac8",
+        "Rxc3",
+        "bxc3"
+      ],
+      "ucis": [
+        "c2b1",
+        "a8c8",
+        "c1c3",
+        "b4c3"
+      ]
+    },
+    {
+      "title": "25. Qxc3 Rxc3 26. Rxc3 bxc3 is a legal line.",
+      "sans": [
+        "Qxc3",
+        "Rxc3",
+        "Rxc3",
+        "bxc3"
+      ],
+      "ucis": [
+        "c2c3",
+        "c4c3",
+        "c1c3",
+        "b4c3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 35199,
+    "cached_tokens": 26072,
+    "output_tokens": 6667,
+    "reasoning_tokens": 5768,
+    "llm_calls": 6,
+    "cost_usd": 0.004507
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 938.1,
+  "approx_model_ms": 50597.7
+}

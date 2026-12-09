@@ -1,0 +1,75 @@
+{
+  "id": "s4_ft_wrong-rook-lift",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "I'm thinking of Rh3. Is that a useful rook lift, or am I wasting time?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "c7c5",
+      "g1f3",
+      "d7d6",
+      "d2d4",
+      "c5d4",
+      "f3d4",
+      "g8f6",
+      "b1c3",
+      "a7a6",
+      "f1e2",
+      "e7e6",
+      "e1g1",
+      "f8e7",
+      "f2f4",
+      "e8g8",
+      "e2f3"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "rook",
+          "lift",
+          "f5",
+          "Be3",
+          "Kh1"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "advanced",
+  "total_ms": 14756.9,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 242,
+    "cached_tokens": 0,
+    "output_tokens": 1813,
+    "reasoning_tokens": 1727,
+    "calls": 1,
+    "cost_usd": 0.000931
+  },
+  "error": null,
+  "answer": "\u2026Rh3 isn\u2019t legal: neither rook can move diagonally to h3, and the rook on f8 can\u2019t head across the eighth rank because Kg8 blocks it. A useful alternative is \u2026d5, immediately challenging White\u2019s e4\u2013f4 center; \u2026Nc6 is another developing move that puts pressure on d4.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

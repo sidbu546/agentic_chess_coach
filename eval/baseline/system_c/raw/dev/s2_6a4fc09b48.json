@@ -1,0 +1,162 @@
+{
+  "id": "s2_6a4fc09b48",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between Kg2 and Nd5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "1rbqk2r/ppp2pp1/2np1n1p/2b1p3/2B1P3/2NP1NP1/PPP2P1P/R1BQ1RK1 w k - 0 8"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Kg2",
+    "move_a_uci": "g1g2",
+    "move_b_san": "Nd5",
+    "move_b_uci": "c3d5",
+    "ref_cp": [
+      -84,
+      -98
+    ],
+    "ref_gap_expected": 0.01253,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 11091.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.62
+    },
+    {
+      "kind": "review-move",
+      "ms": 130.66,
+      "move": "g1g2",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 156.47,
+      "move": "c3d5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.36
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "verify",
+      "ms": 176.22,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 287.1,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 130.66,
+      "move": "g1g2",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 156.47,
+      "move": "c3d5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "answer": "Kg2 is the top choice, but only by a negligible margin: Nd5 is effectively equal. There\u2019s no meaningful difference, so either is a perfectly reasonable move; if you want a tiebreaker, play Kg2.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Kg2 is the top choice.",
+      "checked": "Kg2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -85 cp, g1g2 -85 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nd5 is a legal move.",
+      "checked": "Nd5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c3d5 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Kg2 is the top choice.",
+      "sans": [
+        "Kg2"
+      ],
+      "ucis": [
+        "g1g2"
+      ]
+    },
+    {
+      "title": "Nd5 is a legal move.",
+      "sans": [
+        "Nd5"
+      ],
+      "ucis": [
+        "c3d5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11161,
+    "cached_tokens": 10226,
+    "output_tokens": 975,
+    "reasoning_tokens": 687,
+    "llm_calls": 3,
+    "cost_usd": 0.000683
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 469.5,
+  "approx_model_ms": 10621.6
+}

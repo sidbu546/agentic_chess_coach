@@ -1,0 +1,54 @@
+{
+  "id": "s1_c60f7d45ea",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxc4.",
+  "position": {
+    "moves": [],
+    "start_fen": "r5k1/3r1p1p/2p1q1p1/2P1P3/1PQ2P2/8/6PP/1RR3K1 b - - 0 28"
+  },
+  "ground_truth": {
+    "contrast_uci": "e6c4",
+    "expected_san": "Rd1+",
+    "expected_uci": "d7d1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d7d1",
+      "c1d1",
+      "e6c4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 103719.0,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 250,
+    "cached_tokens": 0,
+    "output_tokens": 16146,
+    "reasoning_tokens": 15990,
+    "calls": 1,
+    "cost_usd": 0.008098
+  },
+  "error": null,
+  "answer": "28...Rd1+! is the key zwischenzug: the check forces White to deal with the rook before Black takes the queen. If 29.Rxd1, then 29...Qxc4 wins White\u2019s queen; 29.Kf2 is the king\u2019s escape, but after 29...Qxc4 30.Rxc4 Rd2+! Black gets active rook play and threatens ...Rd4 against the rook on c4. By contrast, 28...Qxc4? 29.Rxc4 Rd1+ 30.Rxd1 simply loses Black\u2019s rook, since White\u2019s rook from c1 has moved and the rook on b1 can take on d1.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "s4_ft_en-passant-legal",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Black just played ...c5. Can White capture en passant, and is it a good idea?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/pp1ppppp/8/2pP4/8/8/PPP1PPPP/RNBQKBNR w KQkq c6 0 2"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "en passant",
+          "ep",
+          "dxc6",
+          "c6"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 10896.9,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 242,
+    "cached_tokens": 0,
+    "output_tokens": 1375,
+    "reasoning_tokens": 1281,
+    "calls": 1,
+    "cost_usd": 0.000712
+  },
+  "error": null,
+  "answer": "Yes. Since ...c5 was just played and the FEN marks c6 as the en-passant square, White can play dxc6 en passant. But Black can usually reply bxc6, so it simply trades your d-pawn for the c-pawn; unless you have a specific tactical or positional reason, keeping the space-gaining pawn on d5 is often more useful.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "s3_89ce130c99",
+  "system": "A",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering Qh4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkb1r/pp1ppppp/2p5/3n3Q/3PP3/8/PPP2PPP/RNB1KBNR w KQkq - 2 4"
+  },
+  "ground_truth": {
+    "best_san": "exd5",
+    "best_uci": "e4d5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Qh4",
+    "played_uci": "h5h4",
+    "ref_cp": [
+      463,
+      132
+    ],
+    "ref_gap_expected": 0.22699,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 39411.0,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 251,
+    "cached_tokens": 0,
+    "output_tokens": 6856,
+    "reasoning_tokens": 6720,
+    "calls": 1,
+    "cost_usd": 0.003453
+  },
+  "error": null,
+  "answer": "I can\u2019t verify an engine\u2019s exact ranking, but 4.Nc3 looks more purposeful than 4.Qh4: it develops, attacks the knight on d5, and protects e4. If Black replies 4...Nf6, then 5.Qh4 reaches the same useful setup, with your knight already developed. Qh4 is playable, not a blunder; it simply retreats before making a developing move. Avoid rushing 4.c4 while your queen is on h5, since ...Nf6 can gain a tempo against it and put pressure on e4.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

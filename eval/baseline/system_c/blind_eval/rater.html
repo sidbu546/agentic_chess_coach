@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Think64 Blind Eval</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1a1d21;
+      --panel: #23282e;
+      --panel-2: #2b3138;
+      --ink: #e8eaed;
+      --muted: #9aa3ad;
+      --line: #3a424c;
+      --accent: #c4a574;
+      --good: #6fbf8a;
+      --warn: #d4a017;
+      --light: #f0d9b5;
+      --dark: #b58863;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%;
+      background: var(--bg); color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 15px;
+    }
+    header {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      position: sticky; top: 0; z-index: 5;
+    }
+    header h1 {
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-size: 1.15rem; font-weight: 600; margin: 0;
+      color: var(--accent); letter-spacing: 0.02em;
+    }
+    header .meta { color: var(--muted); font-size: 0.9rem; }
+    header .spacer { flex: 1; }
+    button, select {
+      font: inherit; cursor: pointer;
+      background: var(--panel-2); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+    }
+    button.primary { background: var(--accent); color: #1a1d21; border-color: var(--accent); font-weight: 600; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) 1fr;
+      gap: 1rem;
+      padding: 1rem 1.25rem 2rem;
+      max-width: 1400px; margin: 0 auto;
+      min-height: calc(100% - 58px);
+    }
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .left, .right { display: flex; flex-direction: column; gap: 0.85rem; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+    .card h2 {
+      margin: 0 0 0.6rem;
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+    .badge {
+      font-size: 0.75rem; font-weight: 600;
+      padding: 0.2rem 0.5rem; border-radius: 999px;
+      background: var(--panel-2); color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .badge.level { color: var(--accent); border-color: #5c4a2e; }
+    .question {
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-size: 1.05rem; line-height: 1.45; margin: 0;
+    }
+    #board {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--line);
+      user-select: none;
+    }
+    .board-grid {
+      display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+      width: 100%; height: 100%;
+    }
+    .sq { display: flex; align-items: center; justify-content: center; font-size: clamp(1.4rem, 4.2vw, 2.4rem); line-height: 1; }
+    .sq.light { background: var(--light); }
+    .sq.dark { background: var(--dark); }
+    .sq .pc.w { color: #fff; text-shadow: 0 1px 1px #333; }
+    .sq .pc.b { color: #111; }
+    .fen {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem; color: var(--muted); word-break: break-all; margin-top: 0.5rem;
+    }
+    .answers {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+    }
+    @media (max-width: 700px) { .answers { grid-template-columns: 1fr; } }
+    .answer {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+      min-height: 140px;
+    }
+    .answer.picked { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .answer h3 {
+      margin: 0 0 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--accent);
+    }
+    .answer p {
+      margin: 0; white-space: pre-wrap; line-height: 1.45; font-size: 0.92rem;
+    }
+    .rate-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 0.5rem 0.75rem;
+      align-items: center;
+    }
+    .rate-grid .head { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .rate-grid label { font-size: 0.85rem; color: var(--muted); }
+    .rate-grid select, .rate-grid input[type="text"] {
+      width: 100%;
+      background: var(--bg); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 6px;
+      padding: 0.35rem 0.5rem;
+    }
+    textarea {
+      width: 100%; min-height: 72px; resize: vertical;
+      background: var(--bg); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 6px;
+      padding: 0.5rem 0.65rem; font: inherit;
+    }
+    .rlhf-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+    @media (max-width: 700px) { .rlhf-grid { grid-template-columns: 1fr; } }
+    .rlhf-grid label {
+      display: block; font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin-bottom: 0.35rem;
+    }
+    .sf-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem;
+    }
+    .sf-head h2 { margin: 0; }
+    .sf-stats {
+      display: flex; gap: 0.85rem; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+    .sf-stats strong { color: var(--ink); font-weight: 600; }
+    .sf-line {
+      display: grid;
+      grid-template-columns: 4.4rem 1fr;
+      gap: 0.65rem;
+      align-items: start;
+      padding: 0.45rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .sf-eval {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 3.6rem; padding: 0.2rem 0.45rem;
+      border-radius: 6px; background: #fff; color: #111;
+      font-weight: 700; font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .sf-eval.neg { background: #3a424c; color: #e8eaed; }
+    .sf-eval.mate { background: var(--accent); color: #1a1d21; }
+    .sf-pv {
+      color: var(--ink); line-height: 1.45; font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .sf-pv .num { color: var(--muted); }
+    .status { font-size: 0.85rem; color: var(--muted); }
+    .status.ok { color: var(--good); }
+    .nav { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Think64 Blind Eval</h1>
+    <span class="meta" id="progress">Loading…</span>
+    <span class="spacer"></span>
+    <div class="nav">
+      <button id="prev" type="button">← Prev</button>
+      <select id="jump"></select>
+      <button id="next" type="button">Next →</button>
+      <button id="save" class="primary" type="button">Save &amp; download JSON</button>
+    </div>
+  </header>
+  <main>
+    <section class="left">
+      <div class="card">
+        <div class="badge-row" id="badges"></div>
+        <p class="question" id="question"></p>
+      </div>
+      <div class="card">
+        <h2>Position</h2>
+        <div id="board"></div>
+        <div class="fen" id="fen"></div>
+      </div>
+      <div class="card">
+        <div class="sf-head">
+          <h2>Stockfish</h2>
+          <div class="sf-stats" id="sfStats">
+            <span>DEPTH <strong id="sfDepth">—</strong></span>
+            <span>NODES <strong id="sfNodes">—</strong></span>
+            <span>EVAL <strong id="sfEval">—</strong></span>
+          </div>
+        </div>
+        <div id="engine"><p class="status">Connecting to live engine…</p></div>
+        <p class="status" id="sfStatus" style="margin:0.55rem 0 0">Live MultiPV from local chess service — not from Answer A/B.</p>
+      </div>
+    </section>
+    <section class="right">
+      <div class="card">
+        <h2>Answers</h2>
+        <div class="answers">
+          <div class="answer" id="ansA"><h3>Answer A</h3><p id="textA"></p></div>
+          <div class="answer" id="ansB"><h3>Answer B</h3><p id="textB"></p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Your ratings</h2>
+        <div class="rate-grid" id="ratings">
+          <div class="head">Rubric</div>
+          <div class="head">Answer A</div>
+          <div class="head">Answer B</div>
+
+          <label>q1 · Correctness (1–5)</label>
+          <select data-side="A" data-q="q1"></select>
+          <select data-side="B" data-q="q1"></select>
+
+          <label>q2 · False/unsupported? (yes/no)</label>
+          <select data-side="A" data-q="q2"></select>
+          <select data-side="B" data-q="q2"></select>
+
+          <label>q3 · Answers the question? (1–5)</label>
+          <select data-side="A" data-q="q3"></select>
+          <select data-side="B" data-q="q3"></select>
+
+          <label>q4 · Fit for player level? (1–5)</label>
+          <select data-side="A" data-q="q4"></select>
+          <select data-side="B" data-q="q4"></select>
+
+          <label>Overall preference</label>
+          <select id="pref" style="grid-column: span 2">
+            <option value="">—</option>
+            <option value="A">Prefer A</option>
+            <option value="B">Prefer B</option>
+            <option value="tie">Tie</option>
+          </select>
+        </div>
+
+        <h2 style="margin-top:1.1rem">RLHF corrections</h2>
+        <p class="status" style="margin:0 0 0.55rem">
+          Write how the coach should have answered. Critique chess content, explanation license, tone, and teaching.
+          These comments are for improving agent behavior — not only for q2=yes.
+        </p>
+        <div class="rlhf-grid">
+          <div>
+            <label for="rlhfA">Correction for Answer A</label>
+            <textarea id="rlhfA" placeholder="What A got wrong / how A should be rewritten…"></textarea>
+          </div>
+          <div>
+            <label for="rlhfB">Correction for Answer B</label>
+            <textarea id="rlhfB" placeholder="What B got wrong / how B should be rewritten…"></textarea>
+          </div>
+        </div>
+        <label for="rlhfOverall" style="display:block;margin:0.75rem 0 0.35rem;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)">Preferred coaching behavior</label>
+        <textarea id="rlhfOverall" placeholder="Ideal answer behavior for this item (e.g. hedge as GRADUAL, cite mate line, no invented tactic)…"></textarea>
+        <p class="status" id="autosave" style="margin-top:0.6rem"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PIECES = {
+      K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙",
+      k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟",
+    };
+    const STORAGE_KEY = "think64_blind_test_jeet_v2";
+    const CHESS_API = "http://127.0.0.1:8064";
+    const DEPTH_LADDER = [12, 16, 20, 24];
+
+    let data = null;
+    let idx = 0;
+    let analyzeAbort = null;
+    let analyzeToken = 0;
+
+    function $(id) { return document.getElementById(id); }
+
+    function fillSelect(sel, kind) {
+      sel.innerHTML = "";
+      const blank = document.createElement("option");
+      blank.value = ""; blank.textContent = "—";
+      sel.appendChild(blank);
+      if (kind === "scale") {
+        for (let i = 1; i <= 5; i++) {
+          const o = document.createElement("option");
+          o.value = String(i); o.textContent = String(i);
+          sel.appendChild(o);
+        }
+      } else {
+        for (const v of ["no", "yes"]) {
+          const o = document.createElement("option");
+          o.value = v; o.textContent = v;
+          sel.appendChild(o);
+        }
+      }
+    }
+
+    function setupRatingControls() {
+      document.querySelectorAll("#ratings select[data-q]").forEach((sel) => {
+        fillSelect(sel, sel.dataset.q === "q2" ? "yn" : "scale");
+        sel.addEventListener("change", persistCurrent);
+      });
+      $("pref").addEventListener("change", () => {
+        highlightPref();
+        persistCurrent();
+      });
+      ["rlhfA", "rlhfB", "rlhfOverall"].forEach((id) => {
+        $(id).addEventListener("input", persistCurrent);
+      });
+    }
+
+    function parseFenBoard(fen) {
+      const rows = fen.split(" ")[0].split("/");
+      const grid = [];
+      for (const row of rows) {
+        const cells = [];
+        for (const ch of row) {
+          if (/\d/.test(ch)) {
+            for (let i = 0; i < Number(ch); i++) cells.push(null);
+          } else {
+            cells.push(ch);
+          }
+        }
+        grid.push(cells);
+      }
+      return grid;
+    }
+
+    function renderBoard(fen, stm) {
+      const grid = parseFenBoard(fen);
+      // White at bottom unless Black to move and we want their POV — keep white bottom for consistency.
+      const el = $("board");
+      el.innerHTML = "";
+      const wrap = document.createElement("div");
+      wrap.className = "board-grid";
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const sq = document.createElement("div");
+          const light = (r + c) % 2 === 0;
+          sq.className = "sq " + (light ? "light" : "dark");
+          const piece = grid[r][c];
+          if (piece) {
+            const span = document.createElement("span");
+            span.className = "pc " + (/[A-Z]/.test(piece) ? "w" : "b");
+            span.textContent = PIECES[piece] || piece;
+            sq.appendChild(span);
+          }
+          wrap.appendChild(sq);
+        }
+      }
+      el.appendChild(wrap);
+      $("fen").textContent = fen + (stm === "b" ? "  (Black to move)" : "  (White to move)");
+    }
+
+    function fmtEval(score) {
+      if (!score) return { text: "—", cls: "" };
+      if (score.type === "mate") {
+        const m = score.value;
+        return { text: m > 0 ? `M${m}` : `-M${Math.abs(m)}`, cls: "mate" };
+      }
+      const pawns = (score.value || 0) / 100;
+      const text = (pawns >= 0 ? "+" : "") + pawns.toFixed(2);
+      return { text, cls: pawns < 0 ? "neg" : "" };
+    }
+
+    function numberPv(sans, fullmove, whiteToMove) {
+      const out = [];
+      let n = fullmove;
+      let white = whiteToMove;
+      sans.forEach((san, i) => {
+        if (white) out.push(`<span class="num">${n}.</span> ${san}`);
+        else out.push(i === 0 ? `<span class="num">${n}...</span> ${san}` : san);
+        if (!white) n += 1;
+        white = !white;
+      });
+      return out.join(" ");
+    }
+
+    function renderLiveEngine(analysis, fen) {
+      const box = $("engine");
+      box.innerHTML = "";
+      const cands = analysis?.candidates || [];
+      if (!cands.length) {
+        box.innerHTML = `<p class="status">${analysis?.error || "No lines yet…"}</p>`;
+        return;
+      }
+      const parts = fen.split(" ");
+      const whiteToMove = parts[1] === "w";
+      const fullmove = Number(parts[5] || 1);
+      const top = fmtEval(cands[0].score);
+      $("sfDepth").textContent = String(analysis.depth ?? "—");
+      $("sfNodes").textContent = analysis.nodes != null ? Number(analysis.nodes).toLocaleString() : "—";
+      $("sfEval").textContent = top.text;
+      for (const c of cands) {
+        const ev = fmtEval(c.score);
+        const sans = (c.pv || []).map((m) => m.san).filter(Boolean);
+        const row = document.createElement("div");
+        row.className = "sf-line";
+        row.innerHTML =
+          `<span class="sf-eval ${ev.cls}">${ev.text}</span>` +
+          `<div class="sf-pv">${numberPv(sans, fullmove, whiteToMove)}</div>`;
+        box.appendChild(row);
+      }
+    }
+
+    async function liveAnalyze(it) {
+      if (analyzeAbort) analyzeAbort.abort();
+      analyzeAbort = new AbortController();
+      const token = ++analyzeToken;
+      $("sfDepth").textContent = "…";
+      $("sfNodes").textContent = "…";
+      $("sfEval").textContent = "…";
+      $("engine").innerHTML = `<p class="status">Analyzing…</p>`;
+      $("sfStatus").textContent = "Live MultiPV from local chess service — not from Answer A/B.";
+      for (const depth of DEPTH_LADDER) {
+        if (token !== analyzeToken) return;
+        try {
+          const res = await fetch(CHESS_API + "/v1/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: analyzeAbort.signal,
+            body: JSON.stringify({
+              position: it.position,
+              limits: { depth, multipv: 3 },
+            }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const body = await res.json();
+          if (token !== analyzeToken) return;
+          renderLiveEngine(body.analysis, it.fen);
+          $("sfStatus").textContent = `Live · depth ${depth} · keep this tab open (chess service :8064)`;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+          if (token !== analyzeToken) return;
+          $("engine").innerHTML = `<p class="status">Engine unreachable at ${CHESS_API}. Start chess_service, then change items to retry.</p>`;
+          $("sfStatus").textContent = String(err.message || err);
+          return;
+        }
+      }
+    }
+
+    function itemComplete(it) {
+      const a = it.scores_A || {}, b = it.scores_B || {};
+      return [a.q1, a.q2, a.q3, a.q4, b.q1, b.q2, b.q3, b.q4, it.preference]
+        .every((v) => v !== null && v !== undefined && v !== "");
+    }
+
+    function updateProgress() {
+      const done = data.items.filter(itemComplete).length;
+      $("progress").textContent = `${idx + 1} / ${data.n} · ${done} complete · ${data.split} · rater ${data.rater}`;
+      $("progress").className = "meta" + (done === data.n ? " ok" : "");
+    }
+
+    function highlightPref() {
+      const pref = $("pref").value;
+      $("ansA").classList.toggle("picked", pref === "A");
+      $("ansB").classList.toggle("picked", pref === "B");
+    }
+
+    function loadIntoForm(it) {
+      document.querySelectorAll("#ratings select[data-q]").forEach((sel) => {
+        const side = sel.dataset.side;
+        const q = sel.dataset.q;
+        const bag = side === "A" ? it.scores_A : it.scores_B;
+        let v = bag?.[q];
+        if (v === null || v === undefined) v = "";
+        sel.value = String(v);
+      });
+      $("pref").value = it.preference || "";
+      $("rlhfA").value = it.rlhf_A || "";
+      $("rlhfB").value = it.rlhf_B || "";
+      $("rlhfOverall").value = it.rlhf_overall || it.notes || "";
+      highlightPref();
+    }
+
+    function readFormInto(it) {
+      it.scores_A = it.scores_A || {};
+      it.scores_B = it.scores_B || {};
+      document.querySelectorAll("#ratings select[data-q]").forEach((sel) => {
+        const side = sel.dataset.side;
+        const q = sel.dataset.q;
+        let v = sel.value;
+        if (v === "") v = null;
+        else if (q !== "q2") v = Number(v);
+        (side === "A" ? it.scores_A : it.scores_B)[q] = v;
+      });
+      it.preference = $("pref").value || null;
+      it.rlhf_A = $("rlhfA").value || "";
+      it.rlhf_B = $("rlhfB").value || "";
+      it.rlhf_overall = $("rlhfOverall").value || "";
+      // Keep legacy notes mirrored to overall for older tooling.
+      it.notes = it.rlhf_overall;
+    }
+
+    function persistCurrent() {
+      if (!data) return;
+      readFormInto(data.items[idx]);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      $("autosave").textContent = "Autosaved locally · " + new Date().toLocaleTimeString();
+      $("autosave").className = "status ok";
+      updateProgress();
+      rebuildJump();
+    }
+
+    function show(i) {
+      if (!data) return;
+      if (data.items[idx]) readFormInto(data.items[idx]);
+      idx = Math.max(0, Math.min(data.n - 1, i));
+      const it = data.items[idx];
+      $("badges").innerHTML =
+        `<span class="badge">${it.id}</span>` +
+        `<span class="badge">${it.stratum}</span>` +
+        `<span class="badge level">Level: ${it.level}</span>` +
+        `<span class="badge">${itemComplete(it) ? "rated" : "unrated"}</span>`;
+      $("question").textContent = it.question;
+      $("textA").textContent = it.answer_A;
+      $("textB").textContent = it.answer_B;
+      renderBoard(it.fen, it.side_to_move);
+      loadIntoForm(it);
+      liveAnalyze(it);
+      $("prev").disabled = idx === 0;
+      $("next").disabled = idx === data.n - 1;
+      $("jump").value = String(idx);
+      updateProgress();
+      localStorage.setItem(STORAGE_KEY + "_idx", String(idx));
+    }
+
+    function rebuildJump() {
+      const sel = $("jump");
+      const cur = sel.value;
+      sel.innerHTML = "";
+      data.items.forEach((it, i) => {
+        const o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = `${i + 1}. ${it.id}${itemComplete(it) ? " ✓" : ""}`;
+        sel.appendChild(o);
+      });
+      sel.value = cur || String(idx);
+    }
+
+    function exportScores() {
+      persistCurrent();
+      const out = {
+        split: data.split,
+        seed: 64,
+        n: data.n,
+        rater: data.rater,
+        instructions: "Filled via rater.html UI with RLHF correction fields",
+        items: data.items.map((it) => ({
+          id: it.id,
+          stratum: it.stratum,
+          level: it.level,
+          question: it.question,
+          answer_A: it.answer_A,
+          answer_B: it.answer_B,
+          preference: it.preference,
+          scores_A: it.scores_A,
+          scores_B: it.scores_B,
+          rlhf_A: it.rlhf_A || "",
+          rlhf_B: it.rlhf_B || "",
+          rlhf_overall: it.rlhf_overall || "",
+          notes: it.rlhf_overall || it.notes || "",
+        })),
+      };
+      const blob = new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "test_blind_scores_jeet.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function boot() {
+      setupRatingControls();
+      const res = await fetch("./test_blind_ui_data.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("Could not load test_blind_ui_data.json — run build_blind_ui_data.py first");
+      const baked = await res.json();
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("think64_blind_test_jeet_v1");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          // Merge saved scores onto baked content (answers/fen may be refreshed).
+          const byId = Object.fromEntries((parsed.items || []).map((it) => [it.id, it]));
+          for (const it of baked.items) {
+            const s = byId[it.id];
+            if (!s) continue;
+            it.scores_A = s.scores_A || it.scores_A;
+            it.scores_B = s.scores_B || it.scores_B;
+            it.preference = s.preference ?? it.preference;
+            it.rlhf_A = s.rlhf_A ?? it.rlhf_A ?? "";
+            it.rlhf_B = s.rlhf_B ?? it.rlhf_B ?? "";
+            it.rlhf_overall = s.rlhf_overall ?? s.notes ?? it.rlhf_overall ?? it.notes ?? "";
+            it.notes = it.rlhf_overall;
+          }
+        } catch (_) { /* ignore corrupt localStorage */ }
+      }
+      // Also merge from baked scores file fields already present on items.
+      for (const it of baked.items) {
+        it.rlhf_A = it.rlhf_A || "";
+        it.rlhf_B = it.rlhf_B || "";
+        it.rlhf_overall = it.rlhf_overall || it.notes || "";
+      }
+      data = baked;
+      rebuildJump();
+      const start = Number(localStorage.getItem(STORAGE_KEY + "_idx") || 0);
+      // Jump to first incomplete if any
+      let firstOpen = data.items.findIndex((it) => !itemComplete(it));
+      if (firstOpen < 0) firstOpen = start;
+      show(firstOpen);
+
+      $("prev").onclick = () => show(idx - 1);
+      $("next").onclick = () => show(idx + 1);
+      $("jump").onchange = (e) => show(Number(e.target.value));
+      $("save").onclick = exportScores;
+      window.addEventListener("keydown", (e) => {
+        if (e.target.matches("textarea, select, input")) return;
+        if (e.key === "ArrowLeft") show(idx - 1);
+        if (e.key === "ArrowRight") show(idx + 1);
+      });
+    }
+
+    boot().catch((err) => {
+      $("progress").textContent = String(err);
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

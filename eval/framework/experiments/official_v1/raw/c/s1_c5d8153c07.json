@@ -1,0 +1,256 @@
+{
+  "id": "s1_c5d8153c07",
+  "system": "C",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxa6.",
+  "position": {
+    "moves": [],
+    "start_fen": "4r1k1/5pbp/R3r1p1/5pB1/1P1P4/2P5/3Q1PPP/6K1 b - - 0 22"
+  },
+  "ground_truth": {
+    "contrast_uci": "e6a6",
+    "expected_san": "Re1+",
+    "expected_uci": "e6e1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e6e1",
+      "d2e1",
+      "e8e1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 20730.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.38
+    },
+    {
+      "kind": "analyze",
+      "ms": 2.34,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 24132,
+      "engine_time_ms": 15,
+      "best_uci": "e6e1"
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.07
+    },
+    {
+      "kind": "position",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.02
+    },
+    {
+      "kind": "move",
+      "ms": 0.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.04
+    },
+    {
+      "kind": "move",
+      "ms": 0.96
+    },
+    {
+      "kind": "move",
+      "ms": 0.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "verify",
+      "ms": 1.92,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.47,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "move",
+      "ms": 0.94
+    },
+    {
+      "kind": "move",
+      "ms": 0.87
+    },
+    {
+      "kind": "move",
+      "ms": 0.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "position",
+      "ms": 1.38
+    },
+    {
+      "kind": "verify",
+      "ms": 2.27,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.25,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 2.3,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Black\u2019s strongest move is 22...Re1+! It checks the king, and if 23.Qxe1, then 23...Rxe1#\u2014the second rook recaptures on the e-file with mate. By contrast, 22...Rxa6 takes the hanging rook but misses this mating opportunity and is much worse.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black\u2019s strongest move is 22...Re1+.",
+      "checked": "Re1+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, e6e1 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "22...Re1+ checks the white king.",
+      "checked": "after Re1+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "If 23.Qxe1, then 23...Rxe1#.",
+      "checked": "the moves Re1+ Qxe1 Rxe1# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "The line 22...Re1+ 23.Qxe1 Rxe1# ends in checkmate for Black.",
+      "checked": "after Re1+ Qxe1 Rxe1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    },
+    {
+      "text": "22...Re1+ is much better than 22...Rxa6.",
+      "checked": "Re1+ scores better than Rxa6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "e6e1: 10000 cp, e6a6: -244 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "If 23.Qxe1, then 23...Rxe1#.",
+      "sans": [
+        "Re1+",
+        "Qxe1",
+        "Rxe1#"
+      ],
+      "ucis": [
+        "e6e1",
+        "d2e1",
+        "e8e1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 17765,
+    "cached_tokens": 14575,
+    "output_tokens": 2675,
+    "reasoning_tokens": 1454,
+    "llm_calls": 4,
+    "cost_usd": 0.001802
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 35.5,
+  "approx_model_ms": 20694.8
+}

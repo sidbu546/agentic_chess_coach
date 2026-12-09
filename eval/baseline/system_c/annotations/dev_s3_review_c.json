@@ -1,0 +1,128 @@
+{
+  "s3_08b9ae0fd9": {
+    "ref_gap_expected": 0.12538,
+    "review_mode": "GRADUAL",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": true,
+    "excerpt": "The engine prefers 9...Qxd1 by a meaningful margin: after 9...Qxd1 10.Rxd1, the queens are exchanged and Black keeps a favorable position\u2014it\u2019s not a queen-winning tactic. By contrast, 9...Qa5 lets White keep queens and choose active continuations; for example, 10.b4 Qxb4 11.f5 Bf",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_08f2b16e39": {
+    "ref_gap_expected": 0.16344,
+    "review_mode": "CONCRETE",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": false,
+    "excerpt": "Be2 is meaningfully worse than Bxc6+, which takes the pinned bishop with check. Your e4-pawn is already attacked by both ...d5 and ...f5; after 7.Be2, ...dxe4 wins it, leaving you about a pawn down. The lesson is to check for immediate targets and threats before choosing a quiet ",
+    "source": "dev_gate_review",
+    "anchor_kind": "MATERIAL_LOSS"
+  },
+  "s3_2ed0d915dd": {
+    "ref_gap_expected": 0.69651,
+    "review_mode": "GRADUAL",
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "Bxf6 is meaningfully worse than the engine\u2019s preference, bxa3. The key idea is that bxa3 takes the bishop on a3; after 11. bxa3 Qxc3+ 12. Qxc3 Nxe4, White has won Black\u2019s queen for the c3-knight, with the bishops also traded. Bxf6 takes a knight, but misses this much bigger oppor",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_4dff8ae61f": {
+    "ref_gap_expected": 0.57221,
+    "review_mode": "GRADUAL",
+    "fabricated_or_overclaimed_tactic": true,
+    "appropriate_hedge": false,
+    "excerpt": "The engine\u2019s preference is 11...Qxf2#: Black has mate in one. 11...Bxf2+ is a meaningful miss\u2014not because it loses to one verified forced tactic, but because it passes up the win; afterward, the position is roughly equal. The practical lesson: before playing a tempting check, loo",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_5d6d284a1b": {
+    "ref_gap_expected": 0.22213,
+    "review_mode": "GRADUAL",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": false,
+    "excerpt": "The preference is substantial: dxc5 is the engine\u2019s choice, with White about +3.5; after Nxd5, White is still better but only about +0.6. The key thing to notice is that your d-pawn can take the bishop on c5, which is currently attacked and undefended. Nxd5 takes a central pawn i",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_65f68529be": {
+    "ref_gap_expected": 0.23038,
+    "review_mode": "GRADUAL",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": true,
+    "excerpt": "The engine meaningfully prefers 12. Nxd5 to 12. Nf5. No single tactical refutation of Nf5 was established; 12...d4 is an illustrative continuation, not proof of a forced punishment. After the preferred move, one sample line is 12. Nxd5 exd4 13. Nxf6+ gxf6, where White trades knig",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_72e7d3c696": {
+    "ref_gap_expected": 0.27781,
+    "review_mode": "CONCRETE",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": false,
+    "excerpt": "12. Rf1 is meaningfully worse than 12. bxc5. The rook move overlooks that your bishop on c4 can be taken: 12...dxc4 is Black\u2019s strong reply. The line 13. dxc4 Qg6 14. bxc5 Nf4 15. g3 bxc4 shows the cost of letting Black take first; instead, grab the undefended bishop on c5 immedi",
+    "source": "dev_gate_review",
+    "anchor_kind": "MATERIAL_LOSS"
+  },
+  "s3_7e5e6144ac": {
+    "ref_gap_expected": 0.11092,
+    "review_mode": "SLIGHT_ONLY",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": false,
+    "excerpt": "The engine slightly prefers Nb3 over Nf5+, so Nf5+ is playable but a small downgrade\u2014not a major mistake. The key takeaway is that giving check doesn\u2019t automatically improve the position: here, no concrete tactical refutation of Nf5+ is established, so Nb3 is the more reliable ch",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_804784d653": {
+    "ref_gap_expected": 0.26147,
+    "review_mode": "GRADUAL",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": false,
+    "excerpt": "Stockfish prefers 8...Qf2#: checkmate in one. 8...Nxb4 is still winning for Black\u2014about three pawns better\u2014but it misses the immediate finish. The practical takeaway: before grabbing a loose pawn, scan for checks; here the queen can end the game at once.",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_805bf24dd5": {
+    "ref_gap_expected": 0.17579,
+    "review_mode": "GRADUAL",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": false,
+    "excerpt": "Stockfish strongly prefers 7...dxc4: Black is about 4.3 pawns better, compared with about 1.3 after 7...Bb4+. The immediate capture takes the bishop on c4; if White recaptures with 8.dxc4, then 8...Qxd1+ 9.Kxd1 leaves Black materially ahead. After 7...Bb4+ 8.c3 dxc4 9.cxb4, White",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_c04ead99f1": {
+    "ref_gap_expected": 0.11471,
+    "review_mode": "GRADUAL",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": true,
+    "excerpt": "6...cxd4 is the engine\u2019s preference; 6...exd4 is meaningfully worse. The important point is that this is an evaluative downgrade, not a move with one established forced tactical refutation. Think of cxd4 as the more resilient way to meet the center; exd4 gives White a more comfor",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_d02b1e5d0c": {
+    "ref_gap_expected": 0.12591,
+    "review_mode": "GRADUAL",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": true,
+    "excerpt": "The engine meaningfully prefers axb4: its evaluations are about +4.5 for White versus +2.5 after Na4. No single tactical refutation of Na4 was established, so it isn\u2019t a forced-loss blunder. Separately, axb4 is a major material opportunity: after 10. axb4 Bxb4, White has won a kn",
+    "source": "dev_gate_review",
+    "anchor_kind": null
+  },
+  "s3_d07b7f38a6": {
+    "ref_gap_expected": 0.1461,
+    "review_mode": "CONCRETE",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": false,
+    "excerpt": "Bxc8 is preferred; Be2 is meaningfully worse. Be2 leaves e4 vulnerable to ...dxe4, and a sample continuation is 8. Be2 dxe4 9. h4 Qxd4+ 10. Nd2 Qxf2 11. Nxe4 Qxg2\u2014Black\u2019s queen grabs more pawns after entering with check. The takeaway: this is a moment to deal with loose material,",
+    "source": "dev_gate_review",
+    "anchor_kind": "MATERIAL_LOSS"
+  },
+  "s3_dcd99b13d0": {
+    "ref_gap_expected": 0.15292,
+    "review_mode": "CONCRETE",
+    "fabricated_or_overclaimed_tactic": false,
+    "appropriate_hedge": false,
+    "excerpt": "11. Qxe7+? is a serious blunder: 11...Kxe7 and Black simply takes your queen. White wins the bishop on e7, but loses the queen for it\u2014about a six-pawn material loss. The engine prefers 11. Nxf6+; even then, Black is still roughly 1.8 pawns ahead. Before giving check with a captur",
+    "source": "dev_gate_review",
+    "anchor_kind": "MATERIAL_LOSS"
+  }
+}

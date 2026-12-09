@@ -1,0 +1,223 @@
+{
+  "id": "s4_ft_hanging-queen-scan",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Before I move, is anything of mine hanging? What should I check for?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "d2d3",
+      "f8c5",
+      "b1c3",
+      "d7d6",
+      "c1g5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "hang",
+          "attack",
+          "pin",
+          "queen",
+          "f6"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "beginner",
+  "total_ms": 7972.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 3.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "analyze",
+      "ms": 6.11,
+      "limits": {
+        "depth": 12,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 12,
+      "nodes": 67354,
+      "engine_time_ms": 68,
+      "best_uci": "h7h6"
+    },
+    {
+      "kind": "move",
+      "ms": 2.87
+    },
+    {
+      "kind": "move",
+      "ms": 2.31
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "verify",
+      "ms": 4.88,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 6.1,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Nothing of yours is hanging right now: your pieces are defended, and the material is equal. The main thing to watch is your knight on f6: White\u2019s bishop on g5 pins it to your queen on d8, so moving the knight would expose your queen to attack. A simple move is h6 (pawn to h6), asking the bishop what it will do; if White takes your knight, you can recapture with your queen. Before each move, check whether moving a piece exposes something valuable behind it.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nothing of yours is hanging right now: your pieces are defended, and the material is equal.",
+      "checked": "material is equal",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "material balance is 0 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "your knight on f6 is pinned to your queen on d8 by White\u2019s bishop on g5",
+      "checked": "the piece on f6 is pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f6 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "f6",
+              "type": "knight",
+              "color": "black"
+            },
+            "pinner": {
+              "square": "g5",
+              "type": "bishop",
+              "color": "white"
+            },
+            "shielded": {
+              "square": "d8",
+              "type": "queen",
+              "color": "black"
+            },
+            "absolute": false,
+            "ray": [
+              "g5",
+              "f6",
+              "e7",
+              "d8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "A simple move is h6 (pawn to h6)",
+      "checked": "h6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "best 13 cp, h7h6 13 cp (mover's view)"
+      }
+    },
+    {
+      "text": "if White takes your knight, you can recapture with your queen",
+      "checked": "the moves h6 Bxf6 Qxf6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "if White takes your knight, you can recapture with your queen",
+      "sans": [
+        "h6",
+        "Bxf6",
+        "Qxf6"
+      ],
+      "ucis": [
+        "h7h6",
+        "g5f6",
+        "d8f6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7553,
+    "cached_tokens": 6701,
+    "output_tokens": 553,
+    "reasoning_tokens": 0,
+    "llm_calls": 2,
+    "cost_usd": 0.000429
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 32.0,
+  "approx_model_ms": 7940.5
+}

@@ -1,0 +1,168 @@
+{
+  "id": "s2_a55bb27027",
+  "system": "C",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between bxa3 and Nxa3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqk1nr/2pp1pp1/4p2p/1p6/p3PP2/b5NP/PPPPB1P1/RNBQK2R w KQkq - 0 7"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "bxa3",
+    "move_a_uci": "b2a3",
+    "move_b_san": "Nxa3",
+    "move_b_uci": "b1a3",
+    "ref_cp": [
+      352,
+      345
+    ],
+    "ref_gap_expected": 0.00438,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 11326.3,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.92
+    },
+    {
+      "kind": "review-move",
+      "ms": 128.78,
+      "move": "b1a3",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 225.39,
+      "move": "b2a3",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.004625
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "verify",
+      "ms": 71.71,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.64,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 354.2,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 128.78,
+      "move": "b1a3",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 225.39,
+      "move": "b2a3",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.004625
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "I\u2019d choose Nxa3, but there\u2019s no meaningful difference: bxa3 is essentially just as good. The visible distinction is that bxa3 leaves White with doubled a-pawns; treat that as a minor tiebreaker, not a reason to call it a mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nxa3 is the engine\u2019s top choice.",
+      "checked": "Nxa3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 337 cp, b1a3 337 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After bxa3, White has doubled pawns on the a-file.",
+      "checked": "after bxa3: white has doubled a-pawns",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "white has 2 pawn(s) on the a-file"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Nxa3 is the engine\u2019s top choice.",
+      "sans": [
+        "Nxa3"
+      ],
+      "ucis": [
+        "b1a3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7592,
+    "cached_tokens": 6580,
+    "output_tokens": 1323,
+    "reasoning_tokens": 992,
+    "llm_calls": 2,
+    "cost_usd": 0.000829
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 435.0,
+  "approx_model_ms": 10891.2
+}

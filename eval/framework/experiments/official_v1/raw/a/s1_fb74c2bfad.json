@@ -1,0 +1,54 @@
+{
+  "id": "s1_fb74c2bfad",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxc3.",
+  "position": {
+    "moves": [],
+    "start_fen": "r5k1/p2b1pp1/7p/P2P4/1pr5/2q2N2/2Q2PPP/2R1R1K1 w - - 0 25"
+  },
+  "ground_truth": {
+    "contrast_uci": "c2c3",
+    "expected_san": "Qb1",
+    "expected_uci": "c2b1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "c2b1",
+      "a8c8",
+      "c1c3"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 117316.2,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 248,
+    "cached_tokens": 0,
+    "output_tokens": 16914,
+    "reasoning_tokens": 16766,
+    "calls": 1,
+    "cost_usd": 0.008482
+  },
+  "error": null,
+  "answer": "25.Qe2! is strongest: it vacates c2, uncovering the rook on c1 against the queen on c3, while the queen on e2 also attacks the rook on c4. Black can\u2019t save both pieces; for example, if 25...Qd4 defends the rook, then 26.Qxc4 Qxc4 27.Rxc4 wins Black\u2019s queen and rook for your queen. By contrast, after 25.Qxc3? bxc3! 26.Rxc3 Rxc3, Black\u2019s rook survives, so you\u2019ve exchanged your queen and a rook for Black\u2019s queen and a pawn.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

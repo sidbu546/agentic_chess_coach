@@ -1,0 +1,180 @@
+{
+  "id": "s2_3727fe15a1",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am Black. Between g5 and bxc5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbq1kr1/2p1bp1p/pp2pnp1/1NPp4/3P1B2/Q4N2/PP2PPPP/R3KB1R b KQ - 1 10"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "g5",
+    "move_a_uci": "g6g5",
+    "move_b_san": "bxc5",
+    "move_b_uci": "b6c5",
+    "ref_cp": [
+      -71,
+      -50
+    ],
+    "ref_gap_expected": 0.01909,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 13112.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.58
+    },
+    {
+      "kind": "analyze",
+      "ms": 363.78,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 436564,
+      "engine_time_ms": 358,
+      "best_uci": "g6g5"
+    },
+    {
+      "kind": "review-move",
+      "ms": 472.92,
+      "move": "b6c5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 587.33,
+      "move": "g6g5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "verify",
+      "ms": 2.17,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 1424.0,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 472.92,
+      "move": "b6c5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 587.33,
+      "move": "g6g5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "answer": "There\u2019s no meaningful difference: both moves are essentially equal, and either keeps Black slightly better. If you want a simple choice, play 10...bxc5; but 10...g5 is just as sound, not a mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "10...bxc5 is legal.",
+      "checked": "bxc5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "b6c5 is legal"
+      }
+    },
+    {
+      "text": "10...g5 is legal.",
+      "checked": "g5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "g6g5 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "10...bxc5 is legal.",
+      "sans": [
+        "bxc5"
+      ],
+      "ucis": [
+        "b6c5"
+      ]
+    },
+    {
+      "title": "10...g5 is legal.",
+      "sans": [
+        "g5"
+      ],
+      "ucis": [
+        "g6g5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7998,
+    "cached_tokens": 6620,
+    "output_tokens": 1456,
+    "reasoning_tokens": 1151,
+    "llm_calls": 2,
+    "cost_usd": 0.000932
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1432.1,
+  "approx_model_ms": 11680.5
+}

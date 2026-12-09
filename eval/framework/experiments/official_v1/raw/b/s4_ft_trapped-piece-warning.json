@@ -1,0 +1,304 @@
+{
+  "id": "s4_ft_trapped-piece-warning",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "My knight went to a4. Is it safe, or can it get trapped?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6",
+      "e1g1",
+      "f8e7",
+      "f1e1",
+      "b7b5",
+      "a4b3",
+      "d7d6",
+      "c2c3",
+      "e8g8",
+      "d2d4",
+      "c8g4",
+      "b1d2",
+      "a8b8",
+      "h2h3",
+      "g4h5",
+      "a2a4"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "safe",
+          "trap",
+          "retreat",
+          "Nc"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 9464.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 8.03
+    },
+    {
+      "kind": "move",
+      "ms": 2.48
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "move",
+      "ms": 2.09
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "analyze",
+      "ms": 308.93,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 386738,
+      "engine_time_ms": 302,
+      "best_uci": "e5d4"
+    },
+    {
+      "kind": "move",
+      "ms": 5.94
+    },
+    {
+      "kind": "position",
+      "ms": 3.92
+    },
+    {
+      "kind": "analyze",
+      "ms": 61.18,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 54765,
+      "engine_time_ms": 57,
+      "best_uci": "b3a4"
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "verify",
+      "ms": 1.7,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.54,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 370.1,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "There isn\u2019t a white knight on a4 in this position\u201412. a4 moved your a-pawn. If you mean that pawn, it isn\u2019t trapped: Black can try 12...bxa4, but 13. Bxa4 wins the capturing pawn back, and Black\u2019s pawn on a4 is left attacked and undefended. So don\u2019t confuse the pawn being capturable with it being lost; the bishop on b3 supports the recapture.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black can play 12...bxa4.",
+      "checked": "bxa4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "b5a4 is legal"
+      }
+    },
+    {
+      "text": "After 12...bxa4, White can recapture with 13. Bxa4.",
+      "checked": "the moves bxa4 Bxa4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 12...bxa4, Black\u2019s pawn on a4 is attacked and undefended.",
+      "checked": "after bxa4: the piece on a4 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "a4 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "a4",
+              "type": "pawn",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "a1",
+                "type": "rook",
+                "color": "white"
+              },
+              {
+                "square": "b3",
+                "type": "bishop",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 12...bxa4, White can recapture with 13. Bxa4.",
+      "sans": [
+        "bxa4",
+        "Bxa4"
+      ],
+      "ucis": [
+        "b5a4",
+        "b3a4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 10756,
+    "cached_tokens": 8817,
+    "output_tokens": 907,
+    "reasoning_tokens": 435,
+    "llm_calls": 3,
+    "cost_usd": 0.000736
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 431.2,
+  "approx_model_ms": 9033.3
+}

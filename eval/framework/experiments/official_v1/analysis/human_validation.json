@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "problems": [],
+  "missing_or_invalid_fields": [],
+  "n_items": 23,
+  "n_packet": 23,
+  "n_planned_human_24": 24,
+  "excluded_from_packet": [
+    {
+      "id": "s4_ft_underpromotion-need",
+      "reason": "B/C generation failed: illegal start_fen (OPPOSITE_CHECK); dataset authoring defect"
+    }
+  ],
+  "submitted": true,
+  "submitted_at": "2026-12-05T17:21:22.909Z",
+  "rater_id": "jeet",
+  "experiment_id": "official_v1_final_test_bc24",
+  "learning_eligible": false,
+  "synthetic_pilot_included": false,
+  "note_23_vs_24": "UI presented 23 of 24 prospectively selected human_eval cases because s4_ft_underpromotion-need had illegal start_fen (OPPOSITE_CHECK) so B/C answers could not be generated. Selection itself was pre-answer and unbiased; post-generation exclusion removes one S4 case \u2192 human S4 n=5 not 6."
+}

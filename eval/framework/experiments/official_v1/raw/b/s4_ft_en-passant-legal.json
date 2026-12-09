@@ -1,0 +1,194 @@
+{
+  "id": "s4_ft_en-passant-legal",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Black just played ...c5. Can White capture en passant, and is it a good idea?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/pp1ppppp/8/2pP4/8/8/PPP1PPPP/RNBQKBNR w KQkq c6 0 2"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "en passant",
+          "ep",
+          "dxc6",
+          "c6"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 23002.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.6
+    },
+    {
+      "kind": "analyze",
+      "ms": 1983.19,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 248179,
+      "engine_time_ms": 202,
+      "best_uci": "b1c3"
+    },
+    {
+      "kind": "compare",
+      "ms": 6183.89,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.11
+    },
+    {
+      "kind": "move",
+      "ms": 0.93
+    },
+    {
+      "kind": "verify",
+      "ms": 1170.8,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 2.58,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 8167.1,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Yes\u20142. dxc6 is legal en passant: Black\u2019s ...c5 was a two-square pawn move, so White\u2019s pawn on d5 can take it as though it had moved only one square. It\u2019s playable, but not the best idea: 2...Nxc6 recaptures and develops Black\u2019s knight, leaving the material even. I\u2019d prefer 2. Nc3.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "2. dxc6 is legal.",
+      "checked": "dxc6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "d5c6 is legal"
+      }
+    },
+    {
+      "text": "The line 2. dxc6 Nxc6 is legal.",
+      "checked": "the moves dxc6 Nxc6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 2. dxc6 Nxc6, material is even.",
+      "checked": "after dxc6 Nxc6: material is equal",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is 0 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "2. Nc3 is the best move.",
+      "checked": "Nc3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "best 117 cp, b1c3 125 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 2. dxc6 Nxc6 is legal.",
+      "sans": [
+        "dxc6",
+        "Nxc6"
+      ],
+      "ucis": [
+        "d5c6",
+        "b8c6"
+      ]
+    },
+    {
+      "title": "2. Nc3 is the best move.",
+      "sans": [
+        "Nc3"
+      ],
+      "ucis": [
+        "b1c3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 9490,
+    "cached_tokens": 8384,
+    "output_tokens": 1599,
+    "reasoning_tokens": 1061,
+    "llm_calls": 3,
+    "cost_usd": 0.000994
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 9349.9,
+  "approx_model_ms": 13652.7
+}

@@ -1,0 +1,172 @@
+{
+  "id": "s2_32d84bc83b",
+  "system": "C",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between Bxg4 and Nxg4, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/2p2ppp/p1n2n2/1pbpp1N1/3PP1Q1/1B6/PPP2PPP/RNB2RK1 b kq - 1 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Bxg4",
+    "move_a_uci": "c8g4",
+    "move_b_san": "Nxg4",
+    "move_b_uci": "f6g4",
+    "ref_cp": [
+      -555,
+      -541
+    ],
+    "ref_gap_expected": 0.00534,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 12041.3,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.6
+    },
+    {
+      "kind": "review-move",
+      "ms": 76.42,
+      "move": "c8g4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 84.39,
+      "move": "f6g4",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.013828
+    },
+    {
+      "kind": "move",
+      "ms": 2.64
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "verify",
+      "ms": 2.98,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 160.8,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 76.42,
+      "move": "c8g4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 84.39,
+      "move": "f6g4",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.013828
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "I\u2019d play Bxg4: it\u2019s the top choice. But Nxg4 is effectively just as good, so there\u2019s no meaningful difference here\u2014either move works.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxg4 is the top choice.",
+      "checked": "Bxg4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 556 cp, c8g4 556 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nxg4 is a legal move.",
+      "checked": "Nxg4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f6g4 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Bxg4 is the top choice.",
+      "sans": [
+        "Bxg4"
+      ],
+      "ucis": [
+        "c8g4"
+      ]
+    },
+    {
+      "title": "Nxg4 is a legal move.",
+      "sans": [
+        "Nxg4"
+      ],
+      "ucis": [
+        "f6g4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11513,
+    "cached_tokens": 10456,
+    "output_tokens": 1203,
+    "reasoning_tokens": 901,
+    "llm_calls": 3,
+    "cost_usd": 0.000812
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 171.3,
+  "approx_model_ms": 11870.1
+}

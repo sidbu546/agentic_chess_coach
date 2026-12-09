@@ -1,0 +1,162 @@
+{
+  "id": "s2_542df7de63",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am Black. Between dxe6 and fxe6, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "1rbqkb1r/1ppp1ppp/p1n1Bn2/4p1N1/4P3/8/PPPP1PPP/RNBQ1K1R b k - 3 6"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "dxe6",
+    "move_a_uci": "d7e6",
+    "move_b_san": "fxe6",
+    "move_b_uci": "f7e6",
+    "ref_cp": [
+      -583,
+      -550
+    ],
+    "ref_gap_expected": 0.01194,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 10061.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.41
+    },
+    {
+      "kind": "review-move",
+      "ms": 107.33,
+      "move": "d7e6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 100.1,
+      "move": "f7e6",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.014449
+    },
+    {
+      "kind": "move",
+      "ms": 2.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "verify",
+      "ms": 41.21,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 207.4,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 107.33,
+      "move": "d7e6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 100.1,
+      "move": "f7e6",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.014449
+    }
+  ],
+  "error": null,
+  "answer": "Play dxe6 as the simple default, but fxe6 is effectively equal\u2014there\u2019s no meaningful difference in the evaluation. fxe6 isn\u2019t a mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "dxe6 is the top choice.",
+      "checked": "dxe6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 627 cp, d7e6 627 cp (mover's view)"
+      }
+    },
+    {
+      "text": "fxe6 is a legal move.",
+      "checked": "fxe6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f7e6 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "dxe6 is the top choice.",
+      "sans": [
+        "dxe6"
+      ],
+      "ucis": [
+        "d7e6"
+      ]
+    },
+    {
+      "title": "fxe6 is a legal move.",
+      "sans": [
+        "fxe6"
+      ],
+      "ucis": [
+        "f7e6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11224,
+    "cached_tokens": 10267,
+    "output_tokens": 987,
+    "reasoning_tokens": 705,
+    "llm_calls": 3,
+    "cost_usd": 0.000692
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 254.2,
+  "approx_model_ms": 9806.9
+}

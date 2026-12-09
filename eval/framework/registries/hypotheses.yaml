@@ -1,0 +1,93 @@
+# Component → hypothesis registry (protocol v1.0)
+# Success ≠ improving every metric. Thresholds must be set prospectively.
+
+protocol_version: "1.0"
+
+hypotheses:
+  - id: H_engine_tools
+    component: "Deterministic rules + Stockfish + coach tools + verifier"
+    comparison: "A → B"
+    intended_improvement: "Correct chess analysis and evidence-grounded conclusions"
+    primary_metric: CC
+    secondary_metrics: [EG, CIC, factual_precision, critical_error_rate]
+    guardrails: []
+    required_cases: ["all strata with chess claims"]
+    status: planned
+
+  - id: H_review_move_licenses
+    component: "Structured review_move + explanation licenses"
+    comparison: "B → C"
+    intended_improvement: "Reduce unsupported causal explanations"
+    primary_metric: unsupported_claim_rate  # human EG + claim-level when available
+    secondary_metrics: [EG, QR, invented_causal_superiority, cost, latency]
+    guardrails:
+      - preserve tactical_refutation_recall (S1)
+      - no large cost/latency regression
+    required_cases: ["S2 near-equal", "S3 quiet", "S1 tactical"]
+    status: historical_preliminary  # Phase 5; confounded by bundled prompt changes
+    notes: >
+      Existing B/C does not isolate evidence capability from coach guidance.
+      Controlled ablation designed under experiments/ablation_matrix.md.
+
+  - id: H_orchestration
+    component: "Routing / evidence sufficiency / stop conditions"
+    comparison: "C → D"
+    intended_improvement: "Reduce unnecessary investigation"
+    primary_metric: redundant_tool_call_rate
+    secondary_metrics: [llm_invocations_per_answer, cost, latency, QR]
+    guardrails:
+      - preserve CC, EG, critical_error_rate
+    required_cases: ["multi-tool applicable cases"]
+    status: future
+
+  - id: H_specialized_skills
+    component: "Specialized tactical/strategic/etc. skills"
+    comparison: "D → E"
+    intended_improvement: "Improve recognition of relevant strategic/tactical opportunities"
+    primary_metric: concept_recall
+    secondary_metrics: [CIC, CC]
+    guardrails:
+      - preserve factual_precision
+    required_cases: ["capability-specific strata when built"]
+    status: future
+
+  - id: H_personalization
+    component: "User-specific teaching / player model"
+    comparison: "non-personalized → personalized"
+    intended_improvement: "Improve coaching suitability"
+    primary_metric: PLA
+    secondary_metrics: [PV, QR]
+    guardrails:
+      - preserve CC
+    required_cases: ["cases with player profiles"]
+    status: future
+
+  - id: H_feedback_loop
+    component: "Validated human-feedback-derived policies"
+    comparison: "pre-feedback → post-feedback on fresh holdout"
+    intended_improvement: "Improve reasoning on unseen positions without weight updates"
+    primary_metric: holdout_quality_delta  # paired CC/EG/CIC
+    secondary_metrics: [critical_error_rate, cost]
+    guardrails:
+      - preserve existing correctness and efficiency
+    required_cases: ["FINAL_TEST never used for learning"]
+    status: future
+    notes: Collecting feedback ≠ validating adaptive intelligence.
+
+  - id: H_prompt_only_grounding
+    component: "Grounding-oriented prompts without review_move"
+    comparison: "B → B_prompt_grounding vs C_minimal vs C_full"
+    intended_improvement: "Isolate prompt vs structured evidence contributions"
+    primary_metric: EG
+    secondary_metrics: [unsupported_claim_rate, invented_causal_superiority]
+    guardrails:
+      - preserve S1 recall
+    required_cases: ["S2", "S3"]
+    status: designed_not_executed
+
+acceptance_policy:
+  - Document hypothesis before run
+  - Set primary metric and guardrails prospectively
+  - Reject if guardrails fail even if primary improves
+  - Accept quality-cost trade-offs only with explicit characterization
+  - Do not derive thresholds from the winning system after the fact

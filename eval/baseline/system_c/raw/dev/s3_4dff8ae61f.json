@@ -1,0 +1,239 @@
+{
+  "id": "s3_4dff8ae61f",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am Black and I am considering Bxf2+. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1b1k2r/pppp1ppp/5q2/2bBp1Nn/4P2P/Pn1P3R/1PP1NPP1/R1BQK3 b Q - 4 11"
+  },
+  "ground_truth": {
+    "best_san": "Qxf2#",
+    "best_uci": "f6f2",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bxf2+",
+    "played_uci": "c5f2",
+    "ref_cp": [
+      -10000,
+      79
+    ],
+    "ref_gap_expected": 0.57221,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 27401.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.58
+    },
+    {
+      "kind": "review-move",
+      "ms": 156.79,
+      "move": "c5f2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.511044
+    },
+    {
+      "kind": "move",
+      "ms": 3.41
+    },
+    {
+      "kind": "position",
+      "ms": 3.16
+    },
+    {
+      "kind": "move",
+      "ms": 3.58
+    },
+    {
+      "kind": "move",
+      "ms": 2.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "position",
+      "ms": 2.45
+    },
+    {
+      "kind": "analyze",
+      "ms": 80.11,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 90689,
+      "engine_time_ms": 77,
+      "best_uci": "e5f4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "verify",
+      "ms": 34.28,
+      "n_claims": 3
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "position",
+      "ms": 1.87
+    },
+    {
+      "kind": "verify",
+      "ms": 3.62,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 236.9,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 156.79,
+      "move": "c5f2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.511044
+    }
+  ],
+  "error": null,
+  "answer": "The engine\u2019s preference is 11...Qxf2#: Black has mate in one. 11...Bxf2+ is a meaningful miss\u2014not because it loses to one verified forced tactic, but because it passes up the win; afterward, the position is roughly equal. The practical lesson: before playing a tempting check, look for a direct mating move. Here, the queen\u2019s strike on f2 ends the game.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "11...Qxf2# is the engine\u2019s preferred move.",
+      "checked": "Qxf2# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, f6f2 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Qxf2# is better than Bxf2+.",
+      "checked": "Qxf2# scores better than Bxf2+ for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f6f2: 10000 cp, c5f2: -46 cp (mover's view)"
+      }
+    },
+    {
+      "text": "11...Qxf2# is a legal line from the current position.",
+      "checked": "the moves Qxf2# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 1 moves are legal"
+      }
+    },
+    {
+      "text": "11...Qxf2# checkmates White immediately.",
+      "checked": "after Qxf2#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "11...Qxf2# is the engine\u2019s preferred move.",
+      "sans": [
+        "Qxf2#"
+      ],
+      "ucis": [
+        "f6f2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 25892,
+    "cached_tokens": 20938,
+    "output_tokens": 3261,
+    "reasoning_tokens": 2153,
+    "llm_calls": 5,
+    "cost_usd": 0.002335
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 316.8,
+  "approx_model_ms": 27084.7
+}

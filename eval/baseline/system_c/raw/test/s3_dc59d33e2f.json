@@ -1,0 +1,346 @@
+{
+  "id": "s3_dc59d33e2f",
+  "stratum": "S3",
+  "split": "test",
+  "question": "I am White and I am considering Bh6. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "1rb2rk1/p1p4p/1p1q1pp1/n1bpp1Bn/B2NP3/P1NP4/1PP1QPPP/R3R1K1 w - - 1 14"
+  },
+  "ground_truth": {
+    "best_san": "Ndb5",
+    "best_uci": "d4b5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bh6",
+    "played_uci": "g5h6",
+    "ref_cp": [
+      100,
+      -190
+    ],
+    "ref_gap_expected": 0.25912,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 47912.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.6
+    },
+    {
+      "kind": "review-move",
+      "ms": 354.49,
+      "move": "g5h6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.250422
+    },
+    {
+      "kind": "move",
+      "ms": 5.68
+    },
+    {
+      "kind": "move",
+      "ms": 2.9
+    },
+    {
+      "kind": "position",
+      "ms": 3.37
+    },
+    {
+      "kind": "analyze",
+      "ms": 83.78,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 99483,
+      "engine_time_ms": 81,
+      "best_uci": "g5h6"
+    },
+    {
+      "kind": "move",
+      "ms": 5.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.36
+    },
+    {
+      "kind": "move",
+      "ms": 2.82
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "position",
+      "ms": 2.71
+    },
+    {
+      "kind": "analyze",
+      "ms": 84.3,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 88036,
+      "engine_time_ms": 81,
+      "best_uci": "e4d5"
+    },
+    {
+      "kind": "analyze",
+      "ms": 238.02,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 304363,
+      "engine_time_ms": 234,
+      "best_uci": "d4b5"
+    },
+    {
+      "kind": "move",
+      "ms": 4.16
+    },
+    {
+      "kind": "move",
+      "ms": 2.85
+    },
+    {
+      "kind": "position",
+      "ms": 2.85
+    },
+    {
+      "kind": "analyze",
+      "ms": 46.09,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 48159,
+      "engine_time_ms": 43,
+      "best_uci": "b5d6"
+    },
+    {
+      "kind": "move",
+      "ms": 2.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "verify",
+      "ms": 556.6,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.33,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 806.7,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 354.49,
+      "move": "g5h6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.250422
+    }
+  ],
+  "error": null,
+  "answer": "Ndb5 is much better than Bh6: it moves the undefended d4-knight and attacks Black\u2019s queen on d6. If Black takes your bishop with ...fxg5, Nxd6 captures the queen, so Black must deal with that threat and you can move the bishop afterward. By contrast, Bh6 leaves the knight on d4 to be taken: 14. Bh6 Bxd4 15. Nb5 Qd7 16. Bxf8 Kxf8, and Black is still better despite losing the rook. The takeaway: when two pieces are under pressure, look for a forcing move that saves one while creating a counter-threat.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "explore_line",
+    "explore_line",
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Ndb5 is the engine\u2019s preferred move.",
+      "checked": "Ndb5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 96 cp, d4b5 96 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Ndb5 is much better than Bh6.",
+      "checked": "Ndb5 scores better than Bh6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d4b5: 155 cp, g5h6: -155 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Ndb5, the knight on b5 attacks the queen on d6.",
+      "checked": "after Ndb5: the piece on b5 attacks d6",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "b5 attacks d6"
+      }
+    },
+    {
+      "text": "If Black takes the bishop, Nxd6 is legal.",
+      "checked": "the moves Ndb5 fxg5 Nxd6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "14. Bh6 Bxd4 15. Nb5 Qd7 16. Bxf8 Kxf8 is a legal line.",
+      "checked": "the moves Bh6 Bxd4 Nb5 Qd7 Bxf8 Kxf8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "14. Bh6 Bxd4 15. Nb5 Qd7 16. Bxf8 Kxf8 is a legal line.",
+      "sans": [
+        "Bh6",
+        "Bxd4",
+        "Nb5",
+        "Qd7",
+        "Bxf8",
+        "Kxf8"
+      ],
+      "ucis": [
+        "g5h6",
+        "c5d4",
+        "c3b5",
+        "d6d7",
+        "h6f8",
+        "g8f8"
+      ]
+    },
+    {
+      "title": "If Black takes the bishop, Nxd6 is legal.",
+      "sans": [
+        "Ndb5",
+        "fxg5",
+        "Nxd6"
+      ],
+      "ucis": [
+        "d4b5",
+        "f6g5",
+        "b5d6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 36001,
+    "cached_tokens": 29883,
+    "output_tokens": 5757,
+    "reasoning_tokens": 4921,
+    "llm_calls": 6,
+    "cost_usd": 0.003789
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1426.7,
+  "approx_model_ms": 46486.2
+}

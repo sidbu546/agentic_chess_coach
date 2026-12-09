@@ -1,0 +1,200 @@
+{
+  "id": "s1_80110496f1",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Kf7.",
+  "position": {
+    "moves": [],
+    "start_fen": "2r3k1/7p/4p1Rn/3b4/pp1PNP1q/2pQP3/P5R1/5NK1 b - - 0 35"
+  },
+  "ground_truth": {
+    "contrast_uci": "g8f7",
+    "expected_san": "hxg6",
+    "expected_uci": "h7g6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h7g6",
+      "e4f6",
+      "h4f6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 18223.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.22
+    },
+    {
+      "kind": "analyze",
+      "ms": 123.51,
+      "limits": {
+        "depth": 16,
+        "multipv": 4
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 198881,
+      "engine_time_ms": 120,
+      "best_uci": "h7g6"
+    },
+    {
+      "kind": "review-move",
+      "ms": 218.71,
+      "move": "h7g6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "verify",
+      "ms": 129.21,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 342.2,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 218.71,
+      "move": "h7g6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "answer": "The strongest move is 35...hxg6: Black is in check from the rook on g6, and this pawn move captures the checking rook. By contrast, 35...Kf7 leaves that rook on the board; a sample continuation is 35...Kf7 36.Ng5+ Kf8. The position search strongly prefers hxg6: it leaves Black better, while Kf7 lets White take over. Takeaway: when you can capture the checking piece safely, compare that with simply moving the king.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "35...hxg6 is the strongest move.",
+      "checked": "hxg6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 277 cp, h7g6 277 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Black is in check.",
+      "checked": "black is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "black is in check"
+      }
+    },
+    {
+      "text": "The white rook is on g6.",
+      "checked": "a white rook is on g6",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "g6 holds: white rook"
+      }
+    },
+    {
+      "text": "35...hxg6 is legal.",
+      "checked": "hxg6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "h7g6 is legal"
+      }
+    },
+    {
+      "text": "35...Kf7 36.Ng5+ Kf8 is a legal line.",
+      "checked": "the moves Kf7 Ng5+ Kf8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "35...Kf7 36.Ng5+ Kf8 is a legal line.",
+      "sans": [
+        "Kf7",
+        "Ng5+",
+        "Kf8"
+      ],
+      "ucis": [
+        "g8f7",
+        "e4g5",
+        "f7f8"
+      ]
+    },
+    {
+      "title": "35...hxg6 is the strongest move.",
+      "sans": [
+        "hxg6"
+      ],
+      "ucis": [
+        "h7g6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7754,
+    "cached_tokens": 6533,
+    "output_tokens": 2291,
+    "reasoning_tokens": 1629,
+    "llm_calls": 2,
+    "cost_usd": 0.001333
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 482.5,
+  "approx_model_ms": 17741.4
+}

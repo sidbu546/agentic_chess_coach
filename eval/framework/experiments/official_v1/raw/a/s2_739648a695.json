@@ -1,0 +1,57 @@
+{
+  "id": "s2_739648a695",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between cxd5 and exd5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkb1r/p1pp1ppp/8/3np3/BpPNP3/8/PP1P1PPP/RNBQK2R w KQkq - 0 8"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "cxd5",
+    "move_a_uci": "c4d5",
+    "move_b_san": "exd5",
+    "move_b_uci": "e4d5",
+    "ref_cp": [
+      143,
+      129
+    ],
+    "ref_gap_expected": 0.01211,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 34651.3,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 249,
+    "cached_tokens": 0,
+    "output_tokens": 4947,
+    "reasoning_tokens": 4842,
+    "calls": 1,
+    "cost_usd": 0.002498
+  },
+  "error": null,
+  "answer": "I\u2019d play 8.cxd5. Both captures remove the knight and leave a white pawn on d5, but cxd5 keeps your e-pawn on e4 to support it and stops Black from advancing the e5-pawn to e4. After 8.exd5, your c4-pawn supports d5 instead, but Black gains the option of ...e4; the difference is positional rather than a forced tactical win.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

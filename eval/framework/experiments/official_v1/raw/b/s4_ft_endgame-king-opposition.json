@@ -1,0 +1,184 @@
+{
+  "id": "s4_ft_endgame-king-opposition",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "How should White proceed in this king-and-pawn ending?",
+  "position": {
+    "moves": [],
+    "start_fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "opposition",
+          "king",
+          "pawn"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 9388.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 4.54
+    },
+    {
+      "kind": "analyze",
+      "ms": 39.21,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 105710,
+      "engine_time_ms": 33,
+      "best_uci": "e3d3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "verify",
+      "ms": 40.48,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 39.2,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Play 1. Kd3, bringing your king toward the pawn before advancing it. A sensible continuation is 1. Kd3 Kd5 2. e3 Ke5 3. e4 Kd6 4. Kd4 Ke6 5. e5 Kd7; Black can keep the king in front of the pawn, so this is essentially drawn with accurate play. The practical aim is to support the pawn with your king, not to push it forward alone.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "1. Kd3 is the best move.",
+      "checked": "Kd3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 15 cp, e3d3 15 cp (mover's view)"
+      }
+    },
+    {
+      "text": "A sensible continuation is 1. Kd3 Kd5 2. e3 Ke5 3. e4 Kd6 4. Kd4 Ke6 5. e5 Kd7.",
+      "checked": "the moves Kd3 Kd5 e3 Ke5 e4 Kd6 Kd4 Ke6 e5 Kd7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 10 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "A sensible continuation is 1. Kd3 Kd5 2. e3 Ke5 3. e4 Kd6 4. Kd4 Ke6 5. e5 Kd7.",
+      "sans": [
+        "Kd3",
+        "Kd5",
+        "e3",
+        "Ke5",
+        "e4",
+        "Kd6",
+        "Kd4",
+        "Ke6",
+        "e5",
+        "Kd7"
+      ],
+      "ucis": [
+        "e3d3",
+        "e5d5",
+        "e2e3",
+        "d5e5",
+        "e3e4",
+        "e5d6",
+        "d3d4",
+        "d6e6",
+        "e4e5",
+        "e6d7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 5685,
+    "cached_tokens": 5111,
+    "output_tokens": 1088,
+    "reasoning_tokens": 684,
+    "llm_calls": 2,
+    "cost_usd": 0.000653
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 104.4,
+  "approx_model_ms": 9283.8
+}

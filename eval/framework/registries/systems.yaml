@@ -1,0 +1,119 @@
+# System configuration registry — KnightLife evaluation
+# Treat IDs as registered configurations, not assumptions in scoring code.
+
+protocol_version: "1.0"
+updated: "2026-11-26"
+
+systems:
+  A:
+    name: "Vanilla LLM baseline"
+    status: defined
+    description: >
+      Same Luna model and position/question/player profile as other systems;
+      no chess engine, rules tools, or external verifier.
+    components:
+      luna: true
+      chess_rules: false
+      stockfish: false
+      coach_tools: false
+      review_move: false
+      verifier: false
+    historical_runs: []
+    notes: "Not executed in Phase 5; primary future baseline for LLM-only capability."
+
+  B:
+    name: "Engine-grounded baseline"
+    status: frozen_historical
+    description: >
+      Luna + deterministic chess rules + Stockfish + existing coach tools +
+      verification; no review_move.
+    components:
+      luna: true
+      chess_rules: true
+      stockfish: true
+      coach_tools: true
+      review_move: false
+      verifier: true
+    historical_runs:
+      - path: eval/baseline/system_b/official
+        dataset: "2026-11-23.1"
+        protocol: historical
+        model_alias: "~openai/gpt-luna-latest"
+        model_resolved: null
+        engine_version: "17.1"
+        coach_commit: "50bc438"
+        chess_engine_commit: "741edc34"
+    notes: "Primary strong baseline. Alias-only model recording is a reproducibility gap."
+
+  C:
+    name: "Evidence-grounded agent"
+    status: frozen_historical
+    description: >
+      System B plus structured review_move skill, explanation licenses,
+      and minimal coach integration.
+    components:
+      luna: true
+      chess_rules: true
+      stockfish: true
+      coach_tools: true
+      review_move: true
+      verifier: true
+      explanation_licenses: true
+    historical_runs:
+      - path: eval/baseline/system_c/official
+        dataset: "2026-11-23.1"
+        protocol: historical
+        model_alias: "~openai/gpt-luna-latest"
+        model_resolved: null
+        engine_version: "17.1"
+        coach_commit: "50bc438+phase5_patch"
+        chess_engine_commit: "b3f57309"
+    notes: >
+      Bundles new evidence capability with new coach guidance; B→C does not isolate
+      each contribution. Chess-engine commit differs from B historical run.
+
+  D:
+    name: "Orchestration-optimized agent"
+    status: future
+    description: "System C + improved routing, evidence sufficiency, stop conditions."
+    components:
+      inherits: C
+      orchestration_policy: true
+    historical_runs: []
+
+  E:
+    name: "Multi-skill agent"
+    status: future
+    description: "Specialized tactical/strategic/threat/opening/endgame/game-review skills."
+    components:
+      inherits: D
+      specialized_skills: true
+    historical_runs: []
+
+  adaptive_feedback:
+    name: "Feedback-derived policy variants"
+    status: future
+    description: "Human-feedback-derived reasoning policies; not weight RLHF."
+    components:
+      inherits: C
+      feedback_policies: true
+    historical_runs: []
+
+run_manifest_required_fields:
+  - system_id
+  - git_commit_coach
+  - git_commit_chess_engine
+  - git_commit_eval
+  - prompt_hash
+  - tool_schema_hash
+  - model_alias
+  - model_resolved  # nullable if unavailable
+  - provider
+  - reasoning_settings
+  - sampling_settings
+  - engine_version
+  - search_budgets
+  - dataset_version
+  - protocol_version
+  - timestamp_utc
+  - feature_flags

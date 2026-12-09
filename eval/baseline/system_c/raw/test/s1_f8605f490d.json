@@ -1,0 +1,405 @@
+{
+  "id": "s1_f8605f490d",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxc1.",
+  "position": {
+    "moves": [],
+    "start_fen": "6k1/pp4bp/4b1p1/3p2q1/1P6/2r2B1P/1Q3PP1/2R2RK1 b - - 1 24"
+  },
+  "ground_truth": {
+    "contrast_uci": "c3c1",
+    "expected_san": "Rxf3",
+    "expected_uci": "c3f3",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "c3f3",
+      "b2e2",
+      "f3f6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 35664.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.92
+    },
+    {
+      "kind": "analyze",
+      "ms": 121.45,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 168513,
+      "engine_time_ms": 118,
+      "best_uci": "c3f3"
+    },
+    {
+      "kind": "review-move",
+      "ms": 111.78,
+      "move": "c3f3",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 308.22,
+      "move": "c3c1",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.539136
+    },
+    {
+      "kind": "move",
+      "ms": 4.69
+    },
+    {
+      "kind": "move",
+      "ms": 6.35
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 2.63
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.53
+    },
+    {
+      "kind": "position",
+      "ms": 2.76
+    },
+    {
+      "kind": "move",
+      "ms": 2.54
+    },
+    {
+      "kind": "move",
+      "ms": 2.29
+    },
+    {
+      "kind": "move",
+      "ms": 2.57
+    },
+    {
+      "kind": "move",
+      "ms": 2.64
+    },
+    {
+      "kind": "position",
+      "ms": 2.26
+    },
+    {
+      "kind": "analyze",
+      "ms": 65.48,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 69364,
+      "engine_time_ms": 62,
+      "best_uci": "c1c7"
+    },
+    {
+      "kind": "analyze",
+      "ms": 81.22,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 35243,
+      "engine_time_ms": 26,
+      "best_uci": "e6g4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.41
+    },
+    {
+      "kind": "move",
+      "ms": 2.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "verify",
+      "ms": 214.1,
+      "n_claims": 6
+    },
+    {
+      "kind": "verify",
+      "ms": 1.49,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 688.2,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 111.78,
+      "move": "c3f3",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 308.22,
+      "move": "c3c1",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.539136
+    }
+  ],
+  "error": null,
+  "answer": "24...Rxf3 is strongest: it takes the bishop on f3, which is attacked by your rook and undefended. After 25.Qe2 Rf6, Black is two pawns ahead materially. By contrast, 24...Rxc1 25.Qxc1 trades rooks; a sample continuation is 25...Qe7 26.b5 d4 27.Re1 Qd7 28.Bg4. The preference for Rxf3 is substantial, though Rxc1 doesn\u2019t have one single tactical refutation in that line.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "24...Rxf3 is the strongest move.",
+      "checked": "Rxf3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 344 cp, c3f3 344 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The bishop on f3 is attacked and undefended.",
+      "checked": "the piece on f3 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f3 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "f3",
+              "type": "bishop",
+              "color": "white"
+            },
+            "attackers": [
+              {
+                "square": "c3",
+                "type": "rook",
+                "color": "black"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "The bishop on f3 is White\u2019s.",
+      "checked": "a white bishop is on f3",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "f3 holds: white bishop"
+      }
+    },
+    {
+      "text": "After 24...Rxf3 25.Qe2 Rf6, Black is two pawns ahead materially.",
+      "checked": "after Rxf3 Qe2 Rf6: Black is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is -200 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "24...Rxf3 25.Qe2 Rf6 is a legal line.",
+      "checked": "the moves Rxf3 Qe2 Rf6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "Rxf3 is substantially better than Rxc1.",
+      "checked": "Rxf3 scores better than Rxc1 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "c3f3: 347 cp, c3c1: -307 cp (mover's view)"
+      }
+    },
+    {
+      "text": "24...Rxc1 25.Qxc1 Qe7 26.b5 d4 27.Re1 Qd7 28.Bg4 is a legal line.",
+      "checked": "the moves Rxc1 Qxc1 Qe7 b5 d4 Re1 Qd7 Bg4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "24...Rxc1 25.Qxc1 Qe7 26.b5 d4 27.Re1 Qd7 28.Bg4 is a legal line.",
+      "sans": [
+        "Rxc1",
+        "Qxc1",
+        "Qe7",
+        "b5",
+        "d4",
+        "Re1",
+        "Qd7",
+        "Bg4"
+      ],
+      "ucis": [
+        "c3c1",
+        "b2c1",
+        "g5e7",
+        "b4b5",
+        "d5d4",
+        "f1e1",
+        "e7d7",
+        "f3g4"
+      ]
+    },
+    {
+      "title": "24...Rxf3 25.Qe2 Rf6 is a legal line.",
+      "sans": [
+        "Rxf3",
+        "Qe2",
+        "Rf6"
+      ],
+      "ucis": [
+        "c3f3",
+        "b2e2",
+        "f3f6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 19298,
+    "cached_tokens": 15078,
+    "output_tokens": 4482,
+    "reasoning_tokens": 3452,
+    "llm_calls": 4,
+    "cost_usd": 0.002814
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 971.1,
+  "approx_model_ms": 34693.6
+}

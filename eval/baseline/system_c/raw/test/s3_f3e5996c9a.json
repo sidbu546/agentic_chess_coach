@@ -1,0 +1,175 @@
+{
+  "id": "s3_f3e5996c9a",
+  "stratum": "S3",
+  "split": "test",
+  "question": "I am White and I am considering b4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/pppp1ppp/5n2/2b1p3/2BnP1P1/2P4P/PP1P1P1N/RNBQK2R w KQq - 1 8"
+  },
+  "ground_truth": {
+    "best_san": "cxd4",
+    "best_uci": "c3d4",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "b4",
+    "played_uci": "b2b4",
+    "ref_cp": [
+      291,
+      142
+    ],
+    "ref_gap_expected": 0.11706,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 30516.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.58
+    },
+    {
+      "kind": "review-move",
+      "ms": 346.01,
+      "move": "b2b4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.12484
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "verify",
+      "ms": 132.83,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.36,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 346.0,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 346.01,
+      "move": "b2b4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.12484
+    }
+  ],
+  "error": null,
+  "answer": "8. cxd4 is meaningfully better than 8. b4; the evaluation still favors White after b4, but by less. B4\u2019s idea is to challenge the bishop on c5, and ...Bb6 is a natural reply. This is a gradual preference, not a demonstrated forced tactical refutation\u2014before a flank pawn push, compare it with the central capture available now.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "8. cxd4 is the engine\u2019s preferred move.",
+      "checked": "cxd4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 302 cp, c3d4 302 cp (mover's view)"
+      }
+    },
+    {
+      "text": "8. cxd4 is meaningfully better than 8. b4.",
+      "checked": "cxd4 scores better than b4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c3d4: 306 cp, b2b4: 159 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After b4, the pawn attacks the bishop on c5.",
+      "checked": "after b4: the piece on b4 attacks c5",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "b4 attacks c5"
+      }
+    },
+    {
+      "text": "After b4, ...Bb6 is a legal reply.",
+      "checked": "the moves b4 Bb6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After b4, ...Bb6 is a legal reply.",
+      "sans": [
+        "b4",
+        "Bb6"
+      ],
+      "ucis": [
+        "b2b4",
+        "c5b6"
+      ]
+    },
+    {
+      "title": "8. cxd4 is the engine\u2019s preferred move.",
+      "sans": [
+        "cxd4"
+      ],
+      "ucis": [
+        "c3d4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7267,
+    "cached_tokens": 6514,
+    "output_tokens": 3901,
+    "reasoning_tokens": 3366,
+    "llm_calls": 2,
+    "cost_usd": 0.002091
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 489.1,
+  "approx_model_ms": 30027.0
+}

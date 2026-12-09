@@ -1,0 +1,13 @@
+{
+  "figures": [
+    {
+      "json": "/Users/jeet/github/agentic_chess_coach/eval/framework/pilot/results/figures/figure_1.json"
+    },
+    {
+      "json": "/Users/jeet/github/agentic_chess_coach/eval/framework/pilot/results/figures/figure_3.json"
+    },
+    {
+      "json": "/Users/jeet/github/agentic_chess_coach/eval/framework/pilot/results/figures/figure_5.json"
+    }
+  ]
+}

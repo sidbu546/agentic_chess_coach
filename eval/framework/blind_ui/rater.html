@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KnightLife Blind Eval v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/css/chessground.base.css" />
+  <link rel="stylesheet" href="vendor/css/pieces-staunty.css" />
+  <link rel="stylesheet" href="vendor/css/eval-theme.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px;
+    }
+    header { display: flex; align-items: center; gap: 1rem; padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--line); background: var(--panel); z-index: 20; flex-shrink: 0; }
+    header h1 { font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.05rem; font-weight: 600;
+      margin: 0; color: var(--accent); }
+    header .meta { color: var(--muted); font-size: 0.88rem; }
+    header .spacer { flex: 1; }
+    button, select, input { font: inherit; cursor: pointer; background: var(--panel-2); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.65rem; }
+    button.primary { background: var(--accent); color: #1a1d21; border-color: var(--accent); font-weight: 600; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    /* Two panes: only RIGHT + ENGINE scroll. Board column never gets a scrollbar. */
+    main {
+      display: grid;
+      grid-template-columns: minmax(580px, 54%) minmax(0, 46%);
+      gap: 0.55rem;
+      padding: 0.45rem 0.55rem 0.5rem;
+      height: calc(100vh - 52px);
+      max-width: none;
+      margin: 0;
+      align-items: stretch;
+      overflow: hidden;
+    }
+    @media (max-width: 980px) {
+      html, body { overflow: auto; height: auto; }
+      main { grid-template-columns: 1fr; height: auto; overflow: visible; }
+      #leftPanel, .right, #leftPanel .card.engine-card { max-height: none !important; overflow: visible !important; height: auto !important; }
+    }
+    #leftPanel {
+      display: flex; flex-direction: column; gap: 0.45rem;
+      min-height: 0; height: 100%;
+      overflow: hidden; /* never scroll the board column */
+      padding-right: 0.35rem; /* keep board clear of neighboring scroll tracks */
+    }
+    #leftPanel .card.question-card { flex: 0 0 auto; padding: 0.4rem 0.65rem; }
+    #leftPanel .card.board-card {
+      flex: 0 0 auto; overflow: visible; padding: 0.45rem 0.65rem 0.35rem;
+    }
+    #leftPanel .card.board-card h2 { margin: 0 0 0.35rem; }
+    #leftPanel .card.engine-card {
+      flex: 1 1 0;
+      min-height: 140px;
+      overflow-x: hidden; overflow-y: auto;
+      padding: 0.45rem 0.65rem;
+      /* scrollable Stockfish lines, but no visible scrollbar over the board */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    #leftPanel .card.engine-card::-webkit-scrollbar { width: 0; height: 0; display: none; }
+    .right {
+      display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; min-height: 0;
+      overflow-x: hidden; overflow-y: auto;
+      padding-right: 0.35rem;
+    }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem 0.95rem; }
+    .card h2 { margin: 0 0 0.55rem; font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.4rem; }
+    .badge { font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.45rem; border-radius: 999px;
+      background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); }
+    .badge.level { color: var(--accent); border-color: #5c4a2e; }
+    .question { font-family: "IBM Plex Serif", Georgia, serif; font-size: 0.98rem; line-height: 1.35; margin: 0; }
+    .board-row { display: flex; gap: 0.55rem; align-items: stretch; overflow: visible; justify-content: flex-start; }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    @media (max-width: 700px) { .answers { grid-template-columns: 1fr; } }
+    .answer { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+      padding: 0.7rem 0.8rem; min-height: 120px; }
+    .answer.picked { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .answer h3 { margin: 0 0 0.45rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+    .answer p { margin: 0; white-space: pre-wrap; line-height: 1.45; font-size: 0.9rem; max-height: 360px; overflow: auto; }
+    .rate-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) 0.9fr 0.9fr; gap: 0.7rem 0.55rem; align-items: start; }
+    .rate-grid .head { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .rate-grid label { font-size: 0.8rem; color: var(--muted); }
+    .rate-grid .metric-label { display: flex; flex-direction: column; gap: 0.2rem; padding-top: 0.15rem; }
+    .rate-grid .metric-name { font-size: 0.84rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .rate-grid .metric-q { font-size: 0.78rem; font-weight: 400; color: var(--muted); line-height: 1.4; }
+    .rate-grid select { width: 100%; background: var(--bg); margin-top: 0.05rem; }
+    details.rubric { margin: 0.4rem 0 0.7rem; font-size: 0.8rem; color: var(--muted); }
+    details.rubric summary { cursor: pointer; color: var(--accent); }
+    textarea { width: 100%; min-height: 58px; resize: vertical; background: var(--bg); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 6px; padding: 0.45rem 0.55rem; font: inherit; }
+    .qual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 0.65rem; }
+    @media (max-width: 700px) { .qual-grid { grid-template-columns: 1fr; } }
+    .qual-grid label { display: block; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.25rem; }
+    .status { font-size: 0.82rem; color: var(--muted); }
+    .status.ok { color: var(--good); }
+    .nav { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+    .sf-stats { display: flex; flex-wrap: wrap; gap: 0.65rem; font-size: 0.78rem; color: var(--muted);
+      font-variant-numeric: tabular-nums; margin-bottom: 0.45rem; }
+    .sf-stats strong { color: var(--ink); }
+    .sf-line-btn {
+      display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.5rem; width: 100%;
+      text-align: left; margin: 0; padding: 0.4rem 0.2rem; border: 0; border-top: 1px solid var(--line);
+      background: transparent; border-radius: 0; cursor: pointer;
+    }
+    .sf-line-btn:hover { background: var(--panel-2); }
+    .sf-eval-chip {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 3.4rem; padding: 0.15rem 0.35rem; border-radius: 5px;
+      background: #fff; color: #111; font-weight: 700; font-size: 0.82rem;
+    }
+    .sf-pv { color: var(--ink); font-size: 0.86rem; line-height: 1.4; }
+    .engine-controls { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-bottom: 0.45rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KnightLife Blind Eval v1.0</h1>
+    <span class="meta" id="progress">Loading…</span>
+    <span class="spacer"></span>
+    <div class="nav">
+      <button id="prev" type="button">← Prev</button>
+      <select id="jump"></select>
+      <button id="next" type="button">Next →</button>
+      <button id="export" class="primary" type="button">Export JSON</button>
+      <button id="submit" type="button">Mark submitted</button>
+    </div>
+  </header>
+  <main>
+    <section id="leftPanel">
+      <div class="card question-card">
+        <div class="badge-row" id="badges"></div>
+        <p class="question" id="question"></p>
+      </div>
+      <div class="card board-card">
+        <h2>Position</h2>
+        <div class="board-row" id="boardRow">
+          <div id="evalBar" class="eval-bar" aria-label="Evaluation bar"></div>
+          <div id="boardHost" class="board-square pieces-staunty">
+            <div id="cgRoot" class="cg-host"></div>
+            <div id="promo" class="promo-overlay" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="card engine-card">
+        <h2>Live Stockfish (neutral · not agent cost)</h2>
+        <div class="engine-controls">
+          <label><input type="checkbox" id="engineToggle" checked /> Engine on</label>
+          <label>MultiPV
+            <select id="multipv">
+              <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+            </select>
+          </label>
+        </div>
+        <div class="sf-stats">
+          <span>SF <strong id="sfVersion">—</strong></span>
+          <span>DEPTH <strong id="sfDepth">—</strong></span>
+          <span>NODES <strong id="sfNodes">—</strong></span>
+          <span>EVAL <strong id="sfEval">—</strong></span>
+          <span id="sfSide">—</span>
+        </div>
+        <div id="engineLines"><p class="status">Connecting…</p></div>
+        <p class="status" id="sfStatus" style="margin-top:0.45rem"></p>
+        <p class="status" id="refNote" style="margin-top:0.25rem"></p>
+      </div>
+    </section>
+    <section class="right">
+      <div class="card">
+        <h2>Answers (frozen)</h2>
+        <div class="answers">
+          <div class="answer" id="ansA"><h3>Answer A</h3><p id="textA"></p></div>
+          <div class="answer" id="ansB"><h3>Answer B</h3><p id="textB"></p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Ratings · human_rubric_v1.0</h2>
+        <details class="rubric">
+          <summary>Score anchors (1–5)</summary>
+          <p>Score each question independently for Answer A and Answer B. Use N/A or Unable when needed. 5 = fully meets the criterion; 1 = fails it.</p>
+        </details>
+        <div class="rate-grid" id="ratings">
+          <div class="head">Metric</div><div class="head">Answer A</div><div class="head">Answer B</div>
+        </div>
+        <div class="rate-grid" style="margin-top:0.75rem">
+          <label>Preference</label>
+          <select id="pref" style="grid-column: span 2">
+            <option value="">— select —</option>
+            <option value="A_preferred">A preferred</option>
+            <option value="B_preferred">B preferred</option>
+            <option value="tie">Tie</option>
+            <option value="unable_to_judge">Unable to judge</option>
+          </select>
+          <label>Confidence (1–5)</label>
+          <select id="confidence" style="grid-column: span 2">
+            <option value="">—</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+          <label>Preference reason</label>
+          <textarea id="prefReason" style="grid-column: span 2; min-height: 48px"></textarea>
+        </div>
+        <h2 style="margin-top:1rem">Qualitative (optional)</h2>
+        <div class="qual-grid">
+          <div>
+            <label>A · incorrect / unsupported / missing / correction</label>
+            <textarea id="qualA"></textarea>
+          </div>
+          <div>
+            <label>B · incorrect / unsupported / missing / correction</label>
+            <textarea id="qualB"></textarea>
+          </div>
+        </div>
+        <label style="display:block;margin:0.7rem 0 0.3rem;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)">Ideal reasoning</label>
+        <textarea id="ideal"></textarea>
+        <p class="status" id="autosave" style="margin-top:0.55rem"></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.mjs?v=20261126k"></script>
+</body>
+</html>

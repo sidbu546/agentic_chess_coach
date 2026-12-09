@@ -1,0 +1,127 @@
+{
+  "id": "s3_7e5e6144ac",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am White and I am considering Nf5+. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1br4/pppqkpp1/2n2n2/1Nbpp2p/2BNP3/3P1P2/PPP3PP/R1BQ1K1R w - - 3 11"
+  },
+  "ground_truth": {
+    "best_san": "Nb3",
+    "best_uci": "d4b3",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Nf5+",
+    "played_uci": "d4f5",
+    "ref_cp": [
+      -89,
+      -220
+    ],
+    "ref_gap_expected": 0.11092,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 10056.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.44
+    },
+    {
+      "kind": "review-move",
+      "ms": 254.71,
+      "move": "d4f5",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.086574
+    },
+    {
+      "kind": "move",
+      "ms": 2.54
+    },
+    {
+      "kind": "verify",
+      "ms": 302.84,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 254.7,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 254.71,
+      "move": "d4f5",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.086574
+    }
+  ],
+  "error": null,
+  "answer": "The engine slightly prefers Nb3 over Nf5+, so Nf5+ is playable but a small downgrade\u2014not a major mistake. The key takeaway is that giving check doesn\u2019t automatically improve the position: here, no concrete tactical refutation of Nf5+ is established, so Nb3 is the more reliable choice.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nf5+ is playable.",
+      "checked": "Nf5+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "d4f5 is legal"
+      }
+    },
+    {
+      "text": "The engine slightly prefers Nb3 over Nf5+.",
+      "checked": "Nb3 scores better than Nf5+ for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d4b3: -105 cp, d4f5: -168 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Nf5+ is playable.",
+      "sans": [
+        "Nf5+"
+      ],
+      "ucis": [
+        "d4f5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7288,
+    "cached_tokens": 6532,
+    "output_tokens": 1117,
+    "reasoning_tokens": 799,
+    "llm_calls": 2,
+    "cost_usd": 0.000699
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 561.5,
+  "approx_model_ms": 9494.5
+}

@@ -1,0 +1,154 @@
+{
+  "id": "s3_5d6d284a1b",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am White and I am considering Nxd5. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r2q1rk1/p1p2ppp/5n2/npbpp3/3PP1b1/1BN2N2/PPP2PPP/1RBQ1RK1 w - - 3 10"
+  },
+  "ground_truth": {
+    "best_san": "dxc5",
+    "best_uci": "d4c5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Nxd5",
+    "played_uci": "c3d5",
+    "ref_cp": [
+      370,
+      81
+    ],
+    "ref_gap_expected": 0.22213,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 15210.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.23
+    },
+    {
+      "kind": "review-move",
+      "ms": 315.29,
+      "move": "c3d5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.229834
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "verify",
+      "ms": 202.88,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 315.3,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 315.29,
+      "move": "c3d5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.229834
+    }
+  ],
+  "error": null,
+  "answer": "The preference is substantial: dxc5 is the engine\u2019s choice, with White about +3.5; after Nxd5, White is still better but only about +0.6. The key thing to notice is that your d-pawn can take the bishop on c5, which is currently attacked and undefended. Nxd5 takes a central pawn instead and misses that much larger opportunity\u2014so check for loose pieces before grabbing a pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "dxc5 is the engine\u2019s preferred move.",
+      "checked": "dxc5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 364 cp, d4c5 364 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The engine prefers dxc5 over Nxd5.",
+      "checked": "dxc5 scores better than Nxd5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d4c5: 350 cp, c3d5: 59 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The bishop on c5 is attacked and undefended.",
+      "checked": "the piece on c5 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "c5 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "c5",
+              "type": "bishop",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "d4",
+                "type": "pawn",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "dxc5 is the engine\u2019s preferred move.",
+      "sans": [
+        "dxc5"
+      ],
+      "ucis": [
+        "d4c5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7456,
+    "cached_tokens": 6596,
+    "output_tokens": 1858,
+    "reasoning_tokens": 1438,
+    "llm_calls": 2,
+    "cost_usd": 0.001081
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 522.5,
+  "approx_model_ms": 14688.1
+}

@@ -1,0 +1,58 @@
+{
+  "id": "s3_61b24d8fbd",
+  "system": "A",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering Bxd5. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1b2rk1/ppp2ppp/2n1q3/3pp3/1bB1P1nP/3P1N2/PPPB1PP1/RN1Q1RK1 w - - 5 11"
+  },
+  "ground_truth": {
+    "best_san": "exd5",
+    "best_uci": "e4d5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bxd5",
+    "played_uci": "c4d5",
+    "ref_cp": [
+      368,
+      151
+    ],
+    "ref_gap_expected": 0.15942,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 67279.6,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 261,
+    "cached_tokens": 0,
+    "output_tokens": 9600,
+    "reasoning_tokens": 9450,
+    "calls": 1,
+    "cost_usd": 0.004826
+  },
+  "error": null,
+  "answer": "I can\u2019t verify a specific engine choice from the position alone. Bxd5 is a sound pawn grab: the e4-pawn protects d5, so ...Qxd5? is met by exd5. Black can instead exchange with ...Bxd2 and Nxd2, leaving your bishop from c4 on d5. If the engine prefers c3, that is the more positional choice: it attacks the bishop on b4 and blocks its attack on your d2-bishop, while keeping the central tension and both bishops for now. So Bxd5 isn\u2019t an obvious blunder; c3 simply gains a tempo and avoids committing to the exchange.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

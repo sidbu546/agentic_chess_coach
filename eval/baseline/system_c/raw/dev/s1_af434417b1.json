@@ -1,0 +1,316 @@
+{
+  "id": "s1_af434417b1",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with a5.",
+  "position": {
+    "moves": [],
+    "start_fen": "7k/3R3p/p5p1/8/3pBP2/3p3P/6PK/4r3 b - - 1 39"
+  },
+  "ground_truth": {
+    "contrast_uci": "a6a5",
+    "expected_san": "Rxe4",
+    "expected_uci": "e1e4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e1e4",
+      "d7d8",
+      "h8g7"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 28770.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.57
+    },
+    {
+      "kind": "analyze",
+      "ms": 79.38,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 99204,
+      "engine_time_ms": 75,
+      "best_uci": "e1e4"
+    },
+    {
+      "kind": "review-move",
+      "ms": 91.51,
+      "move": "e1e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 4.79
+    },
+    {
+      "kind": "position",
+      "ms": 3.39
+    },
+    {
+      "kind": "analyze",
+      "ms": 128.37,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 68905,
+      "engine_time_ms": 34,
+      "best_uci": "g2g4"
+    },
+    {
+      "kind": "review-move",
+      "ms": 225.3,
+      "move": "a6a5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.632728
+    },
+    {
+      "kind": "move",
+      "ms": 4.65
+    },
+    {
+      "kind": "move",
+      "ms": 2.63
+    },
+    {
+      "kind": "position",
+      "ms": 2.21
+    },
+    {
+      "kind": "analyze",
+      "ms": 24.79,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 20040,
+      "engine_time_ms": 22,
+      "best_uci": "a5a4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "verify",
+      "ms": 96.49,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.75,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.67,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 549.4,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 91.51,
+      "move": "e1e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 225.3,
+      "move": "a6a5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.632728
+    }
+  ],
+  "error": null,
+  "answer": "39...Rxe4! is strongest: the rook takes White\u2019s undefended bishop on e4, leaving Black two pawns ahead by material. By contrast, 39...a5 allows 40.Bxd3, when White takes your d3-pawn and has a two-pawn material advantage. Take the loose piece before spending a tempo on a flank pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "39...Rxe4 is strongest.",
+      "checked": "Rxe4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 468 cp, e1e4 468 cp (mover's view)"
+      }
+    },
+    {
+      "text": "White\u2019s bishop on e4 is undefended and attacked.",
+      "checked": "the piece on e4 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e4 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "e4",
+              "type": "bishop",
+              "color": "white"
+            },
+            "attackers": [
+              {
+                "square": "e1",
+                "type": "rook",
+                "color": "black"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "Black is two pawns ahead by material after 39...Rxe4.",
+      "checked": "after Rxe4: Black is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is -200 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "39...Rxe4 is better than 39...a5.",
+      "checked": "Rxe4 scores better than a5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "e1e4: 472 cp, a6a5: -369 cp (mover's view)"
+      }
+    },
+    {
+      "text": "39...a5 40.Bxd3 is a legal line.",
+      "checked": "the moves a5 Bxd3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 39...a5 40.Bxd3, material is two pawns in White\u2019s favor.",
+      "checked": "after a5 Bxd3: White is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is 200 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "39...a5 40.Bxd3 is a legal line.",
+      "sans": [
+        "a5",
+        "Bxd3"
+      ],
+      "ucis": [
+        "a6a5",
+        "e4d3"
+      ]
+    },
+    {
+      "title": "39...Rxe4 is strongest.",
+      "sans": [
+        "Rxe4"
+      ],
+      "ucis": [
+        "e1e4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 23365,
+    "cached_tokens": 19437,
+    "output_tokens": 3577,
+    "reasoning_tokens": 2765,
+    "llm_calls": 5,
+    "cost_usd": 0.002376
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 679.2,
+  "approx_model_ms": 28090.9
+}

@@ -1,0 +1,256 @@
+{
+  "id": "s4_ft_trade-or-keep-bishop",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "My bishop on c4 is attacked by ...Na5. Should I retreat, exchange, or ignore?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "d2d3",
+      "f8c5",
+      "c2c3",
+      "d7d6",
+      "b1d2",
+      "c6a5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "Bb3",
+          "retreat",
+          "exchange",
+          "Bxf7"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 18136.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.06
+    },
+    {
+      "kind": "analyze",
+      "ms": 329.33,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 425832,
+      "engine_time_ms": 322,
+      "best_uci": "c4b5"
+    },
+    {
+      "kind": "move",
+      "ms": 6.0
+    },
+    {
+      "kind": "move",
+      "ms": 3.31
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 2.73
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "position",
+      "ms": 2.79
+    },
+    {
+      "kind": "analyze",
+      "ms": 109.59,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 133301,
+      "engine_time_ms": 106,
+      "best_uci": "d6d5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 2.53
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 2.12
+    },
+    {
+      "kind": "verify",
+      "ms": 3.56,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 438.9,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Retreat with tempo: 7. Bb5+ is the best choice, since it saves your bishop while checking the king. After 7...c6, retreat with 8. Ba4; if Black then plays ...b5, you can answer b4\u2014after ...bxa4, bxc5 takes Black\u2019s bishop. So don\u2019t ignore the attack, but you don\u2019t need to rush into an exchange either.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Your bishop on c4 is attacked by the knight on a5.",
+      "checked": "the piece on a5 attacks c4",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "a5 attacks c4"
+      }
+    },
+    {
+      "text": "7. Bb5+ is the best choice.",
+      "checked": "Bb5+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "best 119 cp, c4b5 119 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 7. Bb5+ c6 8. Ba4 b5, 9. b4 bxa4 10. bxc5 is a legal line.",
+      "checked": "the moves Bb5+ c6 Ba4 b5 b4 bxa4 bxc5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 7 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 7. Bb5+ c6 8. Ba4 b5, 9. b4 bxa4 10. bxc5 is a legal line.",
+      "sans": [
+        "Bb5+",
+        "c6",
+        "Ba4",
+        "b5",
+        "b4",
+        "bxa4",
+        "bxc5"
+      ],
+      "ucis": [
+        "c4b5",
+        "c7c6",
+        "b5a4",
+        "b7b5",
+        "b2b4",
+        "b5a4",
+        "b4c5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 12262,
+    "cached_tokens": 10367,
+    "output_tokens": 1964,
+    "reasoning_tokens": 1465,
+    "llm_calls": 3,
+    "cost_usd": 0.001275
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 490.2,
+  "approx_model_ms": 17646.3
+}

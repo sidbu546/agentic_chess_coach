@@ -1,0 +1,57 @@
+{
+  "id": "s2_bdd7e8bfb8",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between dxc4 and Nf4+, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqk2r/ppp2ppp/8/2bpp2n/2B1P2P/5N2/PPPPKPP1/RNBQ2R1 b kq - 4 6"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "dxc4",
+    "move_a_uci": "d5c4",
+    "move_b_san": "Nf4+",
+    "move_b_uci": "h5f4",
+    "ref_cp": [
+      -551,
+      -515
+    ],
+    "ref_gap_expected": 0.01432,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 61193.8,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 253,
+    "cached_tokens": 0,
+    "output_tokens": 8907,
+    "reasoning_tokens": 8804,
+    "calls": 1,
+    "cost_usd": 0.004479
+  },
+  "error": null,
+  "answer": "Play Nf4+ first. White must move the king, then dxc4 wins the bishop; the check gains a tempo, and the knight on f4 also makes Qe2 tactically unsafe because of ...Nxe2. dxc4 immediately is still good, but it lets White choose a useful reply rather than spending a move on the king, so the move order is meaningfully better with the check first.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

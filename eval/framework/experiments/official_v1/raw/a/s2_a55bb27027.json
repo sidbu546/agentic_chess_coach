@@ -1,0 +1,57 @@
+{
+  "id": "s2_a55bb27027",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between bxa3 and Nxa3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqk1nr/2pp1pp1/4p2p/1p6/p3PP2/b5NP/PPPPB1P1/RNBQK2R w KQkq - 0 7"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "bxa3",
+    "move_a_uci": "b2a3",
+    "move_b_san": "Nxa3",
+    "move_b_uci": "b1a3",
+    "ref_cp": [
+      352,
+      345
+    ],
+    "ref_gap_expected": 0.00438,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 22996.9,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 253,
+    "cached_tokens": 0,
+    "output_tokens": 3145,
+    "reasoning_tokens": 3036,
+    "calls": 1,
+    "cost_usd": 0.001598
+  },
+  "error": null,
+  "answer": "I\u2019d play Nxa3. Both captures win the bishop, but Nxa3 keeps your pawn structure intact; the drawback is that the knight is temporarily on the rim, and ...b4 can gain a tempo by attacking it. You can usually answer that with Nc4. bxa3 avoids that tempo and leaves your b1-knight free to develop, but it creates doubled a-pawns, with the front pawn blocked by Black\u2019s a4-pawn.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

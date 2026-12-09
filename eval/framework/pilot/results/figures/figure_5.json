@@ -1,0 +1,23 @@
+{
+  "figure": 5,
+  "title": "Human preference",
+  "dataset_version": "2026-11-23.1",
+  "system_labels": {
+    "A": "slot_A",
+    "B": "slot_B"
+  },
+  "summary": {
+    "n": 6,
+    "counts": {
+      "A_preferred": 3,
+      "B_preferred": 3
+    },
+    "neither_acceptable": 0,
+    "decisive_win_rate_A": 0.5,
+    "decisive_win_rate_B": 0.5,
+    "tie_adjusted_A": 0.5,
+    "tie_adjusted_B": 0.5
+  },
+  "higher_or_lower": "higher win share is better (with ties documented)",
+  "units": "counts / rates"
+}

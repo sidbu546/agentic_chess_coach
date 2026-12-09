@@ -1,0 +1,409 @@
+{
+  "id": "s1_901d39e6e4",
+  "system": "B",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxc5.",
+  "position": {
+    "moves": [],
+    "start_fen": "1r4k1/5pb1/pp3qp1/2p2P1R/8/5BR1/PPQ3KP/4r3 w - - 1 31"
+  },
+  "ground_truth": {
+    "contrast_uci": "c2c5",
+    "expected_san": "fxg6",
+    "expected_uci": "f5g6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f5g6",
+      "f6b2",
+      "c2b2"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 60470.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.61
+    },
+    {
+      "kind": "analyze",
+      "ms": 3570.62,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 246429,
+      "engine_time_ms": 176,
+      "best_uci": "f5g6"
+    },
+    {
+      "kind": "compare",
+      "ms": 7403.36,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "move",
+      "ms": 0.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "position",
+      "ms": 2.03
+    },
+    {
+      "kind": "analyze",
+      "ms": 1373.93,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 30627,
+      "engine_time_ms": 21,
+      "best_uci": "g3g6"
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "position",
+      "ms": 1.77
+    },
+    {
+      "kind": "analyze",
+      "ms": 2904.17,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 58732,
+      "engine_time_ms": 33,
+      "best_uci": "e1g1"
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.15
+    },
+    {
+      "kind": "position",
+      "ms": 1.46
+    },
+    {
+      "kind": "analyze",
+      "ms": 117.43,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 20867,
+      "engine_time_ms": 9,
+      "best_uci": "f5g6"
+    },
+    {
+      "kind": "move",
+      "ms": 1.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "verify",
+      "ms": 2429.7,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 3.4,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 2.03,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 15369.5,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "31. fxg6! is the strongest move: it captures Black\u2019s relatively pinned g6-pawn. If 31...fxg6, then 32. Rxg6 leaves the bishop on g7 absolutely pinned to the king and attacks the queen on f6. By contrast, 31. Qxc5? allows 31...bxc5, winning your queen.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "31. fxg6! is the strongest move.",
+      "checked": "fxg6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 201 cp, f5g6 201 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Black\u2019s relatively pinned g6-pawn.",
+      "checked": "the piece on g6 is pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "g6 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "g6",
+              "type": "pawn",
+              "color": "black"
+            },
+            "pinner": {
+              "square": "g3",
+              "type": "rook",
+              "color": "white"
+            },
+            "shielded": {
+              "square": "g7",
+              "type": "bishop",
+              "color": "black"
+            },
+            "absolute": false,
+            "ray": [
+              "g3",
+              "g4",
+              "g5",
+              "g6",
+              "g7"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "If 31...fxg6, then 32. Rxg6.",
+      "checked": "the moves fxg6 fxg6 Rxg6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "The bishop on g7 is absolutely pinned to the king after 31...fxg6 32. Rxg6.",
+      "checked": "after fxg6 fxg6 Rxg6: the piece on g7 is absolutely pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "g7 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "g7",
+              "type": "bishop",
+              "color": "black"
+            },
+            "pinner": {
+              "square": "g6",
+              "type": "rook",
+              "color": "white"
+            },
+            "shielded": {
+              "square": "g8",
+              "type": "king",
+              "color": "black"
+            },
+            "absolute": true,
+            "ray": [
+              "g6",
+              "g7",
+              "g8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "The rook on g6 attacks the queen on f6 after 31...fxg6 32. Rxg6.",
+      "checked": "after fxg6 fxg6 Rxg6: the piece on g6 attacks f6",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "g6 attacks f6"
+      }
+    },
+    {
+      "text": "31. Qxc5? bxc5 wins White\u2019s queen.",
+      "checked": "the moves Qxc5 bxc5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "White is down about nine pawns in material after 31. Qxc5 bxc5.",
+      "checked": "after Qxc5 bxc5: Black is 9 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is -900 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "If 31...fxg6, then 32. Rxg6.",
+      "sans": [
+        "fxg6",
+        "fxg6",
+        "Rxg6"
+      ],
+      "ucis": [
+        "f5g6",
+        "f7g6",
+        "g3g6"
+      ]
+    },
+    {
+      "title": "31. Qxc5? bxc5 wins White\u2019s queen.",
+      "sans": [
+        "Qxc5",
+        "bxc5"
+      ],
+      "ucis": [
+        "c2c5",
+        "b6c5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 38384,
+    "cached_tokens": 31937,
+    "output_tokens": 5550,
+    "reasoning_tokens": 4539,
+    "llm_calls": 7,
+    "cost_usd": 0.003739
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 17840.4,
+  "approx_model_ms": 42629.6
+}

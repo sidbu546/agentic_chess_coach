@@ -1,0 +1,149 @@
+{
+  "id": "s2_8401e8f9f5",
+  "system": "C",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between Bxd2 and Qxd2, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/p1pp2pp/1pn5/4ppN1/2B1P1n1/P1NP1P2/1PPbK1PP/R1BQ3R w kq - 0 10"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Bxd2",
+    "move_a_uci": "c1d2",
+    "move_b_san": "Qxd2",
+    "move_b_uci": "d1d2",
+    "ref_cp": [
+      439,
+      391
+    ],
+    "ref_gap_expected": 0.0259,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 6505.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.29
+    },
+    {
+      "kind": "review-move",
+      "ms": 93.66,
+      "move": "c1d2",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 97.28,
+      "move": "d1d2",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.008407
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "verify",
+      "ms": 2.51,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 190.9,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 93.66,
+      "move": "c1d2",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 97.28,
+      "move": "d1d2",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.008407
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Play Bxd2 as the top choice, but Qxd2 is effectively equal\u2014there\u2019s no meaningful difference. If you want to follow the small engine preference, take with the bishop; Qxd2 isn\u2019t a real mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxd2 is the top choice.",
+      "checked": "Bxd2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 475 cp, c1d2 475 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Bxd2 is the top choice.",
+      "sans": [
+        "Bxd2"
+      ],
+      "ucis": [
+        "c1d2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11324,
+    "cached_tokens": 10332,
+    "output_tokens": 481,
+    "reasoning_tokens": 268,
+    "llm_calls": 3,
+    "cost_usd": 0.000443
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 197.7,
+  "approx_model_ms": 6308.1
+}

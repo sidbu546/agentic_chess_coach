@@ -1,0 +1,57 @@
+{
+  "id": "s2_e917e02c8d",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between Be7 and Na5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqkb1r/ppp2ppp/2np3n/4p1N1/2B1P3/N2P4/PPP2PPP/R1BQ1K1R b kq - 1 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Be7",
+    "move_a_uci": "f8e7",
+    "move_b_san": "Na5",
+    "move_b_uci": "c6a5",
+    "ref_cp": [
+      -35,
+      -41
+    ],
+    "ref_gap_expected": 0.0055,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 88488.6,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 253,
+    "cached_tokens": 0,
+    "output_tokens": 12512,
+    "reasoning_tokens": 12395,
+    "calls": 1,
+    "cost_usd": 0.006281
+  },
+  "error": null,
+  "answer": "I\u2019d slightly prefer 9...Na5: it attacks the bishop on c4 with tempo, and you can follow with ...Be7 and castle. White can try 10.Bb5+ c6, but that is playable for Black and the bishop still has to deal with the attack. 9...Be7 is also sound and more directly prioritizes development and king safety; the difference is mainly whether you want to gain a tempo on the bishop or develop immediately, not a major tactical distinction.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

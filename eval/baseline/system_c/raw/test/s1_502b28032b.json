@@ -1,0 +1,483 @@
+{
+  "id": "s1_502b28032b",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Rxd6.",
+  "position": {
+    "moves": [],
+    "start_fen": "r3kb1r/pp1nppp1/3p2n1/1B2P3/6Q1/2N3pq/PP3P1N/R2R2K1 w kq - 0 18"
+  },
+  "ground_truth": {
+    "contrast_uci": "d1d6",
+    "expected_san": "Bxd7+",
+    "expected_uci": "b5d7",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "b5d7",
+      "e8d8",
+      "g4h3"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 34976.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.6
+    },
+    {
+      "kind": "analyze",
+      "ms": 99.06,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 111884,
+      "engine_time_ms": 94,
+      "best_uci": "b5d7"
+    },
+    {
+      "kind": "review-move",
+      "ms": 305.9,
+      "move": "d1d6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 0.834303
+    },
+    {
+      "kind": "review-move",
+      "ms": 2.7,
+      "move": "b5d7",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 3.76
+    },
+    {
+      "kind": "move",
+      "ms": 4.55
+    },
+    {
+      "kind": "move",
+      "ms": 3.13
+    },
+    {
+      "kind": "move",
+      "ms": 2.96
+    },
+    {
+      "kind": "move",
+      "ms": 2.29
+    },
+    {
+      "kind": "move",
+      "ms": 2.3
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "position",
+      "ms": 2.84
+    },
+    {
+      "kind": "position",
+      "ms": 2.42
+    },
+    {
+      "kind": "analyze",
+      "ms": 21.97,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 16042,
+      "engine_time_ms": 19,
+      "best_uci": "g3h2"
+    },
+    {
+      "kind": "move",
+      "ms": 2.16
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "move",
+      "ms": 1.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "verify",
+      "ms": 73.87,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.95,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 2.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.21
+    },
+    {
+      "kind": "position",
+      "ms": 1.43
+    },
+    {
+      "kind": "verify",
+      "ms": 2.66,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.53,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 429.6,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 305.9,
+      "move": "d1d6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 0.834303
+    },
+    {
+      "kind": "review-move",
+      "ms": 2.7,
+      "move": "b5d7",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "answer": "18. Bxd7+! is the strongest move. The knight on d7 is absolutely pinned, and this forcing check gives White time to deal with Black\u2019s queen: for example, 18...Kd8 19. Qxh3 Rxh3 20. Bxh3 leaves White materially winning. By contrast, 18. Rxd6? allows the immediate mating sequence 18...Qxh2+ 19. Kf1 Qxf2#.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "18. Bxd7+! is the strongest move.",
+      "checked": "Bxd7+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 410 cp, b5d7 410 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The knight on d7 is absolutely pinned.",
+      "checked": "the piece on d7 is absolutely pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d7 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "d7",
+              "type": "knight",
+              "color": "black"
+            },
+            "pinner": {
+              "square": "b5",
+              "type": "bishop",
+              "color": "white"
+            },
+            "shielded": {
+              "square": "e8",
+              "type": "king",
+              "color": "black"
+            },
+            "absolute": true,
+            "ray": [
+              "b5",
+              "c6",
+              "d7",
+              "e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "For example, 18...Kd8 19. Qxh3 Rxh3 20. Bxh3 is a legal line.",
+      "checked": "the moves Bxd7+ Kd8 Qxh3 Rxh3 Bxh3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 5 moves are legal"
+      }
+    },
+    {
+      "text": "That line leaves White materially winning, with a five-pawn material advantage.",
+      "checked": "after Bxd7+ Kd8 Qxh3 Rxh3 Bxh3: White is 5 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is 500 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "18. Rxd6 Qxh2+ 19. Kf1 Qxf2# is a legal line.",
+      "checked": "the moves Rxd6 Qxh2+ Kf1 Qxf2# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "After 18. Rxd6 Qxh2+ 19. Kf1 Qxf2#, Black has checkmated White.",
+      "checked": "after Rxd6 Qxh2+ Kf1 Qxf2#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "For example, 18...Kd8 19. Qxh3 Rxh3 20. Bxh3 is a legal line.",
+      "sans": [
+        "Bxd7+",
+        "Kd8",
+        "Qxh3",
+        "Rxh3",
+        "Bxh3"
+      ],
+      "ucis": [
+        "b5d7",
+        "e8d8",
+        "g4h3",
+        "h8h3",
+        "d7h3"
+      ]
+    },
+    {
+      "title": "18. Rxd6 Qxh2+ 19. Kf1 Qxf2# is a legal line.",
+      "sans": [
+        "Rxd6",
+        "Qxh2+",
+        "Kf1",
+        "Qxf2#"
+      ],
+      "ucis": [
+        "d1d6",
+        "h3h2",
+        "g1f1",
+        "h2f2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 31981,
+    "cached_tokens": 25769,
+    "output_tokens": 4516,
+    "reasoning_tokens": 2799,
+    "llm_calls": 6,
+    "cost_usd": 0.003137
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 608.2,
+  "approx_model_ms": 34368.5
+}

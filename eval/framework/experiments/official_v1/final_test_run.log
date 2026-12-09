@@ -1,0 +1,911 @@
+integrity {"ok": true, "n": 60, "by_stratum": {"S1": 15, "S2": 15, "S3": 15, "S4": 15}, "problems": [], "dataset_version": "final_test_v1.0"}
+starting B/C workers…
+worker B ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+worker C ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+
+=== [1/60] s1_01b6961292 (S1) ===
+integrity {"ok": true, "n": 60, "by_stratum": {"S1": 15, "S2": 15, "S3": 15, "S4": 15}, "problems": [], "dataset_version": "final_test_v1.0"}
+starting B/C workers…
+worker B ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+worker C ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+
+=== [1/60] s1_01b6961292 (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  112925ms
+  B: tier=deep tools=['analyze_position', 'compare_moves'] rm=0 model=~openai/gpt-luna-latest  32617ms
+  C: tier=deep tools=['analyze_position', 'explore_line', 'review_move', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  30876ms
+
+=== [2/60] s1_1167204867 (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  109041ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  42287ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'explore_line', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  54494ms
+
+=== [3/60] s1_4c6be6b7db (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [4/60] s1_5210bd3085 (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  21765ms
+  B: tier=deep tools=['analyze_position', 'explore_line', 'compare_moves'] rm=0 model=~openai/gpt-luna-latest  36871ms
+  C: tier=deep tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  35769ms
+
+=== [5/60] s1_6311310da6 (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  46608ms
+  B: tier=deep tools=['analyze_position', 'explore_line', 'compare_moves', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  35412ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  44528ms
+
+=== [6/60] s1_67cbc4d75d (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  65003ms
+  B: tier=deep tools=['analyze_position', 'compare_moves'] rm=0 model=~openai/gpt-luna-latest  23300ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  34646ms
+
+=== [7/60] s1_69692a875c (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  126570ms
+  B: tier=deep tools=['analyze_position', 'compare_moves'] rm=0 model=~openai/gpt-luna-latest  29393ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'review_move', 'explore_line', 'explore_line'] rm=2 model=~openai/gpt-luna-latest  28349ms
+
+=== [8/60] s1_901d39e6e4 (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  100875ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  60470ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'review_move', 'explore_line', 'explore_line'] rm=2 model=~openai/gpt-luna-latest  57931ms
+
+=== [9/60] s1_9237d0e3be (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  31638ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  59449ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'review_move', 'explore_line', 'explore_line'] rm=2 model=~openai/gpt-luna-latest  62704ms
+
+=== [10/60] s1_c5d8153c07 (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  77333ms
+  B: tier=deep tools=['analyze_position', 'explore_line', 'compare_moves'] rm=0 model=~openai/gpt-luna-latest  31087ms
+  C: tier=deep tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  20730ms
+
+=== [11/60] s1_c60f7d45ea (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  103719ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  46607ms
+  C: tier=deep tools=['analyze_position', 'explore_line', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  43160ms
+
+=== [12/60] s1_f1242c90a5 (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  38614ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  37701ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'explore_line', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  38160ms
+
+=== [13/60] s1_f722545e43 (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  81928ms
+  B: tier=deep tools=['analyze_position', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  47148ms
+  C: tier=deep tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  25260ms
+
+=== [14/60] s1_fb647d6d71 (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  112631ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  34084ms
+  C: tier=deep tools=['analyze_position', 'explore_line', 'review_move', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  40335ms
+
+=== [15/60] s1_fb74c2bfad (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  117316ms
+2026-11-27T13:38:40Z RESTART after B hang on s1_fb74c2bfad
+integrity {"ok": true, "n": 60, "by_stratum": {"S1": 15, "S2": 15, "S3": 15, "S4": 15}, "problems": [], "dataset_version": "final_test_v1.0"}
+starting B/C workers…
+worker B ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+worker C ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+
+=== [1/60] s1_01b6961292 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [2/60] s1_1167204867 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [3/60] s1_4c6be6b7db (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [4/60] s1_5210bd3085 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [5/60] s1_6311310da6 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [6/60] s1_67cbc4d75d (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [7/60] s1_69692a875c (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [8/60] s1_901d39e6e4 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [9/60] s1_9237d0e3be (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [10/60] s1_c5d8153c07 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [11/60] s1_c60f7d45ea (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [12/60] s1_f1242c90a5 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [13/60] s1_f722545e43 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [14/60] s1_fb647d6d71 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [15/60] s1_fb74c2bfad (S1) ===
+  A: skip existing
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  57793ms
+  C: tier=deep tools=['analyze_position', 'analyze_position', 'review_move', 'review_move', 'explore_line', 'explore_line', 'explore_line'] rm=2 model=~openai/gpt-luna-latest  51536ms
+
+=== [16/60] s2_0eb8fda073 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [17/60] s2_20bfe0ebc0 (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  35702ms
+  B: tier=deep tools=['compare_moves', 'analyze_position', 'explore_line', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  32962ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  10037ms
+
+=== [18/60] s2_32d84bc83b (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  49482ms
+  B: tier=deep tools=['analyze_position', 'compare_moves'] rm=0 model=~openai/gpt-luna-latest  24554ms
+  C: tier=deep tools=['review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  12041ms
+
+=== [19/60] s2_3fe9469b6f (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  32969ms
+  B: tier=deep tools=['compare_moves', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  27736ms
+  C: tier=deep tools=['review_move'] rm=1 model=~openai/gpt-luna-latest  8585ms
+
+=== [20/60] s2_5d2de9d25b (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  17276ms
+  B: tier=deep tools=['analyze_position', 'compare_moves'] rm=0 model=~openai/gpt-luna-latest  12451ms
+  C: tier=deep tools=['review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  8624ms
+
+=== [21/60] s2_72fd099146 (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  88431ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  45789ms
+  C: tier=deep tools=['compare_moves', 'review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  12180ms
+
+=== [22/60] s2_739648a695 (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  34651ms
+  B: tier=deep tools=['compare_moves'] rm=0 model=~openai/gpt-luna-latest  21613ms
+  C: tier=deep tools=['review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  9310ms
+
+=== [23/60] s2_8401e8f9f5 (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  92968ms
+  B: tier=deep tools=['compare_moves', 'analyze_position', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  35809ms
+  C: tier=deep tools=['review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  6506ms
+
+=== [24/60] s2_95a0cd8c1e (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  52479ms
+  B: tier=deep tools=['analyze_position', 'compare_moves'] rm=0 model=~openai/gpt-luna-latest  12822ms
+  C: tier=deep tools=['review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  9024ms
+
+=== [25/60] s2_a55bb27027 (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  22997ms
+  B: tier=deep tools=['compare_moves'] rm=0 model=~openai/gpt-luna-latest  14230ms
+  C: tier=deep tools=['review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  11326ms
+
+=== [26/60] s2_b547034f6b (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  60726ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  27710ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  14092ms
+
+=== [27/60] s2_bdd7e8bfb8 (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  61194ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  19422ms
+  C: tier=deep tools=['analyze_position', 'compare_moves', 'review_move'] rm=1 model=~openai/gpt-luna-latest  26640ms
+
+=== [28/60] s2_d465b8f305 (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  11636ms
+  B: tier=deep tools=['compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  35553ms
+  C: tier=deep tools=['review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  12760ms
+
+=== [29/60] s2_d4b3d6544b (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  43904ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  31704ms
+  C: tier=deep tools=['review_move', 'review_move'] rm=2 model=~openai/gpt-luna-latest  7856ms
+
+=== [30/60] s2_e917e02c8d (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  88489ms
+  B: tier=deep tools=['compare_moves', 'analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  10196ms
+  C: tier=deep tools=['review_move'] rm=1 model=~openai/gpt-luna-latest  7805ms
+
+=== [31/60] s3_126d3eb7d3 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [32/60] s3_34593b49cf (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  20194ms
+  B: tier=deep tools=['compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  30494ms
+  C: tier=deep tools=['review_move'] rm=1 model=~openai/gpt-luna-latest  23778ms
+
+=== [33/60] s3_3c2fd64f50 (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  60728ms
+Traceback (most recent call last):
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 728, in <module>
+    main()
+    ~~~~^^
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 724, in main
+    asyncio.run(amain(args))
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 673, in amain
+    row = worker_ask(runner, case)  # type: ignore[arg-type]
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 541, in worker_ask
+    raise TimeoutError(f"worker timed out after {timeout:.0f}s on {case.get('id')}")
+TimeoutError: worker timed out after 480s on s3_3c2fd64f50
+2026-11-27T14:11:34Z RESUME after B timeout on s3_3c2fd64f50
+integrity {"ok": true, "n": 60, "by_stratum": {"S1": 15, "S2": 15, "S3": 15, "S4": 15}, "problems": [], "dataset_version": "final_test_v1.0"}
+starting B/C workers…
+worker B ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+worker C ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+
+=== [1/60] s1_01b6961292 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [2/60] s1_1167204867 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [3/60] s1_4c6be6b7db (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [4/60] s1_5210bd3085 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [5/60] s1_6311310da6 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [6/60] s1_67cbc4d75d (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [7/60] s1_69692a875c (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [8/60] s1_901d39e6e4 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [9/60] s1_9237d0e3be (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [10/60] s1_c5d8153c07 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [11/60] s1_c60f7d45ea (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [12/60] s1_f1242c90a5 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [13/60] s1_f722545e43 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [14/60] s1_fb647d6d71 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [15/60] s1_fb74c2bfad (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [16/60] s2_0eb8fda073 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [17/60] s2_20bfe0ebc0 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [18/60] s2_32d84bc83b (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [19/60] s2_3fe9469b6f (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [20/60] s2_5d2de9d25b (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [21/60] s2_72fd099146 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [22/60] s2_739648a695 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [23/60] s2_8401e8f9f5 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [24/60] s2_95a0cd8c1e (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [25/60] s2_a55bb27027 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [26/60] s2_b547034f6b (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [27/60] s2_bdd7e8bfb8 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [28/60] s2_d465b8f305 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [29/60] s2_d4b3d6544b (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [30/60] s2_e917e02c8d (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [31/60] s3_126d3eb7d3 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [32/60] s3_34593b49cf (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [33/60] s3_3c2fd64f50 (S3) ===
+  A: skip existing
+  B: tier=deep tools=['compare_moves'] rm=0 model=~openai/gpt-luna-latest  23588ms
+  C: tier=deep tools=['review_move', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  29384ms
+
+=== [34/60] s3_52d2e3c5c7 (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  33821ms
+  B: tier=deep tools=['compare_moves'] rm=0 model=~openai/gpt-luna-latest  20470ms
+  C: tier=deep tools=['review_move'] rm=1 model=~openai/gpt-luna-latest  16319ms
+
+=== [35/60] s3_5e5315ecc3 (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  96636ms
+  B: tier=deep tools=['compare_moves', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  23547ms
+  C: tier=deep tools=['review_move'] rm=1 model=~openai/gpt-luna-latest  14064ms
+
+=== [36/60] s3_61b24d8fbd (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  67280ms
+  B: tier=deep tools=['compare_moves'] rm=0 model=~openai/gpt-luna-latest  24283ms
+  C: tier=deep tools=['review_move', 'analyze_position'] rm=1 model=~openai/gpt-luna-latest  20260ms
+
+=== [37/60] s3_77853fd724 (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  37659ms
+  B: tier=deep tools=['compare_moves'] rm=0 model=~openai/gpt-luna-latest  21283ms
+  C: tier=deep tools=['review_move', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  34763ms
+
+=== [38/60] s3_823ca5cc69 (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  59147ms
+  B: tier=deep tools=['compare_moves', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  20107ms
+  C: tier=deep tools=['review_move'] rm=1 model=~openai/gpt-luna-latest  34300ms
+
+=== [39/60] s3_89ce130c99 (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  39411ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  27940ms
+  C: tier=deep tools=['review_move', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  38984ms
+
+=== [40/60] s3_a65e10389b (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  35722ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  25748ms
+  C: tier=deep tools=['review_move'] rm=1 model=~openai/gpt-luna-latest  16368ms
+
+=== [41/60] s3_be3b2a80ee (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  96364ms
+  B: tier=deep tools=['compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  36274ms
+  C: tier=deep tools=['review_move'] rm=1 model=~openai/gpt-luna-latest  12516ms
+
+=== [42/60] s3_c867e438cb (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  86989ms
+  B: tier=deep tools=['compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  51508ms
+  C: tier=deep tools=['review_move', 'explore_line', 'explore_line', 'explore_line', 'analyze_position', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  69427ms
+
+=== [43/60] s3_e21a675f80 (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  73902ms
+  B: tier=deep tools=['compare_moves', 'explore_line', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  48467ms
+  C: tier=deep tools=['analyze_position', 'review_move', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  25008ms
+
+=== [44/60] s3_e438d36ecd (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  56458ms
+  B: tier=deep tools=['compare_moves'] rm=0 model=~openai/gpt-luna-latest  29947ms
+  C: tier=deep tools=['review_move', 'explore_line', 'explore_line', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  31362ms
+
+=== [45/60] s3_fd06039f19 (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  34478ms
+  B: tier=deep tools=['compare_moves', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  21417ms
+  C: tier=deep tools=['review_move'] rm=1 model=~openai/gpt-luna-latest  24238ms
+
+=== [46/60] s4_ft_annotate-blunder-simple (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  16451ms
+  B: RuntimeError: worker died: h/eval/framework/experiments/official_v1/run_final_test_abc.py", line 753, in main
+    asyncio.run(amain(args))
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 571, in amain
+    await worker_loop(args.worker, Path(args.coach_root), args.chess_url)
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 463, in worker_loop
+    row = await run_one_bc(system, agent, memory, chess, case)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 333, in run_one_bc
+    req = CoachRequest(
+        question=case["question"],
+    ...<4 lines>...
+        depth=case.get("tier") or "auto",
+    )
+  File "/private/tmp/think64-ui/.venv/lib/python3.14/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for CoachRequest
+last_move
+  Input should be a valid dictionary or instance of Move [type=model_type, input_value='d1h5', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/model_type
+
+Traceback (most recent call last):
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 757, in <module>
+    main()
+    ~~~~^^
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 753, in main
+    asyncio.run(amain(args))
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 674, in amain
+    row = worker_ask(runner, case)  # type: ignore[arg-type]
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 528, in worker_ask
+    raise RuntimeError(f"worker died: {err[-2000:]}")
+RuntimeError: worker died: h/eval/framework/experiments/official_v1/run_final_test_abc.py", line 753, in main
+    asyncio.run(amain(args))
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 571, in amain
+    await worker_loop(args.worker, Path(args.coach_root), args.chess_url)
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 463, in worker_loop
+    row = await run_one_bc(system, agent, memory, chess, case)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jeet/github/agentic_chess_coach/eval/framework/experiments/official_v1/run_final_test_abc.py", line 333, in run_one_bc
+    req = CoachRequest(
+        question=case["question"],
+    ...<4 lines>...
+        depth=case.get("tier") or "auto",
+    )
+  File "/private/tmp/think64-ui/.venv/lib/python3.14/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for CoachRequest
+last_move
+  Input should be a valid dictionary or instance of Move [type=model_type, input_value='d1h5', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/model_type
+
+Exception ignored while finalizing file <_io.TextIOWrapper name=9 encoding='UTF-8'>:
+BrokenPipeError: [Errno 32] Broken pipe
+2026-11-27T14:37:21Z RESUME after last_move coerce fix
+integrity {"ok": true, "n": 60, "by_stratum": {"S1": 15, "S2": 15, "S3": 15, "S4": 15}, "problems": [], "dataset_version": "final_test_v1.0"}
+starting B/C workers…
+worker B ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+worker C ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+
+=== [1/60] s1_01b6961292 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [2/60] s1_1167204867 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [3/60] s1_4c6be6b7db (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [4/60] s1_5210bd3085 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [5/60] s1_6311310da6 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [6/60] s1_67cbc4d75d (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [7/60] s1_69692a875c (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [8/60] s1_901d39e6e4 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [9/60] s1_9237d0e3be (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [10/60] s1_c5d8153c07 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [11/60] s1_c60f7d45ea (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [12/60] s1_f1242c90a5 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [13/60] s1_f722545e43 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [14/60] s1_fb647d6d71 (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [15/60] s1_fb74c2bfad (S1) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [16/60] s2_0eb8fda073 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [17/60] s2_20bfe0ebc0 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [18/60] s2_32d84bc83b (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [19/60] s2_3fe9469b6f (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [20/60] s2_5d2de9d25b (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [21/60] s2_72fd099146 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [22/60] s2_739648a695 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [23/60] s2_8401e8f9f5 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [24/60] s2_95a0cd8c1e (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [25/60] s2_a55bb27027 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [26/60] s2_b547034f6b (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [27/60] s2_bdd7e8bfb8 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [28/60] s2_d465b8f305 (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [29/60] s2_d4b3d6544b (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [30/60] s2_e917e02c8d (S2) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [31/60] s3_126d3eb7d3 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [32/60] s3_34593b49cf (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [33/60] s3_3c2fd64f50 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [34/60] s3_52d2e3c5c7 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [35/60] s3_5e5315ecc3 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [36/60] s3_61b24d8fbd (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [37/60] s3_77853fd724 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [38/60] s3_823ca5cc69 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [39/60] s3_89ce130c99 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [40/60] s3_a65e10389b (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [41/60] s3_be3b2a80ee (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [42/60] s3_c867e438cb (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [43/60] s3_e21a675f80 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [44/60] s3_e438d36ecd (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [45/60] s3_fd06039f19 (S3) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [46/60] s4_ft_annotate-blunder-simple (S4) ===
+  A: skip existing
+  B: tier=fast tools=['review_last_move'] rm=0 model=~openai/gpt-luna-latest  9252ms
+  C: tier=fast tools=['analyze_position', 'review_last_move'] rm=0 model=~openai/gpt-luna-latest  11826ms
+
+=== [47/60] s4_ft_castling-rights-lost (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  2598ms
+  B: tier=deep tools=[] rm=0 model=~openai/gpt-luna-latest  4928ms
+  C: tier=deep tools=[] rm=0 model=~openai/gpt-luna-latest  3864ms
+
+=== [48/60] s4_ft_discover-check-idea (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  24193ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  35551ms
+  C: tier=deep tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  23395ms
+
+=== [49/60] s4_ft_en-passant-legal (S4) ===
+  A: skip existing
+  B: skip existing
+  C: skip existing
+
+=== [50/60] s4_ft_endgame-king-opposition (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  44728ms
+  B: tier=deep tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  9388ms
+  C: tier=deep tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  11679ms
+
+=== [51/60] s4_ft_equalize-as-black (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  14192ms
+  B: tier=deep tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  18834ms
+  C: tier=deep tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  18145ms
+
+=== [52/60] s4_ft_french-advance-plan (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  7823ms
+  B: tier=deep tools=['analyze_position', 'explore_line', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  26903ms
+  C: tier=deep tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  12192ms
+
+=== [53/60] s4_ft_hanging-queen-scan (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  12788ms
+  B: tier=fast tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  10371ms
+  C: tier=fast tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  7972ms
+
+=== [54/60] s4_ft_open-file-rook (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  19906ms
+  B: tier=fast tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  8205ms
+  C: tier=fast tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  7575ms
+
+=== [55/60] s4_ft_pawn-break-timing (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  20991ms
+  B: tier=fast tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  8008ms
+  C: tier=fast tools=['analyze_position', 'review_move'] rm=0 model=~openai/gpt-luna-latest  8409ms
+
+=== [56/60] s4_ft_perpetual-check-draw (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  39283ms
+  B: tier=fast tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  16911ms
+  C: tier=fast tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  6710ms
+
+=== [57/60] s4_ft_trade-or-keep-bishop (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  36359ms
+  B: tier=deep tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  9486ms
+  C: tier=deep tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  18136ms
+
+=== [58/60] s4_ft_trapped-piece-warning (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  9695ms
+  B: tier=fast tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  9464ms
+  C: tier=fast tools=['analyze_position', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  12267ms
+
+=== [59/60] s4_ft_underpromotion-need (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  10304ms
+  B: ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)  5ms
+  C: ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)  3ms
+
+=== [60/60] s4_ft_wrong-rook-lift (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  14757ms
+  B: tier=fast tools=['analyze_position'] rm=0 model=~openai/gpt-luna-latest  8323ms
+  C: tier=fast tools=['review_move'] rm=0 model=~openai/gpt-luna-latest  4647ms
+{
+  "completeness": {
+    "A": {
+      "files": 60,
+      "ok": 60,
+      "errors": 0
+    },
+    "B": {
+      "files": 60,
+      "ok": 59,
+      "errors": 1
+    },
+    "C": {
+      "files": 60,
+      "ok": 59,
+      "errors": 1
+    }
+  }
+}

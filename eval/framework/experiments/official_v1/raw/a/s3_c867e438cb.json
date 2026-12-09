@@ -1,0 +1,58 @@
+{
+  "id": "s3_c867e438cb",
+  "system": "A",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am Black and I am considering d6. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "1rbqkr2/pp1p1p1p/2p2n2/1N1Bp1p1/1n1bP3/NP1P1Q2/P1P2PPP/R1B1K2R b KQ - 1 12"
+  },
+  "ground_truth": {
+    "best_san": "cxb5",
+    "best_uci": "c6b5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "d6",
+    "played_uci": "d7d6",
+    "ref_cp": [
+      -313,
+      49
+    ],
+    "ref_gap_expected": 0.30495,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 86989.0,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 265,
+    "cached_tokens": 0,
+    "output_tokens": 13784,
+    "reasoning_tokens": 13636,
+    "calls": 1,
+    "cost_usd": 0.006919
+  },
+  "error": null,
+  "answer": "I can\u2019t verify a specific engine PV, but I\u2019d expect **...Nxd5!** to be preferred: it trades Black\u2019s b4-knight for White\u2019s active bishop, with **...Nxd5 exd5 cxd5**. **...d6** is not a blunder, though: **Nxd6+? Qxd6** is possible because moving the d-pawn clears the queen\u2019s path, and the queen then attacks the bishop on d5. The difference is that ...Nxd5 resolves the piece tension directly, while ...d6 is a slower central move that leaves the bishop-and-knight exchanges available.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

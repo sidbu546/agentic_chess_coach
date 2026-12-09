@@ -1,0 +1,229 @@
+{
+  "id": "s3_a65e10389b",
+  "system": "C",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering Bxf7+. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqkb1r/p1p2ppp/2np4/1p2p3/2B1P2P/1P6/P1PPnPPN/RNBQKR2 w Qkq - 0 9"
+  },
+  "ground_truth": {
+    "best_san": "Bxe2",
+    "best_uci": "c4e2",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bxf7+",
+    "played_uci": "c4f7",
+    "ref_cp": [
+      386,
+      -2
+    ],
+    "ref_gap_expected": 0.30738,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 16368.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.33
+    },
+    {
+      "kind": "review-move",
+      "ms": 363.79,
+      "move": "c4f7",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.281207
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "verify",
+      "ms": 3.21,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 363.8,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 363.79,
+      "move": "c4f7",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.281207
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Bxf7+ is meaningfully worse than Bxe2, the preferred move: Bxe2 simply takes the undefended knight on e2 and leaves White with a large advantage (about +3.6). After 9. Bxf7+ Kxf7, your bishop has been taken for the f7-pawn; although 10. Qxe2 collects the knight, Black gets counterplay with ...Nd4 and ...Qxh4, and the position is roughly equal in the resulting line. Takeaway: when a piece is hanging, check whether you can take it directly before spending a move on a check.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxe2 is the preferred move.",
+      "checked": "Bxe2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 370 cp, c4e2 370 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The black knight on e2 is undefended and hanging.",
+      "checked": "the piece on e2 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e2 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "e2",
+              "type": "knight",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "d1",
+                "type": "queen",
+                "color": "white"
+              },
+              {
+                "square": "e1",
+                "type": "king",
+                "color": "white"
+              },
+              {
+                "square": "c4",
+                "type": "bishop",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "The line illustrates the consequences of Bxf7+: Black captures the bishop, White takes the knight, and Black continues with ...Nd4 and ...Qxh4.",
+      "checked": "the moves Bxf7+ Kxf7 Qxe2 Nd4 Qd3 Qxh4 Nf3 Nxf3+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line illustrates the consequences of Bxf7+: Black captures the bishop, White takes the knight, and Black continues with ...Nd4 and ...Qxh4.",
+      "sans": [
+        "Bxf7+",
+        "Kxf7",
+        "Qxe2",
+        "Nd4",
+        "Qd3",
+        "Qxh4",
+        "Nf3",
+        "Nxf3+"
+      ],
+      "ucis": [
+        "c4f7",
+        "e8f7",
+        "d1e2",
+        "c6d4",
+        "e2d3",
+        "d8h4",
+        "h2f3",
+        "d4f3"
+      ]
+    },
+    {
+      "title": "Bxe2 is the preferred move.",
+      "sans": [
+        "Bxe2"
+      ],
+      "ucis": [
+        "c4e2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7373,
+    "cached_tokens": 6520,
+    "output_tokens": 2027,
+    "reasoning_tokens": 1503,
+    "llm_calls": 2,
+    "cost_usd": 0.001164
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 386.7,
+  "approx_model_ms": 15981.6
+}

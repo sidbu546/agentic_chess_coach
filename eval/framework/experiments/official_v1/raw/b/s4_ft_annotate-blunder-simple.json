@@ -1,0 +1,152 @@
+{
+  "id": "s4_ft_annotate-blunder-simple",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "I just played Qh5 as White. Was that a mistake, and what should I learn?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "d1h5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "queen",
+          "early",
+          "Nf6",
+          "develop"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "beginner",
+  "total_ms": 9251.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.09
+    },
+    {
+      "kind": "move",
+      "ms": 0.99
+    },
+    {
+      "kind": "move",
+      "ms": 0.98
+    },
+    {
+      "kind": "compare",
+      "ms": 62.81,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "position",
+      "ms": 2.4
+    },
+    {
+      "kind": "position",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "verify",
+      "ms": 3.39,
+      "n_claims": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.44
+    },
+    {
+      "kind": "verify",
+      "ms": 3.02,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 62.8,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Qh5 (queen to h5) wasn\u2019t a disaster\u2014the position is still roughly equal\u2014but it brings your queen out before your minor pieces. Your queen attacks Black\u2019s e5 pawn, though Black can defend it with d6 (pawn to d6), so don\u2019t count on winning that pawn right away. The takeaway: develop your knights and bishops early, and make sure an early queen move gains something concrete.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_last_move"
+  ],
+  "tools_used": [
+    "position",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The queen on h5 attacks the e5 pawn.",
+      "checked": "the piece on h5 attacks e5",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "h5 attacks e5"
+      }
+    },
+    {
+      "text": "Black can play d6.",
+      "checked": "d6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d7d6 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Black can play d6.",
+      "sans": [
+        "d6"
+      ],
+      "ucis": [
+        "d7d6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 10396,
+    "cached_tokens": 6367,
+    "output_tokens": 963,
+    "reasoning_tokens": 190,
+    "llm_calls": 3,
+    "cost_usd": 0.000948
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 83.3,
+  "approx_model_ms": 9168.2
+}

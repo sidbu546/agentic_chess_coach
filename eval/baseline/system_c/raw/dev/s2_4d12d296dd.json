@@ -1,0 +1,174 @@
+{
+  "id": "s2_4d12d296dd",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am Black. Between Bxf2# and Qxf2#, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnb1k1nr/p1pp1ppp/1p3q2/2b1p3/PP5P/8/2PPPPPR/RNBQKBN1 b Qkq - 0 5"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Bxf2#",
+    "move_a_uci": "c5f2",
+    "move_b_san": "Qxf2#",
+    "move_b_uci": "f6f2",
+    "ref_cp": [
+      -10000,
+      -10000
+    ],
+    "ref_gap_expected": 0.0,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 8061.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.46
+    },
+    {
+      "kind": "compare",
+      "ms": 13.89,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "position",
+      "ms": 2.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "position",
+      "ms": 1.84
+    },
+    {
+      "kind": "verify",
+      "ms": 6.58,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 13.9,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "answer": "Both moves are immediate checkmate, so either wins at once. I\u2019d play Bxf2#; Qxf2# is equally decisive, with no meaningful difference in the result.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxf2# is the recommended move.",
+      "checked": "Bxf2# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, c5f2 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bxf2# is a legal mating move.",
+      "checked": "the moves Bxf2# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 1 moves are legal"
+      }
+    },
+    {
+      "text": "Bxf2# checkmates White.",
+      "checked": "after Bxf2#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    },
+    {
+      "text": "Qxf2# is also a legal mating move.",
+      "checked": "the moves Qxf2# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 1 moves are legal"
+      }
+    },
+    {
+      "text": "Qxf2# checkmates White too.",
+      "checked": "after Qxf2#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Bxf2# is the recommended move.",
+      "sans": [
+        "Bxf2#"
+      ],
+      "ucis": [
+        "c5f2"
+      ]
+    },
+    {
+      "title": "Qxf2# is also a legal mating move.",
+      "sans": [
+        "Qxf2#"
+      ],
+      "ucis": [
+        "f6f2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7997,
+    "cached_tokens": 6606,
+    "output_tokens": 965,
+    "reasoning_tokens": 430,
+    "llm_calls": 2,
+    "cost_usd": 0.000688
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 35.6,
+  "approx_model_ms": 8026.0
+}

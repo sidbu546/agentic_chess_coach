@@ -8,14 +8,19 @@ import { useCallback, useMemo, useRef, useState, type CSSProperties } from "reac
 import { useShallow } from "zustand/react/shallow";
 import type { GameStatus, Score } from "@schema";
 import { positionKey } from "@/api/chessApi";
-import { useAnalysis, usePositionInfo } from "@/api/hooks";
+import { usePositionInfo } from "@/api/hooks";
+import { useLiveAnalysisSession } from "@/api/useLiveAnalysisSession";
 import { useCoach } from "@/coach/coachStore";
 import { isPromotion, localPosition } from "@/lib/chess";
-import { coachShapes, engineShapes } from "@/lib/shapes";
+import { coachShapes, engineShapes, reviewClassShape } from "@/lib/shapes";
+import { classMeta } from "@/review/classifications";
 import { playMove } from "@/state/actions";
 import { useEditor } from "@/state/editor";
+import { useGameAnalysis } from "@/state/gameAnalysis";
 import { useCurrentNode, useGameTree } from "@/state/gameTree";
+import { useLiveAnalysis } from "@/state/liveAnalysis";
 import { useLinePlayer, usePreviewPosition } from "@/state/linePlayer";
+import { useReviewSession } from "@/state/reviewSession";
 import { BOARD_THEMES, useSettings } from "@/state/settings";
 import { useUi } from "@/state/ui";
 import { BoardBar, MaterialStrip } from "./BoardBar";
@@ -65,13 +70,24 @@ export function Board() {
       scrollToNavigate: s.scrollToNavigate,
       showEvalBar: s.showEvalBar,
       showEngineArrows: s.showEngineArrows,
+      showCoachArrows: s.showCoachArrows,
       autoQueen: s.autoQueen,
       orientation: s.orientation,
     })),
   );
   const ui = useUi(
-    useShallow((s) => ({ editing: s.editing, moveInFlight: s.moveInFlight, hoverShapes: s.hoverShapes, engineOn: s.engineOn })),
+    useShallow((s) => ({
+      editing: s.editing,
+      moveInFlight: s.moveInFlight,
+      hoverShapes: s.hoverShapes,
+      engineOn: s.engineOn,
+      workspaceMode: s.workspaceMode,
+    })),
   );
+  const reviewMoves = useGameAnalysis(
+    (s) => (s.job?.result?.review_report as { moves?: Array<{ ply: number; primary: string }> } | undefined)?.moves,
+  );
+  const reviewStage = useReviewSession((s) => s.stage);
   const editor = useEditor(useShallow((s) => ({ placement: s.placement, tool: s.tool, turn: s.turn })));
   const shownCoach = useCoach((s) => s.messages.find((m) => m.id === s.shownId));
   const lp = useLinePlayer(useShallow((s) => ({ line: s.line, index: s.index, ideas: s.ideas })));
@@ -82,7 +98,14 @@ export function Board() {
   const viewPosition = preview ? preview.position : node.position;
 
   const local = useMemo(() => localPosition(viewFen), [viewFen]);
-  const analysis = useAnalysis(viewPosition);
+  // Match Engine panel visibility: pause live Stockfish during review import/report so
+  // Start Review can open a clean session from the starting position.
+  const liveEngineWanted =
+    ui.engineOn &&
+    !ui.editing &&
+    (ui.workspaceMode === "analysis" || (ui.workspaceMode === "review" && reviewStage === "interactive"));
+  useLiveAnalysisSession(viewPosition, liveEngineWanted);
+  const live = useLiveAnalysis();
   const info = usePositionInfo(viewPosition);
   const status = info.data?.data.status;
 
@@ -127,18 +150,30 @@ export function Board() {
   };
 
   // ----- shapes: hover preview wins; otherwise the shown coach answer, else engine arrows -----
-  const candidates = analysis.data?.data.analysis.candidates ?? [];
+  const candidates = live.pending ? [] : live.candidates;
   const coachHere = shownCoach && shownCoach.positionKey === positionKey(node.position) ? shownCoach : undefined;
   let autoShapes: DrawShape[] = [];
-  const engineReal = analysis.data?.data.analysis.engine.name !== "mock";
+  const engineReal = live.engine?.name !== "mock";
   if (preview) {
     const next = preview.line.steps[preview.index];
     if (lp.ideas && engineReal && ui.engineOn) autoShapes = engineShapes(candidates, turn);
     if (next) autoShapes = [...autoShapes, { orig: next.uci.slice(0, 2) as Key, dest: next.uci.slice(2, 4) as Key, brush: "green" }];
   } else if (!ui.editing) {
     if (ui.hoverShapes.length) autoShapes = ui.hoverShapes;
-    else if (coachHere) autoShapes = coachShapes(coachHere.annotations);
-    else if (st.showEngineArrows && ui.engineOn) autoShapes = engineShapes(candidates, turn);
+    else if (st.showCoachArrows && coachHere) autoShapes = coachShapes(coachHere.annotations);
+    else if (st.showEngineArrows && ui.engineOn) autoShapes = engineShapes(candidates.slice(0, 4), turn);
+  }
+
+  // Game Review: classification badge + tinted last-move squares (badge color @ opacity).
+  let reviewLastMoveColor: string | undefined;
+  if (ui.workspaceMode === "review" && !ui.editing && !preview && node.move?.uci && reviewMoves?.length) {
+    const primary = reviewMoves.find((m) => m.ply === node.ply - 1)?.primary;
+    if (primary && primary !== "unclassified") {
+      const meta = classMeta(primary);
+      reviewLastMoveColor = meta.color;
+      const dest = node.move.uci.slice(2, 4);
+      autoShapes = [...autoShapes, reviewClassShape(dest, primary, meta.color)];
+    }
   }
 
   const gameOver = status?.is_game_over ?? false;
@@ -193,9 +228,11 @@ export function Board() {
         },
       };
 
-  // ----- sizing: the largest square that fits beside the eval bar and between the player bars -----
+  // ----- sizing: largest square in the flex area above the fixed notation/controls -----
   const evalSpace = st.showEvalBar ? EVAL_WIDTH + GAP : 0;
-  const size = Math.max(160, Math.floor(Math.min(width - evalSpace, height - 2 * BAR_HEIGHT - 2 * GAP)));
+  const maxByWidth = width - evalSpace;
+  const maxByHeight = height - 2 * BAR_HEIGHT - 2 * GAP;
+  const size = Math.max(160, Math.floor(Math.min(maxByWidth, maxByHeight)));
   const ready = width > 0 && height > 0;
 
   const theme = BOARD_THEMES[st.boardTheme];
@@ -204,14 +241,24 @@ export function Board() {
     "--board-light": theme.light,
     "--board-dark": theme.dark,
     "--coord-size": `${Math.max(9, Math.round(size / 52))}px`,
+    ...(reviewLastMoveColor ? { "--review-last-move": reviewLastMoveColor } : {}),
   } as CSSProperties;
 
-  // ----- eval bar -----
-  let score: Score | null = candidates[0]?.score ?? null;
+  // ----- eval bar: prefer live candidates; keep displayCandidates while pending -----
+  const display = live.pending ? live.displayCandidates : live.candidates;
+  let score: Score | null = display[0]?.score ?? null;
   if (status?.state === "checkmate") score = { type: "mate", value: status.winner === "white" ? 1 : -1, pov: "white" };
   else if (gameOver) score = { type: "cp", value: 0, pov: "white" };
-  const engine = analysis.data?.data.analysis.engine;
-  const evalNote = engine ? (engine.name === "mock" ? "mock engine" : `depth ${analysis.data?.data.analysis.depth}`) : undefined;
+  const engine = live.engine;
+  const evalNote = engine
+    ? engine.name === "mock"
+      ? "mock engine"
+      : live.pending
+        ? "updating…"
+        : `depth ${live.depth}`
+    : live.pending
+      ? "updating…"
+      : undefined;
 
   const topColor = orientation === "white" ? "black" : "white";
   const bottomColor = orientation;
@@ -242,6 +289,7 @@ export function Board() {
                   score={ui.engineOn || gameOver ? score : null}
                   orientation={orientation}
                   note={evalNote}
+                  pending={ui.engineOn && live.pending && !gameOver}
                   result={gameOver ? (status?.winner === "white" ? "1-0" : status?.winner === "black" ? "0-1" : "½-½") : undefined}
                 />
               </Box>

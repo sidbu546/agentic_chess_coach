@@ -1,0 +1,369 @@
+{
+  "id": "s1_a5afb74b7c",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxb5.",
+  "position": {
+    "moves": [],
+    "start_fen": "3r3k/6b1/p1p3pp/1p4qn/5N2/3B3Q/PPPB3P/5K2 w - - 4 32"
+  },
+  "ground_truth": {
+    "contrast_uci": "d3b5",
+    "expected_san": "Nxg6+",
+    "expected_uci": "f4g6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f4g6",
+      "g5g6",
+      "d3g6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 30979.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.54
+    },
+    {
+      "kind": "analyze",
+      "ms": 94.58,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 167089,
+      "engine_time_ms": 90,
+      "best_uci": "f4g6"
+    },
+    {
+      "kind": "review-move",
+      "ms": 174.66,
+      "move": "d3b5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.830053
+    },
+    {
+      "kind": "review-move",
+      "ms": 2.25,
+      "move": "f4g6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "position",
+      "ms": 1.33
+    },
+    {
+      "kind": "analyze",
+      "ms": 8.62,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 15377,
+      "engine_time_ms": 6,
+      "best_uci": "d8f8"
+    },
+    {
+      "kind": "move",
+      "ms": 4.75
+    },
+    {
+      "kind": "move",
+      "ms": 2.46
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "position",
+      "ms": 2.33
+    },
+    {
+      "kind": "analyze",
+      "ms": 13.98,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 21132,
+      "engine_time_ms": 11,
+      "best_uci": "d2g5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 2.48
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "verify",
+      "ms": 75.03,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.38,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.42,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 294.1,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 174.66,
+      "move": "d3b5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.830053
+    },
+    {
+      "kind": "review-move",
+      "ms": 2.25,
+      "move": "f4g6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "answer": "Nxg6+ is the strongest move. The main line is 32. Nxg6+ Qxg6 33. Bxg6: White gives up the knight, but takes Black\u2019s queen and emerges materially ahead. By contrast, 32. Bxb5? allows 32. Bxb5 Nxf4 33. Bxa6 Nxh3, when Black\u2019s knight takes your queen and Black is overwhelmingly ahead.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nxg6+ is the strongest move.",
+      "checked": "Nxg6+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 623 cp, f4g6 623 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The main line is 32. Nxg6+ Qxg6 33. Bxg6.",
+      "checked": "the moves Nxg6+ Qxg6 Bxg6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "White emerges materially ahead after 32. Nxg6+ Qxg6 33. Bxg6.",
+      "checked": "after Nxg6+ Qxg6 Bxg6: White is 4 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is 400 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "32. Bxb5 is worse than Nxg6+.",
+      "checked": "Nxg6+ scores better than Bxb5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "f4g6: 602 cp, d3b5: -654 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 32. Bxb5 Nxf4 33. Bxa6 Nxh3 is legal.",
+      "checked": "the moves Bxb5 Nxf4 Bxa6 Nxh3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "Black's knight is on h3 after 32. Bxb5 Nxf4 33. Bxa6 Nxh3.",
+      "checked": "after Bxb5 Nxf4 Bxa6 Nxh3: a black knight is on h3",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "h3 holds: black knight"
+      }
+    },
+    {
+      "text": "Black is overwhelmingly ahead after 32. Bxb5 Nxf4 33. Bxa6 Nxh3.",
+      "checked": "after Bxb5 Nxf4 Bxa6 Nxh3: Black is 13 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is -1300 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 32. Bxb5 Nxf4 33. Bxa6 Nxh3 is legal.",
+      "sans": [
+        "Bxb5",
+        "Nxf4",
+        "Bxa6",
+        "Nxh3"
+      ],
+      "ucis": [
+        "d3b5",
+        "h5f4",
+        "b5a6",
+        "f4h3"
+      ]
+    },
+    {
+      "title": "The main line is 32. Nxg6+ Qxg6 33. Bxg6.",
+      "sans": [
+        "Nxg6+",
+        "Qxg6",
+        "Bxg6"
+      ],
+      "ucis": [
+        "f4g6",
+        "g5g6",
+        "d3g6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 28608,
+    "cached_tokens": 24863,
+    "output_tokens": 3642,
+    "reasoning_tokens": 2604,
+    "llm_calls": 6,
+    "cost_usd": 0.002444
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 419.5,
+  "approx_model_ms": 30560.0
+}

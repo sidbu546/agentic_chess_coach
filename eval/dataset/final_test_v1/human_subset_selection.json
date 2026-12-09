@@ -1,0 +1,154 @@
+{
+  "schema_version": "human_subset_selection_v1",
+  "dataset_version": "final_test_v1.0",
+  "dataset_role": "FINAL_TEST",
+  "selected_before_answers": true,
+  "method": {
+    "description": "Stratified sample without replacement. Sort case ids within each stratum, shuffle with Random(seed), take first k. Nested detail subset drawn only from the human_eval_24 ids using an independent Random(seed).",
+    "dataset_seed": 20261126,
+    "human_eval_24": {
+      "seed": 20261137,
+      "per_stratum": 6,
+      "total": 24
+    },
+    "detailed_annotation_8": {
+      "seed": 20261139,
+      "per_stratum": 2,
+      "total": 8,
+      "parent": "human_eval_subset_24"
+    },
+    "system_a_human": "deferred (not selected for initial official human workload)"
+  },
+  "human_eval_subset_24": [
+    "s1_4c6be6b7db",
+    "s1_901d39e6e4",
+    "s1_c5d8153c07",
+    "s1_c60f7d45ea",
+    "s1_fb647d6d71",
+    "s1_fb74c2bfad",
+    "s2_0eb8fda073",
+    "s2_20bfe0ebc0",
+    "s2_72fd099146",
+    "s2_8401e8f9f5",
+    "s2_a55bb27027",
+    "s2_d465b8f305",
+    "s3_126d3eb7d3",
+    "s3_3c2fd64f50",
+    "s3_52d2e3c5c7",
+    "s3_77853fd724",
+    "s3_89ce130c99",
+    "s3_e21a675f80",
+    "s4_ft_en-passant-legal",
+    "s4_ft_endgame-king-opposition",
+    "s4_ft_equalize-as-black",
+    "s4_ft_hanging-queen-scan",
+    "s4_ft_open-file-rook",
+    "s4_ft_underpromotion-need"
+  ],
+  "human_eval_subset_24_by_stratum": {
+    "S1": [
+      "s1_4c6be6b7db",
+      "s1_901d39e6e4",
+      "s1_c5d8153c07",
+      "s1_c60f7d45ea",
+      "s1_fb647d6d71",
+      "s1_fb74c2bfad"
+    ],
+    "S2": [
+      "s2_0eb8fda073",
+      "s2_20bfe0ebc0",
+      "s2_72fd099146",
+      "s2_8401e8f9f5",
+      "s2_a55bb27027",
+      "s2_d465b8f305"
+    ],
+    "S3": [
+      "s3_126d3eb7d3",
+      "s3_3c2fd64f50",
+      "s3_52d2e3c5c7",
+      "s3_77853fd724",
+      "s3_89ce130c99",
+      "s3_e21a675f80"
+    ],
+    "S4": [
+      "s4_ft_en-passant-legal",
+      "s4_ft_endgame-king-opposition",
+      "s4_ft_equalize-as-black",
+      "s4_ft_hanging-queen-scan",
+      "s4_ft_open-file-rook",
+      "s4_ft_underpromotion-need"
+    ]
+  },
+  "detailed_annotation_subset_8": [
+    "s1_fb647d6d71",
+    "s1_fb74c2bfad",
+    "s2_20bfe0ebc0",
+    "s2_72fd099146",
+    "s3_52d2e3c5c7",
+    "s3_77853fd724",
+    "s4_ft_en-passant-legal",
+    "s4_ft_hanging-queen-scan"
+  ],
+  "detailed_annotation_subset_8_by_stratum": {
+    "S1": [
+      "s1_fb647d6d71",
+      "s1_fb74c2bfad"
+    ],
+    "S2": [
+      "s2_20bfe0ebc0",
+      "s2_72fd099146"
+    ],
+    "S3": [
+      "s3_52d2e3c5c7",
+      "s3_77853fd724"
+    ],
+    "S4": [
+      "s4_ft_en-passant-legal",
+      "s4_ft_hanging-queen-scan"
+    ]
+  },
+  "legacy_detailed_annotation_subset_12": [
+    "s1_67cbc4d75d",
+    "s1_c60f7d45ea",
+    "s1_f1242c90a5",
+    "s2_739648a695",
+    "s2_a55bb27027",
+    "s2_d465b8f305",
+    "s3_61b24d8fbd",
+    "s3_be3b2a80ee",
+    "s3_c867e438cb",
+    "s4_ft_annotate-blunder-simple",
+    "s4_ft_french-advance-plan",
+    "s4_ft_wrong-rook-lift"
+  ],
+  "system_a_human_subset_deferred": [
+    "s1_1167204867",
+    "s1_4c6be6b7db",
+    "s1_901d39e6e4",
+    "s1_c5d8153c07",
+    "s1_fb74c2bfad",
+    "s2_32d84bc83b",
+    "s2_95a0cd8c1e",
+    "s2_a55bb27027",
+    "s2_d465b8f305",
+    "s3_126d3eb7d3",
+    "s3_3c2fd64f50",
+    "s3_5e5315ecc3",
+    "s3_823ca5cc69",
+    "s3_e21a675f80",
+    "s4_ft_en-passant-legal",
+    "s4_ft_french-advance-plan",
+    "s4_ft_open-file-rook",
+    "s4_ft_pawn-break-timing",
+    "s4_ft_perpetual-check-draw",
+    "s4_ft_wrong-rook-lift"
+  ],
+  "extension": {
+    "full_60_blind_bc": "May extend later using all FINAL_TEST case_ids; keep same blinding procedure.",
+    "note": "Do not extrapolate n=24 human ratings to n=60 without qualification."
+  },
+  "notes": [
+    "Selected without inspecting or generating System A/B/C FINAL_TEST answers.",
+    "Optional System A human evaluation deferred."
+  ]
+}

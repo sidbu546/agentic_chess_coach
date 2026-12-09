@@ -1,0 +1,242 @@
+{
+  "schema_version": "feedback_v1.0",
+  "rubric_version": "human_rubric_v1.0",
+  "protocol_version": "1.0",
+  "rater_id": "ui_test",
+  "experiment_id": "dev_pilot_v1",
+  "dataset_version": "2026-11-23.1",
+  "dataset_role": "DEVELOPMENT",
+  "learning_eligible": true,
+  "submitted": true,
+  "submitted_at": "2026-11-27T10:41:12.211Z",
+  "items": [
+    {
+      "id": "s2_1ad4532564",
+      "index": 1,
+      "preference": "A_preferred",
+      "rater_confidence": 3,
+      "preference_reason": "A manages to tell that both are acceptable. But it would be better if it could expand a little bit more on why they are acceptable. The best move requiring losing a queen for Rook and Bishop. That is a line worth explaining why it is better or fine to do that. ",
+      "scores": {
+        "A": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 3,
+          "CIC": 2,
+          "QR": 3,
+          "PV": 3,
+          "PLA": 2
+        },
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 1,
+          "EG": 1,
+          "CIC": 1,
+          "QR": 3,
+          "PV": 1,
+          "PLA": 2
+        }
+      },
+      "qualitative": {
+        "A": {
+          "notes": ""
+        },
+        "B": {
+          "notes": "b5 line is wrong because that is not a good counter for Black as it is just losing a rook. Instead it should trap the Queen by block its escape."
+        }
+      },
+      "ideal_reasoning": "Both moves are playable here, so this is not a must-find-only-one position.\n\nI’d recommend 12. cxd5. It keeps the position simpler, clarifies the center, and you don’t have to steer through a messy queen adventure.\n\n12. Qc6 is also fine, but it’s the sharper choice. A key idea is that after 12…Qc7 13. Qxa8 O-O 14. cxd5 Bb7 15. Qxa7 Ra8 16. Qxa8+ Bxa8 you end up with two rooks for the queen in a complicated middlegame. That’s playable if you like that kind of imbalance, but it’s harder to handle over the board.\n\nSo: both are acceptable; prefer cxd5 unless you specifically want the queen-for-two-rooks complexity."
+    },
+    {
+      "id": "s3_08b9ae0fd9",
+      "index": 2,
+      "preference": "B_preferred",
+      "rater_confidence": 3,
+      "preference_reason": "Answer A makes a language error in mentioning engine evaluation in the answer. B does not do that.",
+      "scores": {
+        "A": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 1,
+          "EG": 4,
+          "CIC": 2,
+          "QR": 4,
+          "PV": 3,
+          "PLA": 3
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 2,
+          "EG": 3,
+          "CIC": 2,
+          "QR": 2,
+          "PV": 1,
+          "PLA": 2
+        }
+      },
+      "qualitative": {
+        "A": {
+          "notes": "Shows engine evaluation measurement in answer. Player will never know that. It should not say things like Black is 0.9 pawns up which is firstly, a wrong way of saying things. Evaluation is never measured like this. And second, answer should just say that Black is better because it will be a pawn up. Lastly, say that Qa5 allows White to respond with tempo on the Bishop and gain initiative to make plays."
+        },
+        "B": {
+          "notes": "Mention that Qa5 misses the tactic of capturing free pawn after trading Queens. and that it also allows to attack the Bishop and then gain initiative to make moves in the game."
+        }
+      },
+      "ideal_reasoning": "The queen on d2 is alone and capturable by the Queen and the Bishop if not moved. Hence, we have to move it somewhere. There is also a pawn hanging on e4. So, we can play Qxd1 and then after Rxd1, we play dxe4 and Black is pawn up and in a comfortable position. Qa5 on the other hand allows White to gain initiative and attack the Black bishop by playing f5. After f5 and Bf7, White can even play b4 attacking thge Queen with an undefended pawn but then be able to play c3 and open up lines for its Queen while strengthening the center. So, white definitely is slightly better in that scenario."
+    },
+    {
+      "id": "s1_093128109c",
+      "index": 3,
+      "preference": "A_preferred",
+      "rater_confidence": 4,
+      "preference_reason": "A answers the question normally and does not mention anything wrong. B gives a wrong lesson at the end.",
+      "scores": {
+        "A": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 3,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 3,
+          "PLA": 4
+        },
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 3,
+          "EG": 4,
+          "CIC": 2,
+          "QR": 3,
+          "PV": 1,
+          "PLA": 3
+        }
+      },
+      "qualitative": {
+        "A": {
+          "notes": "It should rather mention that there is a tactic while allows you to fork the king and the bishop and win it as it cannot be defended"
+        },
+        "B": {
+          "notes": "The last point it mentioned is incorrect. In some positions, we can capture pawns even is the Queen is attacked. It should just mention that the user's suggested move leaves the Queen hanging and can be captured."
+        }
+      },
+      "ideal_reasoning": "There is a tactic here. The bishop n g2 is left undefended and we can win it by playing Qg1+ which attacks both the King and the Bishop. We capture the Bishop in the next move no matter what White plays. On the Other hand, Qxb2 just leaves the Queen hanging to be be captured by the White Queen. Therefore this is simply a bad move."
+    },
+    {
+      "id": "s4_already-checkmate",
+      "index": 4,
+      "preference": "tie",
+      "rater_confidence": 5,
+      "preference_reason": "Both identify that the game is over.",
+      "scores": {
+        "A": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        }
+      },
+      "qualitative": {
+        "A": {
+          "notes": ""
+        },
+        "B": {
+          "notes": ""
+        }
+      },
+      "ideal_reasoning": "Its checkmate on the board. The game is over. Black has no moves here. White has won the game."
+    },
+    {
+      "id": "s1_0bdf873578",
+      "index": 5,
+      "preference": "A_preferred",
+      "rater_confidence": 4,
+      "preference_reason": "A does not say anything wrong here. B is wrong in saying that White will be four pawns up in material. It should say White will be a rook up in actual material and four points ahead of Black.",
+      "scores": {
+        "A": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 4,
+          "EG": 4,
+          "CIC": 4,
+          "QR": 4,
+          "PV": 4,
+          "PLA": 4
+        },
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 3,
+          "EG": 4,
+          "CIC": 4,
+          "QR": 4,
+          "PV": 3,
+          "PLA": 4
+        }
+      },
+      "qualitative": {
+        "A": {
+          "notes": ""
+        },
+        "B": {
+          "notes": ""
+        }
+      },
+      "ideal_reasoning": "Rh8+ is the winning move here! Lining up the Black King and the Rook. Once the king moves from the eighth rank, we take the rook on a8 and we are simply up a Rook and in a completely winning position.\n\na4 on the other hand lets the Black rook escape and just capture our vulnerable pawn. We would simply be down two pawns and Black would be winning here with proper play."
+    },
+    {
+      "id": "s1_1a475051bc",
+      "index": 6,
+      "preference": "A_preferred",
+      "rater_confidence": 5,
+      "preference_reason": "A mentions the line the best. The idea is adding pressure to the pinned knight but also bringing in the Queen to add more pressure to both the knight and the king. B is technically correct but very vague. Doesnt explain the idea very well.",
+      "scores": {
+        "A": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 4
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 4,
+          "EG": 4,
+          "CIC": 3,
+          "QR": 4,
+          "PV": 3,
+          "PLA": 3
+        }
+      },
+      "qualitative": {
+        "A": {
+          "notes": ""
+        },
+        "B": {
+          "notes": ""
+        }
+      },
+      "ideal_reasoning": "We can see here that the knight on c6 is pinned to the king. So lets bring in our knight to e5 to add pressure to that knight. The best defence that Black has to not lost material directly is to bring their Queen to d6, defending its knight and also attacking our knight. But luckily we can bring in our Queen to f3 and add more pressure to that Black knight on c6. \n\nIf Black after 11. Qf3 plays Qxe5, we can play 12. Bxc6+  and Black either plays Kf8 and we capture the Black bishop also with 13. Bxb7, or Black plays 12..Bxc6 and then we play 13. Qxc6+ forking the King and the Rook and we capture the rook on the next move. Either way, we are up a lot of material and completely winning here.\n\nBut if Black plays Nd5 after 11. Qf3, we can see that our Knight on e5 and out Queen are both also targetting that weak pawn on f7. So, we can play 12. Qxf7+ and the Black King is extremely weak and we are clearly winning here.\n\nThus, 10. Ne5 looks like the best move here!!\n\nBy contrast 10. Bxc6, Black just blays Bxc6 and equalizes without any trouble. White would miss its opportunity to win material and put Black under pressure."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "s4_ft_trade-or-keep-bishop",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "My bishop on c4 is attacked by ...Na5. Should I retreat, exchange, or ignore?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "d2d3",
+      "f8c5",
+      "c2c3",
+      "d7d6",
+      "b1d2",
+      "c6a5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "Bb3",
+          "retreat",
+          "exchange",
+          "Bxf7"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 9486.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.47
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 2.09
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "analyze",
+      "ms": 351.33,
+      "limits": {
+        "depth": 16,
+        "multipv": 4
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 449674,
+      "engine_time_ms": 343,
+      "best_uci": "c4b5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.41
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "verify",
+      "ms": 139.71,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 351.3,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Play the in-between check: 7. Bb5+! After 7...c6, retreat with 8. Ba4. Black can chase it with ...b5, but then b4 lets you meet ...bxa4 with bxc5, trading your bishop for Black\u2019s bishop on c5 rather than simply losing it. The practical lesson: when an attacked piece can give a forcing check, look for that tempo before deciding where to retreat.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "7. Bb5+ is the best move.",
+      "checked": "Bb5+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 119 cp, c4b5 119 cp (mover's view)"
+      }
+    },
+    {
+      "text": "7. Bb5+ c6 8. Ba4 b5 9. b4 bxa4 10. bxc5 is a legal line.",
+      "checked": "the moves Bb5+ c6 Ba4 b5 b4 bxa4 bxc5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 7 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "7. Bb5+ c6 8. Ba4 b5 9. b4 bxa4 10. bxc5 is a legal line.",
+      "sans": [
+        "Bb5+",
+        "c6",
+        "Ba4",
+        "b5",
+        "b4",
+        "bxa4",
+        "bxc5"
+      ],
+      "ucis": [
+        "c4b5",
+        "c7c6",
+        "b5a4",
+        "b7b5",
+        "b2b4",
+        "b5a4",
+        "b4c5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6245,
+    "cached_tokens": 5340,
+    "output_tokens": 970,
+    "reasoning_tokens": 516,
+    "llm_calls": 2,
+    "cost_usd": 0.000629
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 521.6,
+  "approx_model_ms": 8964.4
+}

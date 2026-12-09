@@ -1,0 +1,54 @@
+{
+  "id": "s1_4c6be6b7db",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with a5.",
+  "position": {
+    "moves": [],
+    "start_fen": "r2qk2r/pp2bppp/2n1bn2/3p2B1/3N4/1QN3P1/PP2PPBP/R3K2R b KQkq - 2 10"
+  },
+  "ground_truth": {
+    "contrast_uci": "a7a5",
+    "expected_san": "Nxd4",
+    "expected_uci": "c6d4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "c6d4",
+      "b3a4",
+      "d4c6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 64002.0,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 254,
+    "cached_tokens": 0,
+    "output_tokens": 9382,
+    "reasoning_tokens": 9293,
+    "calls": 1,
+    "cost_usd": 0.004716
+  },
+  "error": null,
+  "answer": "10...Na5! attacks the queen on b3 and also controls c6, so White can\u2019t safely use that square to answer ...Rb8 after a queen raid on b7. By contrast, 10...a5? allows 11.Qxb7 Rb8 12.Qxc6+\u2014the queen takes the knight with check and can escape.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

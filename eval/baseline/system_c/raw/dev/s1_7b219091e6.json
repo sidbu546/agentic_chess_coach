@@ -1,0 +1,365 @@
+{
+  "id": "s1_7b219091e6",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxe3.",
+  "position": {
+    "moves": [],
+    "start_fen": "k6r/1pr4p/q3Q2b/8/1N4p1/1R2P3/5PPP/1R4K1 b - - 10 34"
+  },
+  "ground_truth": {
+    "contrast_uci": "h6e3",
+    "expected_san": "Qxe6",
+    "expected_uci": "a6e6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "a6e6",
+      "b3a3",
+      "a8b8"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 27264.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.62
+    },
+    {
+      "kind": "analyze",
+      "ms": 115.35,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 178246,
+      "engine_time_ms": 111,
+      "best_uci": "a6e6"
+    },
+    {
+      "kind": "analyze",
+      "ms": 45.53,
+      "limits": {
+        "depth": 16,
+        "multipv": 1
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 66498,
+      "engine_time_ms": 41,
+      "best_uci": "a6e6"
+    },
+    {
+      "kind": "review-move",
+      "ms": 101.37,
+      "move": "a6e6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 220.37,
+      "move": "h6e3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.7387
+    },
+    {
+      "kind": "move",
+      "ms": 4.84
+    },
+    {
+      "kind": "move",
+      "ms": 6.5
+    },
+    {
+      "kind": "move",
+      "ms": 3.26
+    },
+    {
+      "kind": "move",
+      "ms": 3.2
+    },
+    {
+      "kind": "position",
+      "ms": 2.71
+    },
+    {
+      "kind": "move",
+      "ms": 2.83
+    },
+    {
+      "kind": "position",
+      "ms": 3.7
+    },
+    {
+      "kind": "analyze",
+      "ms": 25.13,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 21518,
+      "engine_time_ms": 21,
+      "best_uci": "a6f6"
+    },
+    {
+      "kind": "analyze",
+      "ms": 50.07,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 64541,
+      "engine_time_ms": 29,
+      "best_uci": "h2h3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 2.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "verify",
+      "ms": 40.97,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.48,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.3,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 6,
+  "engine_wall_ms": 557.8,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 101.37,
+      "move": "a6e6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 220.37,
+      "move": "h6e3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.7387
+    }
+  ],
+  "error": null,
+  "answer": "Strongest is 34...Qxe6!: your queen takes White\u2019s undefended queen on e6. For instance, 34...Qxe6 35.Ra3+ Kb8 leaves Black\u2019s queen alive on e6. By contrast, 34...Bxe3? allows 35.Qxe3, leaving White materially up about three pawns\u2014don\u2019t grab the pawn while their queen is hanging.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Strongest is 34...Qxe6!",
+      "checked": "Qxe6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 422 cp, a6e6 422 cp (mover's view)"
+      }
+    },
+    {
+      "text": "White\u2019s undefended queen on e6 is hanging.",
+      "checked": "the piece on e6 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e6 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "e6",
+              "type": "queen",
+              "color": "white"
+            },
+            "attackers": [
+              {
+                "square": "a6",
+                "type": "queen",
+                "color": "black"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "34...Qxe6 35.Ra3+ Kb8 is a legal line.",
+      "checked": "the moves Qxe6 Ra3+ Kb8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 34...Qxe6 35.Ra3+ Kb8, Black\u2019s queen remains on e6.",
+      "checked": "after Qxe6 Ra3+ Kb8: a black queen is on e6",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "e6 holds: black queen"
+      }
+    },
+    {
+      "text": "34...Bxe3 35.Qxe3 is a legal line.",
+      "checked": "the moves Bxe3 Qxe3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 34...Bxe3 35.Qxe3, White is materially up about three pawns.",
+      "checked": "after Bxe3 Qxe3: White is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is 300 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "34...Qxe6 35.Ra3+ Kb8 is a legal line.",
+      "sans": [
+        "Qxe6",
+        "Ra3+",
+        "Kb8"
+      ],
+      "ucis": [
+        "a6e6",
+        "b3a3",
+        "a8b8"
+      ]
+    },
+    {
+      "title": "34...Bxe3 35.Qxe3 is a legal line.",
+      "sans": [
+        "Bxe3",
+        "Qxe3"
+      ],
+      "ucis": [
+        "h6e3",
+        "e6e3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 18688,
+    "cached_tokens": 15256,
+    "output_tokens": 3309,
+    "reasoning_tokens": 2419,
+    "llm_calls": 4,
+    "cost_usd": 0.00215
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 651.5,
+  "approx_model_ms": 26612.7
+}

@@ -1,5 +1,10 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import type { DrawShape } from "@lichess-org/chessground/draw";
+import { jsonStorage } from "./persistStorage";
+
+/** Primary workspace modes. Game Explanations is integrated into Game Review (Phase 9D). */
+export type WorkspaceMode = "analysis" | "review";
 
 interface UiState {
   editing: boolean;
@@ -12,17 +17,36 @@ interface UiState {
   moveInFlight: boolean;
   importOpen: boolean;
   settingsOpen: boolean;
+  /** Analysis = free exploration + coach; Review = import → report → interactive coach. */
+  workspaceMode: WorkspaceMode;
   set: (patch: Partial<Omit<UiState, "set">>) => void;
 }
 
-export const useUi = create<UiState>()((set) => ({
-  editing: false,
-  hoverShapes: [],
-  engineOn: true,
-  multipv: 3,
-  depth: 16,
-  moveInFlight: false,
-  importOpen: false,
-  settingsOpen: false,
-  set: (patch) => set(patch),
-}));
+export const useUi = create<UiState>()(
+  persist(
+    (set) => ({
+      editing: false,
+      hoverShapes: [],
+      engineOn: true,
+      multipv: 3,
+      /** Max search depth for continuous interactive analysis (99 ≈ infinite). */
+      depth: 40,
+      moveInFlight: false,
+      importOpen: false,
+      settingsOpen: false,
+      workspaceMode: "analysis",
+      set: (patch) => set(patch),
+    }),
+    {
+      name: "think64-ui",
+      storage: jsonStorage(),
+      version: 1,
+      partialize: (s) => ({
+        engineOn: s.engineOn,
+        multipv: s.multipv,
+        depth: s.depth,
+        workspaceMode: s.workspaceMode,
+      }),
+    },
+  ),
+);

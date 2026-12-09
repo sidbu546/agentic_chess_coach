@@ -1,0 +1,331 @@
+{
+  "id": "s4_ft_trapped-piece-warning",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "My knight went to a4. Is it safe, or can it get trapped?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6",
+      "e1g1",
+      "f8e7",
+      "f1e1",
+      "b7b5",
+      "a4b3",
+      "d7d6",
+      "c2c3",
+      "e8g8",
+      "d2d4",
+      "c8g4",
+      "b1d2",
+      "a8b8",
+      "h2h3",
+      "g4h5",
+      "a2a4"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "safe",
+          "trap",
+          "retreat",
+          "Nc"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 12267.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.16
+    },
+    {
+      "kind": "move",
+      "ms": 1.16
+    },
+    {
+      "kind": "move",
+      "ms": 1.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.09
+    },
+    {
+      "kind": "move",
+      "ms": 1.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "analyze",
+      "ms": 6.2,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 386738,
+      "engine_time_ms": 302,
+      "best_uci": "e5d4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.94
+    },
+    {
+      "kind": "move",
+      "ms": 2.56
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "verify",
+      "ms": 3.49,
+      "n_claims": 3
+    },
+    {
+      "kind": "move",
+      "ms": 6.29
+    },
+    {
+      "kind": "position",
+      "ms": 4.28
+    },
+    {
+      "kind": "analyze",
+      "ms": 4.06,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 54765,
+      "engine_time_ms": 57,
+      "best_uci": "b3a4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.58
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "verify",
+      "ms": 2.63,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 2.22,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 10.3,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Your knight is still on f3; the move in the position is 12. a4, so you may mean your a-pawn. Black can capture it with 12...bxa4, but then 13. Bxa4 wins back the pawn, and Black\u2019s pawn on a4 is left attacked and undefended. So the a-pawn isn\u2019t simply trapped; if you meant a different knight move, tell me which one.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify",
+    "move"
+  ],
+  "claims": [
+    {
+      "text": "Your knight is still on f3.",
+      "checked": "a white knight is on f3",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "f3 holds: white knight"
+      }
+    },
+    {
+      "text": "Black can capture the a-pawn with 12...bxa4.",
+      "checked": "bxa4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b5a4 is legal"
+      }
+    },
+    {
+      "text": "After 12...bxa4, White can recapture with 13. Bxa4.",
+      "checked": "the moves bxa4 Bxa4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 12...bxa4, Black\u2019s pawn on a4 is attacked and undefended.",
+      "checked": "after bxa4: the piece on a4 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "a4 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "a4",
+              "type": "pawn",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "a1",
+                "type": "rook",
+                "color": "white"
+              },
+              {
+                "square": "b3",
+                "type": "bishop",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 12...bxa4, White can recapture with 13. Bxa4.",
+      "sans": [
+        "bxa4",
+        "Bxa4"
+      ],
+      "ucis": [
+        "b5a4",
+        "b3a4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 17495,
+    "cached_tokens": 15156,
+    "output_tokens": 1097,
+    "reasoning_tokens": 107,
+    "llm_calls": 4,
+    "cost_usd": 0.000934
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 71.4,
+  "approx_model_ms": 12195.6
+}

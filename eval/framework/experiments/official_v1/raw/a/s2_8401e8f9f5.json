@@ -1,0 +1,57 @@
+{
+  "id": "s2_8401e8f9f5",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between Bxd2 and Qxd2, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/p1pp2pp/1pn5/4ppN1/2B1P1n1/P1NP1P2/1PPbK1PP/R1BQ3R w kq - 0 10"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Bxd2",
+    "move_a_uci": "c1d2",
+    "move_b_san": "Qxd2",
+    "move_b_uci": "d1d2",
+    "ref_cp": [
+      439,
+      391
+    ],
+    "ref_gap_expected": 0.0259,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 92967.8,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 257,
+    "cached_tokens": 0,
+    "output_tokens": 13559,
+    "reasoning_tokens": 13466,
+    "calls": 1,
+    "cost_usd": 0.006805
+  },
+  "error": null,
+  "answer": "I\u2019d play Bxd2, though it isn\u2019t a forced tactical choice. It develops the c1 bishop and keeps your queen off d2, where Black\u2019s ...Nxd4+ followed by ...Nf3 can gain a tempo by attacking it. Qxd2 is still playable; the difference is mainly that the bishop recapture is more natural and leaves the queen less exposed.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

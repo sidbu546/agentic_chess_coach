@@ -1,10 +1,13 @@
-import { ActionIcon, Alert, Badge, Box, Button, Group, Loader, ScrollArea, Stack, Switch, Text, Textarea, Tooltip } from "@mantine/core";
+import { ActionIcon, Alert, Badge, Box, Button, Collapse, Group, Loader, Menu, ScrollArea, Stack, Switch, Text, Textarea, Tooltip, UnstyledButton } from "@mantine/core";
 import {
+  IconChevronDown,
+  IconChevronRight,
   IconCircleCheck,
   IconCircleX,
   IconEye,
   IconEyeOff,
   IconHelpCircle,
+  IconHistory,
   IconPlayerPlayFilled,
   IconSend,
   IconTrash,
@@ -13,29 +16,50 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { positionKey } from "@/api/chessApi";
 import { askCoach, CoachApiError, COACH_API_URL } from "@/coach/coachApi";
+import { useConversationHistory } from "@/coach/conversationHistory";
 import { playerId, sessionId, useCoach, type ChatMessage } from "@/coach/coachStore";
 import { usePlayer } from "@/coach/playerStore";
 import type { CheckedClaim, CoachLine } from "@/coach/types";
-import { moveNumber, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
+import { SafeMarkdown } from "@/lib/safeMarkdown";
+import { navigateReviewMomentFromQuestion, nodeSnapshot, workspaceDidNavigate } from "@/review/navigate";
+import { useGameAnalysis } from "@/state/gameAnalysis";
+import { useGameExplanations } from "@/state/gameExplanations";
+import { moveNumber, pathTo, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
 import { lineText, useLinePlayer } from "@/state/linePlayer";
+import { useReviewSession } from "@/state/reviewSession";
 import { useSettings } from "@/state/settings";
+import { useUi } from "@/state/ui";
+import { applyWorkspaceActions } from "@/state/workspaceActions";
 import { PlayerModal } from "./PlayerModal";
 
 const SUGGESTIONS = [
   "What's the best move here, and why?",
-  "What was wrong with the last move?",
-  "What is my opponent threatening?",
-  "What mistakes did I make this game?",
+  "Go back to the first move",
+  "What other variations are possible?",
+  "Show that variation on the board",
+];
+
+const REVIEW_SUGGESTIONS = [
+  "Where did Black blunder?",
+  "What were the key mistakes?",
+  "What should I have played instead?",
+  "What should I practice after this game?",
 ];
 
 let msgCounter = 0;
 const newMsgId = () => `msg${++msgCounter}`;
 
-export function CoachPanel() {
+export function CoachPanel({ reviewMode = false }: { reviewMode?: boolean }) {
   const node = useCurrentNode();
   const nodes = useGameTree((s) => s.nodes);
   const rootFen = nodes[ROOT_ID].fen;
-  const { messages, shownId, add, update, show, clear } = useCoach();
+  const { messages, shownId, add, update, show, clear, registerVariations, rememberShownVariation } = useCoach();
+  const conversations = useConversationHistory((s) => s.conversations);
+  const activeId = useConversationHistory((s) => s.activeId);
+  const saveActive = useConversationHistory((s) => s.saveActive);
+  const startFresh = useConversationHistory((s) => s.startFresh);
+  const loadConversation = useConversationHistory((s) => s.loadConversation);
+  const removeConversation = useConversationHistory((s) => s.removeConversation);
   const [draft, setDraft] = useState("");
   const [thinkHarder, setThinkHarder] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -43,6 +67,7 @@ export function CoachPanel() {
   const loadProfile = usePlayer((s) => s.load);
   const viewport = useRef<HTMLDivElement>(null);
   const busy = messages.some((m) => m.status === "pending");
+  const historyItems = conversations.filter((c) => c.messages.some((m) => m.status === "ok"));
 
   useEffect(() => {
     loadProfile();
@@ -51,6 +76,13 @@ export function CoachPanel() {
   useEffect(() => {
     viewport.current?.scrollTo({ top: viewport.current.scrollHeight, behavior: "smooth" });
   }, [messages.length, messages.at(-1)?.status]);
+
+  // Keep the active conversation synced with board + messages (skip in-flight coach replies).
+  useEffect(() => {
+    if (busy) return;
+    if (!messages.some((m) => m.status === "ok")) return;
+    saveActive();
+  }, [messages, busy, saveActive, nodes, node.id]);
 
   const where = (nodeId: string) => {
     const n = nodes[nodeId];
@@ -63,6 +95,7 @@ export function CoachPanel() {
     const q = question.trim();
     if (!q || busy) return;
     setDraft("");
+    const tree = useGameTree.getState();
     const key = positionKey(node.position);
     const history = messages
       .filter((m) => m.status === "ok")
@@ -82,7 +115,38 @@ export function CoachPanel() {
         session_id: sessionId(),
         // The side at the bottom of the board is the player's side.
         player_color: useSettings.getState().orientation,
+        workspace: {
+          game_version: tree.gameVersion,
+          current_node_id: node.id,
+          current_ply: node.ply,
+          path_length: Math.max(0, pathTo(tree.nodes, node.id).length - 1),
+        },
+        explanation_id: useGameExplanations.getState().explanationId,
+        ...(reviewMode
+          ? {
+              review_session_id: useReviewSession.getState().sessionId,
+              review_perspective: useReviewSession.getState().perspective,
+              review_stage: "interactive" as const,
+            }
+          : {}),
       });
+      registerVariations(res.lines);
+      const known = useCoach.getState().knownVariations;
+      const applied = applyWorkspaceActions(res.workspace_actions, res.lines ?? [], known);
+      for (const r of applied) {
+        if (r.ok && r.action.type === "show_line" && (r.action.variation_id || r.action.line?.variation_id)) {
+          rememberShownVariation(r.action.variation_id || r.action.line?.variation_id || null);
+        }
+      }
+      // Game Review: locating blunders / key moments should jump the board to the first match.
+      let jumped = workspaceDidNavigate(applied) ? useGameTree.getState().nodes[useGameTree.getState().currentId] : null;
+      if (reviewMode && !jumped) {
+        jumped =
+          navigateReviewMomentFromQuestion(q, {
+            playerColor: useSettings.getState().orientation,
+          }) ?? null;
+      }
+      const at = jumped ? nodeSnapshot(jumped) : null;
       update(id, {
         status: "ok",
         text: res.answer,
@@ -93,6 +157,8 @@ export function CoachPanel() {
         model: res.model,
         tier: res.tier,
         usage: res.usage,
+        workspaceFeedback: applied.map((r) => ({ ok: r.ok, message: r.message })),
+        ...(at ? { nodeId: at.nodeId, fen: at.fen, positionKey: at.positionKey } : {}),
       });
       if (res.annotations.arrows.length || res.annotations.highlights.length) show(id);
       loadProfile(); // the answer may have added a mistake or a session
@@ -113,13 +179,14 @@ export function CoachPanel() {
         <Stack gap="sm" p="xs">
           {messages.length === 0 && (
             <Stack gap="xs" mt="md">
-              <Text fw={600}>Ask your coach about this position</Text>
+              <Text fw={600}>{reviewMode ? "Ask about this reviewed game" : "Ask your coach about this position"}</Text>
               <Text size="sm" c="dimmed">
-                Answers are grounded in the chess service, and every chess claim is checked by <code>/v1/verify</code> before you see
-                it.
+                {reviewMode
+                  ? "Navigate any move, explore alternatives, and ask why decisions mattered. Stockfish above stays live."
+                  : "Get grounded coaching on plans, tactics, and openings. Ask to move the board or replay a variation you discussed."}
               </Text>
               <Group gap={6} mt={4}>
-                {SUGGESTIONS.map((s) => (
+                {(reviewMode ? REVIEW_SUGGESTIONS : SUGGESTIONS).map((s) => (
                   <Button key={s} size="compact-sm" variant="light" radius="xl" onClick={() => send(s)}>
                     {s}
                   </Button>
@@ -177,13 +244,85 @@ export function CoachPanel() {
                 {profile ? `${cap(profile.level)} · ${profile.explanation_depth}` : "Profile"}
               </Button>
             </Tooltip>
+            <Menu shadow="md" width={320} position="top-end" withinPortal>
+              <Menu.Target>
+                <Tooltip label="Previous conversations (each keeps its board notation)">
+                  <ActionIcon
+                    variant="transparent"
+                    color="gray"
+                    size="md"
+                    aria-label="Conversation history"
+                    className="conversation-history-btn"
+                  >
+                    <IconHistory size={20} stroke={1.5} color="var(--mantine-color-gray-2)" />
+                  </ActionIcon>
+                </Tooltip>
+              </Menu.Target>
+              <Menu.Dropdown>
+                <Menu.Label>Conversations</Menu.Label>
+                {historyItems.length === 0 && (
+                  <Menu.Item disabled>No saved conversations yet</Menu.Item>
+                )}
+                {historyItems.map((c) => (
+                  <Menu.Item
+                    key={c.id}
+                    onClick={() => {
+                      useLinePlayer.getState().close();
+                      useGameAnalysis.getState().clear();
+                      useUi.getState().set({ hoverShapes: [] });
+                      loadConversation(c.id);
+                    }}
+                    rightSection={
+                      activeId === c.id ? (
+                        <Badge size="xs" variant="light">
+                          open
+                        </Badge>
+                      ) : (
+                        <ActionIcon
+                          size="xs"
+                          variant="subtle"
+                          color="gray"
+                          aria-label="Delete conversation"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            removeConversation(c.id);
+                            if (activeId === c.id) clear();
+                          }}
+                        >
+                          <IconTrash size={12} />
+                        </ActionIcon>
+                      )
+                    }
+                  >
+                    <Stack gap={0} maw={220}>
+                      <Text size="xs" fw={600} truncate>
+                        {c.title}
+                      </Text>
+                      <Text size="xs" c="dimmed" truncate>
+                        {c.moveCount} moves · {new Date(c.updatedAt).toLocaleString()}
+                      </Text>
+                    </Stack>
+                  </Menu.Item>
+                ))}
+                <Menu.Divider />
+                <Menu.Item
+                  onClick={() => {
+                    startFresh();
+                  }}
+                >
+                  New conversation (same board)
+                </Menu.Item>
+              </Menu.Dropdown>
+            </Menu>
           </Group>
         </Group>
         <Textarea
-          placeholder="Ask about the position… (Enter to send, Shift+Enter for a new line)"
+          className="coach-input"
+          placeholder="Ask about the position…"
+          description="Enter to send · Shift+Enter for a new line"
           autosize
-          minRows={1}
-          maxRows={5}
+          minRows={2}
+          maxRows={6}
           maxLength={4000}
           value={draft}
           onChange={(e) => setDraft(e.currentTarget.value)}
@@ -193,12 +332,17 @@ export function CoachPanel() {
               send(draft);
             }
           }}
-          rightSectionWidth={70}
+          rightSectionWidth={72}
           rightSection={
             <Group gap={2} wrap="nowrap">
               {messages.length > 0 && (
-                <Tooltip label="Clear conversation">
-                  <ActionIcon variant="subtle" color="gray" onClick={clear} aria-label="Clear conversation">
+                <Tooltip label="Clear conversation (kept in history)">
+                  <ActionIcon
+                    variant="subtle"
+                    color="gray"
+                    onClick={() => startFresh()}
+                    aria-label="Clear conversation"
+                  >
                     <IconTrash size={16} />
                   </ActionIcon>
                 </Tooltip>
@@ -262,27 +406,50 @@ function Message({
     );
   }
   const hasShapes = !!m.annotations && (m.annotations.arrows.length > 0 || m.annotations.highlights.length > 0);
+  const [techOpen, setTechOpen] = useState(false);
   return (
     <Box className="msg msg-coach">
-      <Text size="sm" style={{ whiteSpace: "pre-wrap" }}>
-        {m.text}
-      </Text>
+      <SafeMarkdown text={m.text} />
+      {m.workspaceFeedback && m.workspaceFeedback.length > 0 && (
+        <Stack gap={4} mt={6}>
+          {m.workspaceFeedback.map((f, i) => (
+            <Text key={i} size="xs" c={f.ok ? "teal" : "orange"} className="workspace-feedback">
+              {f.ok ? "Board: " : "Board action failed: "}
+              {f.message}
+            </Text>
+          ))}
+        </Stack>
+      )}
       {m.lines && m.lines.length > 0 && <Lines lines={m.lines} onPlay={onPlay} />}
       {m.claims && m.claims.length > 0 && <Claims claims={m.claims} />}
       <Group gap={6} mt={6} justify="space-between">
-        <Group gap={4}>
+        <UnstyledButton className="tech-toggle" onClick={() => setTechOpen((o) => !o)} aria-expanded={techOpen}>
+          <Group gap={4}>
+            {techOpen ? <IconChevronDown size={12} /> : <IconChevronRight size={12} />}
+            <Text size="xs" c="dimmed">
+              Technical details
+            </Text>
+          </Group>
+        </UnstyledButton>
+        {hasShapes && (
+          <Tooltip label={here ? (shown ? "Hide coach arrows" : "Show coach arrows") : `Go to the position (${where})`}>
+            <ActionIcon size="sm" variant={shown && here ? "light" : "subtle"} onClick={here ? onToggleShow : onJump} aria-label="Toggle arrows">
+              {shown && here ? <IconEye size={14} /> : <IconEyeOff size={14} />}
+            </ActionIcon>
+          </Tooltip>
+        )}
+      </Group>
+      <Collapse expanded={techOpen}>
+        <Group gap={4} mt={6} className="tech-details">
           {m.tier && (
-            <Tooltip
-              label={
-                m.usage
-                  ? `${m.usage.llm_calls} model call(s) · ${m.usage.input_tokens.toLocaleString()} in (${m.usage.cached_tokens.toLocaleString()} cached) · ${m.usage.output_tokens.toLocaleString()} out (${m.usage.reasoning_tokens.toLocaleString()} reasoning)`
-                  : m.model
-              }
-            >
-              <Badge size="xs" variant="light" color={m.tier === "deep" ? "violet" : m.tier === "fallback" ? "orange" : "blue"}>
-                {m.tier} · {m.model}
-              </Badge>
-            </Tooltip>
+            <Badge size="xs" variant="light" color={m.tier === "deep" ? "violet" : m.tier === "fallback" ? "orange" : "blue"}>
+              {m.tier} · {m.model}
+            </Badge>
+          )}
+          {m.usage && (
+            <Text size="xs" c="dimmed">
+              {m.usage.llm_calls} call(s) · {m.usage.input_tokens.toLocaleString()} in · {m.usage.output_tokens.toLocaleString()} out
+            </Text>
           )}
           {m.toolsUsed?.map((t) => (
             <Badge key={t} size="xs" variant="outline" color="gray">
@@ -290,14 +457,7 @@ function Message({
             </Badge>
           ))}
         </Group>
-        {hasShapes && (
-          <Tooltip label={here ? (shown ? "Hide arrows" : "Show arrows on board") : `Go to the position (${where})`}>
-            <ActionIcon size="sm" variant={shown && here ? "light" : "subtle"} onClick={here ? onToggleShow : onJump} aria-label="Toggle arrows">
-              {shown && here ? <IconEye size={14} /> : <IconEyeOff size={14} />}
-            </ActionIcon>
-          </Tooltip>
-        )}
-      </Group>
+      </Collapse>
     </Box>
   );
 }

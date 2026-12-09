@@ -1,0 +1,58 @@
+{
+  "id": "s3_e438d36ecd",
+  "system": "A",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering h4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk1nr/pppp1p1p/2n5/4p1p1/1bB1P3/P4NP1/1PPP1P1P/RNB1K1QR w kq - 5 9"
+  },
+  "ground_truth": {
+    "best_san": "axb4",
+    "best_uci": "a3b4",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "h4",
+    "played_uci": "h2h4",
+    "ref_cp": [
+      343,
+      129
+    ],
+    "ref_gap_expected": 0.16297,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 56458.0,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 259,
+    "cached_tokens": 0,
+    "output_tokens": 8662,
+    "reasoning_tokens": 8534,
+    "calls": 1,
+    "cost_usd": 0.004357
+  },
+  "error": null,
+  "answer": "I can\u2019t verify your engine\u2019s exact ranking here, but I\u2019d expect 9.Nc3 to be preferred: it develops and blocks the bishop\u2019s diagonal toward your king, making the d-pawn free to advance with d4. 9.h4 is playable, but it doesn\u2019t address that central issue, and Black can answer 9...g4, gaining a tempo on your knight at f3. Don\u2019t assume h4 simply wins the g5-pawn; it\u2019s a slower flank plan, while Nc3 prepares to challenge the center.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

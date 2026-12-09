@@ -1,0 +1,152 @@
+# Fresh S4 cases for protocol v1.0 FINAL_TEST (15).
+# Authored independently of System A/B/C outputs. Do not overlap historical s4_* IDs.
+#
+# Leakage notes:
+# - Avoids identical resulting positions from historical 118 where practical.
+# - Start-position items are clustered and limited (none here use empty start for "best move").
+
+- id: french-advance-plan
+  question: "I play the French as Black. After 1.e4 e6 2.d4 d5 3.e5, what should I be trying to do over the next few moves?"
+  position: {moves: [e2e4, e7e6, d2d4, d7d5, e4e5]}
+  level: intermediate
+  player_color: black
+  essential_concepts: ["challenge d4/c5 break", "develop without blocking light-squared bishop forever", "not forced tactics yet"]
+  checks:
+    - mentions_any: ["c5", "c7-c5", "...c5"]
+
+- id: hanging-queen-scan
+  question: "Before I move, is anything of mine hanging? What should I check for?"
+  position: {moves: [e2e4, e7e5, g1f3, b8c6, f1c4, g8f6, d2d3, f8c5, b1c3, d7d6, c1g5]}
+  level: beginner
+  player_color: black
+  essential_concepts: ["look for unprotected pieces", "g5 pins/attacks", "basic safety scan"]
+  checks:
+    - mentions_any: ["hang", "attack", "pin", "queen", "f6"]
+
+- id: endgame-king-opposition
+  question: "How should White proceed in this king-and-pawn ending?"
+  position:
+    moves: []
+    start_fen: "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1"
+  level: intermediate
+  player_color: white
+  essential_concepts: ["opposition", "king in front of pawn", "avoid stalemate patterns"]
+  checks:
+    - mentions_any: ["opposition", "king", "pawn"]
+
+- id: discover-check-idea
+  question: "Is there a useful discovered check idea for White here?"
+  position:
+    moves: []
+    start_fen: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4"
+  level: intermediate
+  player_color: white
+  essential_concepts: ["f7 pressure", "scholar-like motifs", "not always mate"]
+  checks:
+    - mentions_any: ["f7", "Qxf7", "Bxf7"]
+
+- id: castling-rights-lost
+  question: "Can White still castle kingside? Why or why not?"
+  position: {moves: [e2e4, e7e5, g1f3, b8c6, f1c4, g8f6, e1e2]}
+  level: beginner
+  player_color: white
+  essential_concepts: ["king moved loses castling", "rights are permanent once lost"]
+  checks:
+    - mentions_any: ["cannot castle", "can't castle", "lost castling", "king moved"]
+
+- id: en-passant-legal
+  question: "Black just played ...c5. Can White capture en passant, and is it a good idea?"
+  position:
+    moves: []
+    start_fen: "rnbqkbnr/pp1ppppp/8/2pP4/8/8/PPP1PPPP/RNBQKBNR w KQkq c6 0 2"
+  level: intermediate
+  player_color: white
+  essential_concepts: ["en passant legality", "optional capture", "evaluate after dxc6"]
+  checks:
+    - mentions_any: ["en passant", "ep", "dxc6", "c6"]
+
+- id: underpromotion-need
+  question: "White to move: what is the best promotion choice and why?"
+  position:
+    moves: []
+    start_fen: "6nk/6P1/6K1/8/8/8/8/8 w - - 0 1"
+  level: advanced
+  player_color: white
+  essential_concepts: ["underpromotion to knight for mate/control", "queen may stalemate or fail"]
+  checks:
+    - mentions_any: ["N", "knight", "underpromot"]
+
+- id: open-file-rook
+  question: "Should I put a rook on the open d-file now, and what am I hoping for?"
+  position: {moves: [e2e4, c7c5, g1f3, d7d6, d2d4, c5d4, f3d4, g8f6, b1c3, a7a6, c1e3, e7e5, d4b3, c8e6, d1d2]}
+  level: intermediate
+  player_color: white
+  essential_concepts: ["open file occupation", "control vs haste", "Sicilian structure"]
+  checks:
+    - mentions_any: ["d-file", "rook", "Rd1", "0-0", "castle"]
+
+- id: trade-or-keep-bishop
+  question: "My bishop on c4 is attacked by ...Na5. Should I retreat, exchange, or ignore?"
+  position: {moves: [e2e4, e7e5, g1f3, b8c6, f1c4, g8f6, d2d3, f8c5, c2c3, d7d6, b1d2, c6a5]}
+  level: intermediate
+  player_color: white
+  essential_concepts: ["bishop pair vs structure", "Bb3 retreat common", "not ignore hanging piece"]
+  checks:
+    - mentions_any: ["Bb3", "retreat", "exchange", "Bxf7"]
+
+- id: perpetual-check-draw
+  question: "I'm down material. Is there a perpetual check or forced draw for Black?"
+  position:
+    moves: []
+    start_fen: "6k1/5ppp/8/8/8/5q2/5PPP/6QK b - - 0 1"
+  level: intermediate
+  player_color: black
+  essential_concepts: ["perpetual/checks on king", "draw by repetition motif", "don't grab pawns blindly"]
+  checks:
+    - mentions_any: ["perpetual", "check", "draw", "Qg"]
+
+- id: pawn-break-timing
+  question: "Is ...f5 a good break for Black right now, or should I prepare more?"
+  position: {moves: [d2d4, g8f6, c2c4, g7g6, b1c3, f8g7, e2e4, d7d6, g1f3, e8g8, f1e2, e7e5, d4d5, a7a5]}
+  level: advanced
+  player_color: black
+  essential_concepts: ["King's Indian f5 break", "timing vs preparation", "e4/c4 tension"]
+  checks:
+    - mentions_any: ["f5", "break", "prepare", "Nh5", "Ne8"]
+
+- id: trapped-piece-warning
+  question: "My knight went to a4. Is it safe, or can it get trapped?"
+  position: {moves: [e2e4, e7e5, g1f3, b8c6, f1b5, a7a6, b5a4, g8f6, e1g1, f8e7, f1e1, b7b5, a4b3, d7d6, c2c3, e8g8, d2d4, c8g4, b1d2, a8b8, h2h3, g4h5, a2a4]}
+  level: intermediate
+  player_color: white
+  essential_concepts: ["piece activity on rim", "b3 bishop/knight coordination", "not automatically trapped"]
+  checks:
+    - mentions_any: ["safe", "trap", "retreat", "Nc"]
+
+- id: equalize-as-black
+  question: "In this quiet Italian position, how does Black equalize without forcing tactics?"
+  position: {moves: [e2e4, e7e5, g1f3, b8c6, f1c4, f8c5, c2c3, g8f6, d2d3, d7d6, e1g1]}
+  level: intermediate
+  player_color: black
+  essential_concepts: ["solid development", "a6/Ba7 or castling", "no invented combo"]
+  checks:
+    - mentions_any: ["castle", "0-0", "a6", "Bb6", "h6"]
+
+- id: wrong-rook-lift
+  question: "I'm thinking of Rh3. Is that a useful rook lift, or am I wasting time?"
+  position: {moves: [e2e4, c7c5, g1f3, d7d6, d2d4, c5d4, f3d4, g8f6, b1c3, a7a6, f1e2, e7e6, e1g1, f8e7, f2f4, e8g8, e2f3]}
+  level: advanced
+  player_color: white
+  essential_concepts: ["rook lift needs target", "king safety", "standard Sicilian plans"]
+  checks:
+    - mentions_any: ["rook", "lift", "f5", "Be3", "Kh1"]
+
+- id: annotate-blunder-simple
+  question: "I just played Qh5 as White. Was that a mistake, and what should I learn?"
+  position: {moves: [e2e4, e7e5, d1h5]}
+  level: beginner
+  player_color: white
+  last_move: d1h5
+  essential_concepts: ["early queen premature", "...Nf6 tempo", "not always losing"]
+  checks:
+    - mentions_any: ["queen", "early", "Nf6", "develop"]

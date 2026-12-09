@@ -1,0 +1,54 @@
+{
+  "id": "s1_f1242c90a5",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Rxf7+.",
+  "position": {
+    "moves": [],
+    "start_fen": "5r2/1R3pk1/4p1p1/R1N4p/P6P/1P3rP1/8/3n2K1 w - - 2 40"
+  },
+  "ground_truth": {
+    "contrast_uci": "b7f7",
+    "expected_san": "Nxe6+",
+    "expected_uci": "c5e6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "c5e6",
+      "g7g8",
+      "e6f8"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 38614.5,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 247,
+    "cached_tokens": 0,
+    "output_tokens": 5574,
+    "reasoning_tokens": 5439,
+    "calls": 1,
+    "cost_usd": 0.002812
+  },
+  "error": null,
+  "answer": "Play 1. Nxe6+! The knight checks the king and attacks the rook on f8; after 1...Kf6, 2. Nxf8 wins that rook outright, since the king on f6 blocks its own rook\u2019s path to recapture. If Black moves the king elsewhere, ...Rxf8 can recapture the knight, but White has still traded a knight for a rook. By contrast, 1. Rxf7+? Kxf7 simply lets the king take the rook: f7 isn\u2019t protected by White\u2019s knight or other rook.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

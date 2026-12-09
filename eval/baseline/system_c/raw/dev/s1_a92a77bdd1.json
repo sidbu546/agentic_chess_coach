@@ -1,0 +1,307 @@
+{
+  "id": "s1_a92a77bdd1",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Rxb5.",
+  "position": {
+    "moves": [],
+    "start_fen": "1r1r2k1/p4ppp/4p3/Pq2P3/5P2/2p5/3Q1KPP/1RR5 w - - 0 26"
+  },
+  "ground_truth": {
+    "contrast_uci": "b1b5",
+    "expected_san": "Qxd8+",
+    "expected_uci": "d2d8",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d2d8",
+      "b8d8",
+      "b1b5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 21920.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.74
+    },
+    {
+      "kind": "analyze",
+      "ms": 73.38,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 123723,
+      "engine_time_ms": 69,
+      "best_uci": "d2d8"
+    },
+    {
+      "kind": "move",
+      "ms": 4.67
+    },
+    {
+      "kind": "move",
+      "ms": 3.61
+    },
+    {
+      "kind": "move",
+      "ms": 3.62
+    },
+    {
+      "kind": "position",
+      "ms": 2.89
+    },
+    {
+      "kind": "analyze",
+      "ms": 67.2,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 22864,
+      "engine_time_ms": 8,
+      "best_uci": "d8d2"
+    },
+    {
+      "kind": "review-move",
+      "ms": 204.41,
+      "move": "b1b5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.684038
+    },
+    {
+      "kind": "move",
+      "ms": 4.7
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "position",
+      "ms": 2.72
+    },
+    {
+      "kind": "analyze",
+      "ms": 25.65,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 42825,
+      "engine_time_ms": 23,
+      "best_uci": "f2f3"
+    },
+    {
+      "kind": "move",
+      "ms": 3.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 2.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "position",
+      "ms": 2.02
+    },
+    {
+      "kind": "analyze",
+      "ms": 16.88,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 25000,
+      "engine_time_ms": 14,
+      "best_uci": "c1c3"
+    },
+    {
+      "kind": "move",
+      "ms": 1.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "verify",
+      "ms": 119.88,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 387.5,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 204.41,
+      "move": "b1b5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.684038
+    }
+  ],
+  "error": null,
+  "answer": "The strongest move is 26. Qxd8+! The order matters: after 26...Rxd8, 27. Rxb5 removes Black\u2019s queen, leaving White a rook ahead for a pawn. By contrast, 26. Rxb5? allows 26...Rxd2+!, taking your queen with check; after 27. Kf3 Rxb5, Black has won both your queen and rook.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The strongest move is 26. Qxd8+.",
+      "checked": "Qxd8+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 531 cp, d2d8 531 cp (mover's view)"
+      }
+    },
+    {
+      "text": "26. Qxd8+ Rxd8 27. Rxb5 is a legal line.",
+      "checked": "the moves Qxd8+ Rxd8 Rxb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "Qxd8+ is meaningfully better than Rxb5.",
+      "checked": "Qxd8+ scores better than Rxb5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "d2d8: 502 cp, b1b5: -571 cp (mover's view)"
+      }
+    },
+    {
+      "text": "26. Rxb5 Rxd2+ 27. Kf3 Rxb5 is a legal line.",
+      "checked": "the moves Rxb5 Rxd2+ Kf3 Rxb5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "26. Rxb5 Rxd2+ 27. Kf3 Rxb5 is a legal line.",
+      "sans": [
+        "Rxb5",
+        "Rxd2+",
+        "Kf3",
+        "Rxb5"
+      ],
+      "ucis": [
+        "b1b5",
+        "d8d2",
+        "f2f3",
+        "b8b5"
+      ]
+    },
+    {
+      "title": "26. Qxd8+ Rxd8 27. Rxb5 is a legal line.",
+      "sans": [
+        "Qxd8+",
+        "Rxd8",
+        "Rxb5"
+      ],
+      "ucis": [
+        "d2d8",
+        "b8d8",
+        "b1b5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 24975,
+    "cached_tokens": 20980,
+    "output_tokens": 2371,
+    "reasoning_tokens": 1677,
+    "llm_calls": 5,
+    "cost_usd": 0.001795
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 555.0,
+  "approx_model_ms": 21365.0
+}

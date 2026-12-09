@@ -1,0 +1,202 @@
+{
+  "id": "s4_threefold",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "Is this game a draw?",
+  "position": {
+    "moves": [
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8",
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "repetition",
+          "threefold",
+          "repeated"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 0,
+    "teammate_id": "threefold"
+  },
+  "level": "intermediate",
+  "total_ms": 4708.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "position",
+      "ms": 6.18
+    },
+    {
+      "kind": "position",
+      "ms": 4.42
+    },
+    {
+      "kind": "position",
+      "ms": 4.14
+    },
+    {
+      "kind": "position",
+      "ms": 3.63
+    },
+    {
+      "kind": "position",
+      "ms": 3.44
+    },
+    {
+      "kind": "position",
+      "ms": 3.12
+    },
+    {
+      "kind": "position",
+      "ms": 3.17
+    },
+    {
+      "kind": "position",
+      "ms": 3.2
+    },
+    {
+      "kind": "position",
+      "ms": 2.86
+    },
+    {
+      "kind": "compare",
+      "ms": 37.78,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 80.95,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 64.64,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 55.95,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 51.94,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 47.52,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 55.76,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "compare",
+      "ms": 35.29,
+      "limits": {
+        "depth": 12
+      },
+      "n_moves": 1
+    }
+  ],
+  "engine_search_count": 8,
+  "engine_wall_ms": 429.8,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "answer": "The game is not automatically a draw, but White can claim a draw now by threefold repetition: this position has occurred three times. If neither player claims it, the game continues.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_game"
+  ],
+  "tools_used": [
+    "position",
+    "compare"
+  ],
+  "claims": [],
+  "lines": [],
+  "usage": {
+    "input_tokens": 6968,
+    "cached_tokens": 6394,
+    "output_tokens": 173,
+    "reasoning_tokens": 92,
+    "llm_calls": 2,
+    "cost_usd": 0.000208
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 480.1,
+  "approx_model_ms": 4228.8
+}

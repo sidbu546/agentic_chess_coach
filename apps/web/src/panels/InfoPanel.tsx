@@ -1,13 +1,58 @@
 import { ActionIcon, Badge, CopyButton, Group, ScrollArea, Stack, Table, Text, TextInput, Tooltip } from "@mantine/core";
 import { IconCheck, IconCopy, IconRefresh } from "@tabler/icons-react";
-import { useState } from "react";
-import { CHESS_API_URL, chessApi } from "@/api/chessApi";
-import { useQuery } from "@/api/useQuery";
+import { useCallback, useEffect, useState } from "react";
+import { CHESS_API_URL, chessApi, type WithSource } from "@/api/chessApi";
+import type { HealthResponse } from "@schema";
 import { COACH_API_URL } from "@/coach/coachApi";
 import { useCurrentNode, useGameTree } from "@/state/gameTree";
 
-export function useHealth(nonce = 0) {
-  return useQuery(`health:${nonce}`, () => chessApi.health());
+type HealthState = {
+  data: WithSource<HealthResponse> | undefined;
+  error: unknown;
+  loading: boolean;
+};
+
+/** Poll chess-api health so the rail recovers without a full page refresh. */
+export function useHealth(nonce = 0): HealthState {
+  const [state, setState] = useState<HealthState>({ data: undefined, error: undefined, loading: true });
+
+  const refresh = useCallback(async () => {
+    try {
+      const data = await chessApi.health();
+      setState({ data, error: undefined, loading: false });
+    } catch (error) {
+      setState({ data: undefined, error, loading: false });
+    }
+  }, []);
+
+  useEffect(() => {
+    let live = true;
+    setState((s) => ({ ...s, loading: !s.data }));
+    void (async () => {
+      try {
+        const data = await chessApi.health();
+        if (live) setState({ data, error: undefined, loading: false });
+      } catch (error) {
+        if (live) setState({ data: undefined, error, loading: false });
+      }
+    })();
+    const id = window.setInterval(() => {
+      void refresh();
+    }, 4000);
+    const onFocus = () => {
+      void refresh();
+    };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
+    return () => {
+      live = false;
+      window.clearInterval(id);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
+    };
+  }, [nonce, refresh]);
+
+  return state;
 }
 
 export function InfoPanel() {

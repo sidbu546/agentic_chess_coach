@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "knightlife.feedback.v1",
+  "title": "Human feedback record v1.0",
+  "description": "Immutable raw human evaluation / feedback record. Learning pipelines consume copies; never mutate raw.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "rubric_version",
+    "rater_id",
+    "case_id",
+    "dataset_version",
+    "dataset_role",
+    "system_left_slot",
+    "system_right_slot",
+    "display_order",
+    "scores",
+    "preference",
+    "submitted_at",
+    "learning_eligible"
+  ],
+  "properties": {
+    "schema_version": { "const": "feedback_v1.0" },
+    "rubric_version": { "const": "human_rubric_v1.0" },
+    "rater_id": { "type": "string" },
+    "rater_chess_experience": { "type": ["string", "null"] },
+    "case_id": { "type": "string" },
+    "dataset_version": { "type": "string" },
+    "dataset_role": {
+      "type": "string",
+      "enum": [
+        "DEVELOPMENT",
+        "HUMAN_FEEDBACK_LEARNING",
+        "VALIDATION",
+        "FINAL_TEST",
+        "HISTORICAL_TEST"
+      ]
+    },
+    "experiment_id": { "type": "string" },
+    "run_ids": {
+      "type": "object",
+      "properties": {
+        "answer_A": { "type": "string" },
+        "answer_B": { "type": "string" }
+      }
+    },
+    "system_left_slot": {
+      "type": "string",
+      "description": "Blind display slot A — sealed mapping maps to system id offline"
+    },
+    "system_right_slot": { "type": "string" },
+    "display_order": {
+      "type": "object",
+      "properties": {
+        "case_index": { "type": "integer" },
+        "answer_swap": { "type": "boolean" }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "required": ["A", "B"],
+      "properties": {
+        "A": { "$ref": "#/$defs/answerScores" },
+        "B": { "$ref": "#/$defs/answerScores" }
+      }
+    },
+    "preference": {
+      "type": "string",
+      "enum": ["A_preferred", "B_preferred", "tie", "unable_to_judge"]
+    },
+    "preference_reason": { "type": ["string", "null"] },
+    "ideal_reasoning": { "type": ["string", "null"] },
+    "rater_confidence": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "qualitative": {
+      "type": "object",
+      "properties": {
+        "A": { "$ref": "#/$defs/qualitative" },
+        "B": { "$ref": "#/$defs/qualitative" }
+      }
+    },
+    "submitted_at": { "type": "string", "format": "date-time" },
+    "learning_eligible": {
+      "type": "boolean",
+      "description": "False for FINAL_TEST and HISTORICAL_TEST confirmatory ratings"
+    },
+    "immutable": { "const": true }
+  },
+  "$defs": {
+    "metricValue": {
+      "oneOf": [
+        { "type": "integer", "minimum": 1, "maximum": 5 },
+        { "type": "string", "enum": ["NOT_APPLICABLE", "UNABLE_TO_JUDGE"] }
+      ]
+    },
+    "answerScores": {
+      "type": "object",
+      "required": ["CC", "EG", "CIC", "QR", "PV", "PLA", "critical_error", "acceptable"],
+      "properties": {
+        "CC": { "$ref": "#/$defs/metricValue" },
+        "EG": { "$ref": "#/$defs/metricValue" },
+        "CIC": { "$ref": "#/$defs/metricValue" },
+        "QR": { "$ref": "#/$defs/metricValue" },
+        "PV": { "$ref": "#/$defs/metricValue" },
+        "PLA": { "$ref": "#/$defs/metricValue" },
+        "critical_error": { "type": ["boolean", "null"] },
+        "acceptable": { "type": ["boolean", "null"] },
+        "uncertainty_notes": { "type": ["string", "null"] }
+      }
+    },
+    "qualitative": {
+      "type": "object",
+      "properties": {
+        "what_was_good": { "type": ["string", "null"] },
+        "what_was_incorrect": { "type": ["string", "null"] },
+        "what_was_unsupported": { "type": ["string", "null"] },
+        "missing_chess_idea": { "type": ["string", "null"] },
+        "should_have_investigated": { "type": ["string", "null"] },
+        "suggested_correction": { "type": ["string", "null"] },
+        "quoted_spans": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

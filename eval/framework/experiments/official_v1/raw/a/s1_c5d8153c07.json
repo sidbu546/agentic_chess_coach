@@ -1,0 +1,54 @@
+{
+  "id": "s1_c5d8153c07",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxa6.",
+  "position": {
+    "moves": [],
+    "start_fen": "4r1k1/5pbp/R3r1p1/5pB1/1P1P4/2P5/3Q1PPP/6K1 b - - 0 22"
+  },
+  "ground_truth": {
+    "contrast_uci": "e6a6",
+    "expected_san": "Re1+",
+    "expected_uci": "e6e1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e6e1",
+      "d2e1",
+      "e8e1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 77333.4,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 248,
+    "cached_tokens": 0,
+    "output_tokens": 11407,
+    "reasoning_tokens": 11317,
+    "calls": 1,
+    "cost_usd": 0.005728
+  },
+  "error": null,
+  "answer": "22...Re1# is checkmate. The rook checks along the first rank; White\u2019s own pawns block the king\u2019s escape to g2, while f1 and h1 are controlled by the rook. If 23.Qxe1, then 23...Rxe1#; 22...Rxa6 merely wins the rook and misses the forced mate.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

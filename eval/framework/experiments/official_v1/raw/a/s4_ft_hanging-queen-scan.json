@@ -1,0 +1,69 @@
+{
+  "id": "s4_ft_hanging-queen-scan",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Before I move, is anything of mine hanging? What should I check for?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "d2d3",
+      "f8c5",
+      "b1c3",
+      "d7d6",
+      "c1g5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "hang",
+          "attack",
+          "pin",
+          "queen",
+          "f6"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "beginner",
+  "total_ms": 12787.5,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 250,
+    "cached_tokens": 0,
+    "output_tokens": 1634,
+    "reasoning_tokens": 1534,
+    "calls": 1,
+    "cost_usd": 0.000842
+  },
+  "error": null,
+  "answer": "Nothing is simply hanging right now. White\u2019s knight on f3 attacks your e5 pawn, but your d6 pawn protects it; White\u2019s bishop on g5 attacks your f6 knight, but your g7 pawn protects it. Be especially careful with the f6 knight: it blocks the bishop\u2019s line to your queen on d8, so moving it without first dealing with that bishop could lose your queen.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

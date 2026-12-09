@@ -1,0 +1,57 @@
+{
+  "id": "s2_d4b3d6544b",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between d4 and a3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r2q1b1r/1pp1kppp/p2p1n2/n2Bp3/N3P1bP/5N2/PPPP1PPR/R1BQK3 w Q - 8 11"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "d4",
+    "move_a_uci": "d2d4",
+    "move_b_san": "a3",
+    "move_b_uci": "a2a3",
+    "ref_cp": [
+      -68,
+      -73
+    ],
+    "ref_gap_expected": 0.00453,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 43904.2,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 252,
+    "cached_tokens": 0,
+    "output_tokens": 6293,
+    "reasoning_tokens": 6178,
+    "calls": 1,
+    "cost_usd": 0.003172
+  },
+  "error": null,
+  "answer": "Play 11.d4. It is both a central break and a useful defensive move: if Black answers 11...e4, 12.Qd3! clears the diagonal from the bishop on g4 to your queen and unpins Nf3. After 11.a3, your d-pawn still blocks that queen route, so ...e4 would hit the pinned knight with much greater force. So the difference is concrete, not just a choice between a central and a flank plan.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

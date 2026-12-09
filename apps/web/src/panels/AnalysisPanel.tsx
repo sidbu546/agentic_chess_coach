@@ -5,22 +5,29 @@ import { ChessApiError } from "@/api/chessApi";
 import { useAnalysis, usePositionInfo } from "@/api/hooks";
 import { formatScore } from "@/lib/chess";
 import { describeFact } from "@/lib/describe";
-import { factShapes, lineShapes } from "@/lib/shapes";
+import { engineShapes, factShapes, lineShapes } from "@/lib/shapes";
 import { playLine } from "@/state/actions";
 import { moveNumber, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
+import { useSettings } from "@/state/settings";
 import { useUi } from "@/state/ui";
 
 export function AnalysisPanel() {
   const node = useCurrentNode();
   const rootFen = useGameTree((s) => s.nodes[ROOT_ID].fen);
   const { engineOn, multipv, depth, set } = useUi();
+  const showFullPv = useSettings((s) => s.showFullEnginePvArrows);
   const analysis = useAnalysis(node.position);
   const info = usePositionInfo(node.position);
 
   const result = analysis.data?.data;
   const engine = result?.analysis.engine;
   const isMock = engine?.name === "mock" || analysis.data?.source === "fake";
-  const hover = (shapes: ReturnType<typeof lineShapes>) => set({ hoverShapes: shapes });
+  const turn = (node.fen.split(" ")[1] === "b" ? "black" : "white") as "white" | "black";
+  const hoverShapes = (shapes: ReturnType<typeof lineShapes>) => set({ hoverShapes: shapes });
+  const hoverLine = (line: CandidateLine) => {
+    if (showFullPv) set({ hoverShapes: lineShapes(line.pv.map((m) => m.uci)) });
+    else set({ hoverShapes: engineShapes([line], turn) });
+  };
   const unhover = () => set({ hoverShapes: [] });
 
   return (
@@ -75,7 +82,7 @@ export function AnalysisPanel() {
                 line={c}
                 startPly={node.ply}
                 rootFen={rootFen}
-                onHover={() => hover(lineShapes(c.pv.map((m) => m.uci)))}
+                onHover={() => hoverLine(c)}
                 onLeave={unhover}
               />
             ))}
@@ -102,7 +109,7 @@ export function AnalysisPanel() {
               const d = describeFact(f);
               if (!d) return null;
               return (
-                <Box key={i} className="fact-row" onMouseEnter={() => hover(factShapes(f))} onMouseLeave={unhover}>
+                <Box key={i} className="fact-row" onMouseEnter={() => hoverShapes(factShapes(f))} onMouseLeave={unhover}>
                   <Badge size="xs" variant="light" color={factColor(f.kind)} mr={8}>
                     {d.title}
                   </Badge>
@@ -142,9 +149,9 @@ function EngineLine({
 }) {
   const white = line.score.type === "mate" ? line.score.value > 0 : line.score.value >= 0;
   return (
-    <Group className="engine-line" gap={8} wrap="nowrap" onMouseEnter={onHover} onMouseLeave={onLeave}>
+    <Group className="engine-line" gap={8} wrap="nowrap" align="flex-start" onMouseEnter={onHover} onMouseLeave={onLeave}>
       <Box className={`score-chip ${white ? "score-white" : "score-black"}`}>{formatScore(line.score)}</Box>
-      <Text size="sm" className="pv" lineClamp={1}>
+      <Text size="sm" className="pv">
         {line.pv.map((m, i) => {
           const mn = moveNumber(rootFen, startPly + i + 1);
           return (

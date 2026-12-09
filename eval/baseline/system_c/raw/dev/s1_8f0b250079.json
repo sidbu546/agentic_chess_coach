@@ -1,0 +1,435 @@
+{
+  "id": "s1_8f0b250079",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxa6.",
+  "position": {
+    "moves": [],
+    "start_fen": "r2qk2r/1pp2ppp/p2bpnb1/3pn3/3P1BP1/2P1P2P/PP1NBP2/R2QK2R w KQkq - 0 11"
+  },
+  "ground_truth": {
+    "contrast_uci": "e2a6",
+    "expected_san": "dxe5",
+    "expected_uci": "d4e5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d4e5",
+      "d6e5",
+      "f4e5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 39884.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.05
+    },
+    {
+      "kind": "analyze",
+      "ms": 53.57,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 47363,
+      "engine_time_ms": 50,
+      "best_uci": "d4e5"
+    },
+    {
+      "kind": "review-move",
+      "ms": 149.87,
+      "move": "d4e5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 379.18,
+      "move": "e2a6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.678235
+    },
+    {
+      "kind": "move",
+      "ms": 4.03
+    },
+    {
+      "kind": "move",
+      "ms": 2.29
+    },
+    {
+      "kind": "position",
+      "ms": 3.21
+    },
+    {
+      "kind": "analyze",
+      "ms": 32.98,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 23098,
+      "engine_time_ms": 30,
+      "best_uci": "d2f3"
+    },
+    {
+      "kind": "move",
+      "ms": 4.75
+    },
+    {
+      "kind": "move",
+      "ms": 2.44
+    },
+    {
+      "kind": "move",
+      "ms": 2.79
+    },
+    {
+      "kind": "move",
+      "ms": 2.34
+    },
+    {
+      "kind": "position",
+      "ms": 2.8
+    },
+    {
+      "kind": "analyze",
+      "ms": 31.28,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 22495,
+      "engine_time_ms": 28,
+      "best_uci": "f4g3"
+    },
+    {
+      "kind": "move",
+      "ms": 5.09
+    },
+    {
+      "kind": "move",
+      "ms": 2.39
+    },
+    {
+      "kind": "move",
+      "ms": 2.82
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "position",
+      "ms": 2.77
+    },
+    {
+      "kind": "analyze",
+      "ms": 30.74,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 24068,
+      "engine_time_ms": 27,
+      "best_uci": "f3e5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.25
+    },
+    {
+      "kind": "verify",
+      "ms": 98.95,
+      "n_claims": 5
+    },
+    {
+      "kind": "verify",
+      "ms": 1.37,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.15,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.19,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 6,
+  "engine_wall_ms": 677.6,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 149.87,
+      "move": "d4e5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 379.18,
+      "move": "e2a6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.678235
+    }
+  ],
+  "error": null,
+  "answer": "The strongest move is 11. dxe5: take the knight on e5. A representative line is 11. dxe5 Be7 12. exf6 Bxf6, leaving White about two pawns ahead in material. By contrast, 11. Bxa6? allows 11...Nf3+; for example, 12. Nxf3 Rxa6, and White ends up about two pawns down. The practical lesson: deal with the loose knight before grabbing the a-pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The strongest move is 11. dxe5.",
+      "checked": "dxe5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 392 cp, d4e5 392 cp (mover's view)"
+      }
+    },
+    {
+      "text": "take the knight on e5",
+      "checked": "a black knight is on e5",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e5 holds: black knight"
+      }
+    },
+    {
+      "text": "A representative line is 11. dxe5 Be7 12. exf6 Bxf6",
+      "checked": "the moves dxe5 Be7 exf6 Bxf6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "leaving White about two pawns ahead in material",
+      "checked": "after dxe5 Be7 exf6 Bxf6: White is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is 200 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "11. Bxa6 is much worse than 11. dxe5",
+      "checked": "dxe5 scores better than Bxa6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "d4e5: 410 cp, e2a6: -490 cp (mover's view)"
+      }
+    },
+    {
+      "text": "11. Bxa6 Nf3+ 12. Nxf3 Rxa6",
+      "checked": "the moves Bxa6 Nf3+ Nxf3 Rxa6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "11...Nf3+ gives check to White",
+      "checked": "after Bxa6 Nf3+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "White ends up about two pawns down",
+      "checked": "after Bxa6 Nf3+ Nxf3 Rxa6: Black is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c7",
+        "verdict": "supported",
+        "reason": "material balance is -200 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "A representative line is 11. dxe5 Be7 12. exf6 Bxf6",
+      "sans": [
+        "dxe5",
+        "Be7",
+        "exf6",
+        "Bxf6"
+      ],
+      "ucis": [
+        "d4e5",
+        "d6e7",
+        "e5f6",
+        "e7f6"
+      ]
+    },
+    {
+      "title": "11. Bxa6 Nf3+ 12. Nxf3 Rxa6",
+      "sans": [
+        "Bxa6",
+        "Nf3+",
+        "Nxf3",
+        "Rxa6"
+      ],
+      "ucis": [
+        "e2a6",
+        "e5f3",
+        "d2f3",
+        "a8a6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 30809,
+    "cached_tokens": 25901,
+    "output_tokens": 4700,
+    "reasoning_tokens": 3588,
+    "llm_calls": 6,
+    "cost_usd": 0.0031
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 853.4,
+  "approx_model_ms": 39031.1
+}

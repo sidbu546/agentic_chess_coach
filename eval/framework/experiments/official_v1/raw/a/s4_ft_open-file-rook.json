@@ -1,0 +1,73 @@
+{
+  "id": "s4_ft_open-file-rook",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Should I put a rook on the open d-file now, and what am I hoping for?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "c7c5",
+      "g1f3",
+      "d7d6",
+      "d2d4",
+      "c5d4",
+      "f3d4",
+      "g8f6",
+      "b1c3",
+      "a7a6",
+      "c1e3",
+      "e7e5",
+      "d4b3",
+      "c8e6",
+      "d1d2"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "d-file",
+          "rook",
+          "Rd1",
+          "0-0",
+          "castle"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 19905.5,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 247,
+    "cached_tokens": 0,
+    "output_tokens": 2825,
+    "reasoning_tokens": 2695,
+    "calls": 1,
+    "cost_usd": 0.001437
+  },
+  "error": null,
+  "answer": "Not yet\u2014and you can\u2019t play ...Rd8 now: your queen occupies d8, and your a8-rook is blocked by the knight on b8. The d-file isn\u2019t open; your pawn on d6 blocks it, so it\u2019s currently semi-open for White. A rook behind the d-pawn could support a central ...d5 break, and might later pressure White\u2019s queen on d2 if the pawn is exchanged or cleared, but it won\u2019t attack her through d6. Finish developing and castle before spending time arranging a rook on d-file.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

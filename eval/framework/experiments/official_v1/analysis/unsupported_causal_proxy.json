@@ -1,0 +1,43 @@
+{
+  "n_s2_s3": 12,
+  "systems": {
+    "B": {
+      "n": 12,
+      "eg_le2_count": 1,
+      "eg_le2_rate": 0.08333333333333333,
+      "critical_error_count": 8,
+      "critical_error_rate": 0.6666666666666666,
+      "unsupported_proxy_count": 8,
+      "unsupported_proxy_rate": 0.6666666666666666,
+      "flagged_ids": [
+        "s3_77853fd724",
+        "s2_0eb8fda073",
+        "s3_52d2e3c5c7",
+        "s3_e21a675f80",
+        "s2_8401e8f9f5",
+        "s3_3c2fd64f50",
+        "s3_89ce130c99",
+        "s3_126d3eb7d3"
+      ],
+      "definition": "EG<=2 OR critical_error on S2\u222aS3 human subset (proxy for unsupported causal / serious grounding failure)"
+    },
+    "C": {
+      "n": 12,
+      "eg_le2_count": 2,
+      "eg_le2_rate": 0.16666666666666666,
+      "critical_error_count": 4,
+      "critical_error_rate": 0.3333333333333333,
+      "unsupported_proxy_count": 4,
+      "unsupported_proxy_rate": 0.3333333333333333,
+      "flagged_ids": [
+        "s2_0eb8fda073",
+        "s3_3c2fd64f50",
+        "s3_89ce130c99",
+        "s2_72fd099146"
+      ],
+      "definition": "EG<=2 OR critical_error on S2\u222aS3 human subset (proxy for unsupported causal / serious grounding failure)"
+    }
+  },
+  "relative_reduction": 0.5,
+  "absolute_reduction": 0.3333333333333333
+}

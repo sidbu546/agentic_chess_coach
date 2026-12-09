@@ -1,0 +1,252 @@
+{
+  "id": "s4_ft_discover-check-idea",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Is there a useful discovered check idea for White here?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "f7",
+          "Qxf7",
+          "Bxf7"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 23394.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 3.07
+    },
+    {
+      "kind": "analyze",
+      "ms": 4.88,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 36254,
+      "engine_time_ms": 37,
+      "best_uci": "h5f7"
+    },
+    {
+      "kind": "move",
+      "ms": 5.3
+    },
+    {
+      "kind": "position",
+      "ms": 2.98
+    },
+    {
+      "kind": "analyze",
+      "ms": 19.91,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 19539,
+      "engine_time_ms": 17,
+      "best_uci": "e8e7"
+    },
+    {
+      "kind": "move",
+      "ms": 6.04
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "verify",
+      "ms": 2.64,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 2.05,
+      "n_claims": 2
+    },
+    {
+      "kind": "move",
+      "ms": 3.83
+    },
+    {
+      "kind": "position",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "verify",
+      "ms": 2.53,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.96,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 24.8,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "The useful motif is the queen\u2019s line toward e8, but there\u2019s no need for a discovered check: 4. Qxf7# is mate. 4. Bxf7+ is a bishop check, not a discovered check\u2014the bishop lands on f7 and still blocks the queen\u2019s diagonal. Takeaway: when a pinned pawn seems to invite a discovered attack, first check whether taking it directly wins.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "4. Qxf7# is mate.",
+      "checked": "after Qxf7#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    },
+    {
+      "text": "The line 4. Qxf7# is legal.",
+      "checked": "the moves Qxf7# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 1 moves are legal"
+      }
+    },
+    {
+      "text": "4. Qxf7# is the best move.",
+      "checked": "Qxf7# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "best 10000 cp, h5f7 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "4. Bxf7+ is a legal move.",
+      "checked": "Bxf7+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "c4f7 is legal"
+      }
+    },
+    {
+      "text": "After 4. Bxf7+, Black is in check.",
+      "checked": "after Bxf7+: black is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "black is in check"
+      }
+    },
+    {
+      "text": "After 4. Bxf7+, White\u2019s bishop is on f7.",
+      "checked": "after Bxf7+: a white bishop is on f7",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "f7 holds: white bishop"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 4. Qxf7# is legal.",
+      "sans": [
+        "Qxf7#"
+      ],
+      "ucis": [
+        "h5f7"
+      ]
+    },
+    {
+      "title": "4. Bxf7+ is a legal move.",
+      "sans": [
+        "Bxf7+"
+      ],
+      "ucis": [
+        "c4f7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 19364,
+    "cached_tokens": 15646,
+    "output_tokens": 3205,
+    "reasoning_tokens": 1912,
+    "llm_calls": 4,
+    "cost_usd": 0.002131
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 69.2,
+  "approx_model_ms": 23325.5
+}

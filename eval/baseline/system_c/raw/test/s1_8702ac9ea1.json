@@ -1,0 +1,303 @@
+{
+  "id": "s1_8702ac9ea1",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Rxa2.",
+  "position": {
+    "moves": [],
+    "start_fen": "5k2/bb3ppp/p3pn2/qp1pN3/5P2/1P1PP1R1/r5PP/R3Q1K1 w - - 0 20"
+  },
+  "ground_truth": {
+    "contrast_uci": "a1a2",
+    "expected_san": "Qxa5",
+    "expected_uci": "e1a5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e1a5",
+      "a2a5",
+      "a1a5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 26320.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.57
+    },
+    {
+      "kind": "analyze",
+      "ms": 93.6,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 103110,
+      "engine_time_ms": 90,
+      "best_uci": "e1a5"
+    },
+    {
+      "kind": "review-move",
+      "ms": 332.05,
+      "move": "a1a2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 0.781427
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "verify",
+      "ms": 192.46,
+      "n_claims": 3
+    },
+    {
+      "kind": "move",
+      "ms": 4.66
+    },
+    {
+      "kind": "move",
+      "ms": 2.46
+    },
+    {
+      "kind": "move",
+      "ms": 2.44
+    },
+    {
+      "kind": "position",
+      "ms": 2.94
+    },
+    {
+      "kind": "analyze",
+      "ms": 60.27,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 62087,
+      "engine_time_ms": 57,
+      "best_uci": "d5d4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 2.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "position",
+      "ms": 1.46
+    },
+    {
+      "kind": "verify",
+      "ms": 2.91,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.79,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 485.9,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 332.05,
+      "move": "a1a2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 0.781427
+    }
+  ],
+  "error": null,
+  "answer": "The strongest move is **20. Qxa5!** The point is **20. Qxa5 Rxa5 21. Rxa5**; after this sequence, White is three pawns ahead in material. By contrast, **20. Rxa2? Qxe1#** is checkmate for Black, so take the queen first.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The strongest move is 20. Qxa5.",
+      "checked": "Qxa5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 353 cp, e1a5 353 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 20. Qxa5 Rxa5 21. Rxa5 is legal.",
+      "checked": "the moves Qxa5 Rxa5 Rxa5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 20. Qxa5 Rxa5 21. Rxa5, White is three pawns ahead in material.",
+      "checked": "after Qxa5 Rxa5 Rxa5: White is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is 300 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "20. Qxa5 is better than 20. Rxa2.",
+      "checked": "Qxa5 scores better than Rxa2 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "e1a5: 352 cp, a1a2: -10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 20. Rxa2 Qxe1# is legal.",
+      "checked": "the moves Rxa2 Qxe1# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 20. Rxa2 Qxe1#, Black checkmates White.",
+      "checked": "after Rxa2 Qxe1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 20. Qxa5 Rxa5 21. Rxa5 is legal.",
+      "sans": [
+        "Qxa5",
+        "Rxa5",
+        "Rxa5"
+      ],
+      "ucis": [
+        "e1a5",
+        "a2a5",
+        "a1a5"
+      ]
+    },
+    {
+      "title": "The line 20. Rxa2 Qxe1# is legal.",
+      "sans": [
+        "Rxa2",
+        "Qxe1#"
+      ],
+      "ucis": [
+        "a1a2",
+        "a5e1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 23528,
+    "cached_tokens": 20040,
+    "output_tokens": 3132,
+    "reasoning_tokens": 1715,
+    "llm_calls": 5,
+    "cost_usd": 0.002115
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 726.7,
+  "approx_model_ms": 25594.0
+}

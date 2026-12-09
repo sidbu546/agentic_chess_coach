@@ -1,0 +1,44 @@
+integrity {"ok": true, "n": 60, "by_stratum": {"S1": 15, "S2": 15, "S3": 15, "S4": 15}, "problems": [], "dataset_version": "final_test_v1.0"}
+SMOKE cases: ['s1_4c6be6b7db', 's2_0eb8fda073', 's3_126d3eb7d3', 's4_ft_en-passant-legal']
+starting B/C workers…
+worker B ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+worker C ready {'schema_version': '0.3.0', 'status': 'ok', 'engine': {'name': 'Stockfish', 'version': '17.1'}}
+
+=== [1/4] s1_4c6be6b7db (S1) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  64002ms
+  B: tier=deep tools=['analyze_position', 'compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  42972ms
+  C: tier=deep tools=['analyze_position', 'review_move'] rm=1 model=~openai/gpt-luna-latest  32229ms
+
+=== [2/4] s2_0eb8fda073 (S2) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  82739ms
+  B: tier=deep tools=['compare_moves', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  33594ms
+  C: tier=deep tools=['compare_moves', 'analyze_position'] rm=0 model=~openai/gpt-luna-latest  28606ms
+
+=== [3/4] s3_126d3eb7d3 (S3) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  53213ms
+  B: tier=deep tools=['compare_moves', 'explore_line', 'explore_line'] rm=0 model=~openai/gpt-luna-latest  65516ms
+  C: tier=deep tools=['review_move', 'explore_line', 'explore_line'] rm=1 model=~openai/gpt-luna-latest  37434ms
+
+=== [4/4] s4_ft_en-passant-legal (S4) ===
+  A: tier=vanilla tools=[] rm=0 model=openai/gpt-6-luna  10897ms
+  B: tier=deep tools=['analyze_position', 'compare_moves'] rm=0 model=~openai/gpt-luna-latest  23003ms
+  C: tier=deep tools=['analyze_position', 'review_move'] rm=1 model=~openai/gpt-luna-latest  14721ms
+{
+  "completeness": {
+    "A": {
+      "files": 4,
+      "ok": 4,
+      "errors": 0
+    },
+    "B": {
+      "files": 4,
+      "ok": 4,
+      "errors": 0
+    },
+    "C": {
+      "files": 4,
+      "ok": 4,
+      "errors": 0
+    }
+  }
+}

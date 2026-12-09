@@ -1,0 +1,305 @@
+{
+  "id": "s1_fb647d6d71",
+  "system": "C",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Nxe6.",
+  "position": {
+    "moves": [],
+    "start_fen": "6Q1/5p2/p3pk1p/1p4N1/2n3n1/2P3P1/PPq2PP1/3rB1K1 w - - 2 33"
+  },
+  "ground_truth": {
+    "contrast_uci": "g5e6",
+    "expected_san": "Qxf7+",
+    "expected_uci": "g8f7",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "g8f7",
+      "f6e5",
+      "f7e6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 40334.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.29
+    },
+    {
+      "kind": "analyze",
+      "ms": 2841.87,
+      "limits": {
+        "depth": 16,
+        "multipv": 4
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 58368,
+      "engine_time_ms": 18,
+      "best_uci": "g8f7"
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.16
+    },
+    {
+      "kind": "position",
+      "ms": 1.18
+    },
+    {
+      "kind": "review-move",
+      "ms": 11558.96,
+      "move": "g5e6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 1.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.07
+    },
+    {
+      "kind": "position",
+      "ms": 1.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.03
+    },
+    {
+      "kind": "move",
+      "ms": 0.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.09
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.07
+    },
+    {
+      "kind": "move",
+      "ms": 0.92
+    },
+    {
+      "kind": "verify",
+      "ms": 3850.83,
+      "n_claims": 5
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.09
+    },
+    {
+      "kind": "move",
+      "ms": 0.96
+    },
+    {
+      "kind": "move",
+      "ms": 0.97
+    },
+    {
+      "kind": "move",
+      "ms": 0.85
+    },
+    {
+      "kind": "move",
+      "ms": 0.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "position",
+      "ms": 1.44
+    },
+    {
+      "kind": "verify",
+      "ms": 2.38,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 14400.8,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 11558.96,
+      "move": "g5e6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATE",
+      "n_searches": 3,
+      "expected_delta": 1.0
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "The strongest move is 33. Qxf7+!: White has mate in two, with 33...Kxg5 34. f4#. By contrast, 33. Nxe6? allows 33...Rxe1#, so the rook\u2019s mating attack on the first rank takes priority over winning the knight.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The strongest move is 33. Qxf7+.",
+      "checked": "Qxf7+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, g8f7 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "White has mate in two.",
+      "checked": "white can force mate in 2 or fewer",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "engine score: mate 2"
+      }
+    },
+    {
+      "text": "33...Kxg5 34. f4# is a mating line.",
+      "checked": "the moves Qxf7+ Kxg5 f4# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "33. Nxe6? allows 33...Rxe1#.",
+      "checked": "the moves Nxe6 Rxe1# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 33. Nxe6 Rxe1#, Black wins by checkmate.",
+      "checked": "after Nxe6 Rxe1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    },
+    {
+      "text": "Qxf7+ is better than Nxe6.",
+      "checked": "Qxf7+ scores better than Nxe6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "g8f7: 10000 cp, g5e6: -10000 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "33...Kxg5 34. f4# is a mating line.",
+      "sans": [
+        "Qxf7+",
+        "Kxg5",
+        "f4#"
+      ],
+      "ucis": [
+        "g8f7",
+        "f6g5",
+        "f2f4"
+      ]
+    },
+    {
+      "title": "33. Nxe6? allows 33...Rxe1#.",
+      "sans": [
+        "Nxe6",
+        "Rxe1#"
+      ],
+      "ucis": [
+        "g5e6",
+        "d1e1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 24821,
+    "cached_tokens": 20697,
+    "output_tokens": 2786,
+    "reasoning_tokens": 1353,
+    "llm_calls": 5,
+    "cost_usd": 0.002012
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 18284.9,
+  "approx_model_ms": 22049.6
+}

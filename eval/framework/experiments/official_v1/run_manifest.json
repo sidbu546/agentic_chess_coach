@@ -1,0 +1,155 @@
+{
+  "schema_version": "run_manifest_v1.0",
+  "run_id": "official_v1_final_test_20261127T143721Z",
+  "dataset_version": "final_test_v1.0",
+  "dataset_role": "FINAL_TEST",
+  "protocol_version": "1.0",
+  "systems": [
+    "A",
+    "B",
+    "C"
+  ],
+  "execution_order": "per_case_A_then_B_then_C",
+  "case_ids": [
+    "s1_01b6961292",
+    "s1_1167204867",
+    "s1_4c6be6b7db",
+    "s1_5210bd3085",
+    "s1_6311310da6",
+    "s1_67cbc4d75d",
+    "s1_69692a875c",
+    "s1_901d39e6e4",
+    "s1_9237d0e3be",
+    "s1_c5d8153c07",
+    "s1_c60f7d45ea",
+    "s1_f1242c90a5",
+    "s1_f722545e43",
+    "s1_fb647d6d71",
+    "s1_fb74c2bfad",
+    "s2_0eb8fda073",
+    "s2_20bfe0ebc0",
+    "s2_32d84bc83b",
+    "s2_3fe9469b6f",
+    "s2_5d2de9d25b",
+    "s2_72fd099146",
+    "s2_739648a695",
+    "s2_8401e8f9f5",
+    "s2_95a0cd8c1e",
+    "s2_a55bb27027",
+    "s2_b547034f6b",
+    "s2_bdd7e8bfb8",
+    "s2_d465b8f305",
+    "s2_d4b3d6544b",
+    "s2_e917e02c8d",
+    "s3_126d3eb7d3",
+    "s3_34593b49cf",
+    "s3_3c2fd64f50",
+    "s3_52d2e3c5c7",
+    "s3_5e5315ecc3",
+    "s3_61b24d8fbd",
+    "s3_77853fd724",
+    "s3_823ca5cc69",
+    "s3_89ce130c99",
+    "s3_a65e10389b",
+    "s3_be3b2a80ee",
+    "s3_c867e438cb",
+    "s3_e21a675f80",
+    "s3_e438d36ecd",
+    "s3_fd06039f19",
+    "s4_ft_annotate-blunder-simple",
+    "s4_ft_castling-rights-lost",
+    "s4_ft_discover-check-idea",
+    "s4_ft_en-passant-legal",
+    "s4_ft_endgame-king-opposition",
+    "s4_ft_equalize-as-black",
+    "s4_ft_french-advance-plan",
+    "s4_ft_hanging-queen-scan",
+    "s4_ft_open-file-rook",
+    "s4_ft_pawn-break-timing",
+    "s4_ft_perpetual-check-draw",
+    "s4_ft_trade-or-keep-bishop",
+    "s4_ft_trapped-piece-warning",
+    "s4_ft_underpromotion-need",
+    "s4_ft_wrong-rook-lift"
+  ],
+  "pins": {
+    "pinned_at_utc": "2026-11-27T11:10:42.775444+00:00",
+    "eval_git_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+    "coach_git_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+    "chess_engine_git_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+    "chess_health": {
+      "schema_version": "0.3.0",
+      "status": "ok",
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      }
+    },
+    "coach_b": {
+      "root": "/tmp/coach-official-b",
+      "prompts_sha256": "48edb3c1bf36dcb3ed58d104128ae623c7546549575adfa64c25291e58c259c7",
+      "tools_sha256": "33b135bb8fb3fe2fe6669a954c52629ec8de835442c8890e25f0ee7bc72aa2ac",
+      "review_move": false
+    },
+    "coach_c": {
+      "root": "/tmp/coach-official-c",
+      "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+      "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+      "review_move": true,
+      "patch": "eval/baseline/system_c/coach_patch/"
+    },
+    "model_alias": "~openai/gpt-luna-latest",
+    "provider": "openrouter",
+    "openai_base_url": "https://openrouter.ai/api/v1",
+    "effort_fast": "low",
+    "effort_deep": "high",
+    "alias_uncertainty": "OpenRouter alias ~openai/gpt-luna-latest; model_resolved recorded per-answer when API exposes it, else null.",
+    "model_resolved_observed": [
+      "openai/gpt-6-luna"
+    ],
+    "model_alias_note": "Alias ~openai/gpt-luna-latest. System A Responses API returned model openai/gpt-6-luna. B/C coach traces often retain the alias string; treat contemporaneous interleaved runs as the primary drift control.",
+    "smoke_ok_utc": "2026-11-27T11:23:11.718892+00:00"
+  },
+  "started_utc": "2026-11-27T14:37:21.943801+00:00",
+  "smoke": false,
+  "learning_eligible_outputs": false,
+  "finished_utc": "2026-11-27T14:48:46.098157+00:00",
+  "completeness": {
+    "A": {
+      "n_files": 60,
+      "n_ok": 60,
+      "n_errors": 0,
+      "error_ids": [],
+      "error_messages": {},
+      "missing_ids": []
+    },
+    "B": {
+      "n_files": 60,
+      "n_ok": 59,
+      "n_errors": 1,
+      "error_ids": [
+        "s4_ft_underpromotion-need"
+      ],
+      "error_messages": {
+        "s4_ft_underpromotion-need": "ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)"
+      },
+      "missing_ids": []
+    },
+    "C": {
+      "n_files": 60,
+      "n_ok": 59,
+      "n_errors": 1,
+      "error_ids": [
+        "s4_ft_underpromotion-need"
+      ],
+      "error_messages": {
+        "s4_ft_underpromotion-need": "ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)"
+      },
+      "missing_ids": []
+    }
+  },
+  "notes": [
+    "Interleaved A\u2192B\u2192C with resumes after B hang/timeout and last_move coerce fix.",
+    "B/C failed on s4_ft_underpromotion-need: illegal start_fen (OPPOSITE_CHECK)."
+  ]
+}

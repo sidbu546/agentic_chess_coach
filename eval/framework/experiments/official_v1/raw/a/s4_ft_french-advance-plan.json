@@ -1,0 +1,61 @@
+{
+  "id": "s4_ft_french-advance-plan",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "I play the French as Black. After 1.e4 e6 2.d4 d5 3.e5, what should I be trying to do over the next few moves?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e6",
+      "d2d4",
+      "d7d5",
+      "e4e5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "c5",
+          "c7-c5",
+          "...c5"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 7823.0,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 262,
+    "cached_tokens": 0,
+    "output_tokens": 864,
+    "reasoning_tokens": 754,
+    "calls": 1,
+    "cost_usd": 0.000458
+  },
+  "error": null,
+  "answer": "Your main plan is to undermine White\u2019s pawn chain at its base, d4, so start with 3...c5. Usually follow with ...Nc6 and ...Qb6, increasing pressure and making ...cxd4 more effective; develop the kingside knight with ...Nge7, often aiming for f5. Once your pieces are developed, ...f6 is another thematic way to challenge the e5-pawn\u2014avoid launching it before you\u2019re ready.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

@@ -1,10 +1,11 @@
 /* Board look modelled on En Croissant: chessground + Mantine dark, gray board, staunty pieces. */
 
 .board-area {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 .board-column {
   display: flex;
@@ -29,9 +30,13 @@
   background-size: cover;
 }
 
-/* Square states */
+/* Square states — Game Review overrides via --review-last-move (badge color @ 40%) */
 .board-square cg-board square.last-move {
-  background-color: color-mix(in srgb, var(--mantine-primary-color-5) 40%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--review-last-move, var(--mantine-primary-color-5)) 40%,
+    transparent
+  );
 }
 .board-square cg-board square.selected {
   background-color: color-mix(in srgb, var(--mantine-primary-color-6) 50%, transparent);
@@ -134,13 +139,19 @@
 .eval-part {
   display: flex;
   flex-direction: column;
-  transition: height 0.2s ease;
+  transition: height 0.28s ease-out;
 }
 .eval-black {
   background: var(--mantine-color-dark-4);
 }
 .eval-white {
   background: var(--mantine-color-gray-2);
+}
+.eval-bar.eval-pending {
+  opacity: 0.72;
+}
+.eval-mate {
+  letter-spacing: 0.02em;
 }
 
 /* Player bars */

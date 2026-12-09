@@ -1,0 +1,307 @@
+{
+  "id": "s3_89ce130c99",
+  "system": "B",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering Qh4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkb1r/pp1ppppp/2p5/3n3Q/3PP3/8/PPP2PPP/RNB1KBNR w KQkq - 2 4"
+  },
+  "ground_truth": {
+    "best_san": "exd5",
+    "best_uci": "e4d5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Qh4",
+    "played_uci": "h5h4",
+    "ref_cp": [
+      463,
+      132
+    ],
+    "ref_gap_expected": 0.22699,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 27939.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 6.79
+    },
+    {
+      "kind": "analyze",
+      "ms": 118.22,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 122047,
+      "engine_time_ms": 112,
+      "best_uci": "e4d5"
+    },
+    {
+      "kind": "compare",
+      "ms": 75.68,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 5.88
+    },
+    {
+      "kind": "move",
+      "ms": 4.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.58
+    },
+    {
+      "kind": "position",
+      "ms": 2.88
+    },
+    {
+      "kind": "analyze",
+      "ms": 33.19,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 24942,
+      "engine_time_ms": 30,
+      "best_uci": "e7e6"
+    },
+    {
+      "kind": "move",
+      "ms": 4.45
+    },
+    {
+      "kind": "move",
+      "ms": 3.72
+    },
+    {
+      "kind": "position",
+      "ms": 3.29
+    },
+    {
+      "kind": "analyze",
+      "ms": 103.51,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 107582,
+      "engine_time_ms": 100,
+      "best_uci": "g1f3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "verify",
+      "ms": 26.82,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.51,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.28,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 330.6,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Play 4. exd5: it is far stronger than 4. Qh4\u2014about +4.9 for White versus roughly +1.1. After 4. exd5 cxd5 5. Qxd5, you\u2019ve won Black\u2019s d5-knight for your e-pawn. Qh4 gives Black time to retreat the knight with ...Nb6, so the takeaway is to check forcing captures before making another queen move; the pins are less important than taking the loose knight now.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "4. exd5 is the engine\u2019s preferred move.",
+      "checked": "exd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 496 cp, e4d5 496 cp (mover's view)"
+      }
+    },
+    {
+      "text": "4. exd5 is far stronger than 4. Qh4.",
+      "checked": "exd5 scores better than Qh4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e4d5: 493 cp, h5h4: 118 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 4. exd5 cxd5 5. Qxd5, you\u2019ve won Black\u2019s d5-knight for your e-pawn.",
+      "checked": "the moves exd5 cxd5 Qxd5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After that line, White is three pawns up in material.",
+      "checked": "after exd5 cxd5 Qxd5: White is 3 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is 300 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "Qh4 gives Black time to retreat the knight with ...Nb6.",
+      "checked": "the moves Qh4 Nb6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 4. Qh4 Nb6, Black\u2019s knight is on b6.",
+      "checked": "after Qh4 Nb6: a black knight is on b6",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "b6 holds: black knight"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 4. exd5 cxd5 5. Qxd5, you\u2019ve won Black\u2019s d5-knight for your e-pawn.",
+      "sans": [
+        "exd5",
+        "cxd5",
+        "Qxd5"
+      ],
+      "ucis": [
+        "e4d5",
+        "c6d5",
+        "h5d5"
+      ]
+    },
+    {
+      "title": "Qh4 gives Black time to retreat the knight with ...Nb6.",
+      "sans": [
+        "Qh4",
+        "Nb6"
+      ],
+      "ucis": [
+        "h5h4",
+        "d5b6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 21857,
+    "cached_tokens": 18011,
+    "output_tokens": 3532,
+    "reasoning_tokens": 2687,
+    "llm_calls": 5,
+    "cost_usd": 0.002331
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 413.1,
+  "approx_model_ms": 27526.7
+}

@@ -1,0 +1,234 @@
+{
+  "id": "s4_ft_equalize-as-black",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "In this quiet Italian position, how does Black equalize without forcing tactics?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "f8c5",
+      "c2c3",
+      "g8f6",
+      "d2d3",
+      "d7d6",
+      "e1g1"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "castle",
+          "0-0",
+          "a6",
+          "Bb6",
+          "h6"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 18833.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 6.91
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "analyze",
+      "ms": 308.87,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 377620,
+      "engine_time_ms": 302,
+      "best_uci": "a7a5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.53
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 2.34
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "verify",
+      "ms": 172.82,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.44,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 308.9,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "The cleanest quiet equalizer is 6...a5. It makes White\u2019s usual b4 break less comfortable, since Black can answer ...axb4; meanwhile, Black can simply finish development: 6...a5 7.Re1 O-O. The position stays roughly level\u2014there\u2019s no need to force anything; just castle and be ready for White\u2019s d4 break.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "6...a5 is the cleanest quiet equalizer.",
+      "checked": "a5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -22 cp, a7a5 -22 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 6...a5, the pawn on a5 attacks b4.",
+      "checked": "after a5: the piece on a5 attacks b4",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "a5 attacks b4"
+      }
+    },
+    {
+      "text": "6...a5 7.Re1 O-O is a legal line.",
+      "checked": "the moves a5 Re1 O-O can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "6...a5 7.b4 axb4 is a legal line.",
+      "checked": "the moves a5 b4 axb4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "6...a5 7.Re1 O-O is a legal line.",
+      "sans": [
+        "a5",
+        "Re1",
+        "O-O"
+      ],
+      "ucis": [
+        "a7a5",
+        "f1e1",
+        "e8g8"
+      ]
+    },
+    {
+      "title": "6...a5 7.b4 axb4 is a legal line.",
+      "sans": [
+        "a5",
+        "b4",
+        "axb4"
+      ],
+      "ucis": [
+        "a7a5",
+        "b2b4",
+        "a5b4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6182,
+    "cached_tokens": 5357,
+    "output_tokens": 2497,
+    "reasoning_tokens": 1988,
+    "llm_calls": 2,
+    "cost_usd": 0.001385
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 518.2,
+  "approx_model_ms": 18315.4
+}

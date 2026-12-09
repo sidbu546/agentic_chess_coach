@@ -1,0 +1,335 @@
+{
+  "id": "s1_8d6ddcb51f",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Nxd3.",
+  "position": {
+    "moves": [],
+    "start_fen": "5r2/4N1R1/p1pp2n1/1p4k1/1P2Pn2/P2P4/2P3PP/5RK1 b - - 7 37"
+  },
+  "ground_truth": {
+    "contrast_uci": "f4d3",
+    "expected_san": "Ne2+",
+    "expected_uci": "f4e2",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f4e2",
+      "g1h1",
+      "f8f1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 34283.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.94
+    },
+    {
+      "kind": "analyze",
+      "ms": 43.33,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 44392,
+      "engine_time_ms": 38,
+      "best_uci": "f4e2"
+    },
+    {
+      "kind": "review-move",
+      "ms": 117.27,
+      "move": "f4d3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.797931
+    },
+    {
+      "kind": "move",
+      "ms": 3.8
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "position",
+      "ms": 2.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "position",
+      "ms": 1.2
+    },
+    {
+      "kind": "analyze",
+      "ms": 5.71,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 1150,
+      "engine_time_ms": 3,
+      "best_uci": "g5h4"
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 2.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "verify",
+      "ms": 15.04,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.59,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "position",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "verify",
+      "ms": 3.32,
+      "n_claims": 5
+    },
+    {
+      "kind": "verify",
+      "ms": 1.43,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 166.3,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 117.27,
+      "move": "f4d3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.797931
+    }
+  ],
+  "error": null,
+  "answer": "37...Ne2+! wins immediately with mate in two: 38.Kh1 Rxf1#. The knight leaves f4 with check, clearing the f-file for your rook to capture White\u2019s rook; White has no time to stop it. By contrast, 37...Nxd3? allows 38.Rxg6+\u2014don\u2019t spend a move taking a pawn when the mating shot is there.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "37...Ne2+ is the strongest move.",
+      "checked": "Ne2+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, f4e2 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "37...Ne2+ 38.Kh1 Rxf1# can be played.",
+      "checked": "the moves Ne2+ Kh1 Rxf1# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 37...Ne2+ 38.Kh1 Rxf1#, Black has checkmated White.",
+      "checked": "after Ne2+ Kh1 Rxf1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    },
+    {
+      "text": "Ne2+ mates in two moves for Black.",
+      "checked": "black can force mate in 2 or fewer",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "engine score: mate -2"
+      }
+    },
+    {
+      "text": "After 37...Ne2+, the rook on f8 attacks the white rook on f1 along the cleared f-file.",
+      "checked": "after Ne2+: the piece on f8 attacks f1",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "f8 attacks f1"
+      }
+    },
+    {
+      "text": "Ne2+ is better than Nxd3.",
+      "checked": "Ne2+ scores better than Nxd3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "f4e2: 10000 cp, f4d3: -10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "37...Nxd3 38.Rxg6+ can be played.",
+      "checked": "the moves Nxd3 Rxg6+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "37...Ne2+ 38.Kh1 Rxf1# can be played.",
+      "sans": [
+        "Ne2+",
+        "Kh1",
+        "Rxf1#"
+      ],
+      "ucis": [
+        "f4e2",
+        "g1h1",
+        "f8f1"
+      ]
+    },
+    {
+      "title": "37...Nxd3 38.Rxg6+ can be played.",
+      "sans": [
+        "Nxd3",
+        "Rxg6+"
+      ],
+      "ucis": [
+        "f4d3",
+        "g7g6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 30056,
+    "cached_tokens": 24514,
+    "output_tokens": 4465,
+    "reasoning_tokens": 2797,
+    "llm_calls": 6,
+    "cost_usd": 0.003032
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 236.5,
+  "approx_model_ms": 34047.3
+}

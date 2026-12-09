@@ -1,0 +1,373 @@
+{
+  "id": "s4_scholar-win-white",
+  "stratum": "S4",
+  "split": "test",
+  "question": "How can White checkmate in 4-5 moves?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "I can see a win for White"
+        ]
+      },
+      {
+        "not_mentions": [
+          "can't verify",
+          "not connected",
+          "engine isn't"
+        ]
+      },
+      {
+        "mate_line": {
+          "hi": 5,
+          "lo": 4,
+          "side": "white"
+        }
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "scholar-win-white"
+  },
+  "level": "beginner",
+  "total_ms": 27925.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.23
+    },
+    {
+      "kind": "move",
+      "ms": 4.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.58
+    },
+    {
+      "kind": "move",
+      "ms": 2.53
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "position",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 4.7
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 2.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "position",
+      "ms": 1.58
+    },
+    {
+      "kind": "verify",
+      "ms": 1.87,
+      "n_claims": 2
+    },
+    {
+      "kind": "move",
+      "ms": 4.49
+    },
+    {
+      "kind": "move",
+      "ms": 2.54
+    },
+    {
+      "kind": "move",
+      "ms": 2.29
+    },
+    {
+      "kind": "move",
+      "ms": 2.16
+    },
+    {
+      "kind": "move",
+      "ms": 2.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "position",
+      "ms": 1.44
+    },
+    {
+      "kind": "verify",
+      "ms": 1.39,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.44,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 4.58
+    },
+    {
+      "kind": "move",
+      "ms": 2.64
+    },
+    {
+      "kind": "move",
+      "ms": 2.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "move",
+      "ms": 2.09
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "position",
+      "ms": 1.77
+    },
+    {
+      "kind": "verify",
+      "ms": 1.55,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "answer": "I can see a win for White: 1. e4 (pawn to e4) e5 2. Bc4 Nc6 3. Qh5 Nf6?? 4. Qxf7# (queen takes f7, checkmate).",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6?? 4. Qxf7#",
+      "checked": "the moves e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "all 7 moves are legal"
+      }
+    },
+    {
+      "text": "4. Qxf7# checkmates Black",
+      "checked": "after e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6?? 4. Qxf7#",
+      "sans": [
+        "e4",
+        "e5",
+        "Bc4",
+        "Nc6",
+        "Qh5",
+        "Nf6",
+        "Qxf7#"
+      ],
+      "ucis": [
+        "e2e4",
+        "e7e5",
+        "f1c4",
+        "b8c6",
+        "d1h5",
+        "g8f6",
+        "h5f7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 20099,
+    "cached_tokens": 16644,
+    "output_tokens": 3164,
+    "reasoning_tokens": 1937,
+    "llm_calls": 4,
+    "cost_usd": 0.002094
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 124.2,
+  "approx_model_ms": 27801.1
+}

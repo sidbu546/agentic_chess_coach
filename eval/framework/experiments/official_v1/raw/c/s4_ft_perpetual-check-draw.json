@@ -1,0 +1,127 @@
+{
+  "id": "s4_ft_perpetual-check-draw",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "I'm down material. Is there a perpetual check or forced draw for Black?",
+  "position": {
+    "moves": [],
+    "start_fen": "6k1/5ppp/8/8/8/5q2/5PPP/6QK b - - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "perpetual",
+          "check",
+          "draw",
+          "Qg"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 6709.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.64
+    },
+    {
+      "kind": "analyze",
+      "ms": 2.4,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 85028,
+      "engine_time_ms": 54,
+      "best_uci": "f3d3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.75
+    },
+    {
+      "kind": "verify",
+      "ms": 3.51,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 2.4,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "You\u2019re not down material in this position: the queens and pawns are equal, and the position is roughly level. Black doesn\u2019t need to force a draw; there\u2019s no perpetual or forced draw indicated. A good move is 1...Qd3, keeping the queen active and maintaining the balance.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The queens and pawns are equal in material.",
+      "checked": "material is equal",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "material balance is 0 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "1...Qd3 is a good move for Black.",
+      "checked": "Qd3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "best 16 cp, f3d3 16 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "1...Qd3 is a good move for Black.",
+      "sans": [
+        "Qd3"
+      ],
+      "ucis": [
+        "f3d3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7191,
+    "cached_tokens": 6457,
+    "output_tokens": 461,
+    "reasoning_tokens": 167,
+    "llm_calls": 2,
+    "cost_usd": 0.000368
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 11.3,
+  "approx_model_ms": 6698.2
+}

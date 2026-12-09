@@ -1,0 +1,357 @@
+{
+  "id": "s1_41c6bdd1f6",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Bxc5.",
+  "position": {
+    "moves": [],
+    "start_fen": "6k1/4qpp1/p1r5/1bn1PB1Q/1p6/4B1P1/PP5P/6K1 w - - 9 30"
+  },
+  "ground_truth": {
+    "contrast_uci": "e3c5",
+    "expected_san": "Qh7+",
+    "expected_uci": "h5h7",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h5h7",
+      "g8f8",
+      "h7h8"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 21923.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.43
+    },
+    {
+      "kind": "analyze",
+      "ms": 55.04,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 82434,
+      "engine_time_ms": 50,
+      "best_uci": "h5h7"
+    },
+    {
+      "kind": "review-move",
+      "ms": 226.3,
+      "move": "e3c5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.899424
+    },
+    {
+      "kind": "move",
+      "ms": 3.81
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 2.12
+    },
+    {
+      "kind": "position",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 2.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "move",
+      "ms": 2.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 2.12
+    },
+    {
+      "kind": "position",
+      "ms": 2.19
+    },
+    {
+      "kind": "analyze",
+      "ms": 19.3,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 32798,
+      "engine_time_ms": 16,
+      "best_uci": "h2h4"
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "position",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "verify",
+      "ms": 23.55,
+      "n_claims": 5
+    },
+    {
+      "kind": "verify",
+      "ms": 1.77,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 300.6,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 226.3,
+      "move": "e3c5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.899424
+    }
+  ],
+  "error": null,
+  "answer": "Qh7+ is the strongest move: 30. Qh7+ Kf8 31. Qh8# is checkmate. Bxc5 misses the mate; Black can recapture with check, and the line 30. Bxc5 Qxc5+ 31. Kg2 Qd5+ 32. Qf3 Qxe5 also lets Black take the e-pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Qh7+ is the strongest move.",
+      "checked": "Qh7+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, h5h7 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Qh7+ is better than Bxc5.",
+      "checked": "Qh7+ scores better than Bxc5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "h5h7: 10000 cp, e3c5: -581 cp (mover's view)"
+      }
+    },
+    {
+      "text": "30. Qh7+ Kf8 31. Qh8# is a legal line.",
+      "checked": "the moves Qh7+ Kf8 Qh8# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "Qh7+ forces mate in two for White.",
+      "checked": "white can force mate in 2 or fewer",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "engine score: mate 2"
+      }
+    },
+    {
+      "text": "31. Qh8# checkmates Black after 30. Qh7+ Kf8.",
+      "checked": "after Qh7+ Kf8 Qh8#: it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    },
+    {
+      "text": "30. Bxc5 Qxc5+ 31. Kg2 Qd5+ 32. Qf3 Qxe5 is a legal line.",
+      "checked": "the moves Bxc5 Qxc5+ Kg2 Qd5+ Qf3 Qxe5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    },
+    {
+      "text": "After that line, White is down five pawns in material.",
+      "checked": "after Bxc5 Qxc5+ Kg2 Qd5+ Qf3 Qxe5: Black is 5 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is -500 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "30. Bxc5 Qxc5+ 31. Kg2 Qd5+ 32. Qf3 Qxe5 is a legal line.",
+      "sans": [
+        "Bxc5",
+        "Qxc5+",
+        "Kg2",
+        "Qd5+",
+        "Qf3",
+        "Qxe5"
+      ],
+      "ucis": [
+        "e3c5",
+        "e7c5",
+        "g1g2",
+        "c5d5",
+        "h5f3",
+        "d5e5"
+      ]
+    },
+    {
+      "title": "30. Qh7+ Kf8 31. Qh8# is a legal line.",
+      "sans": [
+        "Qh7+",
+        "Kf8",
+        "Qh8#"
+      ],
+      "ucis": [
+        "h5h7",
+        "g8f8",
+        "h7h8"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 21972,
+    "cached_tokens": 19182,
+    "output_tokens": 2547,
+    "reasoning_tokens": 1592,
+    "llm_calls": 5,
+    "cost_usd": 0.001744
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 383.9,
+  "approx_model_ms": 21540.0
+}

@@ -1,0 +1,222 @@
+{
+  "id": "s3_5e5315ecc3",
+  "system": "C",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am Black and I am considering Nc6. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rn2kb1r/pppb1ppp/1n2p3/2Pp4/3P3q/1PNQP3/P4PPP/R1B1KBNR b KQkq - 0 8"
+  },
+  "ground_truth": {
+    "best_san": "Nc8",
+    "best_uci": "b6c8",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Nc6",
+    "played_uci": "b8c6",
+    "ref_cp": [
+      138,
+      367
+    ],
+    "ref_gap_expected": 0.16998,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 14064.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.66
+    },
+    {
+      "kind": "review-move",
+      "ms": 364.06,
+      "move": "b8c6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.177335
+    },
+    {
+      "kind": "move",
+      "ms": 2.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "verify",
+      "ms": 67.66,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 364.1,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 364.06,
+      "move": "b8c6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.177335
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "The engine prefers 8...Nc8; 8...Nc6 is meaningfully worse, with the evaluation shifting from about +1.6 to +4.0 for White. The immediate issue is that White\u2019s c5-pawn attacks the knight on b6, and Nc6 develops the other knight while leaving that one en prise: 9.cxb6 wins it. For example: 8...Nc6 9.cxb6 e5 10.Nf3 Qh5 11.Nxe5 Bf5 12.Qd2. The practical lesson is to deal with the threatened piece before making a developing move elsewhere.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The engine prefers 8...Nc8.",
+      "checked": "Nc8 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -154 cp, b6c8 -154 cp (mover's view)"
+      }
+    },
+    {
+      "text": "8...Nc8 is meaningfully better than 8...Nc6.",
+      "checked": "Nc8 scores better than Nc6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b6c8: -152 cp, b8c6: -392 cp (mover's view)"
+      }
+    },
+    {
+      "text": "White\u2019s c5-pawn attacks the knight on b6.",
+      "checked": "the piece on c5 attacks b6",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "c5 attacks b6"
+      }
+    },
+    {
+      "text": "The knight on b6 is Black\u2019s.",
+      "checked": "a black knight is on b6",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "b6 holds: black knight"
+      }
+    },
+    {
+      "text": "The continuation 8...Nc6 9.cxb6 e5 10.Nf3 Qh5 11.Nxe5 Bf5 12.Qd2 is legal.",
+      "checked": "the moves Nc6 cxb6 e5 Nf3 Qh5 Nxe5 Bf5 Qd2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The continuation 8...Nc6 9.cxb6 e5 10.Nf3 Qh5 11.Nxe5 Bf5 12.Qd2 is legal.",
+      "sans": [
+        "Nc6",
+        "cxb6",
+        "e5",
+        "Nf3",
+        "Qh5",
+        "Nxe5",
+        "Bf5",
+        "Qd2"
+      ],
+      "ucis": [
+        "b8c6",
+        "c5b6",
+        "e6e5",
+        "g1f3",
+        "h4h5",
+        "f3e5",
+        "d7f5",
+        "d3d2"
+      ]
+    },
+    {
+      "title": "The engine prefers 8...Nc8.",
+      "sans": [
+        "Nc8"
+      ],
+      "ucis": [
+        "b6c8"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7501,
+    "cached_tokens": 6583,
+    "output_tokens": 1952,
+    "reasoning_tokens": 1243,
+    "llm_calls": 2,
+    "cost_usd": 0.001134
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 451.3,
+  "approx_model_ms": 13612.8
+}

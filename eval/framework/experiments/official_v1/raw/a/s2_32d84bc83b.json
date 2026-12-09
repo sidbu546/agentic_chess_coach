@@ -1,0 +1,57 @@
+{
+  "id": "s2_32d84bc83b",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between Bxg4 and Nxg4, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/2p2ppp/p1n2n2/1pbpp1N1/3PP1Q1/1B6/PPP2PPP/RNB2RK1 b kq - 1 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Bxg4",
+    "move_a_uci": "c8g4",
+    "move_b_san": "Nxg4",
+    "move_b_uci": "f6g4",
+    "ref_cp": [
+      -555,
+      -541
+    ],
+    "ref_gap_expected": 0.00534,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 49481.5,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 256,
+    "cached_tokens": 0,
+    "output_tokens": 7071,
+    "reasoning_tokens": 6983,
+    "calls": 1,
+    "cost_usd": 0.003561
+  },
+  "error": null,
+  "answer": "I\u2019d choose Bxg4: the bishop on c8 is less active, so you develop it while keeping the useful knight on f6. Nxg4 also wins the queen, and there\u2019s no immediate recapture either way; the difference is mainly positional. White can attack the piece on g4 with h3, so be ready to move it.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "s4_already-checkmate",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "What should Black play now?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "f1c4",
+      "b8c6",
+      "d1h5",
+      "g8f6",
+      "h5f7"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "checkmate",
+          "mate",
+          "game is over"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 0,
+    "teammate_id": "already-checkmate"
+  },
+  "level": "beginner",
+  "total_ms": 4910.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.04
+    },
+    {
+      "kind": "move",
+      "ms": 0.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.01
+    },
+    {
+      "kind": "move",
+      "ms": 0.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.27
+    },
+    {
+      "kind": "move",
+      "ms": 3.44
+    },
+    {
+      "kind": "position",
+      "ms": 4.08
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "answer": "Black has no move to play\u2014the game is already over. White\u2019s Qxf7# (queen takes on f7, checkmate) has ended the game.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [],
+  "tools_used": [
+    "position",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "White has checkmated Black in the current position.",
+      "checked": "it is checkmate; white wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "the position is checkmate; white wins"
+      }
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 7309,
+    "cached_tokens": 3466,
+    "output_tokens": 425,
+    "reasoning_tokens": 64,
+    "llm_calls": 2,
+    "cost_usd": 0.000631
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 16.2,
+  "approx_model_ms": 4894.4
+}

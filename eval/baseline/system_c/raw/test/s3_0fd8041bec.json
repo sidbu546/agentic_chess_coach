@@ -1,0 +1,183 @@
+{
+  "id": "s3_0fd8041bec",
+  "stratum": "S3",
+  "split": "test",
+  "question": "I am White and I am considering Bxf7+. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/pppp1p1p/5npb/n3p3/2B1P3/2PP4/PPN2PPP/RNBQ1K1R w kq - 5 9"
+  },
+  "ground_truth": {
+    "best_san": "Bxh6",
+    "best_uci": "c1h6",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bxf7+",
+    "played_uci": "c4f7",
+    "ref_cp": [
+      413,
+      166
+    ],
+    "ref_gap_expected": 0.17242,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 8950.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.43
+    },
+    {
+      "kind": "review-move",
+      "ms": 335.03,
+      "move": "c4f7",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.150099
+    },
+    {
+      "kind": "move",
+      "ms": 2.49
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "verify",
+      "ms": 123.54,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 335.0,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 335.03,
+      "move": "c4f7",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.150099
+    }
+  ],
+  "error": null,
+  "answer": "The preference is Bxh6, and it is meaningfully better: the bishop on h6 is simply hanging, so take it. Bxf7+ looks tempting because it comes with check, but Black can reply 9...Kxf7, leaving you down a bishop for a pawn; that drops White\u2019s advantage from about +4 to about +2. Take the free bishop before reaching for a speculative check.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxh6 is the best move.",
+      "checked": "Bxh6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 403 cp, c1h6 403 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bxh6 is better than Bxf7+.",
+      "checked": "Bxh6 scores better than Bxf7+ for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c1h6: 386 cp, c4f7: 193 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The bishop on h6 is hanging.",
+      "checked": "the piece on h6 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "h6 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "h6",
+              "type": "bishop",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "c1",
+                "type": "bishop",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "After Bxf7+ Kxf7, Black has captured the bishop that moved to f7.",
+      "checked": "the moves Bxf7+ Kxf7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After Bxf7+ Kxf7, Black has captured the bishop that moved to f7.",
+      "sans": [
+        "Bxf7+",
+        "Kxf7"
+      ],
+      "ucis": [
+        "c4f7",
+        "e8f7"
+      ]
+    },
+    {
+      "title": "Bxh6 is the best move.",
+      "sans": [
+        "Bxh6"
+      ],
+      "ucis": [
+        "c1h6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7412,
+    "cached_tokens": 6559,
+    "output_tokens": 1054,
+    "reasoning_tokens": 516,
+    "llm_calls": 2,
+    "cost_usd": 0.000678
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 466.5,
+  "approx_model_ms": 8484.1
+}

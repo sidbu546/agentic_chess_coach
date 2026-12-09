@@ -1,0 +1,234 @@
+{
+  "id": "s1_da71687c9e",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Nxd2.",
+  "position": {
+    "moves": [],
+    "start_fen": "r2qk1nr/2p1ppb1/pp1p4/3P4/1NP3p1/4PnP1/PP1N2KP/R1BQ1R2 b kq - 2 15"
+  },
+  "ground_truth": {
+    "contrast_uci": "f3d2",
+    "expected_san": "Rxh2#",
+    "expected_uci": "h8h2",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h8h2"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 20486.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.59
+    },
+    {
+      "kind": "analyze",
+      "ms": 68.95,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 53792,
+      "engine_time_ms": 65,
+      "best_uci": "h8h2"
+    },
+    {
+      "kind": "review-move",
+      "ms": 281.42,
+      "move": "f3d2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.579407
+    },
+    {
+      "kind": "move",
+      "ms": 3.38
+    },
+    {
+      "kind": "position",
+      "ms": 3.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "verify",
+      "ms": 33.95,
+      "n_claims": 4
+    },
+    {
+      "kind": "move",
+      "ms": 2.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "position",
+      "ms": 2.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "verify",
+      "ms": 3.79,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 350.4,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 281.42,
+      "move": "f3d2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.579407
+    }
+  ],
+  "error": null,
+  "answer": "15...Rxh2# is the strongest move: Black checkmates immediately by taking the h2-pawn and checking the king on g2. By contrast, 15...Nxd2 misses the mate, and White can simply answer 16.Qxd2.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "15...Rxh2# is the strongest move.",
+      "checked": "Rxh2# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, h8h2 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "15...Rxh2# is a legal move.",
+      "checked": "the moves Rxh2# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 1 moves are legal"
+      }
+    },
+    {
+      "text": "15...Rxh2# checkmates White.",
+      "checked": "after Rxh2#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    },
+    {
+      "text": "15...Rxh2# is better than 15...Nxd2.",
+      "checked": "Rxh2# scores better than Nxd2 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "h8h2: 10000 cp, f3d2: -76 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 15...Nxd2, White can answer 16.Qxd2.",
+      "checked": "the moves Nxd2 Qxd2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 15...Nxd2, White can answer 16.Qxd2.",
+      "sans": [
+        "Nxd2",
+        "Qxd2"
+      ],
+      "ucis": [
+        "f3d2",
+        "d1d2"
+      ]
+    },
+    {
+      "title": "15...Rxh2# is the strongest move.",
+      "sans": [
+        "Rxh2#"
+      ],
+      "ucis": [
+        "h8h2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 22348,
+    "cached_tokens": 19138,
+    "output_tokens": 2406,
+    "reasoning_tokens": 1207,
+    "llm_calls": 5,
+    "cost_usd": 0.001715
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 417.9,
+  "approx_model_ms": 20068.8
+}

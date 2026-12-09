@@ -1,0 +1,431 @@
+{
+  "id": "s1_758485d987",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxe5.",
+  "position": {
+    "moves": [],
+    "start_fen": "r1b1k2r/pp3R1p/3bpqn1/4N3/3PpPQ1/2P5/PP5P/RNB1K3 b Qkq - 0 18"
+  },
+  "ground_truth": {
+    "contrast_uci": "d6e5",
+    "expected_san": "Nxe5",
+    "expected_uci": "g6e5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "g6e5",
+      "f4e5",
+      "f6f7"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 51848.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.56
+    },
+    {
+      "kind": "review-move",
+      "ms": 299.19,
+      "move": "d6e5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.451005
+    },
+    {
+      "kind": "analyze",
+      "ms": 121.68,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 147585,
+      "engine_time_ms": 116,
+      "best_uci": "g6e5"
+    },
+    {
+      "kind": "move",
+      "ms": 3.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.58
+    },
+    {
+      "kind": "position",
+      "ms": 2.86
+    },
+    {
+      "kind": "analyze",
+      "ms": 16.33,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 18426,
+      "engine_time_ms": 13,
+      "best_uci": "e5g4"
+    },
+    {
+      "kind": "move",
+      "ms": 7.05
+    },
+    {
+      "kind": "move",
+      "ms": 8.52
+    },
+    {
+      "kind": "move",
+      "ms": 7.97
+    },
+    {
+      "kind": "move",
+      "ms": 3.46
+    },
+    {
+      "kind": "move",
+      "ms": 3.86
+    },
+    {
+      "kind": "move",
+      "ms": 4.33
+    },
+    {
+      "kind": "move",
+      "ms": 3.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "move",
+      "ms": 2.57
+    },
+    {
+      "kind": "position",
+      "ms": 3.39
+    },
+    {
+      "kind": "move",
+      "ms": 3.37
+    },
+    {
+      "kind": "position",
+      "ms": 4.25
+    },
+    {
+      "kind": "move",
+      "ms": 3.96
+    },
+    {
+      "kind": "position",
+      "ms": 3.05
+    },
+    {
+      "kind": "analyze",
+      "ms": 70.59,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 72408,
+      "engine_time_ms": 66,
+      "best_uci": "g4h5"
+    },
+    {
+      "kind": "analyze",
+      "ms": 87.66,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 31593,
+      "engine_time_ms": 19,
+      "best_uci": "e5d6"
+    },
+    {
+      "kind": "analyze",
+      "ms": 88.94,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 14436,
+      "engine_time_ms": 6,
+      "best_uci": "c1g5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.47
+    },
+    {
+      "kind": "verify",
+      "ms": 108.53,
+      "n_claims": 5
+    },
+    {
+      "kind": "verify",
+      "ms": 1.57,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.29,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 6,
+  "engine_wall_ms": 684.4,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 299.19,
+      "move": "d6e5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.451005
+    }
+  ],
+  "error": null,
+  "answer": "18...Nxe5! is strongest: it takes White\u2019s knight and puts the black knight on e5, where it attacks Qg4. So 19.Rxf6? allows 19...Nxg4 20.f5 Nxf6, and Black wins material; if 19.dxe5 instead, 19...Qxf7 takes the rook. By contrast, 18...Bxe5? doesn\u2019t create that counter-threat, and 19.Rxf6 Bxf6 leaves White materially ahead.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "18...Nxe5 is strongest.",
+      "checked": "Nxe5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 285 cp, g6e5 285 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nxe5 is better than Bxe5.",
+      "checked": "Nxe5 scores better than Bxe5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "g6e5: 309 cp, d6e5: -267 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Nxe5, the black knight on e5 attacks the white queen on g4.",
+      "checked": "after Nxe5: the piece on e5 attacks g4",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "e5 attacks g4"
+      }
+    },
+    {
+      "text": "The line Nxe5 Rxf6 Nxg4 f5 Nxf6 is legal.",
+      "checked": "the moves Nxe5 Rxf6 Nxg4 f5 Nxf6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 5 moves are legal"
+      }
+    },
+    {
+      "text": "The line Nxe5 dxe5 Qxf7 is legal.",
+      "checked": "the moves Nxe5 dxe5 Qxf7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "The line Bxe5 Rxf6 Bxf6 is legal.",
+      "checked": "the moves Bxe5 Rxf6 Bxf6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After Bxe5 Rxf6 Bxf6, White is materially ahead by about two pawns.",
+      "checked": "after Bxe5 Rxf6 Bxf6: White is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "material balance is 200 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line Nxe5 Rxf6 Nxg4 f5 Nxf6 is legal.",
+      "sans": [
+        "Nxe5",
+        "Rxf6",
+        "Nxg4",
+        "f5",
+        "Nxf6"
+      ],
+      "ucis": [
+        "g6e5",
+        "f7f6",
+        "e5g4",
+        "f4f5",
+        "g4f6"
+      ]
+    },
+    {
+      "title": "The line Nxe5 dxe5 Qxf7 is legal.",
+      "sans": [
+        "Nxe5",
+        "dxe5",
+        "Qxf7"
+      ],
+      "ucis": [
+        "g6e5",
+        "d4e5",
+        "f6f7"
+      ]
+    },
+    {
+      "title": "The line Bxe5 Rxf6 Bxf6 is legal.",
+      "sans": [
+        "Bxe5",
+        "Rxf6",
+        "Bxf6"
+      ],
+      "ucis": [
+        "d6e5",
+        "f7f6",
+        "e5f6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 31195,
+    "cached_tokens": 23169,
+    "output_tokens": 6766,
+    "reasoning_tokens": 5766,
+    "llm_calls": 5,
+    "cost_usd": 0.004417
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 895.0,
+  "approx_model_ms": 50953.9
+}

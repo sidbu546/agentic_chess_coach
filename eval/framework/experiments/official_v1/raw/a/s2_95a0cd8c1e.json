@@ -1,0 +1,57 @@
+{
+  "id": "s2_95a0cd8c1e",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between g5 and gxh5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "1rbqk2r/p1pp1pp1/1pnb1n2/1B2p2p/N1P1P1P1/5N2/PPQP1P1P/R1B1K2R w KQk - 5 11"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "g5",
+    "move_a_uci": "g4g5",
+    "move_b_san": "gxh5",
+    "move_b_uci": "g4h5",
+    "ref_cp": [
+      -253,
+      -273
+    ],
+    "ref_gap_expected": 0.01469,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 52478.6,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 263,
+    "cached_tokens": 0,
+    "output_tokens": 7436,
+    "reasoning_tokens": 7325,
+    "calls": 1,
+    "cost_usd": 0.003744
+  },
+  "error": null,
+  "answer": "I\u2019d prefer 11. g5: it gains space and directly attacks the knight on f6, making Black choose where to retreat; ...Ng4 is possible, and you can challenge it with h3. 11. gxh5 is meaningfully different, but it doesn\u2019t win a pawn: after ...Nxh5, both pawns are exchanged and Black\u2019s knight lands on h5. You also give up the g-pawn\u2019s pressure on f6.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

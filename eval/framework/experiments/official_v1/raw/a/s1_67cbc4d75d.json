@@ -1,0 +1,54 @@
+{
+  "id": "s1_67cbc4d75d",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with a5.",
+  "position": {
+    "moves": [],
+    "start_fen": "1k1r1b1r/1pp3pp/p7/5B2/4R3/8/PP3PPP/R1B3K1 b - - 0 17"
+  },
+  "ground_truth": {
+    "contrast_uci": "a6a5",
+    "expected_san": "Rd1+",
+    "expected_uci": "d8d1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d8d1",
+      "e4e1",
+      "d1e1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 65002.9,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 243,
+    "cached_tokens": 0,
+    "output_tokens": 9511,
+    "reasoning_tokens": 9403,
+    "calls": 1,
+    "cost_usd": 0.00478
+  },
+  "error": null,
+  "answer": "17...Rd1+! is decisive: the rook checks along the first rank, and White\u2019s king has no safe escape\u2014h1 and f1 are also controlled. White\u2019s only defense is 18.Re1, when 18...Rxe1# is mate: the king\u2019s escape squares are blocked by its own pawns or attacked by the rook. By contrast, 17...a5 is a slow move that misses this forcing mating attack.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

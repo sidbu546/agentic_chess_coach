@@ -1,0 +1,239 @@
+{
+  "id": "s1_4c59f97a26",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxf5.",
+  "position": {
+    "moves": [],
+    "start_fen": "8/7p/1p3p2/2k1rNp1/5PK1/1BP4P/P5P1/8 b - - 0 41"
+  },
+  "ground_truth": {
+    "contrast_uci": "e5f5",
+    "expected_san": "h5+",
+    "expected_uci": "h7h5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h7h5",
+      "g4h5",
+      "e5f5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 18960.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.46
+    },
+    {
+      "kind": "analyze",
+      "ms": 107.08,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 136952,
+      "engine_time_ms": 104,
+      "best_uci": "h7h5"
+    },
+    {
+      "kind": "review-move",
+      "ms": 262.52,
+      "move": "e5f5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.590124
+    },
+    {
+      "kind": "move",
+      "ms": 3.48
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "move",
+      "ms": 2.4
+    },
+    {
+      "kind": "position",
+      "ms": 2.59
+    },
+    {
+      "kind": "analyze",
+      "ms": 144.14,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 209070,
+      "engine_time_ms": 141,
+      "best_uci": "h3h4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "verify",
+      "ms": 134.55,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.58,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.23,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 513.7,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 262.52,
+      "move": "e5f5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.590124
+    }
+  ],
+  "error": null,
+  "answer": "The strongest move is 41...h5+! It uses check to gain a tempo: after 42.Kxh5, Black can take the knight with 42...Rxf5, and the material is then level. By contrast, 41...Rxf5? lets 42.Kxf5, so White\u2019s king simply takes your rook.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The strongest move is 41...h5+.",
+      "checked": "h5+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 205 cp, h7h5 205 cp (mover's view)"
+      }
+    },
+    {
+      "text": "41...h5+ puts White in check.",
+      "checked": "after h5+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "After 41...h5+ 42.Kxh5 Rxf5, the material is level.",
+      "checked": "after h5+ Kxh5 Rxf5: material is equal",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is 0 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "41...Rxf5? allows 42.Kxf5, with White\u2019s king taking the rook.",
+      "checked": "the moves Rxf5 Kxf5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "41...Rxf5? allows 42.Kxf5, with White\u2019s king taking the rook.",
+      "sans": [
+        "Rxf5",
+        "Kxf5"
+      ],
+      "ucis": [
+        "e5f5",
+        "g4f5"
+      ]
+    },
+    {
+      "title": "The strongest move is 41...h5+.",
+      "sans": [
+        "h5+"
+      ],
+      "ucis": [
+        "h7h5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 16013,
+    "cached_tokens": 14160,
+    "output_tokens": 2074,
+    "reasoning_tokens": 1493,
+    "llm_calls": 4,
+    "cost_usd": 0.001364
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 675.5,
+  "approx_model_ms": 18285.3
+}

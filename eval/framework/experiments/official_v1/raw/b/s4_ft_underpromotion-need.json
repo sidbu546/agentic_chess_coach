@@ -1,0 +1,46 @@
+{
+  "id": "s4_ft_underpromotion-need",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "White to move: what is the best promotion choice and why?",
+  "position": {
+    "moves": [],
+    "start_fen": "6nk/6P1/6K1/8/8/8/8/8 w - - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "N",
+          "knight",
+          "underpromot"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "advanced",
+  "total_ms": 5.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 4.92,
+      "error": "ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)"
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": "ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)",
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  }
+}

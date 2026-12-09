@@ -1,11 +1,25 @@
 import { notifications } from "@mantine/notifications";
 import { ChessApiError, chessApi } from "@/api/chessApi";
+import { useConversationHistory } from "@/coach/conversationHistory";
+import { useCoach } from "@/coach/coachStore";
+import { useGameAnalysis } from "./gameAnalysis";
 import { useGameTree } from "./gameTree";
+import { useLinePlayer } from "./linePlayer";
 import { useUi } from "./ui";
 
 function apiErrorMessage(err: unknown): string {
   if (err instanceof ChessApiError) return err.message;
   return (err as Error)?.message ?? "Unknown error";
+}
+
+/** Save the active conversation, then drop coach/line UI before a new board. */
+export function clearBoardSession(): void {
+  useConversationHistory.getState().saveActive();
+  useCoach.getState().clear();
+  useLinePlayer.getState().close();
+  useGameAnalysis.getState().clear();
+  useUi.getState().set({ hoverShapes: [] });
+  useConversationHistory.setState({ activeId: null });
 }
 
 /**
@@ -55,6 +69,7 @@ export async function playLine(ucis: string[]): Promise<void> {
 export async function loadPgn(pgn: string): Promise<void> {
   try {
     const { data } = await chessApi.game({ pgn });
+    clearBoardSession();
     useGameTree.getState().loadGame(data);
   } catch (err) {
     throw new Error(apiErrorMessage(err));
@@ -68,6 +83,7 @@ export async function loadFen(fen: string): Promise<void> {
       position: { start_fen: fen.trim(), moves: [] },
       include: { legal_moves: false, facts: false, pieces: false },
     });
+    clearBoardSession();
     useGameTree.getState().reset(data.position.fen);
   } catch (err) {
     throw new Error(apiErrorMessage(err));

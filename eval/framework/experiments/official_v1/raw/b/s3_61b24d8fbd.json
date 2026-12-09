@@ -1,0 +1,167 @@
+{
+  "id": "s3_61b24d8fbd",
+  "system": "B",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering Bxd5. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1b2rk1/ppp2ppp/2n1q3/3pp3/1bB1P1nP/3P1N2/PPPB1PP1/RN1Q1RK1 w - - 5 11"
+  },
+  "ground_truth": {
+    "best_san": "exd5",
+    "best_uci": "e4d5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bxd5",
+    "played_uci": "c4d5",
+    "ref_cp": [
+      368,
+      151
+    ],
+    "ref_gap_expected": 0.15942,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 24283.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.74
+    },
+    {
+      "kind": "compare",
+      "ms": 77.34,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "verify",
+      "ms": 28.05,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.45,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 77.3,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "The engine strongly prefers 11. exd5: it assesses White at about +3.6, versus about +1.6 after 11. Bxd5\u2014roughly two pawns\u2019 worth of advantage lost. The key is that exd5 leaves a pawn on d5 attacking the knight on c6, so Black has to deal with that threat: 11. exd5 Qd6 12. dxc6. With Bxd5, your e-pawn stays on e4 and doesn\u2019t attack the knight; Black gets time to regroup with ...Qg6. Takeaway: when a pinned pawn can be captured by a pawn with tempo on another piece, look for that capture before choosing the bishop.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The engine\u2019s preferred move is 11. exd5.",
+      "checked": "exd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 379 cp, e4d5 379 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The engine prefers exd5 to Bxd5.",
+      "checked": "exd5 scores better than Bxd5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e4d5: 363 cp, c4d5: 160 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After exd5, the pawn on d5 attacks the knight on c6.",
+      "checked": "after exd5: the piece on d5 attacks c6",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "d5 attacks c6"
+      }
+    },
+    {
+      "text": "11. exd5 Qd6 12. dxc6 is a legal line.",
+      "checked": "the moves exd5 Qd6 dxc6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "11. exd5 Qd6 12. dxc6 is a legal line.",
+      "sans": [
+        "exd5",
+        "Qd6",
+        "dxc6"
+      ],
+      "ucis": [
+        "e4d5",
+        "e6d6",
+        "d5c6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6283,
+    "cached_tokens": 5381,
+    "output_tokens": 3460,
+    "reasoning_tokens": 2839,
+    "llm_calls": 2,
+    "cost_usd": 0.001874
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 121.8,
+  "approx_model_ms": 24161.2
+}

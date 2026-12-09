@@ -53,6 +53,9 @@ class Settings:
     engine_hash_mb: int = 64
     engine_hard_timeout_s: float = 30.0
     engine_cache_size: int = 256
+    # Dedicated interactive analyser (UI live search). Isolated from the FIFO pool.
+    interactive_threads: int = 1
+    interactive_hash_mb: int = 64
     # When True, refuse to start if the binary's reported version is not 17.1.
     require_stockfish_17_1: bool = True
 
@@ -71,5 +74,7 @@ class Settings:
             engine_hash_mb=int(os.environ.get("CHESS_ENGINE_HASH_MB", cls.engine_hash_mb)),
             engine_hard_timeout_s=float(os.environ.get("CHESS_ENGINE_HARD_TIMEOUT_S", cls.engine_hard_timeout_s)),
             engine_cache_size=int(os.environ.get("CHESS_ENGINE_CACHE_SIZE", cls.engine_cache_size)),
+            interactive_threads=int(os.environ.get("CHESS_INTERACTIVE_THREADS", cls.interactive_threads)),
+            interactive_hash_mb=int(os.environ.get("CHESS_INTERACTIVE_HASH_MB", cls.interactive_hash_mb)),
             require_stockfish_17_1=require,
         )

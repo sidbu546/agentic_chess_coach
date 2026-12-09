@@ -1,0 +1,460 @@
+{
+  "id": "s1_30ecaade11",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Nxc5.",
+  "position": {
+    "moves": [],
+    "start_fen": "rn1q1bnr/3p1kpp/p3p3/2p5/Np1Pb3/5N2/PPP2PPP/R1BQK2R w KQ - 0 10"
+  },
+  "ground_truth": {
+    "contrast_uci": "a4c5",
+    "expected_san": "Ng5+",
+    "expected_uci": "f3g5",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f3g5",
+      "f7e8",
+      "g5e4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 54541.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.14
+    },
+    {
+      "kind": "review-move",
+      "ms": 376.9,
+      "move": "a4c5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.414447
+    },
+    {
+      "kind": "analyze",
+      "ms": 204.4,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 259983,
+      "engine_time_ms": 200,
+      "best_uci": "f3g5"
+    },
+    {
+      "kind": "move",
+      "ms": 4.23
+    },
+    {
+      "kind": "move",
+      "ms": 3.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.44
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 2.3
+    },
+    {
+      "kind": "position",
+      "ms": 2.38
+    },
+    {
+      "kind": "analyze",
+      "ms": 44.36,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 35961,
+      "engine_time_ms": 41,
+      "best_uci": "d1g4"
+    },
+    {
+      "kind": "move",
+      "ms": 4.94
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "position",
+      "ms": 2.85
+    },
+    {
+      "kind": "analyze",
+      "ms": 97.81,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 107421,
+      "engine_time_ms": 94,
+      "best_uci": "f3g5"
+    },
+    {
+      "kind": "move",
+      "ms": 3.95
+    },
+    {
+      "kind": "move",
+      "ms": 2.38
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "position",
+      "ms": 3.41
+    },
+    {
+      "kind": "analyze",
+      "ms": 104.81,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 117113,
+      "engine_time_ms": 101,
+      "best_uci": "f7e8"
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "move",
+      "ms": 2.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "verify",
+      "ms": 152.66,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.48,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.25,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 2.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "verify",
+      "ms": 2.63,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.46,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.75,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 828.3,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 376.9,
+      "move": "a4c5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.414447
+    }
+  ],
+  "error": null,
+  "answer": "10. Ng5+! is strongest. A useful line is 10...Kg6 11. Nxe4 Nf6 12. Nxf6 gxf6; after it, material is level. By contrast, 10. Nxc5? Bxc5 11. dxc5 leaves Black materially ahead. Prioritize the forcing check over the pawn grab.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "10. Ng5+ is strongest.",
+      "checked": "Ng5+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 267 cp, f3g5 267 cp (mover's view)"
+      }
+    },
+    {
+      "text": "A useful line is 10...Kg6 11. Nxe4 Nf6 12. Nxf6 gxf6.",
+      "checked": "the moves Ng5+ Kg6 Nxe4 Nf6 Nxf6 gxf6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    },
+    {
+      "text": "After the line, material is level.",
+      "checked": "after Ng5+ Kg6 Nxe4 Nf6 Nxf6 gxf6: material is equal",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is 0 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "10. Nxc5? Bxc5 11. dxc5.",
+      "checked": "the moves Nxc5 Bxc5 dxc5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "10. Nxc5? Bxc5 11. dxc5 leaves Black materially ahead.",
+      "checked": "after Nxc5 Bxc5 dxc5: Black is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is -200 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "10. Ng5+ is better than 10. Nxc5.",
+      "checked": "Ng5+ scores better than Nxc5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "f3g5: 262 cp, a4c5: -197 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "A useful line is 10...Kg6 11. Nxe4 Nf6 12. Nxf6 gxf6.",
+      "sans": [
+        "Ng5+",
+        "Kg6",
+        "Nxe4",
+        "Nf6",
+        "Nxf6",
+        "gxf6"
+      ],
+      "ucis": [
+        "f3g5",
+        "f7g6",
+        "g5e4",
+        "g8f6",
+        "e4f6",
+        "g7f6"
+      ]
+    },
+    {
+      "title": "10. Nxc5? Bxc5 11. dxc5.",
+      "sans": [
+        "Nxc5",
+        "Bxc5",
+        "dxc5"
+      ],
+      "ucis": [
+        "a4c5",
+        "f8c5",
+        "d4c5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 45954,
+    "cached_tokens": 37202,
+    "output_tokens": 7034,
+    "reasoning_tokens": 5369,
+    "llm_calls": 7,
+    "cost_usd": 0.004764
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1088.0,
+  "approx_model_ms": 53453.1
+}

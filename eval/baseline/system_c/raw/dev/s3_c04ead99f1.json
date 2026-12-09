@@ -1,0 +1,127 @@
+{
+  "id": "s3_c04ead99f1",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am Black and I am considering exd4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnb2b1r/pp1pkppp/1q3n2/2p1p3/P1BPP3/2N2P2/1PP3PP/R1BQK1NR b KQ - 0 6"
+  },
+  "ground_truth": {
+    "best_san": "cxd4",
+    "best_uci": "c5d4",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "exd4",
+    "played_uci": "e5d4",
+    "ref_cp": [
+      76,
+      210
+    ],
+    "ref_gap_expected": 0.11471,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 12401.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.77
+    },
+    {
+      "kind": "review-move",
+      "ms": 358.79,
+      "move": "e5d4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.129189
+    },
+    {
+      "kind": "move",
+      "ms": 2.57
+    },
+    {
+      "kind": "verify",
+      "ms": 758.95,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 358.8,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 358.79,
+      "move": "e5d4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.129189
+    }
+  ],
+  "error": null,
+  "answer": "6...cxd4 is the engine\u2019s preference; 6...exd4 is meaningfully worse. The important point is that this is an evaluative downgrade, not a move with one established forced tactical refutation. Think of cxd4 as the more resilient way to meet the center; exd4 gives White a more comfortable position to play against.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "6...cxd4 is the engine\u2019s preference.",
+      "checked": "cxd4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -77 cp, c5d4 -77 cp (mover's view)"
+      }
+    },
+    {
+      "text": "6...cxd4 is meaningfully better than 6...exd4.",
+      "checked": "cxd4 scores better than exd4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c5d4: -90 cp, e5d4: -221 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "6...cxd4 is the engine\u2019s preference.",
+      "sans": [
+        "cxd4"
+      ],
+      "ucis": [
+        "c5d4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7254,
+    "cached_tokens": 6494,
+    "output_tokens": 1367,
+    "reasoning_tokens": 1034,
+    "llm_calls": 2,
+    "cost_usd": 0.000824
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1122.1,
+  "approx_model_ms": 11279.1
+}
