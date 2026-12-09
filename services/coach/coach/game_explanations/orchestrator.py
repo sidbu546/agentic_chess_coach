@@ -18,6 +18,7 @@ from ..llm.base import LLMAdapter, LLMUsage
 from ..memory import DEFAULT_DEPTH, DEFAULT_LEVEL, PlayerMemory
 from ..game import GameReplay
 from ..tools import TOOL_DEFINITIONS, ChessTools
+from ..verification import ClaimChecker
 from .artifact import empty_artifact
 from .budgets import ExplanationBudgets
 from .compact import overview_text
@@ -85,6 +86,11 @@ class GameExplanationOrchestrator:
 
         player_id = req.get("player_id") or "p_anonymous"
         personalization = self._personalization(player_id, perspective)
+        # Depth preference influences instructional breadth (not chess truth).
+        max_moments = int(req.get("max_moments") or 0) or None
+        if max_moments is None:
+            depth = (personalization.get("explanation_depth") or DEFAULT_DEPTH).lower()
+            max_moments = {"brief": 4, "standard": 6, "deep": 8}.get(depth, 6)
         art = empty_artifact(
             explanation_id=uuid.uuid4().hex[:12],
             game_id=game_id,
@@ -95,10 +101,13 @@ class GameExplanationOrchestrator:
             personalization=personalization,
         )
         art["config"] = {
-            "max_moments": req.get("max_moments") or 6,
+            "max_moments": max_moments,
             "model_fast": self.settings.fast.model,
             "model_deep": self.settings.deep.model,
+            "openai_base_url": __import__("os").environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1",
+            "provider_note": self._provider_note(),
         }
+        req = {**req, "max_moments": max_moments}
         eid = self.store.create(art, request=req)
         # Run inline (no separate worker infra). Caller may await or fire-and-forget.
         return await self.run(eid)
@@ -203,6 +212,17 @@ class GameExplanationOrchestrator:
             self._finalize(art, budgets, stages, started)
             self.store.update_artifact(explanation_id, art)
             return {"explanation_id": explanation_id, "status": "failed", "artifact": art, "error": str(exc)}
+
+    @staticmethod
+    def _provider_note() -> str:
+        import os
+
+        base = (os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        if "openrouter.ai" in base.lower():
+            return "MISCONFIGURED: OPENAI_BASE_URL points at OpenRouter; Phase 9 requires Direct OpenAI."
+        if "api.openai.com" in base.lower():
+            return "Direct OpenAI API"
+        return f"OpenAI-compatible base URL: {base}"
 
     def _personalization(self, player_id: str, perspective: str) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -445,61 +465,112 @@ class GameExplanationOrchestrator:
         art["improvement_priorities"] = synthesis.get("improvement_priorities") or []
         art["uncertainty"].extend(synthesis.get("uncertainty") or [])
 
-        # Claim verification (subset): use host if available.
+        # Claim verification via ClaimChecker (SAN→UCI, historical position_id, after-lines).
+        # Do NOT POST raw LLM claims to /v1/verify — that caused ChessApiError 422 in Phase 9C.
         host = art.pop("_tool_host", None)
         claims = list(synthesis.get("claims") or [])
         for row in synthesis.get("moments") or []:
             claims.extend(row.get("claims") or [])
+        claims = [c for c in claims if isinstance(c, dict) and c.get("type")][:16]
         verified: list[dict[str, Any]] = []
+        summary = {
+            "submitted": len(claims),
+            "supported": 0,
+            "refuted": 0,
+            "unverifiable": 0,
+            "unresolved": 0,
+            "revision_attempts": 0,
+            "api_verify_batches": 0,
+        }
         if host and claims:
             budgets.verification_attempts += 1
+            summary["revision_attempts"] = 0  # no silent success; revision LLM gated by credits/budgets
             art["diagnostics"]["verification_attempts"] = budgets.verification_attempts
-            position = host.position
-            limits = host.limits
-            body_claims: list[dict[str, Any]] = []
-            for i, c in enumerate(claims[:16]):
-                body: dict[str, Any] = {
-                    "id": f"gex{i}",
-                    "type": c.get("type") or "legal_move",
-                }
-                for k in (
-                    "move",
-                    "than",
-                    "moves",
-                    "square",
-                    "from",
-                    "to",
-                    "color",
-                    "piece_type",
-                    "absolute",
-                    "balance_cp",
-                    "delta",
-                    "file",
-                    "open_for",
-                    "mate_in_moves",
-                    "winner",
-                    "wdl",
-                    "after",
-                ):
-                    if c.get(k) is not None:
-                        body[k] = c[k]
-                body_claims.append(body)
+            checker = ClaimChecker(
+                self.chess,
+                host.position,
+                host.limits,
+                resolve_root=host.resolve_position_ref,
+                default_start_fen=host.position.get("start_fen"),
+            )
             try:
-                res = await self.chess.verify(position, body_claims, limits)
-                for row in res.get("results") or res.get("claims") or []:
+                checked = await checker.check(claims)
+                summary["api_verify_batches"] = 1
+                for c in checked:
+                    row = {
+                        "text": c.text,
+                        "checked": c.checked,
+                        "verdict": (c.result or {}).get("verdict"),
+                        "reason": (c.result or {}).get("reason"),
+                        "id": (c.result or {}).get("id"),
+                    }
                     verified.append(row)
-                unsupported = [
-                    r
-                    for r in verified
-                    if isinstance(r, dict) and r.get("verdict") not in (None, "supported")
-                ]
+                    v = row["verdict"]
+                    if v == "supported":
+                        summary["supported"] += 1
+                    elif v == "refuted":
+                        summary["refuted"] += 1
+                    elif v == "unverifiable":
+                        summary["unverifiable"] += 1
+                    else:
+                        summary["unresolved"] += 1
+                unsupported = summary["refuted"] + summary["unverifiable"] + summary["unresolved"]
                 if unsupported:
                     art["uncertainty"].append(
-                        f"claim_verification:{len(unsupported)}_of_{len(verified)}_not_supported"
+                        f"claim_verification:{unsupported}_of_{len(verified)}_not_supported"
+                    )
+                    # Qualify affected moment findings without inventing new chess claims.
+                    for m in moments:
+                        if m.get("findings"):
+                            m.setdefault("uncertainty", []).append(
+                                "Some structured claims were not fully supported; treat prose cautiously."
+                            )
+                # Attach verified playable lines when present (from legal_line / legal_move).
+                for cid, steps in (checker.lines or {}).items():
+                    if not steps:
+                        continue
+                    # Find a matching verified supported claim.
+                    hit = next((v for v in verified if v.get("id") == cid and v.get("verdict") == "supported"), None)
+                    if not hit:
+                        continue
+                    art.setdefault("playable_verified_lines", []).append(
+                        {
+                            "claim_id": cid,
+                            "title": hit.get("text"),
+                            "start_fen": checker.line_start_fen.get(cid),
+                            "steps": steps,
+                        }
                     )
             except Exception as exc:
-                art["uncertainty"].append(f"claim_verification_partial:{type(exc).__name__}")
+                log.exception("game explanation claim verification failed")
+                art["uncertainty"].append(f"claim_verification_failed:{type(exc).__name__}:{exc}")
+        elif claims and not host:
+            art["uncertainty"].append("claim_verification_skipped:no_tool_host")
+            summary["unresolved"] = len(claims)
         art["verified_claims"] = verified
+        art["claim_verification_summary"] = summary
+        art["diagnostics"]["claim_verification"] = summary
+        art["diagnostics"]["api_accounting"] = {
+            "note": (
+                "llm_calls = complete agent invocations that hit the model API; "
+                "tool_calls = individual ChessTools executions shared across moments; "
+                "engine_searches = subset of tools that request Stockfish; "
+                "verification_attempts = ClaimChecker passes (may batch multiple /v1/verify calls); "
+                "token counts are from the model usage object when provided."
+            ),
+            "llm_calls": art["diagnostics"].get("llm_calls"),
+            "tool_calls": budgets.tool_calls,
+            "engine_searches": budgets.engine_searches,
+            "verification_attempts": budgets.verification_attempts,
+            "input_tokens": art["diagnostics"].get("input_tokens"),
+            "output_tokens": art["diagnostics"].get("output_tokens"),
+            "reasoning_tokens": art["diagnostics"].get("reasoning_tokens"),
+            "cost_usd": art["diagnostics"].get("cost_usd"),  # None means unknown, not zero
+        }
+        if art["diagnostics"].get("cost_usd") == 0.0:
+            # Prefer unknown over a misleading zero when pricing cannot be resolved.
+            art["diagnostics"]["cost_usd"] = None
+            art["diagnostics"]["api_accounting"]["cost_usd"] = None
         art.pop("_usage", None)
 
     def _build_user_facing(self, art: dict[str, Any]) -> None:

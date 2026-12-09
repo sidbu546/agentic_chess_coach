@@ -119,11 +119,30 @@ def select_instructional_moments(
             score += 20.0
             selection_reasons.append("user_selected_reviewed_move")
         # Personalization: boost moments matching recurring themes (still evidence-gated).
+        # Themes must already appear in review reason codes / labels — never invent weaknesses.
         detail = " ".join(reasons).lower()
+        label = (primary or "").lower()
         for theme_key in recurring:
-            if theme_key.replace("_", " ") in detail or theme_key in (primary or ""):
+            key = str(theme_key).lower().replace("-", "_")
+            key_spaced = key.replace("_", " ")
+            if (
+                key in detail
+                or key_spaced in detail
+                or key in label
+                or key_spaced in label
+                or (key in ("blunder", "mistake", "miss", "tactics", "king_safety") and primary in ("blunder", "mistake", "miss"))
+                or (key in ("opening", "development") and "opening" in detail)
+                or (key in ("endgame", "conversion") and "endgame" in detail)
+            ):
                 score += 1.25
                 selection_reasons.append(f"personalization_theme:{theme_key}")
+        depth = str((personalization or {}).get("explanation_depth") or "").lower()
+        if depth == "brief" and primary in ("inaccuracy", "good", "excellent"):
+            score *= 0.7
+            selection_reasons.append("personalization_depth:brief_deprioritize_mild")
+        elif depth == "deep" and primary in ("brilliant", "great", "miss"):
+            score += 0.75
+            selection_reasons.append("personalization_depth:deep_boost_exceptional")
         # Deprioritize pure book / tiny-loss successes unless exceptional.
         if primary == "book" and (m.get("es_loss") or 0) < 0.05:
             score *= 0.15

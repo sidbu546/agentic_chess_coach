@@ -25,8 +25,12 @@ Hard rules:
 10. Include strengths as well as mistakes. Do not reduce the game to its worst move.
 11. If evidence is insufficient, say so in uncertainty — do not fabricate a mechanism.
 12. Use register_game_position / set_active_investigation before analyzing non-displayed game positions.
-13. Fill structured claims for concrete checkable assertions. Use correct position_id for historical roots.
+13. Fill structured claims for concrete checkable assertions. Use correct position_id for historical roots
+   (`hist_ply_N` from register_game_position). Claim `move` fields are SAN; the verifier converts to UCI.
+   Do not put position_id inside the chess-service contract body yourself — keep it on the coach claim object.
+   Game Review ply N is the parent before the played move (history prefix length N).
 14. Respect shared investigation budgets; stop when enough evidence exists for useful teaching.
+15. Adjust teaching to explanation depth ({depth}): brief = fewer moments and shorter prose; deep = richer mechanisms.
 
 Output must follow the JSON schema: narrative, moments findings, connections, lessons, strengths, uncertainty.
 """

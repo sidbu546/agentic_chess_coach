@@ -1,0 +1,1849 @@
+[
+  {
+    "name": "morphy_before_nxb5",
+    "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+    "side": "w",
+    "skill": "analyze_tactics",
+    "keys": [
+      "schema_version",
+      "objective",
+      "position",
+      "status",
+      "candidate_move",
+      "comparison_move",
+      "mechanism_hypothesis",
+      "mechanisms",
+      "contrast",
+      "budget",
+      "searches",
+      "notes",
+      "semantics"
+    ],
+    "mechanisms": [
+      {
+        "id": "m-d2983a10",
+        "kind": "hanging_capture",
+        "evidence_level": "refuted",
+        "hypothesis": "Capture that may win material after defenses",
+        "candidate": {
+          "uci": "c4f7",
+          "san": "Bxf7+"
+        },
+        "relationships": [
+          {
+            "kind": "capture_target",
+            "square": "f7",
+            "type": "pawn",
+            "color": "black"
+          }
+        ],
+        "threat_evidence": {
+          "id": "t-93543d24",
+          "candidate": {
+            "uci": "c4f7",
+            "san": "Bxf7+"
+          },
+          "candidate_kind": "capture",
+          "threatening_side": "white",
+          "target": {
+            "square": "f7",
+            "type": "pawn",
+            "color": "black"
+          },
+          "relationships": [
+            {
+              "kind": "target",
+              "square": "f7",
+              "type": "pawn",
+              "color": "black"
+            },
+            {
+              "kind": "check",
+              "side_in_check": "black"
+            }
+          ],
+          "continuation": [
+            {
+              "uci": "c4f7",
+              "san": "Bxf7+"
+            }
+          ],
+          "material_before": {
+            "white": {
+              "pawn": 7,
+              "knight": 1,
+              "bishop": 2,
+              "rook": 2,
+              "queen": 1
+            },
+            "black": {
+              "pawn": 7,
+              "knight": 2,
+              "bishop": 1,
+              "rook": 2,
+              "queen": 1
+            },
+            "balance_cp": 0,
+            "summary": "material is equal",
+            "pure_pawn_imbalance": false
+          },
+          "material_after": {
+            "white": {
+              "pawn": 7,
+              "knight": 1,
+              "bishop": 2,
+              "rook": 2,
+              "queen": 1
+            },
+            "black": {
+              "pawn": 6,
+              "knight": 2,
+              "bishop": 1,
+              "rook": 2,
+              "queen": 1
+            },
+            "balance_cp": 100,
+            "summary": "White is up a bishop and a pawn but a knight down",
+            "pure_pawn_imbalance": false
+          },
+          "mover_material_gain_cp": 100,
+          "mate": false,
+          "mate_winner": null,
+          "defenses_investigated": [
+            {
+              "move": {
+                "uci": "e7f7",
+                "san": "Qxf7"
+              },
+              "classification": "viable_defense",
+              "material_after": {
+                "white": {
+                  "pawn": 7,
+                  "knight": 1,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "black": {
+                  "pawn": 6,
+                  "knight": 2,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "balance_cp": -200,
+                "summary": "Black is up a knight but a pawn down",
+                "pure_pawn_imbalance": false
+              },
+              "mover_net_cp_vs_root": -200,
+              "status": "ongoing"
+            },
+            {
+              "move": {
+                "uci": "e8d7",
+                "san": "Kd7"
+              },
+              "classification": "examined_reply",
+              "material_after": {
+                "white": {
+                  "pawn": 7,
+                  "knight": 1,
+                  "bishop": 2,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "black": {
+                  "pawn": 6,
+                  "knight": 2,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "balance_cp": 100,
+                "summary": "White is up a bishop and a pawn but a knight down",
+                "pure_pawn_imbalance": false
+              },
+              "mover_net_cp_vs_root": 100,
+              "status": "ongoing"
+            },
+            {
+              "move": {
+                "uci": "e8d8",
+                "san": "Kd8"
+              },
+              "classification": "examined_reply",
+              "material_after": {
+                "white": {
+                  "pawn": 7,
+                  "knight": 1,
+                  "bishop": 2,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "black": {
+                  "pawn": 6,
+                  "knight": 2,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "balance_cp": 100,
+                "summary": "White is up a bishop and a pawn but a knight down",
+                "pure_pawn_imbalance": false
+              },
+              "mover_net_cp_vs_root": 100,
+              "status": "ongoing"
+            }
+          ],
+          "defense_scope": "examined up to 3 replies; not exhaustive",
+          "severity": "significant_tactical_opportunity",
+          "status": "refuted_or_defended",
+          "consequence_kind": "consequence_vs_sampled_defenses",
+          "forcedness_claim": "none",
+          "search_ids": [
+            "27678cf87d0c"
+          ],
+          "limitations": [
+            "Defense list is bounded; unexamined legal replies may exist.",
+            "Attacker/defender counts are not full static exchange evaluation.",
+            "Supported status means consequence held against sampled defenses, not mathematical force."
+          ]
+        },
+        "relationship_diff": null,
+        "contrast": null,
+        "note": "Attacker/defender counts alone do not prove a win; threat investigation supplies sampled defense outcomes.",
+        "limitations": [
+          "Mechanism support is within investigated scope and sampled defenses.",
+          "Not mathematically forced unless explicitly exhaustively established (this skill does not claim that)."
+        ],
+        "forcedness_claim": "none"
+      },
+      {
+        "id": "m-741b0dfb",
+        "kind": "clearance_discovery",
+        "evidence_level": "hypothesis_proposed",
+        "hypothesis": "Clearance / discovered attack / opened line after the candidate move",
+        "candidate": {
+          "uci": "c4f7",
+          "san": "Bxf7+"
+        },
+        "relationships": [
+          {
+            "kind": "discovered_check",
+            "value": false
+          },
+          {
+            "kind": "alignments_through_vacated",
+            "value": [
+              {
+                "slider": "f7",
+                "front": "b3",
+                "behind": "a2"
+              }
+            ]
+          }
+        ],
+        "threat_evidence": null,
+        "relationship_diff": {
+          "before": {
+            "hanging": [],
+            "pins": [
+              "relative:b3->b5->b8",
+              "relative:g5->f6->e7"
+            ],
+            "check": {
+              "in_check": false,
+              "state": "ongoing",
+              "side_to_move": "white"
+            },
+            "material_summary": "material is equal",
+            "balance_cp": 0,
+            "mobility_focus": [
+              {
+                "square": "c4",
+                "type": "bishop",
+                "color": "white",
+                "geometric_attacks": 8,
+                "legal_moves": 7,
+                "legal_captures": 2,
+                "legal_quiet": 5,
+                "absolute_pin": false
+              },
+              {
+                "square": "f7",
+                "type": "pawn",
+                "color": "black",
+                "geometric_attacks": 2,
+                "legal_moves": 0,
+                "legal_captures": 0,
+                "legal_quiet": 0,
+                "absolute_pin": false
+              }
+            ],
+            "structure": {
+              "white": {
+                "isolated": [],
+                "doubled_files": [],
+                "passed": [],
+                "islands": [
+                  {
+                    "from": "a",
+                    "to": "c"
+                  },
+                  {
+                    "from": "e",
+                    "to": "h"
+                  }
+                ],
+                "majority": {
+                  "queenside_edge": 0,
+                  "kingside_edge": 0,
+                  "queenside_ahead": null,
+                  "kingside_ahead": null
+                },
+                "undeveloped_minors": [],
+                "candidate_outposts": [
+                  {
+                    "square": "c5",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "c6",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "d6",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "e4",
+                    "empty": false,
+                    "occupied_by_side": true,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  }
+                ]
+              },
+              "black": {
+                "isolated": [],
+                "doubled_files": [],
+                "passed": [],
+                "islands": [
+                  {
+                    "from": "a",
+                    "to": "c"
+                  },
+                  {
+                    "from": "e",
+                    "to": "h"
+                  }
+                ],
+                "majority": {
+                  "queenside_edge": 0,
+                  "kingside_edge": 0,
+                  "queenside_ahead": null,
+                  "kingside_ahead": null
+                },
+                "undeveloped_minors": [
+                  "knight:b8",
+                  "bishop:f8"
+                ],
+                "candidate_outposts": [
+                  {
+                    "square": "c4",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "c5",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "d4",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "e4",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  }
+                ]
+              },
+              "files": [
+                {
+                  "file": "d",
+                  "kind": "open"
+                }
+              ],
+              "caution": "These are positional facts / candidate signals. They do not establish strategic importance, weakness exploitability, or engine preference causality."
+            }
+          },
+          "after": {
+            "hanging": [],
+            "pins": [
+              "relative:b3->b5->b8",
+              "relative:g5->f6->e7"
+            ],
+            "check": {
+              "in_check": true,
+              "state": "ongoing",
+              "side_to_move": "black"
+            },
+            "material_summary": "White is up a bishop and a pawn but a knight down",
+            "balance_cp": 100,
+            "mobility_focus": [
+              {
+                "square": "f7",
+                "type": "bishop",
+                "color": "white",
+                "geometric_attacks": 8,
+                "legal_moves": 0,
+                "legal_captures": 0,
+                "legal_quiet": 0,
+                "absolute_pin": false
+              }
+            ],
+            "structure": {
+              "white": {
+                "isolated": [],
+                "doubled_files": [],
+                "passed": [],
+                "islands": [
+                  {
+                    "from": "a",
+                    "to": "c"
+                  },
+                  {
+                    "from": "e",
+                    "to": "h"
+                  }
+                ],
+                "majority": {
+                  "queenside_edge": 0,
+                  "kingside_edge": 1,
+                  "queenside_ahead": null,
+                  "kingside_ahead": "white"
+                },
+                "undeveloped_minors": [],
+                "candidate_outposts": [
+                  {
+                    "square": "c5",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "c6",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "d6",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "e4",
+                    "empty": false,
+                    "occupied_by_side": true,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  }
+                ]
+              },
+              "black": {
+                "isolated": [
+                  "e5"
+                ],
+                "doubled_files": [],
+                "passed": [],
+                "islands": [
+                  {
+                    "from": "a",
+                    "to": "c"
+                  },
+                  {
+                    "from": "e",
+                    "to": "e"
+                  },
+                  {
+                    "from": "g",
+                    "to": "h"
+                  }
+                ],
+                "majority": {
+                  "queenside_edge": 0,
+                  "kingside_edge": -1,
+                  "queenside_ahead": null,
+                  "kingside_ahead": "white"
+                },
+                "undeveloped_minors": [
+                  "knight:b8",
+                  "bishop:f8"
+                ],
+                "candidate_outposts": [
+                  {
+                    "square": "c4",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "c5",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "d4",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "e4",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  }
+                ]
+              },
+              "files": [
+                {
+                  "file": "d",
+                  "kind": "open"
+                },
+                {
+                  "file": "f",
+                  "kind": "semi_open",
+                  "open_for": "black"
+                }
+              ],
+              "caution": "These are positional facts / candidate signals. They do not establish strategic importance, weakness exploitability, or engine preference causality."
+            }
+          },
+          "new_hanging": [],
+          "resolved_hanging": [],
+          "new_pins": [],
+          "resolved_pins": [],
+          "check_before": {
+            "in_check": false,
+            "state": "ongoing",
+            "side_to_move": "white"
+          },
+          "check_after": {
+            "in_check": true,
+            "state": "ongoing",
+            "side_to_move": "black"
+          },
+          "material_delta_cp": 100,
+          "opened_attacks_by_moved_piece": [
+            "e8"
+          ],
+          "structure_before": {
+            "white": {
+              "isolated": [],
+              "doubled_files": [],
+              "passed": [],
+              "islands": [
+                {
+                  "from": "a",
+                  "to": "c"
+                },
+                {
+                  "from": "e",
+                  "to": "h"
+                }
+              ],
+              "majority": {
+                "queenside_edge": 0,
+                "kingside_edge": 0,
+                "queenside_ahead": null,
+                "kingside_ahead": null
+              },
+              "undeveloped_minors": [],
+              "candidate_outposts": [
+                {
+                  "square": "c5",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "c6",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "d6",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "e4",
+                  "empty": false,
+                  "occupied_by_side": true,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                }
+              ]
+            },
+            "black": {
+              "isolated": [],
+              "doubled_files": [],
+              "passed": [],
+              "islands": [
+                {
+                  "from": "a",
+                  "to": "c"
+                },
+                {
+                  "from": "e",
+                  "to": "h"
+                }
+              ],
+              "majority": {
+                "queenside_edge": 0,
+                "kingside_edge": 0,
+                "queenside_ahead": null,
+                "kingside_ahead": null
+              },
+              "undeveloped_minors": [
+                "knight:b8",
+                "bishop:f8"
+              ],
+              "candidate_outposts": [
+                {
+                  "square": "c4",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "c5",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "d4",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "e4",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                }
+              ]
+            },
+            "files": [
+              {
+                "file": "d",
+                "kind": "open"
+              }
+            ],
+            "caution": "These are positional facts / candidate signals. They do not establish strategic importance, weakness exploitability, or engine preference causality."
+          },
+          "structure_after": {
+            "white": {
+              "isolated": [],
+              "doubled_files": [],
+              "passed": [],
+              "islands": [
+                {
+                  "from": "a",
+                  "to": "c"
+                },
+                {
+                  "from": "e",
+                  "to": "h"
+                }
+              ],
+              "majority": {
+                "queenside_edge": 0,
+                "kingside_edge": 1,
+                "queenside_ahead": null,
+                "kingside_ahead": "white"
+              },
+              "undeveloped_minors": [],
+              "candidate_outposts": [
+                {
+                  "square": "c5",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "c6",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "d6",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "e4",
+                  "empty": false,
+                  "occupied_by_side": true,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                }
+              ]
+            },
+            "black": {
+              "isolated": [
+                "e5"
+              ],
+              "doubled_files": [],
+              "passed": [],
+              "islands": [
+                {
+                  "from": "a",
+                  "to": "c"
+                },
+                {
+                  "from": "e",
+                  "to": "e"
+                },
+                {
+                  "from": "g",
+                  "to": "h"
+                }
+              ],
+              "majority": {
+                "queenside_edge": 0,
+                "kingside_edge": -1,
+                "queenside_ahead": null,
+                "kingside_ahead": "white"
+              },
+              "undeveloped_minors": [
+                "knight:b8",
+                "bishop:f8"
+              ],
+              "candidate_outposts": [
+                {
+                  "square": "c4",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "c5",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "d4",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "e4",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                }
+              ]
+            },
+            "files": [
+              {
+                "file": "d",
+                "kind": "open"
+              },
+              {
+                "file": "f",
+                "kind": "semi_open",
+                "open_for": "black"
+              }
+            ],
+            "caution": "These are positional facts / candidate signals. They do not establish strategic importance, weakness exploitability, or engine preference causality."
+          },
+          "caution": "Relationship differences are factual observations after a legal move. They do not by themselves prove why a move is preferred by the engine or establish a unique strategic cause."
+        },
+        "contrast": null,
+        "note": "Opened lines are not automatically tactically decisive.",
+        "limitations": [
+          "Mechanism support is within investigated scope and sampled defenses.",
+          "Not mathematically forced unless explicitly exhaustively established (this skill does not claim that)."
+        ],
+        "forcedness_claim": "none"
+      },
+      {
+        "id": "m-1d2f33e6",
+        "kind": "hanging_capture",
+        "evidence_level": "refuted",
+        "hypothesis": "Capture that may win material after defenses",
+        "candidate": {
+          "uci": "c4b5",
+          "san": "Bxb5"
+        },
+        "relationships": [
+          {
+            "kind": "capture_target",
+            "square": "b5",
+            "type": "pawn",
+            "color": "black"
+          }
+        ],
+        "threat_evidence": {
+          "id": "t-a4459b7f",
+          "candidate": {
+            "uci": "c4b5",
+            "san": "Bxb5"
+          },
+          "candidate_kind": "capture",
+          "threatening_side": "white",
+          "target": {
+            "square": "b5",
+            "type": "pawn",
+            "color": "black"
+          },
+          "relationships": [
+            {
+              "kind": "target",
+              "square": "b5",
+              "type": "pawn",
+              "color": "black"
+            }
+          ],
+          "continuation": [
+            {
+              "uci": "c4b5",
+              "san": "Bxb5"
+            }
+          ],
+          "material_before": {
+            "white": {
+              "pawn": 7,
+              "knight": 1,
+              "bishop": 2,
+              "rook": 2,
+              "queen": 1
+            },
+            "black": {
+              "pawn": 7,
+              "knight": 2,
+              "bishop": 1,
+              "rook": 2,
+              "queen": 1
+            },
+            "balance_cp": 0,
+            "summary": "material is equal",
+            "pure_pawn_imbalance": false
+          },
+          "material_after": {
+            "white": {
+              "pawn": 7,
+              "knight": 1,
+              "bishop": 2,
+              "rook": 2,
+              "queen": 1
+            },
+            "black": {
+              "pawn": 6,
+              "knight": 2,
+              "bishop": 1,
+              "rook": 2,
+              "queen": 1
+            },
+            "balance_cp": 100,
+            "summary": "White is up a bishop and a pawn but a knight down",
+            "pure_pawn_imbalance": false
+          },
+          "mover_material_gain_cp": 100,
+          "mate": false,
+          "mate_winner": null,
+          "defenses_investigated": [
+            {
+              "move": {
+                "uci": "c6b5",
+                "san": "cxb5"
+              },
+              "classification": "viable_defense",
+              "material_after": {
+                "white": {
+                  "pawn": 7,
+                  "knight": 1,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "black": {
+                  "pawn": 6,
+                  "knight": 2,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "balance_cp": -200,
+                "summary": "Black is up a knight but a pawn down",
+                "pure_pawn_imbalance": false
+              },
+              "mover_net_cp_vs_root": -200,
+              "status": "ongoing"
+            },
+            {
+              "move": {
+                "uci": "e7c7",
+                "san": "Qc7"
+              },
+              "classification": "examined_reply",
+              "material_after": {
+                "white": {
+                  "pawn": 7,
+                  "knight": 1,
+                  "bishop": 2,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "black": {
+                  "pawn": 6,
+                  "knight": 2,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "balance_cp": 100,
+                "summary": "White is up a bishop and a pawn but a knight down",
+                "pure_pawn_imbalance": false
+              },
+              "mover_net_cp_vs_root": 100,
+              "status": "ongoing"
+            },
+            {
+              "move": {
+                "uci": "a7a5",
+                "san": "a5"
+              },
+              "classification": "examined_reply",
+              "material_after": {
+                "white": {
+                  "pawn": 7,
+                  "knight": 1,
+                  "bishop": 2,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "black": {
+                  "pawn": 6,
+                  "knight": 2,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "balance_cp": 100,
+                "summary": "White is up a bishop and a pawn but a knight down",
+                "pure_pawn_imbalance": false
+              },
+              "mover_net_cp_vs_root": 100,
+              "status": "ongoing"
+            }
+          ],
+          "defense_scope": "examined up to 3 replies; not exhaustive",
+          "severity": "significant_tactical_opportunity",
+          "status": "refuted_or_defended",
+          "consequence_kind": "consequence_vs_sampled_defenses",
+          "forcedness_claim": "none",
+          "search_ids": [
+            "cfa6c5c82844"
+          ],
+          "limitations": [
+            "Defense list is bounded; unexamined legal replies may exist.",
+            "Attacker/defender counts are not full static exchange evaluation.",
+            "Supported status means consequence held against sampled defenses, not mathematical force."
+          ]
+        },
+        "relationship_diff": null,
+        "contrast": null,
+        "note": "Attacker/defender counts alone do not prove a win; threat investigation supplies sampled defense outcomes.",
+        "limitations": [
+          "Mechanism support is within investigated scope and sampled defenses.",
+          "Not mathematically forced unless explicitly exhaustively established (this skill does not claim that)."
+        ],
+        "forcedness_claim": "none"
+      },
+      {
+        "id": "m-776fba4b",
+        "kind": "pin_exploitation",
+        "evidence_level": "refuted",
+        "hypothesis": "Pressure relative alignment (not proven material loss from alignment alone)",
+        "candidate": {
+          "uci": "c4b5",
+          "san": "Bxb5"
+        },
+        "relationships": [
+          {
+            "kind": "pin",
+            "absolute": false,
+            "slider": "b3",
+            "front": "b5",
+            "behind": "b8"
+          }
+        ],
+        "threat_evidence": {
+          "id": "t-9635f41f",
+          "candidate": {
+            "uci": "c4b5",
+            "san": "Bxb5"
+          },
+          "candidate_kind": "capture_pinned",
+          "threatening_side": "white",
+          "target": {
+            "square": "b5",
+            "type": "pawn",
+            "color": "black"
+          },
+          "relationships": [
+            {
+              "kind": "target",
+              "square": "b5",
+              "type": "pawn",
+              "color": "black"
+            }
+          ],
+          "continuation": [
+            {
+              "uci": "c4b5",
+              "san": "Bxb5"
+            }
+          ],
+          "material_before": {
+            "white": {
+              "pawn": 7,
+              "knight": 1,
+              "bishop": 2,
+              "rook": 2,
+              "queen": 1
+            },
+            "black": {
+              "pawn": 7,
+              "knight": 2,
+              "bishop": 1,
+              "rook": 2,
+              "queen": 1
+            },
+            "balance_cp": 0,
+            "summary": "material is equal",
+            "pure_pawn_imbalance": false
+          },
+          "material_after": {
+            "white": {
+              "pawn": 7,
+              "knight": 1,
+              "bishop": 2,
+              "rook": 2,
+              "queen": 1
+            },
+            "black": {
+              "pawn": 6,
+              "knight": 2,
+              "bishop": 1,
+              "rook": 2,
+              "queen": 1
+            },
+            "balance_cp": 100,
+            "summary": "White is up a bishop and a pawn but a knight down",
+            "pure_pawn_imbalance": false
+          },
+          "mover_material_gain_cp": 100,
+          "mate": false,
+          "mate_winner": null,
+          "defenses_investigated": [
+            {
+              "move": {
+                "uci": "c6b5",
+                "san": "cxb5"
+              },
+              "classification": "viable_defense",
+              "material_after": {
+                "white": {
+                  "pawn": 7,
+                  "knight": 1,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "black": {
+                  "pawn": 6,
+                  "knight": 2,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "balance_cp": -200,
+                "summary": "Black is up a knight but a pawn down",
+                "pure_pawn_imbalance": false
+              },
+              "mover_net_cp_vs_root": -200,
+              "status": "ongoing"
+            },
+            {
+              "move": {
+                "uci": "e7c7",
+                "san": "Qc7"
+              },
+              "classification": "examined_reply",
+              "material_after": {
+                "white": {
+                  "pawn": 7,
+                  "knight": 1,
+                  "bishop": 2,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "black": {
+                  "pawn": 6,
+                  "knight": 2,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "balance_cp": 100,
+                "summary": "White is up a bishop and a pawn but a knight down",
+                "pure_pawn_imbalance": false
+              },
+              "mover_net_cp_vs_root": 100,
+              "status": "ongoing"
+            },
+            {
+              "move": {
+                "uci": "a7a5",
+                "san": "a5"
+              },
+              "classification": "examined_reply",
+              "material_after": {
+                "white": {
+                  "pawn": 7,
+                  "knight": 1,
+                  "bishop": 2,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "black": {
+                  "pawn": 6,
+                  "knight": 2,
+                  "bishop": 1,
+                  "rook": 2,
+                  "queen": 1
+                },
+                "balance_cp": 100,
+                "summary": "White is up a bishop and a pawn but a knight down",
+                "pure_pawn_imbalance": false
+              },
+              "mover_net_cp_vs_root": 100,
+              "status": "ongoing"
+            }
+          ],
+          "defense_scope": "examined up to 3 replies; not exhaustive",
+          "severity": "significant_tactical_opportunity",
+          "status": "refuted_or_defended",
+          "consequence_kind": "consequence_vs_sampled_defenses",
+          "forcedness_claim": "none",
+          "search_ids": [
+            "cfa6c5c82844"
+          ],
+          "limitations": [
+            "Defense list is bounded; unexamined legal replies may exist.",
+            "Attacker/defender counts are not full static exchange evaluation.",
+            "Supported status means consequence held against sampled defenses, not mathematical force."
+          ]
+        },
+        "relationship_diff": {
+          "before": {
+            "hanging": [],
+            "pins": [
+              "relative:b3->b5->b8",
+              "relative:g5->f6->e7"
+            ],
+            "check": {
+              "in_check": false,
+              "state": "ongoing",
+              "side_to_move": "white"
+            },
+            "material_summary": "material is equal",
+            "balance_cp": 0,
+            "mobility_focus": [
+              {
+                "square": "c4",
+                "type": "bishop",
+                "color": "white",
+                "geometric_attacks": 8,
+                "legal_moves": 7,
+                "legal_captures": 2,
+                "legal_quiet": 5,
+                "absolute_pin": false
+              },
+              {
+                "square": "b5",
+                "type": "pawn",
+                "color": "black",
+                "geometric_attacks": 2,
+                "legal_moves": 0,
+                "legal_captures": 0,
+                "legal_quiet": 0,
+                "absolute_pin": false
+              }
+            ],
+            "structure": {
+              "white": {
+                "isolated": [],
+                "doubled_files": [],
+                "passed": [],
+                "islands": [
+                  {
+                    "from": "a",
+                    "to": "c"
+                  },
+                  {
+                    "from": "e",
+                    "to": "h"
+                  }
+                ],
+                "majority": {
+                  "queenside_edge": 0,
+                  "kingside_edge": 0,
+                  "queenside_ahead": null,
+                  "kingside_ahead": null
+                },
+                "undeveloped_minors": [],
+                "candidate_outposts": [
+                  {
+                    "square": "c5",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "c6",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "d6",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "e4",
+                    "empty": false,
+                    "occupied_by_side": true,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  }
+                ]
+              },
+              "black": {
+                "isolated": [],
+                "doubled_files": [],
+                "passed": [],
+                "islands": [
+                  {
+                    "from": "a",
+                    "to": "c"
+                  },
+                  {
+                    "from": "e",
+                    "to": "h"
+                  }
+                ],
+                "majority": {
+                  "queenside_edge": 0,
+                  "kingside_edge": 0,
+                  "queenside_ahead": null,
+                  "kingside_ahead": null
+                },
+                "undeveloped_minors": [
+                  "knight:b8",
+                  "bishop:f8"
+                ],
+                "candidate_outposts": [
+                  {
+                    "square": "c4",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "c5",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "d4",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "e4",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  }
+                ]
+              },
+              "files": [
+                {
+                  "file": "d",
+                  "kind": "open"
+                }
+              ],
+              "caution": "These are positional facts / candidate signals. They do not establish strategic importance, weakness exploitability, or engine preference causality."
+            }
+          },
+          "after": {
+            "hanging": [],
+            "pins": [
+              "absolute:b5->c6->e8",
+              "relative:g5->f6->e7"
+            ],
+            "check": {
+              "in_check": false,
+              "state": "ongoing",
+              "side_to_move": "black"
+            },
+            "material_summary": "White is up a bishop and a pawn but a knight down",
+            "balance_cp": 100,
+            "mobility_focus": [
+              {
+                "square": "b5",
+                "type": "bishop",
+                "color": "white",
+                "geometric_attacks": 7,
+                "legal_moves": 0,
+                "legal_captures": 0,
+                "legal_quiet": 0,
+                "absolute_pin": false
+              }
+            ],
+            "structure": {
+              "white": {
+                "isolated": [],
+                "doubled_files": [],
+                "passed": [],
+                "islands": [
+                  {
+                    "from": "a",
+                    "to": "c"
+                  },
+                  {
+                    "from": "e",
+                    "to": "h"
+                  }
+                ],
+                "majority": {
+                  "queenside_edge": 1,
+                  "kingside_edge": 0,
+                  "queenside_ahead": "white",
+                  "kingside_ahead": null
+                },
+                "undeveloped_minors": [],
+                "candidate_outposts": [
+                  {
+                    "square": "c4",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "c5",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "c6",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "d6",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  }
+                ]
+              },
+              "black": {
+                "isolated": [
+                  "c6",
+                  "a7"
+                ],
+                "doubled_files": [],
+                "passed": [],
+                "islands": [
+                  {
+                    "from": "a",
+                    "to": "a"
+                  },
+                  {
+                    "from": "c",
+                    "to": "c"
+                  },
+                  {
+                    "from": "e",
+                    "to": "h"
+                  }
+                ],
+                "majority": {
+                  "queenside_edge": -1,
+                  "kingside_edge": 0,
+                  "queenside_ahead": "white",
+                  "kingside_ahead": null
+                },
+                "undeveloped_minors": [
+                  "knight:b8",
+                  "bishop:f8"
+                ],
+                "candidate_outposts": [
+                  {
+                    "square": "c4",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "c5",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "d4",
+                    "empty": true,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  },
+                  {
+                    "square": "e4",
+                    "empty": false,
+                    "occupied_by_side": false,
+                    "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                  }
+                ]
+              },
+              "files": [
+                {
+                  "file": "b",
+                  "kind": "semi_open",
+                  "open_for": "black"
+                },
+                {
+                  "file": "d",
+                  "kind": "open"
+                }
+              ],
+              "caution": "These are positional facts / candidate signals. They do not establish strategic importance, weakness exploitability, or engine preference causality."
+            }
+          },
+          "new_hanging": [],
+          "resolved_hanging": [],
+          "new_pins": [
+            "absolute:b5->c6->e8"
+          ],
+          "resolved_pins": [
+            "relative:b3->b5->b8"
+          ],
+          "check_before": {
+            "in_check": false,
+            "state": "ongoing",
+            "side_to_move": "white"
+          },
+          "check_after": {
+            "in_check": false,
+            "state": "ongoing",
+            "side_to_move": "black"
+          },
+          "material_delta_cp": 100,
+          "opened_attacks_by_moved_piece": [
+            "c6"
+          ],
+          "structure_before": {
+            "white": {
+              "isolated": [],
+              "doubled_files": [],
+              "passed": [],
+              "islands": [
+                {
+                  "from": "a",
+                  "to": "c"
+                },
+                {
+                  "from": "e",
+                  "to": "h"
+                }
+              ],
+              "majority": {
+                "queenside_edge": 0,
+                "kingside_edge": 0,
+                "queenside_ahead": null,
+                "kingside_ahead": null
+              },
+              "undeveloped_minors": [],
+              "candidate_outposts": [
+                {
+                  "square": "c5",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "c6",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "d6",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "e4",
+                  "empty": false,
+                  "occupied_by_side": true,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                }
+              ]
+            },
+            "black": {
+              "isolated": [],
+              "doubled_files": [],
+              "passed": [],
+              "islands": [
+                {
+                  "from": "a",
+                  "to": "c"
+                },
+                {
+                  "from": "e",
+                  "to": "h"
+                }
+              ],
+              "majority": {
+                "queenside_edge": 0,
+                "kingside_edge": 0,
+                "queenside_ahead": null,
+                "kingside_ahead": null
+              },
+              "undeveloped_minors": [
+                "knight:b8",
+                "bishop:f8"
+              ],
+              "candidate_outposts": [
+                {
+                  "square": "c4",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "c5",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "d4",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "e4",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                }
+              ]
+            },
+            "files": [
+              {
+                "file": "d",
+                "kind": "open"
+              }
+            ],
+            "caution": "These are positional facts / candidate signals. They do not establish strategic importance, weakness exploitability, or engine preference causality."
+          },
+          "structure_after": {
+            "white": {
+              "isolated": [],
+              "doubled_files": [],
+              "passed": [],
+              "islands": [
+                {
+                  "from": "a",
+                  "to": "c"
+                },
+                {
+                  "from": "e",
+                  "to": "h"
+                }
+              ],
+              "majority": {
+                "queenside_edge": 1,
+                "kingside_edge": 0,
+                "queenside_ahead": "white",
+                "kingside_ahead": null
+              },
+              "undeveloped_minors": [],
+              "candidate_outposts": [
+                {
+                  "square": "c4",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "c5",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "c6",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "d6",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                }
+              ]
+            },
+            "black": {
+              "isolated": [
+                "c6",
+                "a7"
+              ],
+              "doubled_files": [],
+              "passed": [],
+              "islands": [
+                {
+                  "from": "a",
+                  "to": "a"
+                },
+                {
+                  "from": "c",
+                  "to": "c"
+                },
+                {
+                  "from": "e",
+                  "to": "h"
+                }
+              ],
+              "majority": {
+                "queenside_edge": -1,
+                "kingside_edge": 0,
+                "queenside_ahead": "white",
+                "kingside_ahead": null
+              },
+              "undeveloped_minors": [
+                "knight:b8",
+                "bishop:f8"
+              ],
+              "candidate_outposts": [
+                {
+                  "square": "c4",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "c5",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "d4",
+                  "empty": true,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                },
+                {
+                  "square": "e4",
+                  "empty": false,
+                  "occupied_by_side": false,
+                  "limitation": "Not pawn-attacked \u2260 weak/outpost established or useful"
+                }
+              ]
+            },
+            "files": [
+              {
+                "file": "b",
+                "kind": "semi_open",
+                "open_for": "black"
+              },
+              {
+                "file": "d",
+                "kind": "open"
+              }
+            ],
+            "caution": "These are positional facts / candidate signals. They do not establish strategic importance, weakness exploitability, or engine preference causality."
+          },
+          "caution": "Relationship differences are factual observations after a legal move. They do not by themselves prove why a move is preferred by the engine or establish a unique strategic cause."
+        },
+        "contrast": null,
+        "note": "Relative pins are alignments with value ordering, not automatic material wins.",
+        "limitations": [
+          "Mechanism support is within investigated scope and sampled defenses.",
+          "Not mathematically forced unless explicitly exhaustively established (this skill does not claim that)."
+        ],
+        "forcedness_claim": "none"
+      }
+    ]
+  },
+  {
+    "name": "ruy_exchange_structure",
+    "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+    "side": "w",
+    "skill": "analyze_strategy",
+    "summary": {
+      "objective": "assess_opportunities",
+      "observations": null,
+      "hypotheses": null,
+      "candidates": null,
+      "uncertainty": null
+    },
+    "observations": [],
+    "hypotheses": [],
+    "keys": [
+      "schema_version",
+      "objective",
+      "position",
+      "status",
+      "candidate_move",
+      "comparison_move",
+      "strategic_hypothesis",
+      "positional_facts",
+      "opportunities",
+      "plans",
+      "budget",
+      "searches",
+      "notes",
+      "semantics"
+    ]
+  },
+  {
+    "name": "immortal_kf1",
+    "fen": "rnb1kbnr/pppp1ppp/8/8/2B1Pp1q/8/PPPP2PP/RNBQK1NR w KQkq - 2 4",
+    "side": "w",
+    "skill": "analyze_strategy",
+    "summary": {
+      "objective": "assess_opportunities",
+      "observations": null,
+      "hypotheses": null,
+      "candidates": null,
+      "uncertainty": null
+    },
+    "observations": [],
+    "hypotheses": [],
+    "keys": [
+      "schema_version",
+      "objective",
+      "position",
+      "status",
+      "candidate_move",
+      "comparison_move",
+      "strategic_hypothesis",
+      "positional_facts",
+      "opportunities",
+      "plans",
+      "budget",
+      "searches",
+      "notes",
+      "semantics"
+    ]
+  },
+  {
+    "name": "ruy_h3_prophylaxis",
+    "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
+    "side": "b",
+    "skill": "analyze_strategy",
+    "summary": {
+      "objective": "assess_opportunities",
+      "observations": null,
+      "hypotheses": null,
+      "candidates": null,
+      "uncertainty": null
+    },
+    "observations": [],
+    "hypotheses": [],
+    "keys": [
+      "schema_version",
+      "objective",
+      "position",
+      "status",
+      "candidate_move",
+      "comparison_move",
+      "strategic_hypothesis",
+      "positional_facts",
+      "opportunities",
+      "plans",
+      "budget",
+      "searches",
+      "notes",
+      "semantics"
+    ]
+  },
+  {
+    "name": "endgame_after_qxq",
+    "fen": "r1bQkb1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 b kq - 0 8",
+    "side": "b",
+    "skill": "analyze_strategy",
+    "summary": {
+      "objective": "assess_opportunities",
+      "observations": null,
+      "hypotheses": null,
+      "candidates": null,
+      "uncertainty": null
+    },
+    "observations": [],
+    "hypotheses": [],
+    "keys": [
+      "schema_version",
+      "objective",
+      "position",
+      "status",
+      "candidate_move",
+      "comparison_move",
+      "strategic_hypothesis",
+      "positional_facts",
+      "opportunities",
+      "plans",
+      "budget",
+      "searches",
+      "notes",
+      "semantics"
+    ]
+  }
+]
