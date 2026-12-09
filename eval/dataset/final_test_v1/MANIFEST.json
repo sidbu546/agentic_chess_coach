@@ -1,0 +1,25 @@
+{
+  "version": "final_test_v1.0",
+  "protocol_version": "1.0",
+  "role": "FINAL_TEST",
+  "seed": 20261126,
+  "stockfish": "17.1",
+  "files": {
+    "cases": "cases.jsonl",
+    "index": "index.json",
+    "s4_source": "../s4_final_test_v1.yaml"
+  },
+  "counts": {
+    "S1": 15,
+    "S2": 15,
+    "S3": 15,
+    "S4": 15
+  },
+  "allocation": {
+    "S1": 15,
+    "S2": 15,
+    "S3": 15,
+    "S4": 15
+  },
+  "historical_preserved": "2026-11-23.1"
+}

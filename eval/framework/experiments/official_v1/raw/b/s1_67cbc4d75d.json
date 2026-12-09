@@ -1,0 +1,220 @@
+{
+  "id": "s1_67cbc4d75d",
+  "system": "B",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with a5.",
+  "position": {
+    "moves": [],
+    "start_fen": "1k1r1b1r/1pp3pp/p7/5B2/4R3/8/PP3PPP/R1B3K1 b - - 0 17"
+  },
+  "ground_truth": {
+    "contrast_uci": "a6a5",
+    "expected_san": "Rd1+",
+    "expected_uci": "d8d1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d8d1",
+      "e4e1",
+      "d1e1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 23300.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.82
+    },
+    {
+      "kind": "analyze",
+      "ms": 3347.84,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 57102,
+      "engine_time_ms": 37,
+      "best_uci": "d8d1"
+    },
+    {
+      "kind": "compare",
+      "ms": 7478.62,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "move",
+      "ms": 0.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.01
+    },
+    {
+      "kind": "move",
+      "ms": 0.91
+    },
+    {
+      "kind": "move",
+      "ms": 0.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.41
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "verify",
+      "ms": 829.22,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 3.11,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.18
+    },
+    {
+      "kind": "move",
+      "ms": 0.98
+    },
+    {
+      "kind": "position",
+      "ms": 1.05
+    },
+    {
+      "kind": "verify",
+      "ms": 1.84,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 10826.5,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Play 17...Rd1+! It forces the back-rank finish: 18.Re1 Rxe1#. White\u2019s rook blocks the check, but your rook captures it with mate. By contrast, 17...a5 misses the tactic and leaves White with a large advantage.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "17...Rd1+ is Black\u2019s best move.",
+      "checked": "Rd1+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, d8d1 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "17...Rd1+ 18.Re1 Rxe1# is a legal line.",
+      "checked": "the moves Rd1+ Re1 Rxe1# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 17...Rd1+ 18.Re1 Rxe1#, Black checkmates White.",
+      "checked": "after Rd1+ Re1 Rxe1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "17...Rd1+ 18.Re1 Rxe1# is a legal line.",
+      "sans": [
+        "Rd1+",
+        "Re1",
+        "Rxe1#"
+      ],
+      "ucis": [
+        "d8d1",
+        "e4e1",
+        "d1e1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 10681,
+    "cached_tokens": 8546,
+    "output_tokens": 1871,
+    "reasoning_tokens": 899,
+    "llm_calls": 3,
+    "cost_usd": 0.001234
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 11681.2,
+  "approx_model_ms": 11619.0
+}

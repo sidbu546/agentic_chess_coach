@@ -1,0 +1,269 @@
+{
+  "id": "s1_6e86fb2c76",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxb4.",
+  "position": {
+    "moves": [],
+    "start_fen": "r4k2/8/p2bp1Q1/Pp1p2pR/1PpP4/2P1q3/8/R2K4 b - - 1 32"
+  },
+  "ground_truth": {
+    "contrast_uci": "d6b4",
+    "expected_san": "Qf3+",
+    "expected_uci": "e3f3",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e3f3",
+      "d1c1",
+      "f3c3"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 34149.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.59
+    },
+    {
+      "kind": "analyze",
+      "ms": 345.49,
+      "limits": {
+        "depth": 16,
+        "multipv": 5
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 546553,
+      "engine_time_ms": 341,
+      "best_uci": "e3f3"
+    },
+    {
+      "kind": "review-move",
+      "ms": 293.65,
+      "move": "d6b4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.507226
+    },
+    {
+      "kind": "move",
+      "ms": 3.73
+    },
+    {
+      "kind": "move",
+      "ms": 2.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "position",
+      "ms": 2.31
+    },
+    {
+      "kind": "analyze",
+      "ms": 87.1,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 123457,
+      "engine_time_ms": 84,
+      "best_uci": "h5h7"
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "verify",
+      "ms": 262.77,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.6,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 726.2,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 293.65,
+      "move": "d6b4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.507226
+    }
+  ],
+  "error": null,
+  "answer": "Play 32...Qf3+! It\u2019s a forcing check, and the queen also lines up against c3; after 33.Ke1 Bg3+ 34.Kd2 Bf4+ 35.Ke1 Ke7, Black has used the bishop\u2019s checks to steer White\u2019s king while bringing the king into play. 32...Bxb4 is meaningfully worse: it goes for the pawn instead of making White answer a check, so prioritize the forcing move first.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The strongest move is 32...Qf3+.",
+      "checked": "Qf3+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 363 cp, e3f3 363 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Qf3+ checks White.",
+      "checked": "after Qf3+: white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "After Qf3+, the queen on f3 attacks c3.",
+      "checked": "after Qf3+: the piece on f3 attacks c3",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "f3 attacks c3"
+      }
+    },
+    {
+      "text": "The line 32...Qf3+ 33.Ke1 Bg3+ 34.Kd2 Bf4+ 35.Ke1 Ke7 is legal.",
+      "checked": "the moves Qf3+ Ke1 Bg3+ Kd2 Bf4+ Ke1 Ke7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 7 moves are legal"
+      }
+    },
+    {
+      "text": "Qf3+ is meaningfully better than Bxb4.",
+      "checked": "Qf3+ scores better than Bxb4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "e3f3: 256 cp, d6b4: -324 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 32...Qf3+ 33.Ke1 Bg3+ 34.Kd2 Bf4+ 35.Ke1 Ke7 is legal.",
+      "sans": [
+        "Qf3+",
+        "Ke1",
+        "Bg3+",
+        "Kd2",
+        "Bf4+",
+        "Ke1",
+        "Ke7"
+      ],
+      "ucis": [
+        "e3f3",
+        "d1e1",
+        "d6g3",
+        "e1d2",
+        "g3f4",
+        "d2e1",
+        "f8e7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 17129,
+    "cached_tokens": 14803,
+    "output_tokens": 4236,
+    "reasoning_tokens": 3521,
+    "llm_calls": 4,
+    "cost_usd": 0.002499
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1028.2,
+  "approx_model_ms": 33121.4
+}

@@ -1,0 +1,54 @@
+{
+  "id": "s1_69692a875c",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxb6.",
+  "position": {
+    "moves": [],
+    "start_fen": "3r1k1r/Q7/1p4q1/2p4p/P1n1pP1P/2P3P1/2P1RP2/4R1K1 w - - 2 30"
+  },
+  "ground_truth": {
+    "contrast_uci": "a7b6",
+    "expected_san": "Rxe4",
+    "expected_uci": "e2e4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e2e4",
+      "h8h7",
+      "e4e7"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 126569.6,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 254,
+    "cached_tokens": 0,
+    "output_tokens": 18985,
+    "reasoning_tokens": 18857,
+    "calls": 1,
+    "cost_usd": 0.009518
+  },
+  "error": null,
+  "answer": "30. f5! attacks the queen and blocks its diagonal defense of e4. If 30...Qxf5, 31. Rxe4! is safe: ...Qxe4? 32. Rxe4 loses the queen to your other rook. Even 30...Qxg3+ can be met by 31. Kf1, then Rxe4; your f-pawn has already moved out of the queen\u2019s reach. By contrast, 30. Qxb6?? simply loses your queen to ...Nxb6.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

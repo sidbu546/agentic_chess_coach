@@ -1,0 +1,17 @@
+{
+  "figure": 1,
+  "title": "Dataset composition",
+  "dataset_version": "2026-11-23.1",
+  "n": 6,
+  "by_stratum": {
+    "S1": 3,
+    "S2": 1,
+    "S3": 1,
+    "S4": 1
+  },
+  "by_split_or_role": {
+    "dev": 6
+  },
+  "higher_or_lower": "n/a (counts)",
+  "units": "cases"
+}

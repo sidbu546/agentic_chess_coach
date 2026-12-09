@@ -1,0 +1,239 @@
+{
+  "id": "s3_34593b49cf",
+  "system": "C",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am Black and I am considering Ne3. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "2bqkb1r/r1pp2pp/ppn2p2/1B1np3/4P3/5N2/PPPPQPPP/RNB1K2R b KQk - 1 9"
+  },
+  "ground_truth": {
+    "best_san": "Nf4",
+    "best_uci": "d5f4",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Ne3",
+    "played_uci": "d5e3",
+    "ref_cp": [
+      -487,
+      -89
+    ],
+    "ref_gap_expected": 0.27611,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 23777.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.29
+    },
+    {
+      "kind": "review-move",
+      "ms": 314.95,
+      "move": "d5e3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.260081
+    },
+    {
+      "kind": "move",
+      "ms": 2.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "verify",
+      "ms": 4.06,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 314.9,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 314.95,
+      "move": "d5e3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.260081
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Nf4 is the engine\u2019s preference, and it is meaningfully better than Ne3. Your d5-knight is already attacked and undefended; Ne3 moves it onto a square White\u2019s f-pawn attacks, so 10. fxe3 is the problem. The engine\u2019s line continues 10...axb5 11. Nc3 b4 12. Nd5 Bc5 13. d4. The practical lesson: don\u2019t just move an attacked piece\u2014check whether its new square is safe from a pawn capture.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nf4 is the engine\u2019s preferred move.",
+      "checked": "Nf4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 528 cp, d5f4 528 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nf4 is meaningfully better than Ne3.",
+      "checked": "Nf4 scores better than Ne3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d5f4: 510 cp, d5e3: 87 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The knight on d5 is hanging.",
+      "checked": "the piece on d5 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "d5 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "d5",
+              "type": "knight",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "e4",
+                "type": "pawn",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "White\u2019s pawn on f2 attacks e3.",
+      "checked": "the piece on f2 attacks e3",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "f2 attacks e3"
+      }
+    },
+    {
+      "text": "The line 9...Ne3 10. fxe3 axb5 11. Nc3 b4 12. Nd5 Bc5 13. d4 is legal.",
+      "checked": "the moves Ne3 fxe3 axb5 Nc3 b4 Nd5 Bc5 d4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 9...Ne3 10. fxe3 axb5 11. Nc3 b4 12. Nd5 Bc5 13. d4 is legal.",
+      "sans": [
+        "Ne3",
+        "fxe3",
+        "axb5",
+        "Nc3",
+        "b4",
+        "Nd5",
+        "Bc5",
+        "d4"
+      ],
+      "ucis": [
+        "d5e3",
+        "f2e3",
+        "a6b5",
+        "b1c3",
+        "b5b4",
+        "c3d5",
+        "f8c5",
+        "d2d4"
+      ]
+    },
+    {
+      "title": "Nf4 is the engine\u2019s preferred move.",
+      "sans": [
+        "Nf4"
+      ],
+      "ucis": [
+        "d5f4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7287,
+    "cached_tokens": 6477,
+    "output_tokens": 3131,
+    "reasoning_tokens": 2477,
+    "llm_calls": 2,
+    "cost_usd": 0.001711
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 337.3,
+  "approx_model_ms": 23440.1
+}

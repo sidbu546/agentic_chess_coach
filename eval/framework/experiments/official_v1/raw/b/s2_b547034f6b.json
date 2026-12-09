@@ -1,0 +1,303 @@
+{
+  "id": "s2_b547034f6b",
+  "system": "B",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between Nxh3 and Qxe5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "2rqkbnr/pp2pppp/2p4B/3pnQ2/3PP3/7b/PPP2PPP/RN2KBNR w KQk - 8 7"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Nxh3",
+    "move_a_uci": "g1h3",
+    "move_b_san": "Qxe5",
+    "move_b_uci": "f5e5",
+    "ref_cp": [
+      440,
+      412
+    ],
+    "ref_gap_expected": 0.01471,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 27710.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 7.04
+    },
+    {
+      "kind": "analyze",
+      "ms": 83.08,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 111282,
+      "engine_time_ms": 80,
+      "best_uci": "g1h3"
+    },
+    {
+      "kind": "compare",
+      "ms": 215.07,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 6.91
+    },
+    {
+      "kind": "move",
+      "ms": 6.95
+    },
+    {
+      "kind": "move",
+      "ms": 3.48
+    },
+    {
+      "kind": "move",
+      "ms": 3.37
+    },
+    {
+      "kind": "move",
+      "ms": 2.08
+    },
+    {
+      "kind": "position",
+      "ms": 3.29
+    },
+    {
+      "kind": "position",
+      "ms": 3.77
+    },
+    {
+      "kind": "analyze",
+      "ms": 39.95,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 32348,
+      "engine_time_ms": 36,
+      "best_uci": "g1h3"
+    },
+    {
+      "kind": "analyze",
+      "ms": 62.88,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 29483,
+      "engine_time_ms": 25,
+      "best_uci": "h6g4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "verify",
+      "ms": 3.23,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 401.0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Both are excellent, and there\u2019s no meaningful difference in strength. I\u2019d slightly prefer Nxh3 because it immediately removes the bishop pinning your g-pawn; the key liquidation is 7. Nxh3 Nxh6 8. Qxe5. If you take the knight first, 7. Qxe5 Nxh6 8. Nxh3 reaches the same material result: you\u2019ve won Black\u2019s knight and exchanged bishops.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nxh3 is legal here.",
+      "checked": "Nxh3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "g1h3 is legal"
+      }
+    },
+    {
+      "text": "Qxe5 is legal here.",
+      "checked": "Qxe5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f5e5 is legal"
+      }
+    },
+    {
+      "text": "The liquidation after Nxh3 is legal.",
+      "checked": "the moves Nxh3 Nxh6 Qxe5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "The liquidation after Qxe5 is legal.",
+      "checked": "the moves Qxe5 Nxh6 Nxh3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "Black\u2019s bishop on h3 is attacked and undefended.",
+      "checked": "the piece on h3 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "h3 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "h3",
+              "type": "bishop",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "g1",
+                "type": "knight",
+                "color": "white"
+              },
+              {
+                "square": "g2",
+                "type": "pawn",
+                "color": "white"
+              },
+              {
+                "square": "f5",
+                "type": "queen",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The liquidation after Nxh3 is legal.",
+      "sans": [
+        "Nxh3",
+        "Nxh6",
+        "Qxe5"
+      ],
+      "ucis": [
+        "g1h3",
+        "g8h6",
+        "f5e5"
+      ]
+    },
+    {
+      "title": "The liquidation after Qxe5 is legal.",
+      "sans": [
+        "Qxe5",
+        "Nxh6",
+        "Nxh3"
+      ],
+      "ucis": [
+        "f5e5",
+        "g8h6",
+        "g1h3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 13493,
+    "cached_tokens": 9833,
+    "output_tokens": 3907,
+    "reasoning_tokens": 3195,
+    "llm_calls": 3,
+    "cost_usd": 0.002418
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 454.7,
+  "approx_model_ms": 27255.6
+}

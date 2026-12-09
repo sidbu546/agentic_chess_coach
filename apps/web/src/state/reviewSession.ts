@@ -19,10 +19,27 @@ export interface ReviewSessionState {
   perspective: ReviewPerspective;
   /** Game version bound when analysis completed / Start Review pressed. */
   boundGameVersion: number | null;
+  /** True after the user has started interactive review for this session (Resume vs Start). */
+  reviewStarted: boolean;
   summaryRequested: boolean;
   summaryError: string | null;
   importOpen: boolean;
-  set: (patch: Partial<Omit<ReviewSessionState, "set" | "openImport" | "closeImport" | "beginAnalysis" | "startInteractive" | "resumeInteractive" | "viewReport" | "newReview" | "reset">>) => void;
+  set: (
+    patch: Partial<
+      Omit<
+        ReviewSessionState,
+        | "set"
+        | "openImport"
+        | "closeImport"
+        | "beginAnalysis"
+        | "startInteractive"
+        | "resumeInteractive"
+        | "viewReport"
+        | "newReview"
+        | "reset"
+      >
+    >,
+  ) => void;
   openImport: () => void;
   closeImport: () => void;
   beginAnalysis: () => Promise<void>;
@@ -42,6 +59,7 @@ const empty = {
   stage: "idle" as ReviewStage,
   perspective: "observer" as ReviewPerspective,
   boundGameVersion: null as number | null,
+  reviewStarted: false,
   summaryRequested: false,
   summaryError: null as string | null,
   importOpen: false,
@@ -53,7 +71,13 @@ export const useReviewSession = create<ReviewSessionState>()((set, get) => ({
   openImport: () => set({ importOpen: true, stage: get().stage === "idle" ? "import" : get().stage }),
   closeImport: () => set({ importOpen: false }),
   beginAnalysis: async () => {
-    set({ stage: "analyzing", importOpen: false, summaryRequested: false, summaryError: null });
+    set({
+      stage: "analyzing",
+      importOpen: false,
+      reviewStarted: false,
+      summaryRequested: false,
+      summaryError: null,
+    });
     useUi.getState().set({ workspaceMode: "review" });
     await useGameAnalysis.getState().submitMainline();
     // Poll until terminal; gameAnalysis already polls internally — watch via short wait loop.
@@ -66,6 +90,8 @@ export const useReviewSession = create<ReviewSessionState>()((set, get) => ({
             stage: "report",
             sessionId: get().sessionId || newSessionId(),
             boundGameVersion: useGameTree.getState().gameVersion,
+            reviewStarted: false,
+            summaryRequested: false,
           });
           return;
         }
@@ -85,13 +111,15 @@ export const useReviewSession = create<ReviewSessionState>()((set, get) => ({
     const perspective = get().perspective;
     useGameExplanations.getState().setPerspective(perspective === "observer" ? "observer" : perspective);
     // Interactive workspace is available immediately — summary runs in the background.
+    // Engine lines should load for the starting position as soon as the panel appears.
     set({
       stage: "interactive",
       sessionId: get().sessionId || newSessionId(),
       boundGameVersion: tree.gameVersion,
+      reviewStarted: true,
       summaryError: null,
     });
-    useUi.getState().set({ workspaceMode: "review" });
+    useUi.getState().set({ workspaceMode: "review", engineOn: true });
     useConversationHistory.getState().startFresh();
     useCoach.getState().clear();
 
@@ -149,7 +177,7 @@ export const useReviewSession = create<ReviewSessionState>()((set, get) => ({
   },
   resumeInteractive: () => {
     set({ stage: "interactive" });
-    useUi.getState().set({ workspaceMode: "review" });
+    useUi.getState().set({ workspaceMode: "review", engineOn: true });
   },
   viewReport: () => {
     set({ stage: "report" });

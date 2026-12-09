@@ -1,0 +1,171 @@
+{
+  "protocol_version": "1.0",
+  "experiment_id": "official_v1_final_test_bc24",
+  "system_x": "B",
+  "system_y": "C",
+  "rater_seed": 20261126,
+  "items": [
+    {
+      "index": 1,
+      "id": "s3_77853fd724",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 2,
+      "id": "s2_0eb8fda073",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    },
+    {
+      "index": 3,
+      "id": "s2_a55bb27027",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    },
+    {
+      "index": 4,
+      "id": "s1_c60f7d45ea",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 5,
+      "id": "s4_ft_en-passant-legal",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 6,
+      "id": "s3_52d2e3c5c7",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 7,
+      "id": "s4_ft_open-file-rook",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 8,
+      "id": "s3_e21a675f80",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 9,
+      "id": "s2_8401e8f9f5",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 10,
+      "id": "s4_ft_hanging-queen-scan",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    },
+    {
+      "index": 11,
+      "id": "s1_fb74c2bfad",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    },
+    {
+      "index": 12,
+      "id": "s2_20bfe0ebc0",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 13,
+      "id": "s1_c5d8153c07",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    },
+    {
+      "index": 14,
+      "id": "s1_4c6be6b7db",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 15,
+      "id": "s1_fb647d6d71",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 16,
+      "id": "s3_3c2fd64f50",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    },
+    {
+      "index": 17,
+      "id": "s1_901d39e6e4",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 18,
+      "id": "s4_ft_equalize-as-black",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    },
+    {
+      "index": 19,
+      "id": "s2_d465b8f305",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    },
+    {
+      "index": 20,
+      "id": "s3_89ce130c99",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 21,
+      "id": "s2_72fd099146",
+      "swap": true,
+      "A": "C",
+      "B": "B"
+    },
+    {
+      "index": 22,
+      "id": "s3_126d3eb7d3",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    },
+    {
+      "index": 23,
+      "id": "s4_ft_endgame-king-opposition",
+      "swap": false,
+      "A": "B",
+      "B": "C"
+    }
+  ],
+  "packet_sha256": "a40fb35369732a736bf08d5930f44d45abecae5ea0bb73cc54dca820960e9cbe"
+}

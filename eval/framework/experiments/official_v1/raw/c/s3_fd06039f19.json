@@ -1,0 +1,225 @@
+{
+  "id": "s3_fd06039f19",
+  "system": "C",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am Black and I am considering Qa6. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbk1b1r/pp3ppp/2p1p2n/3p2N1/2NPP3/q1P5/PP3PPP/R1BQKB1R b - - 7 9"
+  },
+  "ground_truth": {
+    "best_san": "Qe7",
+    "best_uci": "a3e7",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Qa6",
+    "played_uci": "a3a6",
+    "ref_cp": [
+      24,
+      527
+    ],
+    "ref_gap_expected": 0.35232,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 24238.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.02
+    },
+    {
+      "kind": "review-move",
+      "ms": 326.23,
+      "move": "a3a6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.296849
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.36
+    },
+    {
+      "kind": "verify",
+      "ms": 2.56,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.55,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 326.2,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 326.23,
+      "move": "a3a6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.296849
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Qa6 is meaningfully worse than Qe7, which is the preferred move. The concrete warning is 9...Qa6 10.exd5 b5 11.Ne5 f6 12.Nef7+ Kc7 13.Nxe6+: White wins the d-pawn early and follows with a tactical knight sequence. The takeaway is that Qa6\u2019s queenside pressure doesn\u2019t compensate for allowing White\u2019s central break; prioritize Qe7.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Qe7 is the preferred move.",
+      "checked": "Qe7 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -41 cp, a3e7 -41 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Qa6 is meaningfully worse than Qe7.",
+      "checked": "Qe7 scores better than Qa6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "a3e7: -61 cp, a3a6: -479 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The concrete warning is 9...Qa6 10.exd5 b5 11.Ne5 f6 12.Nef7+ Kc7 13.Nxe6+.",
+      "checked": "the moves Qa6 exd5 b5 Ne5 f6 Nef7+ Kc7 Nxe6+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    },
+    {
+      "text": "White wins the d-pawn early.",
+      "checked": "after Qa6 exd5: White is 1 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is 100 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The concrete warning is 9...Qa6 10.exd5 b5 11.Ne5 f6 12.Nef7+ Kc7 13.Nxe6+.",
+      "sans": [
+        "Qa6",
+        "exd5",
+        "b5",
+        "Ne5",
+        "f6",
+        "Nef7+",
+        "Kc7",
+        "Nxe6+"
+      ],
+      "ucis": [
+        "a3a6",
+        "e4d5",
+        "b7b5",
+        "c4e5",
+        "f7f6",
+        "e5f7",
+        "d8c7",
+        "g5e6"
+      ]
+    },
+    {
+      "title": "Qe7 is the preferred move.",
+      "sans": [
+        "Qe7"
+      ],
+      "ucis": [
+        "a3e7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7616,
+    "cached_tokens": 6651,
+    "output_tokens": 3490,
+    "reasoning_tokens": 2924,
+    "llm_calls": 2,
+    "cost_usd": 0.001908
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 349.7,
+  "approx_model_ms": 23888.8
+}

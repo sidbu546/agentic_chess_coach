@@ -1,0 +1,58 @@
+{
+  "id": "s3_126d3eb7d3",
+  "system": "A",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am Black and I am considering Bg4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqnrk1/ppp1npp1/8/2bpp2p/2B1P2P/1P1P1N2/P1PB1PP1/RN1Q1RK1 b - - 4 10"
+  },
+  "ground_truth": {
+    "best_san": "dxc4",
+    "best_uci": "d5c4",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bg4",
+    "played_uci": "c8g4",
+    "ref_cp": [
+      -425,
+      -158
+    ],
+    "ref_gap_expected": 0.18558,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 53212.7,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 260,
+    "cached_tokens": 0,
+    "output_tokens": 7765,
+    "reasoning_tokens": 7613,
+    "calls": 1,
+    "cost_usd": 0.003908
+  },
+  "error": null,
+  "answer": "I can\u2019t verify the engine\u2019s exact top move without its output, but **...Bg4** is a sound, natural developing move. It pins Nf3 to the queen along g4\u2013f3\u2013e2\u2013d1 (a relative pin, not an absolute one), though White can eventually break it or trade with Qxf3 after ...Bxf3. The key test is **11.d4**; **11...exd4** answers the apparent double attack on your bishop and e5-pawn. If the engine prefers **...d4** instead, it is likely valuing immediate central space and stopping White from playing d4 on their terms.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

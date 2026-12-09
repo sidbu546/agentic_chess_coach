@@ -1,0 +1,220 @@
+{
+  "id": "s4_fools-mate-black",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "How can Black win in 2 moves?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "I can see a win for Black"
+        ]
+      },
+      {
+        "mate_line": {
+          "hi": 2,
+          "lo": 1,
+          "side": "black"
+        }
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "fools-mate-black"
+  },
+  "level": "beginner",
+  "total_ms": 13244.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.24
+    },
+    {
+      "kind": "analyze",
+      "ms": 37.59,
+      "limits": {
+        "depth": 12,
+        "multipv": 1
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 12,
+      "nodes": 34187,
+      "engine_time_ms": 34,
+      "best_uci": "e2e4"
+    },
+    {
+      "kind": "move",
+      "ms": 3.32
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 2.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "position",
+      "ms": 2.09
+    },
+    {
+      "kind": "move",
+      "ms": 4.79
+    },
+    {
+      "kind": "move",
+      "ms": 2.39
+    },
+    {
+      "kind": "move",
+      "ms": 2.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "verify",
+      "ms": 1.74,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 3.6
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 2.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.55
+    },
+    {
+      "kind": "position",
+      "ms": 1.74
+    },
+    {
+      "kind": "verify",
+      "ms": 1.73,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 37.6,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "answer": "I can see a win for Black: 1. f3 (White\u2019s f-pawn advances one square) e5 (Black\u2019s e-pawn advances two squares) 2. g4 (White\u2019s g-pawn advances two squares) Qh4# (Black\u2019s queen moves to h4, checkmate). This is Fool\u2019s Mate: it only works if White makes those big mistakes; Black cannot force it from the starting position.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "1. f3 e5 2. g4 Qh4# is a legal line from the starting position.",
+      "checked": "the moves f3 e5 g4 Qh4# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "After 1. f3 e5 2. g4 Qh4#, Black has checkmated White.",
+      "checked": "after f3 e5 g4 Qh4#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "1. f3 e5 2. g4 Qh4# is a legal line from the starting position.",
+      "sans": [
+        "f3",
+        "e5",
+        "g4",
+        "Qh4#"
+      ],
+      "ucis": [
+        "f2f3",
+        "e7e5",
+        "g2g4",
+        "d8h4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 16139,
+    "cached_tokens": 11216,
+    "output_tokens": 1217,
+    "reasoning_tokens": 495,
+    "llm_calls": 4,
+    "cost_usd": 0.001213
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 93.0,
+  "approx_model_ms": 13151.2
+}

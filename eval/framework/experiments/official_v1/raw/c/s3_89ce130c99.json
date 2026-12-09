@@ -1,0 +1,330 @@
+{
+  "id": "s3_89ce130c99",
+  "system": "C",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering Qh4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkb1r/pp1ppppp/2p5/3n3Q/3PP3/8/PPP2PPP/RNB1KBNR w KQkq - 2 4"
+  },
+  "ground_truth": {
+    "best_san": "exd5",
+    "best_uci": "e4d5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Qh4",
+    "played_uci": "h5h4",
+    "ref_cp": [
+      463,
+      132
+    ],
+    "ref_gap_expected": 0.22699,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 38984.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.4
+    },
+    {
+      "kind": "review-move",
+      "ms": 468.85,
+      "move": "h5h4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.264511
+    },
+    {
+      "kind": "move",
+      "ms": 4.68
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "position",
+      "ms": 2.59
+    },
+    {
+      "kind": "analyze",
+      "ms": 139.55,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 163800,
+      "engine_time_ms": 137,
+      "best_uci": "g1f3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "verify",
+      "ms": 2.49,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.98,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 608.4,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 468.85,
+      "move": "h5h4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.264511
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "4. exd5 is much stronger than 4. Qh4. Qh4 gives Black time to retreat the d5-knight with ...Nc7 and then play ...d5; after 4. Qh4 Nc7 5. Nc3 d5 6. Bd3 dxe4 7. Nxe4 Bf5, Black has opened the d-file and your d4-pawn is hanging. White remains better after Qh4, but gives up most of the advantage (roughly +4.9 to +1.0); the practical lesson is to take the central knight before it can move.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "4. exd5 is the engine's preferred move.",
+      "checked": "exd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 496 cp, e4d5 496 cp (mover's view)"
+      }
+    },
+    {
+      "text": "4. exd5 is substantially better than 4. Qh4.",
+      "checked": "exd5 scores better than Qh4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e4d5: 493 cp, h5h4: 118 cp (mover's view)"
+      }
+    },
+    {
+      "text": "This is a legal illustrative line after 4. Qh4.",
+      "checked": "the moves Qh4 Nc7 Nc3 d5 Bd3 dxe4 Nxe4 Bf5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    },
+    {
+      "text": "After this line, White's d4-pawn is hanging.",
+      "checked": "after Qh4 Nc7 Nc3 d5 Bd3 dxe4 Nxe4 Bf5: the piece on d4 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d4 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "d4",
+              "type": "pawn",
+              "color": "white"
+            },
+            "attackers": [
+              {
+                "square": "d8",
+                "type": "queen",
+                "color": "black"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "After this line, the d-file is semi-open for Black.",
+      "checked": "after Qh4 Nc7 Nc3 d5 Bd3 dxe4 Nxe4 Bf5: the d-file is semi-open for black",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "d-file is semi-open for black (white pawns on it)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "This is a legal illustrative line after 4. Qh4.",
+      "sans": [
+        "Qh4",
+        "Nc7",
+        "Nc3",
+        "d5",
+        "Bd3",
+        "dxe4",
+        "Nxe4",
+        "Bf5"
+      ],
+      "ucis": [
+        "h5h4",
+        "d5c7",
+        "b1c3",
+        "d7d5",
+        "f1d3",
+        "d5e4",
+        "c3e4",
+        "c8f5"
+      ]
+    },
+    {
+      "title": "4. exd5 is the engine's preferred move.",
+      "sans": [
+        "exd5"
+      ],
+      "ucis": [
+        "e4d5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 13492,
+    "cached_tokens": 10550,
+    "output_tokens": 5214,
+    "reasoning_tokens": 4445,
+    "llm_calls": 3,
+    "cost_usd": 0.003007
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 663.6,
+  "approx_model_ms": 38320.4
+}

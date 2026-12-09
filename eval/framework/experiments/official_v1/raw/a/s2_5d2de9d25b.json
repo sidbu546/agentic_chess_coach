@@ -1,0 +1,57 @@
+{
+  "id": "s2_5d2de9d25b",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between b6 and Ke8, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbk1b1r/qppn1ppp/p3p3/2Pp4/NP1P4/P7/4PPPP/R1BQKBNR b KQ - 0 10"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "b6",
+    "move_a_uci": "b7b6",
+    "move_b_san": "Ke8",
+    "move_b_uci": "d8e8",
+    "ref_cp": [
+      163,
+      170
+    ],
+    "ref_gap_expected": 0.00587,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 17275.8,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 247,
+    "cached_tokens": 0,
+    "output_tokens": 2366,
+    "reasoning_tokens": 2276,
+    "calls": 1,
+    "cost_usd": 0.001208
+  },
+  "error": null,
+  "answer": "Play 10...Ke8. There is a meaningful difference: after 10...b6, White can play 11.cxb6, attacking the queen on a7; ...Qxb6 fails to 12.Nxb6 because the knight on a4 protects that square. So Black loses the b-pawn, while ...Ke8 is safe of that tactic.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

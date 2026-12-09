@@ -1,0 +1,237 @@
+{
+  "id": "s2_32d84bc83b",
+  "system": "B",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between Bxg4 and Nxg4, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/2p2ppp/p1n2n2/1pbpp1N1/3PP1Q1/1B6/PPP2PPP/RNB2RK1 b kq - 1 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Bxg4",
+    "move_a_uci": "c8g4",
+    "move_b_san": "Nxg4",
+    "move_b_uci": "f6g4",
+    "ref_cp": [
+      -555,
+      -541
+    ],
+    "ref_gap_expected": 0.00534,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 24553.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.99
+    },
+    {
+      "kind": "analyze",
+      "ms": 54.45,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 73808,
+      "engine_time_ms": 49,
+      "best_uci": "c8g4"
+    },
+    {
+      "kind": "compare",
+      "ms": 82.2,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "verify",
+      "ms": 13.34,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.45,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 136.7,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Play 9...Bxg4. Both moves are strong, but Bxg4 is more accurate\u2014about 0.7 pawns better than Nxg4. The practical difference is which piece you use: Bxg4 keeps the knight on f6, while Nxg4 removes it. For example, after 9...Nxg4 10.dxc5 O-O 11.Bxd5, White also gets to take the pawn on d5; after 9...Bxg4 10.dxc5 h6 11.exd5 Nd4, your f6-knight is still on the board and joins the play.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxg4 is the best move.",
+      "checked": "Bxg4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 556 cp, c8g4 556 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bxg4 is about 0.7 pawns better than Nxg4.",
+      "checked": "Bxg4 scores better than Nxg4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c8g4: 568 cp, f6g4: 495 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Bxg4, Black still has a knight on f6.",
+      "checked": "after Bxg4: a black knight is on f6",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "f6 holds: black knight"
+      }
+    },
+    {
+      "text": "9...Nxg4 10.dxc5 O-O 11.Bxd5 is a legal line.",
+      "checked": "the moves Nxg4 dxc5 O-O Bxd5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "9...Bxg4 10.dxc5 h6 11.exd5 Nd4 is a legal line.",
+      "checked": "the moves Bxg4 dxc5 h6 exd5 Nd4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 5 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "9...Bxg4 10.dxc5 h6 11.exd5 Nd4 is a legal line.",
+      "sans": [
+        "Bxg4",
+        "dxc5",
+        "h6",
+        "exd5",
+        "Nd4"
+      ],
+      "ucis": [
+        "c8g4",
+        "d4c5",
+        "h7h6",
+        "e4d5",
+        "c6d4"
+      ]
+    },
+    {
+      "title": "9...Nxg4 10.dxc5 O-O 11.Bxd5 is a legal line.",
+      "sans": [
+        "Nxg4",
+        "dxc5",
+        "O-O",
+        "Bxd5"
+      ],
+      "ucis": [
+        "f6g4",
+        "d4c5",
+        "e8g8",
+        "b3d5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6844,
+    "cached_tokens": 5428,
+    "output_tokens": 3599,
+    "reasoning_tokens": 2867,
+    "llm_calls": 2,
+    "cost_usd": 0.001995
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 175.9,
+  "approx_model_ms": 24377.9
+}

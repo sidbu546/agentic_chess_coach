@@ -1,0 +1,135 @@
+{
+  "id": "s2_a55bb27027",
+  "system": "B",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between bxa3 and Nxa3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqk1nr/2pp1pp1/4p2p/1p6/p3PP2/b5NP/PPPPB1P1/RNBQK2R w KQkq - 0 7"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "bxa3",
+    "move_a_uci": "b2a3",
+    "move_b_san": "Nxa3",
+    "move_b_uci": "b1a3",
+    "ref_cp": [
+      352,
+      345
+    ],
+    "ref_gap_expected": 0.00438,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 14230.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 6.15
+    },
+    {
+      "kind": "compare",
+      "ms": 212.6,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "move",
+      "ms": 2.09
+    },
+    {
+      "kind": "verify",
+      "ms": 2.51,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.98,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 2.29,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 212.6,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Play Nxa3: it is the slight preference, though the difference is negligible and bxa3 is also good. Nxa3 keeps your queenside pawn structure intact and adds a second attacker to the loose b5-pawn; bxa3 instead leaves you with doubled a-pawns. So Nxa3 is cleaner, but bxa3 is not a serious mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nxa3 is the slight preference over bxa3.",
+      "checked": "Nxa3 scores better than bxa3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "b1a3: 325 cp, b2a3: 318 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nxa3 adds a second attacker to b5.",
+      "checked": "after Nxa3: the piece on a3 attacks b5",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "a3 attacks b5"
+      }
+    },
+    {
+      "text": "bxa3 leaves White with doubled a-pawns.",
+      "checked": "after bxa3: white has doubled a-pawns",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "white has 2 pawn(s) on the a-file"
+      }
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 6704,
+    "cached_tokens": 5382,
+    "output_tokens": 1905,
+    "reasoning_tokens": 1477,
+    "llm_calls": 2,
+    "cost_usd": 0.001139
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 230.1,
+  "approx_model_ms": 13999.9
+}

@@ -1,0 +1,200 @@
+{
+  "id": "s3_77853fd724",
+  "system": "B",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am Black and I am considering Bxd4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbq1rk1/ppp2pp1/4pn2/3pb2p/1PPP4/2N2NP1/P3PP1P/R1BQKBR1 b Q - 2 9"
+  },
+  "ground_truth": {
+    "best_san": "Bd6",
+    "best_uci": "e5d6",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bxd4",
+    "played_uci": "e5d4",
+    "ref_cp": [
+      28,
+      301
+    ],
+    "ref_gap_expected": 0.22606,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 21283.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.68
+    },
+    {
+      "kind": "compare",
+      "ms": 729.13,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "verify",
+      "ms": 159.76,
+      "n_claims": 5
+    },
+    {
+      "kind": "verify",
+      "ms": 1.38,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 729.1,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Prefer 9...Bd6. Your bishop on e5 is attacked by both Nf3 and the d4-pawn; 9...Bxd4 grabs a pawn but allows 10.Qxd4, leaving you a bishop down for that pawn. For example: 9...Bxd4 10.Qxd4 Nc6. The lesson: before taking a pawn with an attacked piece, check whether the capture square is controlled by the opponent\u2019s queen.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The engine prefers 9...Bd6.",
+      "checked": "Bd6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 0 cp, e5d6 0 cp (mover's view)"
+      }
+    },
+    {
+      "text": "9...Bd6 is better than 9...Bxd4.",
+      "checked": "Bd6 scores better than Bxd4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e5d6: -5 cp, e5d4: -252 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The bishop on e5 is attacked by Nf3.",
+      "checked": "the piece on f3 attacks e5",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "f3 attacks e5"
+      }
+    },
+    {
+      "text": "The bishop on e5 is attacked by the d4-pawn.",
+      "checked": "the piece on d4 attacks e5",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d4 attacks e5"
+      }
+    },
+    {
+      "text": "9...Bxd4 10.Qxd4 Nc6 is a legal line.",
+      "checked": "the moves Bxd4 Qxd4 Nc6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 9...Bxd4 10.Qxd4, White is two pawns ahead in material.",
+      "checked": "after Bxd4 Qxd4: White is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "material balance is 200 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "9...Bxd4 10.Qxd4 Nc6 is a legal line.",
+      "sans": [
+        "Bxd4",
+        "Qxd4",
+        "Nc6"
+      ],
+      "ucis": [
+        "e5d4",
+        "d1d4",
+        "b8c6"
+      ]
+    },
+    {
+      "title": "The engine prefers 9...Bd6.",
+      "sans": [
+        "Bd6"
+      ],
+      "ucis": [
+        "e5d6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6341,
+    "cached_tokens": 5340,
+    "output_tokens": 2935,
+    "reasoning_tokens": 2070,
+    "llm_calls": 2,
+    "cost_usd": 0.001621
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 907.1,
+  "approx_model_ms": 20376.3
+}

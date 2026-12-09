@@ -1,0 +1,402 @@
+{
+  "id": "s1_83b164bcdc",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxd4.",
+  "position": {
+    "moves": [],
+    "start_fen": "5r1k/pp1bqPb1/3p1n1p/8/3pN1P1/1B3P2/PPPQ4/2K4R w - - 1 25"
+  },
+  "ground_truth": {
+    "contrast_uci": "d2d4",
+    "expected_san": "Rxh6+",
+    "expected_uci": "h1h6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h1h6",
+      "g7h6",
+      "d2h6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 37514.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.53
+    },
+    {
+      "kind": "analyze",
+      "ms": 230.75,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 313979,
+      "engine_time_ms": 227,
+      "best_uci": "h1h6"
+    },
+    {
+      "kind": "review-move",
+      "ms": 458.02,
+      "move": "d2d4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.436301
+    },
+    {
+      "kind": "review-move",
+      "ms": 2.65,
+      "move": "h1h6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 4.84
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 2.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "position",
+      "ms": 2.2
+    },
+    {
+      "kind": "analyze",
+      "ms": 97.59,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 109892,
+      "engine_time_ms": 95,
+      "best_uci": "f4f5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.25
+    },
+    {
+      "kind": "verify",
+      "ms": 296.24,
+      "n_claims": 5
+    },
+    {
+      "kind": "verify",
+      "ms": 1.69,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 789.0,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 458.02,
+      "move": "d2d4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.436301
+    },
+    {
+      "kind": "review-move",
+      "ms": 2.65,
+      "move": "h1h6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "answer": "Rxh6+ is the strongest move. The h6-pawn is absolutely pinned; one principal line is 25. Rxh6+ Bxh6 26. Qxh6+ Nh7. By contrast, 25. Qxd4? allows 25...Nxg4, and after 26. Qxd6 Qxd6 27. Nxd6 Ne5 28. f4 Ng6, White is still a pawn down after the queens come off.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Rxh6+ is the strongest move.",
+      "checked": "Rxh6+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 243 cp, h1h6 243 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The h6-pawn is absolutely pinned.",
+      "checked": "the piece on h6 is absolutely pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "h6 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "h6",
+              "type": "pawn",
+              "color": "black"
+            },
+            "pinner": {
+              "square": "h1",
+              "type": "rook",
+              "color": "white"
+            },
+            "shielded": {
+              "square": "h8",
+              "type": "king",
+              "color": "black"
+            },
+            "absolute": true,
+            "ray": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "h7",
+              "h8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "One principal line is 25. Rxh6+ Bxh6 26. Qxh6+ Nh7.",
+      "checked": "the moves Rxh6+ Bxh6 Qxh6+ Nh7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "Rxh6+ is better than Qxd4.",
+      "checked": "Rxh6+ scores better than Qxd4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "h1h6: 295 cp, d2d4: -243 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After 25. Qxd4 Nxg4 26. Qxd6 Qxd6 27. Nxd6 Ne5 28. f4 Ng6, White is down one pawn.",
+      "checked": "after Qxd4 Nxg4 Qxd6 Qxd6 Nxd6 Ne5 f4 Ng6: Black is 1 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is -100 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "The line after Qxd4 is 25. Qxd4 Nxg4 26. Qxd6 Qxd6 27. Nxd6 Ne5 28. f4 Ng6.",
+      "checked": "the moves Qxd4 Nxg4 Qxd6 Qxd6 Nxd6 Ne5 f4 Ng6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line after Qxd4 is 25. Qxd4 Nxg4 26. Qxd6 Qxd6 27. Nxd6 Ne5 28. f4 Ng6.",
+      "sans": [
+        "Qxd4",
+        "Nxg4",
+        "Qxd6",
+        "Qxd6",
+        "Nxd6",
+        "Ne5",
+        "f4",
+        "Ng6"
+      ],
+      "ucis": [
+        "d2d4",
+        "f6g4",
+        "d4d6",
+        "e7d6",
+        "e4d6",
+        "g4e5",
+        "f3f4",
+        "e5g6"
+      ]
+    },
+    {
+      "title": "One principal line is 25. Rxh6+ Bxh6 26. Qxh6+ Nh7.",
+      "sans": [
+        "Rxh6+",
+        "Bxh6",
+        "Qxh6+",
+        "Nh7"
+      ],
+      "ucis": [
+        "h1h6",
+        "g7h6",
+        "d2h6",
+        "f6h7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 23370,
+    "cached_tokens": 19935,
+    "output_tokens": 4390,
+    "reasoning_tokens": 3457,
+    "llm_calls": 5,
+    "cost_usd": 0.002738
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1143.6,
+  "approx_model_ms": 36370.8
+}

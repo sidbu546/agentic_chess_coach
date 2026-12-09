@@ -1,0 +1,245 @@
+{
+  "id": "s3_a65e10389b",
+  "system": "B",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering Bxf7+. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqkb1r/p1p2ppp/2np4/1p2p3/2B1P2P/1P6/P1PPnPPN/RNBQKR2 w Qkq - 0 9"
+  },
+  "ground_truth": {
+    "best_san": "Bxe2",
+    "best_uci": "c4e2",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bxf7+",
+    "played_uci": "c4f7",
+    "ref_cp": [
+      386,
+      -2
+    ],
+    "ref_gap_expected": 0.30738,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 25747.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.7
+    },
+    {
+      "kind": "analyze",
+      "ms": 135.72,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 149044,
+      "engine_time_ms": 130,
+      "best_uci": "c4e2"
+    },
+    {
+      "kind": "compare",
+      "ms": 85.49,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 1
+    },
+    {
+      "kind": "move",
+      "ms": 5.26
+    },
+    {
+      "kind": "move",
+      "ms": 2.77
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "position",
+      "ms": 3.06
+    },
+    {
+      "kind": "analyze",
+      "ms": 179.62,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 226189,
+      "engine_time_ms": 177,
+      "best_uci": "c6d4"
+    },
+    {
+      "kind": "move",
+      "ms": 5.27
+    },
+    {
+      "kind": "move",
+      "ms": 3.71
+    },
+    {
+      "kind": "move",
+      "ms": 2.61
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "position",
+      "ms": 2.59
+    },
+    {
+      "kind": "analyze",
+      "ms": 52.29,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 42857,
+      "engine_time_ms": 49,
+      "best_uci": "b1c3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "verify",
+      "ms": 42.78,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 453.1,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Bxe2 is the clear preference: it leaves White about 3\u00bd pawns better, while Bxf7+ gives up that advantage and leaves the position roughly equal. The check looks tempting, but 9. Bxf7+ Kxf7 10. Qxe2 lets Black take the bishop; although you then win the knight, Black gets counterplay with ...Nd4. Prefer simply capturing the loose knight with Bxe2 and keeping your bishop.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxe2 is the clear preference.",
+      "checked": "Bxe2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 370 cp, c4e2 370 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bxe2 is stronger than Bxf7+.",
+      "checked": "Bxe2 scores better than Bxf7+ for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c4e2: 371 cp, c4f7: 15 cp (mover's view)"
+      }
+    },
+    {
+      "text": "9. Bxf7+ Kxf7 10. Qxe2 lets Black take the bishop and White capture the knight.",
+      "checked": "the moves Bxf7+ Kxf7 Qxe2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "9. Bxf7+ Kxf7 10. Qxe2 lets Black take the bishop and White capture the knight.",
+      "sans": [
+        "Bxf7+",
+        "Kxf7",
+        "Qxe2"
+      ],
+      "ucis": [
+        "c4f7",
+        "e8f7",
+        "d1e2"
+      ]
+    },
+    {
+      "title": "Bxe2 is the clear preference.",
+      "sans": [
+        "Bxe2"
+      ],
+      "ucis": [
+        "c4e2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 20030,
+    "cached_tokens": 16868,
+    "output_tokens": 3146,
+    "reasoning_tokens": 2606,
+    "llm_calls": 5,
+    "cost_usd": 0.002058
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 539.2,
+  "approx_model_ms": 25208.5
+}

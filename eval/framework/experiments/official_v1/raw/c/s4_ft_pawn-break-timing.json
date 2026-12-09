@@ -1,0 +1,247 @@
+{
+  "id": "s4_ft_pawn-break-timing",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Is ...f5 a good break for Black right now, or should I prepare more?",
+  "position": {
+    "moves": [
+      "d2d4",
+      "g8f6",
+      "c2c4",
+      "g7g6",
+      "b1c3",
+      "f8g7",
+      "e2e4",
+      "d7d6",
+      "g1f3",
+      "e8g8",
+      "f1e2",
+      "e7e5",
+      "d4d5",
+      "a7a5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "f5",
+          "break",
+          "prepare",
+          "Nh5",
+          "Ne8"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "advanced",
+  "total_ms": 8408.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 3.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.46
+    },
+    {
+      "kind": "analyze",
+      "ms": 3.8,
+      "limits": {
+        "depth": 20,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 20,
+      "nodes": 1370824,
+      "engine_time_ms": 1042,
+      "best_uci": "c1g5"
+    },
+    {
+      "kind": "move",
+      "ms": 3.28
+    },
+    {
+      "kind": "move",
+      "ms": 2.7
+    },
+    {
+      "kind": "move",
+      "ms": 2.58
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "verify",
+      "ms": 2.27,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 3.8,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "\u2026f5 is a sound strategic break, but it isn\u2019t Black\u2019s move yet: White is to move. In a plausible setup, Black can prepare with \u2026Nh5 and \u2026Qe8, then play \u2026f5; for example, 8. h3 Nh5 9. g3 Na6 10. Rg1 Qe8 11. Be3 f5. So don\u2019t force it immediately\u2014use White\u2019s next move to judge whether the center and kingside are ready, and be prepared for exf5.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black is not to move; White is to move.",
+      "checked": "h3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "h2h3 is legal"
+      }
+    },
+    {
+      "text": "8. h3 Nh5 9. g3 Na6 10. Rg1 Qe8 11. Be3 f5 is a legal illustrative line.",
+      "checked": "the moves h3 Nh5 g3 Na6 Rg1 Qe8 Be3 f5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "8. h3 Nh5 9. g3 Na6 10. Rg1 Qe8 11. Be3 f5 is a legal illustrative line.",
+      "sans": [
+        "h3",
+        "Nh5",
+        "g3",
+        "Na6",
+        "Rg1",
+        "Qe8",
+        "Be3",
+        "f5"
+      ],
+      "ucis": [
+        "h2h3",
+        "f6h5",
+        "g2g3",
+        "b8a6",
+        "h1g1",
+        "d8e8",
+        "c1e3",
+        "f7f5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11194,
+    "cached_tokens": 7333,
+    "output_tokens": 688,
+    "reasoning_tokens": 243,
+    "llm_calls": 3,
+    "cost_usd": 0.000803
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 50.5,
+  "approx_model_ms": 8358.2
+}

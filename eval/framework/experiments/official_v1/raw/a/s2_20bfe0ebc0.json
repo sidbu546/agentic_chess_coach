@@ -1,0 +1,57 @@
+{
+  "id": "s2_20bfe0ebc0",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between Ne5 and cxd5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk1r1/1pp2ppp/p1nbpn2/3p4/N1PP1BP1/5N1P/PP2PP2/1R1QKBR1 w q - 0 11"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Ne5",
+    "move_a_uci": "f3e5",
+    "move_b_san": "cxd5",
+    "move_b_uci": "c4d5",
+    "ref_cp": [
+      38,
+      29
+    ],
+    "ref_gap_expected": 0.00825,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 35702.2,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 255,
+    "cached_tokens": 0,
+    "output_tokens": 4957,
+    "reasoning_tokens": 4827,
+    "calls": 1,
+    "cost_usd": 0.002504
+  },
+  "error": null,
+  "answer": "Play 11.Ne5! It creates a tactical problem: if 11...Nxe5 12.dxe5 Bxe5, then 13.Bxe5 wins Black\u2019s bishop; White has traded knights and the d-pawn for that bishop. By contrast, 11.cxd5 is a straightforward pawn exchange, and Black can recapture with ...Nxd5 or ...exd5, with no comparable gain. So the difference is meaningful: Ne5 exploits the placement of the bishop on d6, while cxd5 simply releases the central tension.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

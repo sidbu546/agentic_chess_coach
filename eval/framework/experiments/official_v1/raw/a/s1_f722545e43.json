@@ -1,0 +1,54 @@
+{
+  "id": "s1_f722545e43",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Ka6.",
+  "position": {
+    "moves": [],
+    "start_fen": "8/1k6/1P4p1/PR1p3r/8/2P1K3/8/8 b - - 0 51"
+  },
+  "ground_truth": {
+    "contrast_uci": "b7a6",
+    "expected_san": "d4+",
+    "expected_uci": "d5d4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d5d4",
+      "c3d4",
+      "h5b5"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 81927.9,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 237,
+    "cached_tokens": 0,
+    "output_tokens": 10959,
+    "reasoning_tokens": 10847,
+    "calls": 1,
+    "cost_usd": 0.005503
+  },
+  "error": null,
+  "answer": "51...Rh3+! is strongest: the rook checks with tempo while the king stays on b7, blockading the dangerous pawn, and Black can continue checking rather than let White organize a rook lift. By contrast, 51...Ka6? allows 52.Rb5!, supporting b7 from behind: if ...Kxb5, 53.b7 leaves Black unable to stop promotion; if the rook is left alone, the b-pawn advances with rook support.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

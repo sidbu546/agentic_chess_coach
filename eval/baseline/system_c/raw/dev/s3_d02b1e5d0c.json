@@ -1,0 +1,190 @@
+{
+  "id": "s3_d02b1e5d0c",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am White and I am considering Na4. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqnrk1/ppp2ppp/8/2b1p3/1nBpP3/P1NP1NP1/1PP2P1P/R1BQ1R1K w - - 1 10"
+  },
+  "ground_truth": {
+    "best_san": "axb4",
+    "best_uci": "a3b4",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Na4",
+    "played_uci": "c3a4",
+    "ref_cp": [
+      430,
+      235
+    ],
+    "ref_gap_expected": 0.12591,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 27332.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.54
+    },
+    {
+      "kind": "review-move",
+      "ms": 318.88,
+      "move": "c3a4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.125642
+    },
+    {
+      "kind": "move",
+      "ms": 4.37
+    },
+    {
+      "kind": "move",
+      "ms": 2.99
+    },
+    {
+      "kind": "position",
+      "ms": 3.27
+    },
+    {
+      "kind": "analyze",
+      "ms": 41.91,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 33836,
+      "engine_time_ms": 39,
+      "best_uci": "c3e2"
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "verify",
+      "ms": 61.21,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.78,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 360.8,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 318.88,
+      "move": "c3a4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.125642
+    }
+  ],
+  "error": null,
+  "answer": "The engine meaningfully prefers axb4: its evaluations are about +4.5 for White versus +2.5 after Na4. No single tactical refutation of Na4 was established, so it isn\u2019t a forced-loss blunder. Separately, axb4 is a major material opportunity: after 10. axb4 Bxb4, White has won a knight for a pawn. Before making a positional move like Na4, check whether you can capture a piece\u2014even if it can be recaptured.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The engine prefers axb4 to Na4.",
+      "checked": "axb4 scores better than Na4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "a3b4: 453 cp, c3a4: 252 cp (mover's view)"
+      }
+    },
+    {
+      "text": "axb4 is a legal move, and the black knight is on b4.",
+      "checked": "axb4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "a3b4 is legal"
+      }
+    },
+    {
+      "text": "The black knight is on b4.",
+      "checked": "a black knight is on b4",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "b4 holds: black knight"
+      }
+    },
+    {
+      "text": "After axb4 Bxb4, White is ahead by two pawns of material\u2014having won a knight for a pawn.",
+      "checked": "after axb4 Bxb4: White is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is 200 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "axb4 is a legal move, and the black knight is on b4.",
+      "sans": [
+        "axb4"
+      ],
+      "ucis": [
+        "a3b4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 13934,
+    "cached_tokens": 10403,
+    "output_tokens": 3651,
+    "reasoning_tokens": 3088,
+    "llm_calls": 3,
+    "cost_usd": 0.002283
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 442.1,
+  "approx_model_ms": 26889.9
+}

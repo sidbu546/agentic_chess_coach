@@ -1,0 +1,72 @@
+{
+  "id": "s4_ft_pawn-break-timing",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Is ...f5 a good break for Black right now, or should I prepare more?",
+  "position": {
+    "moves": [
+      "d2d4",
+      "g8f6",
+      "c2c4",
+      "g7g6",
+      "b1c3",
+      "f8g7",
+      "e2e4",
+      "d7d6",
+      "g1f3",
+      "e8g8",
+      "f1e2",
+      "e7e5",
+      "d4d5",
+      "a7a5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "f5",
+          "break",
+          "prepare",
+          "Nh5",
+          "Ne8"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "advanced",
+  "total_ms": 20991.1,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 247,
+    "cached_tokens": 0,
+    "output_tokens": 2689,
+    "reasoning_tokens": 2588,
+    "calls": 1,
+    "cost_usd": 0.001369
+  },
+  "error": null,
+  "answer": "The FEN has White to move, so Black can\u2019t play it immediately. Once Black gets the turn, ...f5 is a sound, thematic break; the d5/e5 center is closed, so Black needn\u2019t spend a tempo preparing with ...Nbd7. For example, 8.O-O f5 9.exf5 gxf5 leaves Black with active kingside play rather than a lost pawn.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

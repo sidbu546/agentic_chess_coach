@@ -1,0 +1,110 @@
+{
+  "figure": 3,
+  "title": "Six-dimensional answer quality",
+  "dataset_version": "2026-11-23.1",
+  "protocol_version": "1.0",
+  "sample_size_records": 6,
+  "metrics": [
+    "CC",
+    "EG",
+    "CIC",
+    "QR",
+    "PV",
+    "PLA"
+  ],
+  "series": {
+    "slot_A": {
+      "CC": {
+        "mean": 4,
+        "n": 6,
+        "distribution": {
+          "4": 6
+        }
+      },
+      "EG": {
+        "mean": 4,
+        "n": 6,
+        "distribution": {
+          "5": 3,
+          "3": 3
+        }
+      },
+      "CIC": {
+        "mean": 3,
+        "n": 6,
+        "distribution": {
+          "3": 6
+        }
+      },
+      "QR": {
+        "mean": 4,
+        "n": 6,
+        "distribution": {
+          "4": 6
+        }
+      },
+      "PV": {
+        "mean": 3,
+        "n": 6,
+        "distribution": {
+          "3": 6
+        }
+      },
+      "PLA": {
+        "mean": 3,
+        "n": 6,
+        "distribution": {
+          "3": 6
+        }
+      }
+    },
+    "slot_B": {
+      "CC": {
+        "mean": 4,
+        "n": 6,
+        "distribution": {
+          "4": 6
+        }
+      },
+      "EG": {
+        "mean": 4.5,
+        "n": 6,
+        "distribution": {
+          "4": 3,
+          "5": 3
+        }
+      },
+      "CIC": {
+        "mean": 4,
+        "n": 6,
+        "distribution": {
+          "4": 6
+        }
+      },
+      "QR": {
+        "mean": 4,
+        "n": 6,
+        "distribution": {
+          "4": 6
+        }
+      },
+      "PV": {
+        "mean": 4,
+        "n": 6,
+        "distribution": {
+          "4": 6
+        }
+      },
+      "PLA": {
+        "mean": 3,
+        "n": 6,
+        "distribution": {
+          "3": 6
+        }
+      }
+    }
+  },
+  "higher_or_lower": "higher is better",
+  "units": "mean ordinal score (1\u20135)",
+  "note": "No validated composite; report metrics separately."
+}

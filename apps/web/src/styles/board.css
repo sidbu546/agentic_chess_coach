@@ -30,9 +30,13 @@
   background-size: cover;
 }
 
-/* Square states */
+/* Square states — Game Review overrides via --review-last-move (badge color @ 40%) */
 .board-square cg-board square.last-move {
-  background-color: color-mix(in srgb, var(--mantine-primary-color-5) 40%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--review-last-move, var(--mantine-primary-color-5)) 40%,
+    transparent
+  );
 }
 .board-square cg-board square.selected {
   background-color: color-mix(in srgb, var(--mantine-primary-color-6) 50%, transparent);

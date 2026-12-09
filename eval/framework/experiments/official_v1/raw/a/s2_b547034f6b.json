@@ -1,0 +1,57 @@
+{
+  "id": "s2_b547034f6b",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between Nxh3 and Qxe5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "2rqkbnr/pp2pppp/2p4B/3pnQ2/3PP3/7b/PPP2PPP/RN2KBNR w KQk - 8 7"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Nxh3",
+    "move_a_uci": "g1h3",
+    "move_b_san": "Qxe5",
+    "move_b_uci": "f5e5",
+    "ref_cp": [
+      440,
+      412
+    ],
+    "ref_gap_expected": 0.01471,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 60725.8,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 249,
+    "cached_tokens": 0,
+    "output_tokens": 8867,
+    "reasoning_tokens": 8750,
+    "calls": 1,
+    "cost_usd": 0.004458
+  },
+  "error": null,
+  "answer": "Both are sound and win a piece, so the material difference is essentially zero. I\u2019d prefer **Nxh3**: it removes the bishop that is attacking your queen and keeps your queen on its strong square; Black can then try to save the knight with **...Nc6**. After **Qxe5**, Black can gain a tempo with **...f6**, attacking your queen and giving the bishop time to retreat, so the difference is mainly in which piece remains and whether Black gets that tempo.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

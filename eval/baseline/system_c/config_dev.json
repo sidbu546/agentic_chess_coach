@@ -1,0 +1,30 @@
+{
+  "system": "C",
+  "phase": "5",
+  "dataset_version": "2026-11-23.1",
+  "split": "dev",
+  "provider": "openrouter",
+  "model_fast": "~openai/gpt-luna-latest",
+  "model_deep": "~openai/gpt-luna-latest",
+  "effort_fast": "low",
+  "effort_deep": "high",
+  "openai_base_url": "https://openrouter.ai/api/v1",
+  "max_tool_rounds": 6,
+  "max_revisions": 1,
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "coach_root": "/private/tmp/think64-ui/services/coach",
+  "coach_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+  "chess_api_url": "http://127.0.0.1:8064",
+  "chess_engine_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+  "stockfish": {
+    "name": "Stockfish",
+    "version": "17.1"
+  },
+  "schema_version": "0.3.0",
+  "review_move": true,
+  "N_nodes": 150000,
+  "epsilon_expected": 0.015,
+  "delta_expected": 0.1,
+  "note": "System C = System B + review_move. Same Luna/OpenRouter settings as official B."
+}

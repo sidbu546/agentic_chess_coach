@@ -1,0 +1,172 @@
+{
+  "id": "s2_4e3df12aec",
+  "stratum": "S2",
+  "split": "test",
+  "question": "I am White. Between Bd2 and Ng3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnb1kb1r/pp2pppp/2p4n/q2p4/3PP3/2N2P2/PPP1N1PP/R1BQKB1R w KQkq - 1 6"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Bd2",
+    "move_a_uci": "c1d2",
+    "move_b_san": "Ng3",
+    "move_b_uci": "e2g3",
+    "ref_cp": [
+      171,
+      159
+    ],
+    "ref_gap_expected": 0.01009,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 9236.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.4
+    },
+    {
+      "kind": "review-move",
+      "ms": 153.46,
+      "move": "c1d2",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 150.32,
+      "move": "e2g3",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.023407
+    },
+    {
+      "kind": "move",
+      "ms": 2.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "verify",
+      "ms": 347.02,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 303.8,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 153.46,
+      "move": "c1d2",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 150.32,
+      "move": "e2g3",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.023407
+    }
+  ],
+  "error": null,
+  "answer": "Play Bd2. It\u2019s preferred, but the difference from Ng3 is tiny\u2014not a meaningful practical distinction; Ng3 is also a playable move. I\u2019d choose Bd2 without worrying that Ng3 is a mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bd2 is preferred.",
+      "checked": "Bd2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 156 cp, c1d2 156 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bd2 edges Ng3, but only by a tiny amount.",
+      "checked": "Bd2 scores better than Ng3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c1d2: 154 cp, e2g3: 118 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Ng3 is a legal move.",
+      "checked": "Ng3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "e2g3 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Bd2 is preferred.",
+      "sans": [
+        "Bd2"
+      ],
+      "ucis": [
+        "c1d2"
+      ]
+    },
+    {
+      "title": "Ng3 is a legal move.",
+      "sans": [
+        "Ng3"
+      ],
+      "ucis": [
+        "e2g3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11294,
+    "cached_tokens": 10309,
+    "output_tokens": 851,
+    "reasoning_tokens": 481,
+    "llm_calls": 3,
+    "cost_usd": 0.000627
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 656.4,
+  "approx_model_ms": 8580.2
+}

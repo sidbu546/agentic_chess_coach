@@ -2,6 +2,7 @@ import type { DrawShape } from "@lichess-org/chessground/draw";
 import type { Key } from "@lichess-org/chessground/types";
 import type { CandidateLine, ChessFact } from "@schema";
 import type { BoardAnnotations } from "@/coach/types";
+import { reviewBadgeSvg } from "@/review/classifications";
 import { winChance } from "./chess";
 
 const k = (s: string) => s as Key;
@@ -79,4 +80,18 @@ export function coachShapes(a: BoardAnnotations | undefined): DrawShape[] {
     ...a.arrows.map((x) => ({ orig: k(x.from), dest: k(x.to), brush: x.color })),
     ...a.highlights.map((x) => ({ orig: k(x.square), brush: x.color })),
   ];
+}
+
+/**
+ * Chess.com-style classification badge on the destination square of a reviewed move.
+ * Uses customSvg so Excellent/Book can be white monochrome icons (not emoji).
+ */
+export function reviewClassShape(destSquare: string, cls: string, color: string): DrawShape {
+  return {
+    orig: k(destSquare),
+    customSvg: {
+      html: reviewBadgeSvg(cls, color),
+      center: "orig",
+    },
+  };
 }

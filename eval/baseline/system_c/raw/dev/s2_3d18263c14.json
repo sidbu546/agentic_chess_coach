@@ -1,0 +1,172 @@
+{
+  "id": "s2_3d18263c14",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am Black. Between dxe4 and Nd4, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bq1rk1/ppp2ppp/2n2n2/1Bbpp3/4P3/2NP1N1P/PPPB1PP1/R2Q1RK1 b - - 2 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "dxe4",
+    "move_a_uci": "d5e4",
+    "move_b_san": "Nd4",
+    "move_b_uci": "c6d4",
+    "ref_cp": [
+      20,
+      32
+    ],
+    "ref_gap_expected": 0.01102,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 9599.3,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.52
+    },
+    {
+      "kind": "review-move",
+      "ms": 144.51,
+      "move": "d5e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 139.69,
+      "move": "c6d4",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.017463
+    },
+    {
+      "kind": "move",
+      "ms": 3.13
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "verify",
+      "ms": 336.57,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 284.2,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 144.51,
+      "move": "d5e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 139.69,
+      "move": "c6d4",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.017463
+    }
+  ],
+  "error": null,
+  "answer": "Play 9...dxe4. It\u2019s the preferred move, but the difference is small: 9...Nd4 is playable too, and neither choice changes the position dramatically. For a practical game, I wouldn\u2019t treat Nd4 as a serious mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "9...dxe4 is the preferred move.",
+      "checked": "dxe4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -18 cp, d5e4 -18 cp (mover's view)"
+      }
+    },
+    {
+      "text": "dxe4 is preferred to Nd4, but only by a small margin.",
+      "checked": "dxe4 scores better than Nd4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d5e4: -11 cp, c6d4: -32 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nd4 is a legal move here.",
+      "checked": "Nd4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "c6d4 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "9...dxe4 is the preferred move.",
+      "sans": [
+        "dxe4"
+      ],
+      "ucis": [
+        "d5e4"
+      ]
+    },
+    {
+      "title": "Nd4 is a legal move here.",
+      "sans": [
+        "Nd4"
+      ],
+      "ucis": [
+        "c6d4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11153,
+    "cached_tokens": 10223,
+    "output_tokens": 869,
+    "reasoning_tokens": 477,
+    "llm_calls": 3,
+    "cost_usd": 0.00063
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 628.4,
+  "approx_model_ms": 8970.9
+}

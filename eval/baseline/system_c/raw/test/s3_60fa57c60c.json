@@ -1,0 +1,202 @@
+{
+  "id": "s3_60fa57c60c",
+  "stratum": "S3",
+  "split": "test",
+  "question": "I am White and I am considering Nxc5. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "1rb2rk1/ppp3pp/B1n2p1q/2b1p1N1/N2pP1nP/3P1PP1/PPPQ4/R1B2RK1 w - - 1 14"
+  },
+  "ground_truth": {
+    "best_san": "Bc4+",
+    "best_uci": "a6c4",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Nxc5",
+    "played_uci": "a4c5",
+    "ref_cp": [
+      340,
+      119
+    ],
+    "ref_gap_expected": 0.16981,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 22291.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.53
+    },
+    {
+      "kind": "review-move",
+      "ms": 290.97,
+      "move": "a4c5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.141132
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "verify",
+      "ms": 307.14,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 291.0,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 290.97,
+      "move": "a4c5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.141132
+    }
+  ],
+  "error": null,
+  "answer": "Nxc5 is a meaningful step down from Bc4+: the evaluation goes from about +3.2 to +1.4 for White, so you\u2019re still better but give back much of your edge. Don\u2019t focus only on the loose bishop on c5: Bc4+ is a forcing check, and your bishop on a6 is also under attack. One sample continuation after Nxc5 is 14...Ne3 15.Nge6 Qg6 16.Qf2 bxa6 17.Nxf8 Kxf8; the practical lesson is to compare forcing moves before grabbing material.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bc4+ is the preferred move over Nxc5.",
+      "checked": "Bc4+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 317 cp, a6c4 317 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bc4+ is better than Nxc5.",
+      "checked": "Bc4+ scores better than Nxc5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "a6c4: 320 cp, a4c5: 137 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The pawn on b7 attacks the bishop on a6.",
+      "checked": "the piece on b7 attacks a6",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "b7 attacks a6"
+      }
+    },
+    {
+      "text": "One sample continuation after Nxc5 is 14...Ne3 15.Nge6 Qg6 16.Qf2 bxa6 17.Nxf8 Kxf8.",
+      "checked": "the moves Nxc5 Ne3 Nge6 Qg6 Qf2 bxa6 Nxf8 Kxf8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "One sample continuation after Nxc5 is 14...Ne3 15.Nge6 Qg6 16.Qf2 bxa6 17.Nxf8 Kxf8.",
+      "sans": [
+        "Nxc5",
+        "Ne3",
+        "Nge6",
+        "Qg6",
+        "Qf2",
+        "bxa6",
+        "Nxf8",
+        "Kxf8"
+      ],
+      "ucis": [
+        "a4c5",
+        "g4e3",
+        "g5e6",
+        "h6g6",
+        "d2f2",
+        "b7a6",
+        "e6f8",
+        "g8f8"
+      ]
+    },
+    {
+      "title": "Bc4+ is the preferred move over Nxc5.",
+      "sans": [
+        "Bc4+"
+      ],
+      "ucis": [
+        "a6c4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7615,
+    "cached_tokens": 6674,
+    "output_tokens": 2785,
+    "reasoning_tokens": 2162,
+    "llm_calls": 2,
+    "cost_usd": 0.001553
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 615.5,
+  "approx_model_ms": 21675.6
+}

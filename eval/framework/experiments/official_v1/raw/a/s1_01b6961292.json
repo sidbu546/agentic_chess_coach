@@ -1,0 +1,54 @@
+{
+  "id": "s1_01b6961292",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Qxf3.",
+  "position": {
+    "moves": [],
+    "start_fen": "6k1/1r4p1/b6p/3pPQ2/3P1N2/1q3P2/6PP/2R3K1 b - - 3 43"
+  },
+  "ground_truth": {
+    "contrast_uci": "b3f3",
+    "expected_san": "Qe3+",
+    "expected_uci": "b3e3",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "b3e3",
+      "g1h1",
+      "e3c1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 112925.4,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 247,
+    "cached_tokens": 0,
+    "output_tokens": 16999,
+    "reasoning_tokens": 16895,
+    "calls": 1,
+    "cost_usd": 0.008524
+  },
+  "error": null,
+  "answer": "43...Qe3+! is the strongest move: 44.Kh1 is essentially forced, since the bishop on a6 controls f1, and then 44...Qxf3 wins the pawn with the king displaced. Taking immediately with 43...Qxf3 is less precise because 44.Qe6+ gives White a useful countercheck before Black has forced the king away from g1. Check first, then capture.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

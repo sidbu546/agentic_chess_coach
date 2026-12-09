@@ -1,0 +1,221 @@
+{
+  "id": "s2_67741d6b4d",
+  "stratum": "S2",
+  "split": "test",
+  "question": "I am Black. Between g4 and e5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/ppp1pp1p/3p4/6p1/P6P/5P2/1PPPP1P1/RNBQKBNR b KQkq - 0 3"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "g4",
+    "move_a_uci": "g5g4",
+    "move_b_san": "e5",
+    "move_b_uci": "e7e5",
+    "ref_cp": [
+      36,
+      37
+    ],
+    "ref_gap_expected": 0.00092,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 14695.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.46
+    },
+    {
+      "kind": "analyze",
+      "ms": 358.4,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 461380,
+      "engine_time_ms": 353,
+      "best_uci": "e7e5"
+    },
+    {
+      "kind": "review-move",
+      "ms": 460.27,
+      "move": "e7e5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 567.64,
+      "move": "g5g4",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "verify",
+      "ms": 231.62,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 1386.3,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 460.27,
+      "move": "e7e5",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 567.64,
+      "move": "g5g4",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "answer": "I\u2019d choose 3...e5 as a tiebreaker: it\u2019s the top choice, but 3...g4 is effectively equal, so there\u2019s no meaningful difference. The practical distinction is that g4 moves the attacked g5-pawn out of danger, while e5 leaves it in place and pushes in the center; neither is a mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "3...e5 is the top choice.",
+      "checked": "e5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -31 cp, e7e5 -31 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The g5-pawn is currently attacked and undefended.",
+      "checked": "the piece on g5 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "g5 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "g5",
+              "type": "pawn",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "h4",
+                "type": "pawn",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "3...g4 is a legal move.",
+      "checked": "g4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "g5g4 is legal"
+      }
+    },
+    {
+      "text": "3...e5 is a legal move.",
+      "checked": "e5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "e7e5 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "3...e5 is the top choice.",
+      "sans": [
+        "e5"
+      ],
+      "ucis": [
+        "e7e5"
+      ]
+    },
+    {
+      "title": "3...g4 is a legal move.",
+      "sans": [
+        "g4"
+      ],
+      "ucis": [
+        "g5g4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7679,
+    "cached_tokens": 6464,
+    "output_tokens": 1814,
+    "reasoning_tokens": 1271,
+    "llm_calls": 2,
+    "cost_usd": 0.001093
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1625.0,
+  "approx_model_ms": 13070.6
+}

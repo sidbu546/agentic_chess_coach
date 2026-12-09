@@ -1,0 +1,139 @@
+{
+  "id": "s2_427b9d97f3",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between d3 and e4, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnb1kb1r/1p1pqppp/p4n2/2p1p3/Q7/2P4P/PP1PPPP1/RNB1KBNR w Qkq - 2 6"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "d3",
+    "move_a_uci": "d2d3",
+    "move_b_san": "e4",
+    "move_b_uci": "e2e4",
+    "ref_cp": [
+      -138,
+      -135
+    ],
+    "ref_gap_expected": 0.00259,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 7730.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.82
+    },
+    {
+      "kind": "review-move",
+      "ms": 260.08,
+      "move": "d2d3",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 3.05,
+      "move": "e2e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "verify",
+      "ms": 179.17,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 263.1,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 260.08,
+      "move": "d2d3",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 3.05,
+      "move": "e2e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "answer": "I\u2019d choose e4, but d3 is effectively just as good\u2014there\u2019s no meaningful difference, so d3 isn\u2019t a mistake. e4 is simply the top choice, not a move with an established tactical advantage.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "e4 is the top choice.",
+      "checked": "e4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -122 cp, e2e4 -122 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "e4 is the top choice.",
+      "sans": [
+        "e4"
+      ],
+      "ucis": [
+        "e2e4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11310,
+    "cached_tokens": 10879,
+    "output_tokens": 592,
+    "reasoning_tokens": 385,
+    "llm_calls": 3,
+    "cost_usd": 0.000448
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 446.4,
+  "approx_model_ms": 7284.4
+}

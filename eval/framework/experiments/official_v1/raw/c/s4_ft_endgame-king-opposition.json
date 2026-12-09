@@ -1,0 +1,184 @@
+{
+  "id": "s4_ft_endgame-king-opposition",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "How should White proceed in this king-and-pawn ending?",
+  "position": {
+    "moves": [],
+    "start_fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "opposition",
+          "king",
+          "pawn"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 11678.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.82
+    },
+    {
+      "kind": "analyze",
+      "ms": 6.12,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 105710,
+      "engine_time_ms": 33,
+      "best_uci": "e3d3"
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "verify",
+      "ms": 2.24,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 6.1,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Play 1.Kd3 first. It clears e3 so the pawn can advance while your king stays active; don\u2019t rush the pawn before making room for it. For example, 1.Kd3 Kd5 2.e3 Ke5 3.e4 Kd6 4.Kd4 Ke6 5.e5 Kd7, and Black has kept the king in front of the pawn. With accurate defense, this is a draw, so aim to make Black defend precisely rather than expecting to force a win.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Play 1.Kd3 first.",
+      "checked": "Kd3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 15 cp, e3d3 15 cp (mover's view)"
+      }
+    },
+    {
+      "text": "For example, 1.Kd3 Kd5 2.e3 Ke5 3.e4 Kd6 4.Kd4 Ke6 5.e5 Kd7.",
+      "checked": "the moves Kd3 Kd5 e3 Ke5 e4 Kd6 Kd4 Ke6 e5 Kd7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 10 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "For example, 1.Kd3 Kd5 2.e3 Ke5 3.e4 Kd6 4.Kd4 Ke6 5.e5 Kd7.",
+      "sans": [
+        "Kd3",
+        "Kd5",
+        "e3",
+        "Ke5",
+        "e4",
+        "Kd6",
+        "Kd4",
+        "Ke6",
+        "e5",
+        "Kd7"
+      ],
+      "ucis": [
+        "e3d3",
+        "e5d5",
+        "e2e3",
+        "d5e5",
+        "e3e4",
+        "e5d6",
+        "d3d4",
+        "d6e6",
+        "e4e5",
+        "e6d7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6883,
+    "cached_tokens": 6309,
+    "output_tokens": 1440,
+    "reasoning_tokens": 1029,
+    "llm_calls": 2,
+    "cost_usd": 0.00084
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 28.1,
+  "approx_model_ms": 11650.7
+}

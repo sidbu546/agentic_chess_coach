@@ -1,0 +1,27 @@
+{
+  "split": "test",
+  "categories": {
+    "Redundant older tools after review_move": [
+      "s1_30ecaade11",
+      "s3_0b0ae9a98c",
+      "s3_dc59d33e2f"
+    ],
+    "Interpretation failure": [
+      "s1_7dc25a8cd6",
+      "s3_3ebaae9299",
+      "s3_f3e5996c9a"
+    ],
+    "Routing failure": [
+      "s1_c89bebafb4",
+      "s1_f8522c60a2",
+      "s2_91151ff735"
+    ]
+  },
+  "notes": [
+    "Routing failure: move-review question without review_move.",
+    "Interpretation failure: review_mode present but answer overstepped license.",
+    "Redundant tools: not always wrong (explore_line for mate check) but often unnecessary.",
+    "No clear evidence-failure requiring expanding review_move V1 anchors in Phase 5.",
+    "Missing-skill candidates deferred to Phase 6 recommendations."
+  ]
+}

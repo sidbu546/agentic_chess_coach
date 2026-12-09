@@ -12,12 +12,15 @@ import { usePositionInfo } from "@/api/hooks";
 import { useLiveAnalysisSession } from "@/api/useLiveAnalysisSession";
 import { useCoach } from "@/coach/coachStore";
 import { isPromotion, localPosition } from "@/lib/chess";
-import { coachShapes, engineShapes } from "@/lib/shapes";
+import { coachShapes, engineShapes, reviewClassShape } from "@/lib/shapes";
+import { classMeta } from "@/review/classifications";
 import { playMove } from "@/state/actions";
 import { useEditor } from "@/state/editor";
+import { useGameAnalysis } from "@/state/gameAnalysis";
 import { useCurrentNode, useGameTree } from "@/state/gameTree";
 import { useLiveAnalysis } from "@/state/liveAnalysis";
 import { useLinePlayer, usePreviewPosition } from "@/state/linePlayer";
+import { useReviewSession } from "@/state/reviewSession";
 import { BOARD_THEMES, useSettings } from "@/state/settings";
 import { useUi } from "@/state/ui";
 import { BoardBar, MaterialStrip } from "./BoardBar";
@@ -73,8 +76,18 @@ export function Board() {
     })),
   );
   const ui = useUi(
-    useShallow((s) => ({ editing: s.editing, moveInFlight: s.moveInFlight, hoverShapes: s.hoverShapes, engineOn: s.engineOn })),
+    useShallow((s) => ({
+      editing: s.editing,
+      moveInFlight: s.moveInFlight,
+      hoverShapes: s.hoverShapes,
+      engineOn: s.engineOn,
+      workspaceMode: s.workspaceMode,
+    })),
   );
+  const reviewMoves = useGameAnalysis(
+    (s) => (s.job?.result?.review_report as { moves?: Array<{ ply: number; primary: string }> } | undefined)?.moves,
+  );
+  const reviewStage = useReviewSession((s) => s.stage);
   const editor = useEditor(useShallow((s) => ({ placement: s.placement, tool: s.tool, turn: s.turn })));
   const shownCoach = useCoach((s) => s.messages.find((m) => m.id === s.shownId));
   const lp = useLinePlayer(useShallow((s) => ({ line: s.line, index: s.index, ideas: s.ideas })));
@@ -85,7 +98,13 @@ export function Board() {
   const viewPosition = preview ? preview.position : node.position;
 
   const local = useMemo(() => localPosition(viewFen), [viewFen]);
-  useLiveAnalysisSession(viewPosition, ui.engineOn && !ui.editing);
+  // Match Engine panel visibility: pause live Stockfish during review import/report so
+  // Start Review can open a clean session from the starting position.
+  const liveEngineWanted =
+    ui.engineOn &&
+    !ui.editing &&
+    (ui.workspaceMode === "analysis" || (ui.workspaceMode === "review" && reviewStage === "interactive"));
+  useLiveAnalysisSession(viewPosition, liveEngineWanted);
   const live = useLiveAnalysis();
   const info = usePositionInfo(viewPosition);
   const status = info.data?.data.status;
@@ -143,6 +162,18 @@ export function Board() {
     if (ui.hoverShapes.length) autoShapes = ui.hoverShapes;
     else if (st.showCoachArrows && coachHere) autoShapes = coachShapes(coachHere.annotations);
     else if (st.showEngineArrows && ui.engineOn) autoShapes = engineShapes(candidates.slice(0, 4), turn);
+  }
+
+  // Game Review: classification badge + tinted last-move squares (badge color @ opacity).
+  let reviewLastMoveColor: string | undefined;
+  if (ui.workspaceMode === "review" && !ui.editing && !preview && node.move?.uci && reviewMoves?.length) {
+    const primary = reviewMoves.find((m) => m.ply === node.ply - 1)?.primary;
+    if (primary && primary !== "unclassified") {
+      const meta = classMeta(primary);
+      reviewLastMoveColor = meta.color;
+      const dest = node.move.uci.slice(2, 4);
+      autoShapes = [...autoShapes, reviewClassShape(dest, primary, meta.color)];
+    }
   }
 
   const gameOver = status?.is_game_over ?? false;
@@ -210,6 +241,7 @@ export function Board() {
     "--board-light": theme.light,
     "--board-dark": theme.dark,
     "--coord-size": `${Math.max(9, Math.round(size / 52))}px`,
+    ...(reviewLastMoveColor ? { "--review-last-move": reviewLastMoveColor } : {}),
   } as CSSProperties;
 
   // ----- eval bar: prefer live candidates; keep displayCandidates while pending -----

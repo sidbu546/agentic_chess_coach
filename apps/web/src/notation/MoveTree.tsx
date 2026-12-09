@@ -1,6 +1,7 @@
 import { Box, Menu, Text } from "@mantine/core";
 import { IconArrowBigUpLines, IconTrash } from "@tabler/icons-react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { ClassGlyph } from "@/review/ClassGlyph";
 import { classMeta } from "@/review/classifications";
 import { useGameAnalysis } from "@/state/gameAnalysis";
 import { isMainline, moveNumber, ROOT_ID, useGameTree, type TreeNode } from "@/state/gameTree";
@@ -15,6 +16,31 @@ const NAGS: Record<number, { glyph: string; color: string }> = {
   5: { glyph: "!?", color: "var(--mantine-color-lime-5)" },
   6: { glyph: "?!", color: "var(--mantine-color-yellow-5)" },
 };
+
+/** Chess.com-style: tint SAN + show badge for these review classes only. */
+const NOTATION_HIGHLIGHT = new Set([
+  "brilliant",
+  "great",
+  "inaccuracy",
+  "mistake",
+  "miss",
+  "blunder",
+]);
+
+/** Figurine piece letters → unicode (Chess.com-style notation). */
+const FIGURINE: Record<string, string> = {
+  K: "♔",
+  Q: "♕",
+  R: "♖",
+  B: "♗",
+  N: "♘",
+};
+
+function figurineSan(san: string): string {
+  const piece = san[0];
+  if (piece && FIGURINE[piece]) return FIGURINE[piece] + san.slice(1);
+  return san;
+}
 
 interface MenuState {
   nodeId: string;
@@ -45,56 +71,61 @@ export function MoveTree() {
     activeRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [currentId]);
 
-  const moveButton = (n: TreeNode, showNumber: boolean) => {
+  const openMenu = (nodeId: string, e: MouseEvent) => {
+    e.preventDefault();
+    setMenu({ nodeId, x: e.clientX, y: e.clientY });
+  };
+
+  const moveButton = (n: TreeNode, opts?: { showNumber?: boolean; ellipsis?: boolean }) => {
     const mn = moveNumber(rootFen, n.ply);
     const nag = n.nags.map((x) => NAGS[x]).find(Boolean);
-    // Review classification is indexed by parent ply (= node.ply - 1).
     const reviewClass = workspaceMode === "review" ? reviewByParentPly.get(n.ply - 1) : undefined;
     const reviewMeta = reviewClass ? classMeta(reviewClass) : null;
+    const highlight = !!reviewClass && NOTATION_HIGHLIGHT.has(reviewClass);
     const active = n.id === currentId;
+    const color = !active && highlight && reviewMeta ? reviewMeta.color : undefined;
+
     return (
-      <span key={n.id} className="move-wrap">
-        {(showNumber || mn.white) && (
-          <span className="move-number">
+      <button
+        type="button"
+        key={n.id}
+        ref={active ? activeRef : undefined}
+        className="move-btn"
+        data-active={active || undefined}
+        style={color ? { color } : undefined}
+        onClick={() => goTo(n.id)}
+        onContextMenu={(e) => openMenu(n.id, e)}
+      >
+        {opts?.showNumber && (
+          <span className="move-btn-num">
             {mn.number}
-            {mn.white ? "." : "..."}
+            {opts.ellipsis || !mn.white ? "..." : "."}
           </span>
         )}
-        <button
-          type="button"
-          ref={active ? activeRef : undefined}
-          className="move-btn"
-          data-active={active || undefined}
-          onClick={() => goTo(n.id)}
-          onContextMenu={(e) => {
-            e.preventDefault();
-            setMenu({ nodeId: n.id, x: e.clientX, y: e.clientY });
-          }}
-        >
-          {n.move!.san}
-          {reviewMeta && reviewClass && reviewClass !== "best" && reviewClass !== "unclassified" && (
-            <span
-              className="review-class-glyph"
-              style={{ color: reviewMeta.color, marginLeft: 1 }}
-              title={`KnightLife: ${reviewMeta.label}`}
-            >
-              {reviewMeta.glyph}
-            </span>
-          )}
-          {/* Imported PGN NAGs remain distinct from KnightLife classifications. */}
-          {nag && <span style={{ color: nag.color, marginLeft: 1 }} title="PGN annotation">{nag.glyph}</span>}
-        </button>
-      </span>
+        {highlight && reviewClass && (
+          <span className="review-class-glyph">
+            <ClassGlyph cls={reviewClass} size={14} title={`KnightLife: ${reviewMeta!.label}`} />
+          </span>
+        )}
+        <span className="move-san">{figurineSan(n.move!.san)}</span>
+        {nag && !highlight && (
+          <span className="move-nag" style={{ color: nag.color }} title="PGN annotation">
+            {nag.glyph}
+          </span>
+        )}
+      </button>
     );
   };
 
-  const line = (startId: string, depth: number): ReactNode[] => {
+  /** Side lines: compact inline number + moves (Chess.com variation style). */
+  const variationLine = (startId: string, depth: number): ReactNode[] => {
     const out: ReactNode[] = [];
     let id: string | undefined = startId;
     let forceNumber = true;
     while (id) {
       const n: TreeNode = nodes[id];
-      out.push(moveButton(n, forceNumber));
+      const mn = moveNumber(rootFen, n.ply);
+      out.push(moveButton(n, { showNumber: forceNumber || mn.white, ellipsis: forceNumber && !mn.white }));
       forceNumber = false;
       if (n.comment) {
         out.push(
@@ -109,13 +140,84 @@ export function MoveTree() {
         for (const alt of parent.children.slice(1)) {
           out.push(
             <Box key={`v${alt}`} className="variation" data-depth={Math.min(depth + 1, 4)}>
-              {line(alt, depth + 1)}
+              {variationLine(alt, depth + 1)}
             </Box>,
           );
         }
         forceNumber = true;
       }
       id = n.children[0];
+    }
+    return out;
+  };
+
+  const siblingVariations = (n: TreeNode, depth: number): ReactNode[] => {
+    const parent = n.parentId ? nodes[n.parentId] : null;
+    if (!parent || parent.children[0] !== n.id || parent.children.length < 2) return [];
+    return parent.children.slice(1).map((alt) => (
+      <Box key={`v${alt}`} className="variation" data-depth={Math.min(depth + 1, 4)}>
+        {variationLine(alt, depth + 1)}
+      </Box>
+    ));
+  };
+
+  /** Main line as Chess.com rows: number | white | black. */
+  const mainlineRows = (): ReactNode[] => {
+    const out: ReactNode[] = [];
+    let id: string | undefined = nodes[ROOT_ID].children[0];
+    while (id) {
+      const whiteOrFirst: TreeNode = nodes[id];
+      const mn = moveNumber(rootFen, whiteOrFirst.ply);
+
+      if (mn.white) {
+        const blackId: string | undefined = whiteOrFirst.children[0];
+        const black: TreeNode | undefined = blackId ? nodes[blackId] : undefined;
+        const afterWhite = siblingVariations(whiteOrFirst, 0);
+        const afterBlack = black ? siblingVariations(black, 0) : [];
+
+        out.push(
+          <div key={`r${whiteOrFirst.id}`} className="move-row">
+            <span className="move-number">{mn.number}</span>
+            <div className="move-cell">{moveButton(whiteOrFirst)}</div>
+            <div className="move-cell">{black ? moveButton(black) : null}</div>
+          </div>,
+        );
+        out.push(...afterWhite);
+        if (whiteOrFirst.comment) {
+          out.push(
+            <div key={`c${whiteOrFirst.id}`} className="move-comment-row">
+              {whiteOrFirst.comment}
+            </div>,
+          );
+        }
+        out.push(...afterBlack);
+        if (black?.comment) {
+          out.push(
+            <div key={`c${black.id}`} className="move-comment-row">
+              {black.comment}
+            </div>,
+          );
+        }
+        id = black?.children[0];
+      } else {
+        // Mainline starts on Black's move (non-standard start).
+        out.push(
+          <div key={`r${whiteOrFirst.id}`} className="move-row">
+            <span className="move-number">{mn.number}</span>
+            <div className="move-cell move-cell--empty" />
+            <div className="move-cell">{moveButton(whiteOrFirst)}</div>
+          </div>,
+        );
+        out.push(...siblingVariations(whiteOrFirst, 0));
+        if (whiteOrFirst.comment) {
+          out.push(
+            <div key={`c${whiteOrFirst.id}`} className="move-comment-row">
+              {whiteOrFirst.comment}
+            </div>,
+          );
+        }
+        id = whiteOrFirst.children[0];
+      }
     }
     return out;
   };
@@ -128,9 +230,9 @@ export function MoveTree() {
     <Box className="move-tree">
       {first ? (
         <>
-          {line(first, 0)}
+          {mainlineRows()}
           {result !== "*" && (
-            <Text component="span" fw={700} ml={6} size="sm">
+            <Text component="div" fw={700} className="move-result" size="sm">
               {result}
             </Text>
           )}
@@ -165,4 +267,3 @@ export function MoveTree() {
     </Box>
   );
 }
-

@@ -1,0 +1,252 @@
+{
+  "id": "s3_0b0ae9a98c",
+  "stratum": "S3",
+  "split": "test",
+  "question": "I am White and I am considering Bb3. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/pppp1pp1/2n1Bn2/2b1p2p/4P3/5NPP/PPPP1P2/RNBQ1K1R w kq - 3 8"
+  },
+  "ground_truth": {
+    "best_san": "Bd5",
+    "best_uci": "e6d5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Bb3",
+    "played_uci": "e6b3",
+    "ref_cp": [
+      -110,
+      -286
+    ],
+    "ref_gap_expected": 0.14147,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 34238.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.8
+    },
+    {
+      "kind": "review-move",
+      "ms": 385.55,
+      "move": "e6b3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.09894
+    },
+    {
+      "kind": "analyze",
+      "ms": 372.34,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 449366,
+      "engine_time_ms": 368,
+      "best_uci": "e6d5"
+    },
+    {
+      "kind": "move",
+      "ms": 4.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.79
+    },
+    {
+      "kind": "position",
+      "ms": 3.61
+    },
+    {
+      "kind": "analyze",
+      "ms": 177.39,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 217277,
+      "engine_time_ms": 174,
+      "best_uci": "d2d4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.88
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "verify",
+      "ms": 355.4,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.4,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 935.3,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 385.55,
+      "move": "e6b3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.09894
+    }
+  ],
+  "error": null,
+  "answer": "Bd5 is clearly preferable. Bb3 saves the attacked bishop but overlooks the other loose target: 8. Bb3 Nxe4 leaves Black a pawn up. After 8. Bd5 Nxe4, 9. d4! is an important resource; the takeaway is to check what else your opponent can capture before retreating a threatened piece. Black still has the edge after Bd5, but Bb3 makes it substantially worse.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bd5 is the engine\u2019s preferred move.",
+      "checked": "Bd5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -110 cp, e6d5 -110 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bd5 is better than Bb3.",
+      "checked": "Bd5 scores better than Bb3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e6d5: -95 cp, e6b3: -279 cp (mover's view)"
+      }
+    },
+    {
+      "text": "8. Bb3 Nxe4 is a legal line.",
+      "checked": "the moves Bb3 Nxe4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 8. Bb3 Nxe4, Black is a pawn up materially.",
+      "checked": "after Bb3 Nxe4: Black is 1 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is -100 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "8. Bd5 Nxe4 9. d4 is a legal line.",
+      "checked": "the moves Bd5 Nxe4 d4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "8. Bd5 Nxe4 9. d4 is a legal line.",
+      "sans": [
+        "Bd5",
+        "Nxe4",
+        "d4"
+      ],
+      "ucis": [
+        "e6d5",
+        "f6e4",
+        "d2d4"
+      ]
+    },
+    {
+      "title": "8. Bb3 Nxe4 is a legal line.",
+      "sans": [
+        "Bb3",
+        "Nxe4"
+      ],
+      "ucis": [
+        "e6b3",
+        "f6e4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 16839,
+    "cached_tokens": 14756,
+    "output_tokens": 4130,
+    "reasoning_tokens": 3465,
+    "llm_calls": 4,
+    "cost_usd": 0.002421
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1320.4,
+  "approx_model_ms": 32918.4
+}

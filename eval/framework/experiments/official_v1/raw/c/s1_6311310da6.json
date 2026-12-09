@@ -1,0 +1,295 @@
+{
+  "id": "s1_6311310da6",
+  "system": "C",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Kg2.",
+  "position": {
+    "moves": [],
+    "start_fen": "1r4k1/3R2pp/bp2Rp2/3B4/8/6P1/P4P1P/2r3K1 w - - 2 27"
+  },
+  "ground_truth": {
+    "contrast_uci": "g1g2",
+    "expected_san": "Re1+",
+    "expected_uci": "e6e1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e6e1",
+      "g8h8",
+      "e1c1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 44528.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.18
+    },
+    {
+      "kind": "analyze",
+      "ms": 1.86,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 72656,
+      "engine_time_ms": 46,
+      "best_uci": "e6e1"
+    },
+    {
+      "kind": "review-move",
+      "ms": 9243.84,
+      "move": "g1g2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.280712
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.02
+    },
+    {
+      "kind": "position",
+      "ms": 1.17
+    },
+    {
+      "kind": "analyze",
+      "ms": 1.27,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 21120,
+      "engine_time_ms": 10,
+      "best_uci": "h7h6"
+    },
+    {
+      "kind": "move",
+      "ms": 1.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 0.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "move",
+      "ms": 0.95
+    },
+    {
+      "kind": "verify",
+      "ms": 2.14,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.44,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.71,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 9247.0,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 9243.84,
+      "move": "g1g2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.280712
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Re1+ is strongest: it meets the check by interposing on e1, while the rook\u2019s move uncovers Bd5\u2019s diagonal check on Kg8. After 27. Re1+ Kh8 28. Rxc1, White has won the c1-rook and is a rook ahead. Kg2 is legal, but Black can answer 27...Bf1+; White remains better, though the advantage is much smaller\u2014about +1.4 rather than +6.1.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Re1+ is strongest.",
+      "checked": "Re1+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 607 cp, e6e1 607 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bd5\u2019s diagonal check on Kg8 is uncovered.",
+      "checked": "after Re1+: the piece on d5 attacks g8",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d5 attacks g8"
+      }
+    },
+    {
+      "text": "Bd5\u2019s diagonal check on Kg8 is uncovered.",
+      "checked": "after Re1+: black is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "black is in check"
+      }
+    },
+    {
+      "text": "After 27. Re1+ Kh8 28. Rxc1, White has won the c1-rook.",
+      "checked": "the moves Re1+ Kh8 Rxc1 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 27. Re1+ Kh8 28. Rxc1, White is a rook ahead.",
+      "checked": "after Re1+ Kh8 Rxc1: White is 5 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is 500 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "Kg2 is legal, but the advantage is much smaller than after Re1+.",
+      "checked": "Re1+ scores better than Kg2 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "e6e1: 612 cp, g1g2: 136 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Kg2, Black can answer with Bf1+.",
+      "checked": "the moves Kg2 Bf1+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "After 27. Re1+ Kh8 28. Rxc1, White has won the c1-rook.",
+      "sans": [
+        "Re1+",
+        "Kh8",
+        "Rxc1"
+      ],
+      "ucis": [
+        "e6e1",
+        "g8h8",
+        "e1c1"
+      ]
+    },
+    {
+      "title": "After Kg2, Black can answer with Bf1+.",
+      "sans": [
+        "Kg2",
+        "Bf1+"
+      ],
+      "ucis": [
+        "g1g2",
+        "a6f1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 18817,
+    "cached_tokens": 14123,
+    "output_tokens": 4799,
+    "reasoning_tokens": 3880,
+    "llm_calls": 4,
+    "cost_usd": 0.00301
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 9271.2,
+  "approx_model_ms": 35256.7
+}

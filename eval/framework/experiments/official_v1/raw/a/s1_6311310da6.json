@@ -1,0 +1,54 @@
+{
+  "id": "s1_6311310da6",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Kg2.",
+  "position": {
+    "moves": [],
+    "start_fen": "1r4k1/3R2pp/bp2Rp2/3B4/8/6P1/P4P1P/2r3K1 w - - 2 27"
+  },
+  "ground_truth": {
+    "contrast_uci": "g1g2",
+    "expected_san": "Re1+",
+    "expected_uci": "e6e1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e6e1",
+      "g8h8",
+      "e1c1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 46608.5,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 244,
+    "cached_tokens": 0,
+    "output_tokens": 6610,
+    "reasoning_tokens": 6509,
+    "calls": 1,
+    "cost_usd": 0.003329
+  },
+  "error": null,
+  "answer": "Kg2! is the strongest practical move: White is in check from the rook on c1 along the first rank (c1\u2013g1), so the check must be answered. The tempting Rxf6+ is illegal because it leaves White\u2019s king in check; Re1 can block, but Black can simply play ...Rxe1 and win that rook. Kg2 steps off the checking line and keeps both rooks.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

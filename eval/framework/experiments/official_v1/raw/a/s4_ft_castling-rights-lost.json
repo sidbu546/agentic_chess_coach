@@ -1,0 +1,64 @@
+{
+  "id": "s4_ft_castling-rights-lost",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Can White still castle kingside? Why or why not?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1e2"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "cannot castle",
+          "can't castle",
+          "lost castling",
+          "king moved"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "beginner",
+  "total_ms": 2597.8,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 238,
+    "cached_tokens": 0,
+    "output_tokens": 192,
+    "reasoning_tokens": 139,
+    "calls": 1,
+    "cost_usd": 0.00012
+  },
+  "error": null,
+  "answer": "No. White\u2019s king is on e2, so it has moved from e1; a king that has moved can never castle. The FEN also shows no White castling rights.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

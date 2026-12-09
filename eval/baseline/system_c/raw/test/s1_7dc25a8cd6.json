@@ -1,0 +1,437 @@
+{
+  "id": "s1_7dc25a8cd6",
+  "stratum": "S1",
+  "split": "test",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Ra1.",
+  "position": {
+    "moves": [],
+    "start_fen": "3r2k1/1R1P1pp1/2r1p2p/p2p4/6P1/8/5PP1/1R4K1 w - - 0 35"
+  },
+  "ground_truth": {
+    "contrast_uci": "b1a1",
+    "expected_san": "Rb8",
+    "expected_uci": "b7b8",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "b7b8",
+      "g8f8",
+      "b8d8"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 67725.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.35
+    },
+    {
+      "kind": "analyze",
+      "ms": 60.63,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 66624,
+      "engine_time_ms": 56,
+      "best_uci": "b7b8"
+    },
+    {
+      "kind": "review-move",
+      "ms": 287.53,
+      "move": "b1a1",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.662234
+    },
+    {
+      "kind": "move",
+      "ms": 6.04
+    },
+    {
+      "kind": "move",
+      "ms": 7.45
+    },
+    {
+      "kind": "move",
+      "ms": 7.55
+    },
+    {
+      "kind": "move",
+      "ms": 2.68
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.38
+    },
+    {
+      "kind": "move",
+      "ms": 2.64
+    },
+    {
+      "kind": "move",
+      "ms": 2.35
+    },
+    {
+      "kind": "move",
+      "ms": 2.49
+    },
+    {
+      "kind": "move",
+      "ms": 2.27
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "position",
+      "ms": 2.5
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "position",
+      "ms": 2.63
+    },
+    {
+      "kind": "analyze",
+      "ms": 27.91,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 24096,
+      "engine_time_ms": 24,
+      "best_uci": "b8b7"
+    },
+    {
+      "kind": "analyze",
+      "ms": 41.46,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 20455,
+      "engine_time_ms": 19,
+      "best_uci": "b7b1"
+    },
+    {
+      "kind": "move",
+      "ms": 4.89
+    },
+    {
+      "kind": "position",
+      "ms": 3.12
+    },
+    {
+      "kind": "analyze",
+      "ms": 33.68,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 35066,
+      "engine_time_ms": 30,
+      "best_uci": "g8f8"
+    },
+    {
+      "kind": "move",
+      "ms": 4.39
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "position",
+      "ms": 2.53
+    },
+    {
+      "kind": "analyze",
+      "ms": 16.09,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 23361,
+      "engine_time_ms": 13,
+      "best_uci": "g8h7"
+    },
+    {
+      "kind": "move",
+      "ms": 2.23
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.37
+    },
+    {
+      "kind": "move",
+      "ms": 2.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "verify",
+      "ms": 59.06,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.95,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 6,
+  "engine_wall_ms": 467.3,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 287.53,
+      "move": "b1a1",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.662234
+    }
+  ],
+  "error": null,
+  "answer": "35. Rb8! is strongest: it pins the rook on d8 to Kg8 while attacking it. If Black steps aside with 35...Kf8, then 36. Rxd8+; if 35...Rxb8, 36. Rxb8+ Rc8 37. dxc8=Q+ shows the danger of White\u2019s passer. Ra1 is meaningfully worse because it misses this immediate pressure, though there isn\u2019t one forced tactical refutation to cite.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "35. Rb8! is strongest.",
+      "checked": "Rb8 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 533 cp, b7b8 533 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Rb8, the rook on d8 is pinned to Kg8.",
+      "checked": "after Rb8: the piece on d8 is absolutely pinned",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d8 is pinned",
+        "facts": [
+          {
+            "kind": "pin",
+            "pinned": {
+              "square": "d8",
+              "type": "rook",
+              "color": "black"
+            },
+            "pinner": {
+              "square": "b8",
+              "type": "rook",
+              "color": "white"
+            },
+            "shielded": {
+              "square": "g8",
+              "type": "king",
+              "color": "black"
+            },
+            "absolute": true,
+            "ray": [
+              "b8",
+              "c8",
+              "d8",
+              "e8",
+              "f8",
+              "g8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "After Rb8, the rook on b8 attacks the rook on d8.",
+      "checked": "after Rb8: the piece on b8 attacks d8",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "b8 attacks d8"
+      }
+    },
+    {
+      "text": "If Black steps aside with 35...Kf8, 36. Rxd8+ is legal.",
+      "checked": "the moves Rb8 Kf8 Rxd8+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "The line 35. Rb8 Rxb8 36. Rxb8+ Rc8 37. dxc8=Q+ is legal.",
+      "checked": "the moves Rb8 Rxb8 Rxb8+ Rc8 dxc8=Q+ can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 5 moves are legal"
+      }
+    },
+    {
+      "text": "Ra1 is meaningfully worse than Rb8.",
+      "checked": "Rb8 scores better than Ra1 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "b7b8: 531 cp, b1a1: -360 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 35. Rb8 Rxb8 36. Rxb8+ Rc8 37. dxc8=Q+ is legal.",
+      "sans": [
+        "Rb8",
+        "Rxb8",
+        "Rxb8+",
+        "Rc8",
+        "dxc8=Q+"
+      ],
+      "ucis": [
+        "b7b8",
+        "d8b8",
+        "b1b8",
+        "c6c8",
+        "d7c8q"
+      ]
+    },
+    {
+      "title": "If Black steps aside with 35...Kf8, 36. Rxd8+ is legal.",
+      "sans": [
+        "Rb8",
+        "Kf8",
+        "Rxd8+"
+      ],
+      "ucis": [
+        "b7b8",
+        "g8f8",
+        "b8d8"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 37562,
+    "cached_tokens": 29885,
+    "output_tokens": 8773,
+    "reasoning_tokens": 7797,
+    "llm_calls": 6,
+    "cost_usd": 0.005453
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 622.7,
+  "approx_model_ms": 67102.4
+}

@@ -16,7 +16,7 @@ import { useHealth } from "@/panels/InfoPanel";
 import { SettingsModal } from "@/panels/SettingsModal";
 import { enginePanelHeightPx, FIXED_LAYOUT, LAYOUT_LIMITS, useLayout } from "@/state/layout";
 import { useLinePlayer } from "@/state/linePlayer";
-import { enterGameReviewFromRail } from "@/state/reviewSession";
+import { enterGameReviewFromRail, useReviewSession } from "@/state/reviewSession";
 import { useUi } from "@/state/ui";
 
 export default function App() {
@@ -24,6 +24,9 @@ export default function App() {
   const editing = useUi((s) => s.editing);
   const multipv = useUi((s) => s.multipv);
   const workspaceMode = useUi((s) => s.workspaceMode);
+  const reviewStage = useReviewSession((s) => s.stage);
+  const reviewInteractive = workspaceMode === "review" && reviewStage === "interactive";
+  const showEngine = workspaceMode === "analysis" || reviewInteractive;
   const playingLine = useLinePlayer((s) => s.line !== null);
   const rightPct = useLayout((s) => s.rightPct);
   const setLayout = useLayout((s) => s.set);
@@ -89,16 +92,24 @@ export default function App() {
         />
 
         <section
-          className="side-pane"
-          aria-label={workspaceMode === "review" ? "Engine and game review" : "Engine and coach"}
+          className={`side-pane${workspaceMode === "review" && !reviewInteractive ? " side-pane--review-report" : ""}`}
+          aria-label={
+            reviewInteractive
+              ? "Engine and interactive game review"
+              : workspaceMode === "review"
+                ? "Game review report"
+                : "Engine and coach"
+          }
         >
-          <Paper
-            className="panel engine-panel"
-            withBorder
-            style={{ height: enginePanelHeightPx(multipv), flex: "none" }}
-          >
-            <EnginePanel />
-          </Paper>
+          {showEngine && (
+            <Paper
+              className="panel engine-panel"
+              withBorder
+              style={{ height: enginePanelHeightPx(multipv), flex: "none" }}
+            >
+              <EnginePanel />
+            </Paper>
+          )}
           <Paper className="panel coach-shell" withBorder style={{ flex: "1 1 auto", minHeight: 0 }}>
             {workspaceMode === "review" ? <GameReviewPanel /> : <CoachPanel />}
           </Paper>

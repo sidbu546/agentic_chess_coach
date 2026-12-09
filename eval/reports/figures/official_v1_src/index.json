@@ -1,0 +1,174 @@
+{
+  "figure_1_abc_s1_recall": {
+    "title": "S1 tactical refutation recall (FINAL_TEST)",
+    "type": "bar",
+    "n": {
+      "A": 15,
+      "B": 15,
+      "C": 15
+    },
+    "series": {
+      "recall": [
+        0.6,
+        1.0,
+        1.0
+      ]
+    },
+    "categories": [
+      "A",
+      "B",
+      "C"
+    ],
+    "ylab": "Recall rate"
+  },
+  "figure_2_bc_human_means": {
+    "title": "Human rubric means B vs C (n=23 pairs, sole rater)",
+    "type": "grouped_bar",
+    "metrics": [
+      "CC",
+      "EG",
+      "CIC",
+      "QR",
+      "PV",
+      "PLA"
+    ],
+    "B": [
+      3.869565217391304,
+      4.086956521739131,
+      3.5217391304347827,
+      3.739130434782609,
+      3.3043478260869565,
+      3.652173913043478
+    ],
+    "C": [
+      4.043478260869565,
+      3.9130434782608696,
+      3.5217391304347827,
+      3.869565217391304,
+      3.5217391304347827,
+      3.652173913043478
+    ],
+    "ylab": "Mean score (1\u20135)"
+  },
+  "figure_3_paired_deltas": {
+    "title": "Paired mean \u0394 (C\u2212B) with bootstrap 95% CI",
+    "type": "forest",
+    "metrics": [
+      "CC",
+      "EG",
+      "CIC",
+      "QR",
+      "PV",
+      "PLA"
+    ],
+    "mean": [
+      0.17391304347826086,
+      -0.17391304347826086,
+      0,
+      0.13043478260869565,
+      0.21739130434782608,
+      0
+    ],
+    "lo": [
+      -0.21739130434782608,
+      -0.6521739130434783,
+      -0.391304347826087,
+      -0.21739130434782608,
+      -0.30434782608695654,
+      -0.4782608695652174
+    ],
+    "hi": [
+      0.5652173913043478,
+      0.2608695652173913,
+      0.391304347826087,
+      0.5217391304347826,
+      0.782608695652174,
+      0.43478260869565216
+    ],
+    "ylab": "\u0394 score"
+  },
+  "figure_4_ce_accept": {
+    "title": "Critical error and acceptability rates (n=23)",
+    "B_CE": 0.4782608695652174,
+    "C_CE": 0.2608695652173913,
+    "B_acc": 0.5652173913043478,
+    "C_acc": 0.6521739130434783
+  },
+  "figure_5_preference": {
+    "title": "Blind preference after unblind (system wins)",
+    "counts": {
+      "unable_to_judge": 1,
+      "tie": 4,
+      "C": 10,
+      "B": 8
+    }
+  },
+  "figure_6_cost_latency": {
+    "title": "Mean latency and inference cost A/B/C",
+    "latency_ms": [
+      52042.96666666667,
+      27875.93,
+      22930.778333333332
+    ],
+    "cost_usd": [
+      0.0038,
+      0.0021,
+      0.0016
+    ],
+    "categories": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "figure_7_quality_cost": {
+    "title": "Quality vs cost (EG mean human subset vs mean $/answer)",
+    "points": [
+      {
+        "system": "B",
+        "EG": 4.086956521739131,
+        "cost": 0.0021
+      },
+      {
+        "system": "C",
+        "EG": 3.9130434782608696,
+        "cost": 0.0016
+      }
+    ],
+    "note": "Human EG only on n=23; cost on full FINAL_TEST ops."
+  },
+  "figure_8_unsupported_proxy": {
+    "title": "Unsupported-proxy rate on S2\u222aS3 human subset",
+    "B": 0.6666666666666666,
+    "C": 0.3333333333333333,
+    "n": 12,
+    "definition": "EG<=2 OR critical_error on S2\u222aS3 human subset (proxy for unsupported causal / serious grounding failure)"
+  },
+  "figure_9_stratum_EG": {
+    "title": "Mean EG by stratum (B vs C)",
+    "strata": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "B": [
+      4.666666666666667,
+      3.6666666666666665,
+      3.8333333333333335,
+      4.2
+    ],
+    "C": [
+      4,
+      3.3333333333333335,
+      4.166666666666667,
+      4.2
+    ],
+    "n": [
+      6,
+      6,
+      6,
+      5
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "source_file": "eval/framework/pilot/results/caliberation_scores_jeet.json",
+  "sha256": "67f0352e4b3425334bf99437e7b37c77ce554fe50db4a46f1a7d42769b22df2b",
+  "submitted_at": "2026-11-27T10:41:12.211Z",
+  "rater_id_in_file": "ui_test",
+  "note": "Single-rater DEV calibration export used for analysis; typo filename caliberation_* preserved."
+}

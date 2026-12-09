@@ -1,0 +1,69 @@
+{
+  "id": "s4_ft_trade-or-keep-bishop",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "My bishop on c4 is attacked by ...Na5. Should I retreat, exchange, or ignore?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "d2d3",
+      "f8c5",
+      "c2c3",
+      "d7d6",
+      "b1d2",
+      "c6a5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "Bb3",
+          "retreat",
+          "exchange",
+          "Bxf7"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 36358.8,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 257,
+    "cached_tokens": 0,
+    "output_tokens": 5390,
+    "reasoning_tokens": 5283,
+    "calls": 1,
+    "cost_usd": 0.002721
+  },
+  "error": null,
+  "answer": "Play 7.b4! rather than retreating immediately: it hits both the knight on a5 and the bishop on c5. If 7...Nxc4, then 8.dxc4 and your b-pawn attacks the bishop, so Black must move it; if the knight retreats, your bishop is safe and you\u2019ve gained space. Don\u2019t simply ignore the threat, since that gives Black the option to exchange the knight for your bishop.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

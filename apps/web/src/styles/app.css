@@ -63,16 +63,13 @@ code {
   min-height: 0;
 }
 .review-stat {
-  padding: 6px 8px;
+  padding: 8px 10px;
   border-radius: 6px;
   background: var(--mantine-color-dark-6);
+  text-align: center;
 }
 .eval-graph {
   min-width: 0;
-}
-.review-class-glyph {
-  font-size: 0.85em;
-  font-weight: 700;
 }
 .status-dot {
   width: 10px;
@@ -129,6 +126,118 @@ code {
   min-width: 0;
   overflow: hidden;
   padding-left: 6px;
+}
+.side-pane--review-report .coach-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.review-classifications {
+  min-width: 0;
+}
+.review-class-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.review-class-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.review-class-bar-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.review-class-count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mantine-color-gray-2);
+  text-align: right;
+}
+.review-class-count--r {
+  text-align: left;
+}
+.review-class-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 118px;
+  padding: 0 2px;
+}
+.review-class-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+.review-class-icon--img {
+  display: block;
+  object-fit: cover;
+  padding: 0;
+  background: transparent;
+}
+.review-class-name {
+  font-size: 12px;
+  color: var(--mantine-color-gray-1);
+  white-space: nowrap;
+}
+.review-class-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background: transparent;
+}
+.review-class-bar-track--w {
+  justify-content: flex-end;
+}
+.review-class-bar-track--b {
+  justify-content: flex-start;
+}
+.review-class-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  min-width: 10px;
+}
+.review-key-moment {
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: var(--mantine-color-dark-6);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.review-key-moment:hover {
+  border-color: var(--mantine-color-dark-3);
+}
+.review-start-footer {
+  flex: 0 0 auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--mantine-color-dark-5);
+  margin-top: 4px;
+}
+.review-start-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
 }
 .pane-resizer {
   flex-shrink: 0;
@@ -271,56 +380,115 @@ code {
   margin: 0;
 }
 
-/* ---------- notation (En Croissant style) ---------- */
+/* ---------- notation (Chess.com-style columns; scoped so engine PV stays compact) ---------- */
 .move-tree {
-  padding: 8px 10px;
-  font-size: 14px;
-  line-height: 1.95;
+  padding: 4px 6px 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--mantine-color-gray-3);
 }
-.move-wrap {
-  white-space: nowrap;
+.move-tree .move-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 1fr;
+  align-items: stretch;
+  min-height: 32px;
+  border-radius: 4px;
 }
-.move-number {
-  color: var(--mantine-color-dimmed);
+.move-tree .move-row:hover {
+  background: color-mix(in srgb, var(--mantine-color-dark-4) 55%, transparent);
+}
+.move-tree .move-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mantine-color-dark-2);
   font-size: 0.92em;
-  margin: 0 2px 0 4px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
 }
-.move-btn,
-.pv-move {
+.move-tree .move-cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 2px;
+}
+.move-tree .move-cell--empty {
+  pointer-events: none;
+}
+.move-tree .move-btn {
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
   font-weight: 600;
-  padding: 1px 5px;
+  padding: 4px 8px;
   border-radius: 4px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  max-width: 100%;
 }
-.move-btn:hover,
-.pv-move:hover {
+.move-tree .move-btn:hover {
   background: var(--mantine-color-dark-5);
 }
-.move-btn[data-active] {
-  background: var(--mantine-primary-color-filled);
-  color: white;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mantine-primary-color-filled) 55%, transparent);
+.move-tree .move-btn[data-active] {
+  background: var(--mantine-color-dark-4);
+  color: var(--mantine-color-gray-0);
+  box-shadow: none;
 }
-.variation {
+.move-tree .move-btn-num {
+  color: var(--mantine-color-dimmed);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-right: 2px;
+}
+.move-tree .move-san {
+  letter-spacing: 0.01em;
+}
+.move-tree .review-class-glyph {
+  display: inline-flex;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+.move-tree .move-nag {
+  margin-left: 1px;
+  font-weight: 700;
+}
+.move-tree .variation {
   display: block;
-  margin: 2px 0 2px 10px;
-  padding-left: 8px;
+  margin: 2px 0 4px 18px;
+  padding: 2px 0 2px 10px;
   border-left: 2px solid var(--mantine-color-dark-4);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.7;
+  color: var(--mantine-color-gray-4);
 }
-.variation .move-btn {
-  font-weight: 400;
+.move-tree .variation .move-btn {
+  font-weight: 500;
+  min-height: 24px;
+  padding: 2px 6px;
+  gap: 5px;
 }
-.move-comment {
+.move-tree .variation .move-btn[data-active] {
+  background: var(--mantine-color-dark-4);
+}
+.move-tree .move-comment,
+.move-tree .move-comment-row {
   color: var(--mantine-color-dimmed);
   font-style: italic;
   margin: 0 6px;
   white-space: normal;
+  font-size: 13px;
+}
+.move-tree .move-comment-row {
+  display: block;
+  padding: 2px 8px 6px 36px;
+}
+.move-tree .move-result {
+  padding: 6px 12px 2px;
 }
 
 /* ---------- analysis ---------- */
@@ -349,10 +517,26 @@ code {
   text-overflow: ellipsis;
   line-height: 28px;
 }
+.engine-line .move-number {
+  color: var(--mantine-color-dimmed);
+  font-size: 0.92em;
+  margin: 0 2px 0 4px;
+}
 .pv-move {
-  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-weight: 500;
+  padding: 0 3px;
+  border-radius: 4px;
+  cursor: pointer;
   white-space: nowrap;
+  display: inline;
+  min-height: 0;
+}
+.pv-move:hover {
+  background: var(--mantine-color-dark-5);
 }
 .tab-scroll {
   overflow-x: hidden;

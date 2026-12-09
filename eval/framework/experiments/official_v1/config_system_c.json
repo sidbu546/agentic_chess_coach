@@ -1,0 +1,51 @@
+{
+  "schema_version": "run_manifest_v1.0",
+  "system_id": "C",
+  "protocol_version": "1.0",
+  "dataset_version": "final_test_v1.0",
+  "dataset_role": "FINAL_TEST",
+  "provider": "openrouter",
+  "openai_base_url": "https://openrouter.ai/api/v1",
+  "model_alias": "~openai/gpt-luna-latest",
+  "model_resolved": "openai/gpt-6-luna",
+  "effort_fast": "low",
+  "effort_deep": "high",
+  "sampling_settings": {
+    "note": "provider defaults; record actuals at run time"
+  },
+  "max_tool_rounds": 6,
+  "max_revisions": 1,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "coach_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+  "coach_patch": "eval/baseline/system_c/coach_patch/",
+  "chess_engine_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+  "chess_api_url": "http://127.0.0.1:8064",
+  "schema_version_chess": "0.3.0",
+  "engine_version": "17.1",
+  "search_budgets": {
+    "service_threads": 1,
+    "service_hash_mb": 128,
+    "review_move_N_nodes": 150000,
+    "epsilon_expected": 0.015,
+    "delta_expected": 0.1
+  },
+  "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+  "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+  "execution": {
+    "interleave_with": [
+      "A",
+      "B"
+    ]
+  },
+  "learning_eligible_outputs": false,
+  "note": "System B + review_move + license integration. Do not modify for score chasing.",
+  "pinned_at": "2026-11-27T11:10:42.775444+00:00",
+  "model_resolved_note": "Alias ~openai/gpt-luna-latest. System A Responses API returned model openai/gpt-6-luna. B/C coach traces often retain the alias string; treat contemporaneous interleaved runs as the primary drift control."
+}

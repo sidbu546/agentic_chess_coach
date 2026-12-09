@@ -1,0 +1,162 @@
+{
+  "id": "s2_1ad4532564",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between Qc6 and cxd5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/p2n1ppp/1p1bpn2/2pp4/Q1PP4/5N2/PP1BPPPP/RN2KB1R w KQkq - 2 12"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Qc6",
+    "move_a_uci": "a4c6",
+    "move_b_san": "cxd5",
+    "move_b_uci": "c4d5",
+    "ref_cp": [
+      64,
+      33
+    ],
+    "ref_gap_expected": 0.0283,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 7254.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.71
+    },
+    {
+      "kind": "review-move",
+      "ms": 132.29,
+      "move": "a4c6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 133.84,
+      "move": "c4d5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.011842
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "verify",
+      "ms": 180.89,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 266.1,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 132.29,
+      "move": "a4c6",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 133.84,
+      "move": "c4d5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.011842
+    }
+  ],
+  "error": null,
+  "answer": "Qc6 is the top choice, but cxd5 is effectively just as good\u2014there\u2019s no meaningful difference. Play whichever you prefer; cxd5 isn\u2019t a mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Qc6 is the top choice.",
+      "checked": "Qc6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 65 cp, a4c6 65 cp (mover's view)"
+      }
+    },
+    {
+      "text": "cxd5 is a legal move.",
+      "checked": "cxd5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c4d5 is legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Qc6 is the top choice.",
+      "sans": [
+        "Qc6"
+      ],
+      "ucis": [
+        "a4c6"
+      ]
+    },
+    {
+      "title": "cxd5 is a legal move.",
+      "sans": [
+        "cxd5"
+      ],
+      "ucis": [
+        "c4d5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11357,
+    "cached_tokens": 10354,
+    "output_tokens": 602,
+    "reasoning_tokens": 340,
+    "llm_calls": 3,
+    "cost_usd": 0.000505
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 453.3,
+  "approx_model_ms": 6801.1
+}

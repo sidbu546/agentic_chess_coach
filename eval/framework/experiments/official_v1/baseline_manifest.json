@@ -1,0 +1,267 @@
+{
+  "schema_version": "baseline_manifest_v1",
+  "frozen_at_utc": "2026-12-05T17:25:31.014084+00:00",
+  "protocol_version": "1.0",
+  "dataset_version": "final_test_v1.0",
+  "dataset_role": "FINAL_TEST",
+  "human_eval": {
+    "planned_n": 24,
+    "scored_n": 23,
+    "excluded": [
+      {
+        "id": "s4_ft_underpromotion-need",
+        "reason": "B/C generation failed: illegal start_fen (OPPOSITE_CHECK); dataset authoring defect"
+      }
+    ],
+    "rater": "jeet",
+    "sole_rater": true,
+    "scores_locked_path": "eval/framework/experiments/official_v1/blind_eval/results/locked/blind_scores_jeet_official_v1_final_test_bc24.LOCKED.json",
+    "scores_sha256": "bb769f65e21e0b1da183f913c7f11cb5e3c4ad76b2045006f7778c17dfadb3ef",
+    "sealed_key": "eval/framework/experiments/official_v1/blind_eval/sealed_key.json",
+    "learning_eligible": false
+  },
+  "human_subset_selection": {
+    "description": "Stratified sample without replacement. Sort case ids within each stratum, shuffle with Random(seed), take first k. Nested detail subset drawn only from the human_eval_24 ids using an independent Random(seed).",
+    "dataset_seed": 20261126,
+    "human_eval_24": {
+      "seed": 20261137,
+      "per_stratum": 6,
+      "total": 24
+    },
+    "detailed_annotation_8": {
+      "seed": 20261139,
+      "per_stratum": 2,
+      "total": 8,
+      "parent": "human_eval_subset_24"
+    },
+    "system_a_human": "deferred (not selected for initial official human workload)"
+  },
+  "systems": {
+    "A": {
+      "schema_version": "run_manifest_v1.0",
+      "system_id": "A",
+      "protocol_version": "1.0",
+      "dataset_version": "final_test_v1.0",
+      "dataset_role": "FINAL_TEST",
+      "provider": "openrouter",
+      "openai_base_url": "https://openrouter.ai/api/v1",
+      "model_alias": "~openai/gpt-luna-latest",
+      "model_resolved": "openai/gpt-6-luna",
+      "effort_fast": "low",
+      "effort_deep": "high",
+      "sampling_settings": {
+        "note": "provider defaults; record actuals at run time"
+      },
+      "feature_flags": {
+        "chess_rules": false,
+        "stockfish": false,
+        "coach_tools": false,
+        "review_move": false,
+        "verifier": false
+      },
+      "engine_version": null,
+      "search_budgets": {},
+      "execution": {
+        "interleave_with": [
+          "B",
+          "C"
+        ],
+        "max_tool_rounds": 0,
+        "note": "Vanilla Luna: position + question + level only; no tools"
+      },
+      "learning_eligible_outputs": false,
+      "pinned_at": "2026-11-27T11:10:42.775444+00:00",
+      "model_resolved_note": "Alias ~openai/gpt-luna-latest. System A Responses API returned model openai/gpt-6-luna. B/C coach traces often retain the alias string; treat contemporaneous interleaved runs as the primary drift control."
+    },
+    "B": {
+      "schema_version": "run_manifest_v1.0",
+      "system_id": "B",
+      "protocol_version": "1.0",
+      "dataset_version": "final_test_v1.0",
+      "dataset_role": "FINAL_TEST",
+      "provider": "openrouter",
+      "openai_base_url": "https://openrouter.ai/api/v1",
+      "model_alias": "~openai/gpt-luna-latest",
+      "model_resolved": "openai/gpt-6-luna",
+      "effort_fast": "low",
+      "effort_deep": "high",
+      "sampling_settings": {
+        "note": "provider defaults; record actuals at run time"
+      },
+      "max_tool_rounds": 6,
+      "max_revisions": 1,
+      "feature_flags": {
+        "chess_rules": true,
+        "stockfish": true,
+        "coach_tools": true,
+        "review_move": false,
+        "verifier": true,
+        "explanation_licenses": false
+      },
+      "coach_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+      "chess_engine_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+      "chess_api_url": "http://127.0.0.1:8064",
+      "schema_version_chess": "0.3.0",
+      "engine_version": "17.1",
+      "search_budgets": {
+        "service_threads": 1,
+        "service_hash_mb": 128,
+        "note": "B uses existing coach depth/node policy; not review_move N"
+      },
+      "prompts_sha256": "48edb3c1bf36dcb3ed58d104128ae623c7546549575adfa64c25291e58c259c7",
+      "tools_sha256": "33b135bb8fb3fe2fe6669a954c52629ec8de835442c8890e25f0ee7bc72aa2ac",
+      "execution": {
+        "interleave_with": [
+          "A",
+          "C"
+        ]
+      },
+      "learning_eligible_outputs": false,
+      "note": "Preserve System B architecture; no score-chasing prompt edits.",
+      "pinned_at": "2026-11-27T11:10:42.775444+00:00",
+      "model_resolved_note": "Alias ~openai/gpt-luna-latest. System A Responses API returned model openai/gpt-6-luna. B/C coach traces often retain the alias string; treat contemporaneous interleaved runs as the primary drift control."
+    },
+    "C": {
+      "schema_version": "run_manifest_v1.0",
+      "system_id": "C",
+      "protocol_version": "1.0",
+      "dataset_version": "final_test_v1.0",
+      "dataset_role": "FINAL_TEST",
+      "provider": "openrouter",
+      "openai_base_url": "https://openrouter.ai/api/v1",
+      "model_alias": "~openai/gpt-luna-latest",
+      "model_resolved": "openai/gpt-6-luna",
+      "effort_fast": "low",
+      "effort_deep": "high",
+      "sampling_settings": {
+        "note": "provider defaults; record actuals at run time"
+      },
+      "max_tool_rounds": 6,
+      "max_revisions": 1,
+      "feature_flags": {
+        "chess_rules": true,
+        "stockfish": true,
+        "coach_tools": true,
+        "review_move": true,
+        "verifier": true,
+        "explanation_licenses": true
+      },
+      "coach_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+      "coach_patch": "eval/baseline/system_c/coach_patch/",
+      "chess_engine_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+      "chess_api_url": "http://127.0.0.1:8064",
+      "schema_version_chess": "0.3.0",
+      "engine_version": "17.1",
+      "search_budgets": {
+        "service_threads": 1,
+        "service_hash_mb": 128,
+        "review_move_N_nodes": 150000,
+        "epsilon_expected": 0.015,
+        "delta_expected": 0.1
+      },
+      "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+      "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+      "execution": {
+        "interleave_with": [
+          "A",
+          "B"
+        ]
+      },
+      "learning_eligible_outputs": false,
+      "note": "System B + review_move + license integration. Do not modify for score chasing.",
+      "pinned_at": "2026-11-27T11:10:42.775444+00:00",
+      "model_resolved_note": "Alias ~openai/gpt-luna-latest. System A Responses API returned model openai/gpt-6-luna. B/C coach traces often retain the alias string; treat contemporaneous interleaved runs as the primary drift control."
+    }
+  },
+  "pins": {
+    "pinned_at_utc": "2026-11-27T11:10:42.775444+00:00",
+    "eval_git_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+    "coach_git_commit": "50bc43875581caa7e5ebac22ca457bf0203edb80",
+    "chess_engine_git_commit": "b3f57309eee8434b1e574cad4e45c3d9bc68f03a",
+    "chess_health": {
+      "schema_version": "0.3.0",
+      "status": "ok",
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      }
+    },
+    "coach_b": {
+      "root": "/tmp/coach-official-b",
+      "prompts_sha256": "48edb3c1bf36dcb3ed58d104128ae623c7546549575adfa64c25291e58c259c7",
+      "tools_sha256": "33b135bb8fb3fe2fe6669a954c52629ec8de835442c8890e25f0ee7bc72aa2ac",
+      "review_move": false
+    },
+    "coach_c": {
+      "root": "/tmp/coach-official-c",
+      "prompts_sha256": "c3a79d7adbaf376a846822951512c2f7f9234ca4bbf00bfb53bc15a0df2ddbf6",
+      "tools_sha256": "87975a479f06e0802a9825a124f4a5dea664c072369796df8abf8bb1defb10ce",
+      "review_move": true,
+      "patch": "eval/baseline/system_c/coach_patch/"
+    },
+    "model_alias": "~openai/gpt-luna-latest",
+    "provider": "openrouter",
+    "openai_base_url": "https://openrouter.ai/api/v1",
+    "effort_fast": "low",
+    "effort_deep": "high",
+    "alias_uncertainty": "OpenRouter alias ~openai/gpt-luna-latest; model_resolved recorded per-answer when API exposes it, else null.",
+    "model_resolved_observed": [
+      "openai/gpt-6-luna"
+    ],
+    "model_alias_note": "Alias ~openai/gpt-luna-latest. System A Responses API returned model openai/gpt-6-luna. B/C coach traces often retain the alias string; treat contemporaneous interleaved runs as the primary drift control.",
+    "smoke_ok_utc": "2026-11-27T11:23:11.718892+00:00"
+  },
+  "completeness": {
+    "A": {
+      "n_files": 60,
+      "n_ok": 60,
+      "n_errors": 0,
+      "error_ids": [],
+      "error_messages": {},
+      "missing_ids": []
+    },
+    "B": {
+      "n_files": 60,
+      "n_ok": 59,
+      "n_errors": 1,
+      "error_ids": [
+        "s4_ft_underpromotion-need"
+      ],
+      "error_messages": {
+        "s4_ft_underpromotion-need": "ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)"
+      },
+      "missing_ids": []
+    },
+    "C": {
+      "n_files": 60,
+      "n_ok": 59,
+      "n_errors": 1,
+      "error_ids": [
+        "s4_ft_underpromotion-need"
+      ],
+      "error_messages": {
+        "s4_ft_underpromotion-need": "ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)"
+      },
+      "missing_ids": []
+    }
+  },
+  "metric_implementations": {
+    "auto": "eval/framework/experiments/official_v1/score_final_test.py + eval/baseline/score_official_b.py",
+    "human_unblind": "eval/framework/experiments/official_v1/analyze_official_baseline.py",
+    "acceptance": "eval/framework/experiments/official_v1/acceptance_criteria.md"
+  },
+  "acceptance_overall": {
+    "status": "FAIL",
+    "note": "Engineering gate only; not statistical significance / expert consensus."
+  },
+  "confounds_and_limitations": [
+    "Sole rater \u2014 no inter-rater agreement / expert consensus",
+    "Human n=23 not 24 due to illegal FEN case exclusion",
+    "Model alias vs resolved snapshot partially documented",
+    "B\u2192C bundles review_move + licenses (not isolated)",
+    "Keyword S2/S3 exploratory only",
+    "Verifier material-description gap intentionally unfixed in baseline systems",
+    "Do not retune agent against this FINAL_TEST set"
+  ],
+  "immutability": "Official results must remain unchanged after Phase 6 begins."
+}

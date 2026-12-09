@@ -1,0 +1,230 @@
+{
+  "id": "s1_67cbc4d75d",
+  "system": "C",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with a5.",
+  "position": {
+    "moves": [],
+    "start_fen": "1k1r1b1r/1pp3pp/p7/5B2/4R3/8/PP3PPP/R1B3K1 b - - 0 17"
+  },
+  "ground_truth": {
+    "contrast_uci": "a6a5",
+    "expected_san": "Rd1+",
+    "expected_uci": "d8d1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "d8d1",
+      "e4e1",
+      "d1e1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 34645.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.59
+    },
+    {
+      "kind": "analyze",
+      "ms": 2.22,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 57102,
+      "engine_time_ms": 37,
+      "best_uci": "d8d1"
+    },
+    {
+      "kind": "review-move",
+      "ms": 13612.1,
+      "move": "a6a5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.852752
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "position",
+      "ms": 1.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.06
+    },
+    {
+      "kind": "move",
+      "ms": 0.88
+    },
+    {
+      "kind": "move",
+      "ms": 0.98
+    },
+    {
+      "kind": "move",
+      "ms": 0.91
+    },
+    {
+      "kind": "position",
+      "ms": 1.08
+    },
+    {
+      "kind": "verify",
+      "ms": 2.88,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 13614.3,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 13612.1,
+      "move": "a6a5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.852752
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "17...Rd1+! is the strongest move: Black has mate in two. The rook check leaves 18.Re1 Rxe1#; by comparison, 17...a5 misses the mate and leaves White with a large advantage.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "17...Rd1+ is the strongest move.",
+      "checked": "Rd1+ is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, d8d1 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Black has mate in two.",
+      "checked": "black can force mate in 2 or fewer",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "engine score: mate -2"
+      }
+    },
+    {
+      "text": "The mating line is 17...Rd1+ 18.Re1 Rxe1#.",
+      "checked": "the moves Rd1+ Re1 Rxe1# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "17...Rd1+ is better than 17...a5.",
+      "checked": "Rd1+ scores better than a5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d8d1: 10000 cp, a6a5: -511 cp (mover's view)"
+      }
+    },
+    {
+      "text": "17...Rd1+ 18.Re1 Rxe1# checkmates White.",
+      "checked": "after Rd1+ Re1 Rxe1#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The mating line is 17...Rd1+ 18.Re1 Rxe1#.",
+      "sans": [
+        "Rd1+",
+        "Re1",
+        "Rxe1#"
+      ],
+      "ucis": [
+        "d8d1",
+        "e4e1",
+        "d1e1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 12051,
+    "cached_tokens": 10502,
+    "output_tokens": 2708,
+    "reasoning_tokens": 2077,
+    "llm_calls": 3,
+    "cost_usd": 0.001614
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 13633.2,
+  "approx_model_ms": 21012.4
+}

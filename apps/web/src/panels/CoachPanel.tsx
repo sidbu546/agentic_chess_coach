@@ -21,6 +21,7 @@ import { playerId, sessionId, useCoach, type ChatMessage } from "@/coach/coachSt
 import { usePlayer } from "@/coach/playerStore";
 import type { CheckedClaim, CoachLine } from "@/coach/types";
 import { SafeMarkdown } from "@/lib/safeMarkdown";
+import { navigateReviewMomentFromQuestion, nodeSnapshot, workspaceDidNavigate } from "@/review/navigate";
 import { useGameAnalysis } from "@/state/gameAnalysis";
 import { useGameExplanations } from "@/state/gameExplanations";
 import { moveNumber, pathTo, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
@@ -39,9 +40,9 @@ const SUGGESTIONS = [
 ];
 
 const REVIEW_SUGGESTIONS = [
-  "Why was my first major mistake inferior?",
+  "Where did Black blunder?",
+  "What were the key mistakes?",
   "What should I have played instead?",
-  "Show me the best alternative line",
   "What should I practice after this game?",
 ];
 
@@ -137,6 +138,15 @@ export function CoachPanel({ reviewMode = false }: { reviewMode?: boolean }) {
           rememberShownVariation(r.action.variation_id || r.action.line?.variation_id || null);
         }
       }
+      // Game Review: locating blunders / key moments should jump the board to the first match.
+      let jumped = workspaceDidNavigate(applied) ? useGameTree.getState().nodes[useGameTree.getState().currentId] : null;
+      if (reviewMode && !jumped) {
+        jumped =
+          navigateReviewMomentFromQuestion(q, {
+            playerColor: useSettings.getState().orientation,
+          }) ?? null;
+      }
+      const at = jumped ? nodeSnapshot(jumped) : null;
       update(id, {
         status: "ok",
         text: res.answer,
@@ -148,6 +158,7 @@ export function CoachPanel({ reviewMode = false }: { reviewMode?: boolean }) {
         tier: res.tier,
         usage: res.usage,
         workspaceFeedback: applied.map((r) => ({ ok: r.ok, message: r.message })),
+        ...(at ? { nodeId: at.nodeId, fen: at.fen, positionKey: at.positionKey } : {}),
       });
       if (res.annotations.arrows.length || res.annotations.highlights.length) show(id);
       loadProfile(); // the answer may have added a mistake or a session

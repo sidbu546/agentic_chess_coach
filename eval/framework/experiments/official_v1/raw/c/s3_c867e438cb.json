@@ -1,0 +1,489 @@
+{
+  "id": "s3_c867e438cb",
+  "system": "C",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am Black and I am considering d6. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "1rbqkr2/pp1p1p1p/2p2n2/1N1Bp1p1/1n1bP3/NP1P1Q2/P1P2PPP/R1B1K2R b KQ - 1 12"
+  },
+  "ground_truth": {
+    "best_san": "cxb5",
+    "best_uci": "c6b5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "d6",
+    "played_uci": "d7d6",
+    "ref_cp": [
+      -313,
+      49
+    ],
+    "ref_gap_expected": 0.30495,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 69426.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.26
+    },
+    {
+      "kind": "review-move",
+      "ms": 309.79,
+      "move": "d7d6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.245726
+    },
+    {
+      "kind": "move",
+      "ms": 6.14
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "position",
+      "ms": 2.58
+    },
+    {
+      "kind": "analyze",
+      "ms": 94.77,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 103733,
+      "engine_time_ms": 92,
+      "best_uci": "b4c6"
+    },
+    {
+      "kind": "move",
+      "ms": 4.17
+    },
+    {
+      "kind": "move",
+      "ms": 3.36
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "position",
+      "ms": 3.13
+    },
+    {
+      "kind": "analyze",
+      "ms": 79.81,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 81476,
+      "engine_time_ms": 77,
+      "best_uci": "c1g5"
+    },
+    {
+      "kind": "move",
+      "ms": 6.25
+    },
+    {
+      "kind": "move",
+      "ms": 2.55
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "position",
+      "ms": 2.85
+    },
+    {
+      "kind": "analyze",
+      "ms": 57.43,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 53289,
+      "engine_time_ms": 54,
+      "best_uci": "c1g5"
+    },
+    {
+      "kind": "analyze",
+      "ms": 88.65,
+      "limits": {
+        "depth": 16,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 105764,
+      "engine_time_ms": 83,
+      "best_uci": "c6b5"
+    },
+    {
+      "kind": "move",
+      "ms": 3.68
+    },
+    {
+      "kind": "move",
+      "ms": 2.42
+    },
+    {
+      "kind": "move",
+      "ms": 2.12
+    },
+    {
+      "kind": "move",
+      "ms": 2.16
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.83
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "position",
+      "ms": 2.28
+    },
+    {
+      "kind": "analyze",
+      "ms": 56.84,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 115097,
+      "engine_time_ms": 54,
+      "best_uci": "a2a4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.71
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.94
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "verify",
+      "ms": 3.61,
+      "n_claims": 4
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.44
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "verify",
+      "ms": 3.1,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 6,
+  "engine_wall_ms": 687.3,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 309.79,
+      "move": "d7d6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.245726
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "12...d6 is meaningfully worse than 12...cxb5: after 12...cxb5 Black is about 2\u00bd pawns better, while after 12...d6 White is slightly better. The key practical issue is that the knight on b5 attacks your bishop on d4; after ...d6, 13.Nxd4 is available. One sample continuation is 12...d6 13.Nxd4 g4 14.Qg3 cxd5 15.Ne2. Prefer ...cxb5 instead; if White recaptures, one continuation is 12...cxb5 13.Nxb5 Nxc2+ 14.Kd1 Qb6 15.Bxg5 Nxd5 16.exd5 Nxa1.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move",
+    "explore_line",
+    "explore_line",
+    "explore_line",
+    "analyze_position",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The engine prefers 12...cxb5 to 12...d6.",
+      "checked": "cxb5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 282 cp, c6b5 282 cp (mover's view)"
+      }
+    },
+    {
+      "text": "12...cxb5 is better than 12...d6.",
+      "checked": "cxb5 scores better than d6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c6b5: 269 cp, d7d6: -66 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The knight on b5 attacks the bishop on d4.",
+      "checked": "the piece on b5 attacks d4",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "b5 attacks d4"
+      }
+    },
+    {
+      "text": "One sample continuation after 12...d6 is 12...d6 13.Nxd4 g4 14.Qg3 cxd5 15.Ne2.",
+      "checked": "the moves d6 Nxd4 g4 Qg3 cxd5 Ne2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 6 moves are legal"
+      }
+    },
+    {
+      "text": "One continuation if White recaptures after 12...cxb5 is 12...cxb5 13.Nxb5 Nxc2+ 14.Kd1 Qb6 15.Bxg5 Nxd5 16.exd5 Nxa1.",
+      "checked": "the moves cxb5 Nxb5 Nxc2+ Kd1 Qb6 Bxg5 Nxd5 exd5 Nxa1 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 9 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "One continuation if White recaptures after 12...cxb5 is 12...cxb5 13.Nxb5 Nxc2+ 14.Kd1 Qb6 15.Bxg5 Nxd5 16.exd5 Nxa1.",
+      "sans": [
+        "cxb5",
+        "Nxb5",
+        "Nxc2+",
+        "Kd1",
+        "Qb6",
+        "Bxg5",
+        "Nxd5",
+        "exd5",
+        "Nxa1"
+      ],
+      "ucis": [
+        "c6b5",
+        "a3b5",
+        "b4c2",
+        "e1d1",
+        "d8b6",
+        "c1g5",
+        "f6d5",
+        "e4d5",
+        "c2a1"
+      ]
+    },
+    {
+      "title": "One sample continuation after 12...d6 is 12...d6 13.Nxd4 g4 14.Qg3 cxd5 15.Ne2.",
+      "sans": [
+        "d6",
+        "Nxd4",
+        "g4",
+        "Qg3",
+        "cxd5",
+        "Ne2"
+      ],
+      "ucis": [
+        "d7d6",
+        "b5d4",
+        "g5g4",
+        "f3g3",
+        "c6d5",
+        "d4e2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 62519,
+    "cached_tokens": 50943,
+    "output_tokens": 9207,
+    "reasoning_tokens": 7452,
+    "llm_calls": 8,
+    "cost_usd": 0.006271
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 806.3,
+  "approx_model_ms": 68620.4
+}

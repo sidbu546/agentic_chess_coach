@@ -1,0 +1,125 @@
+/* Eval UI board chrome — matches production orange theme + dark shell. */
+:root {
+  --board-light: #ffffff;
+  --board-dark: #f28c28;
+  --bg: #1a1d21;
+  --panel: #23282e;
+  --panel-2: #2b3138;
+  --ink: #e8eaed;
+  --muted: #9aa3ad;
+  --line: #3a424c;
+  --accent: #c4a574;
+  --good: #6fbf8a;
+  --warn: #d4a017;
+}
+
+.board-square {
+  position: relative;
+  flex-shrink: 0;
+  user-select: none;
+}
+.board-square .cg-host,
+.board-square .cg-wrap {
+  width: 100%;
+  height: 100%;
+}
+.board-square cg-board {
+  background-color: var(--board-light);
+  background-image: var(--board-image);
+  background-size: cover;
+}
+.board-square cg-board square.last-move {
+  background-color: color-mix(in srgb, #c4a574 40%, transparent);
+}
+.board-square cg-board square.selected {
+  background-color: color-mix(in srgb, #c4a574 50%, transparent);
+}
+.board-square cg-board square.move-dest {
+  background: radial-gradient(rgba(20, 85, 30, 0.5) 22%, #208530 0, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0) 0);
+}
+.board-square cg-board square.oc.move-dest {
+  background: radial-gradient(transparent 0%, transparent 80%, rgba(20, 85, 0, 0.3) 80%);
+}
+.board-square cg-board square.check {
+  background: radial-gradient(ellipse at center, rgb(255, 0, 0) 0%, rgb(231, 0, 0) 25%, rgba(169, 0, 0, 0) 89%, rgba(158, 0, 0, 0) 100%);
+}
+
+/* In-board coordinates like production */
+.board-square .cg-wrap coords {
+  opacity: 1;
+  font-weight: 700;
+  font-size: var(--coord-size, 11px);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+.board-square .cg-wrap coords.ranks {
+  left: 3px;
+  top: 1px;
+  width: auto;
+  height: 100%;
+}
+.board-square .cg-wrap coords.ranks coord {
+  flex: 1 1 0;
+  transform: none;
+}
+.board-square .cg-wrap coords.files {
+  left: 0;
+  bottom: 1px;
+  width: 100%;
+  height: auto;
+  text-transform: none;
+}
+.board-square .cg-wrap coords.files coord {
+  flex: 1 1 0;
+  text-align: right;
+  padding-right: 3px;
+}
+.board-square .orientation-white coords coord:nth-child(odd),
+.board-square .orientation-black coords coord:nth-child(even) {
+  color: var(--board-light);
+}
+.board-square .orientation-white coords coord:nth-child(even),
+.board-square .orientation-black coords coord:nth-child(odd) {
+  color: var(--board-dark);
+}
+
+.eval-bar {
+  width: 28px;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #3a424c;
+  flex-shrink: 0;
+}
+.eval-part { display: flex; flex-direction: column; transition: height 0.2s ease; }
+.eval-black { background: #2b3138; }
+.eval-white { background: #e8eaed; }
+.eval-label {
+  font-size: 10px; font-weight: 700; text-align: center; padding: 3px 0;
+}
+.eval-black .eval-label { color: #e8eaed; }
+.eval-white .eval-label { color: #1a1d21; }
+
+.promo-overlay {
+  position: absolute; inset: 0; z-index: 20;
+  background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+}
+.promo-overlay button {
+  width: 18%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid var(--line); background: #b0b0b0;
+  background-size: 80%; background-position: center; background-repeat: no-repeat;
+  cursor: pointer;
+}
+.turn-pill {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.82rem; color: var(--muted);
+}
+.turn-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 1px solid #9aa3ad; opacity: 0.35;
+}
+.turn-dot.active { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+.turn-dot.w { background: #f1f3f5; }
+.turn-dot.b { background: #111; }

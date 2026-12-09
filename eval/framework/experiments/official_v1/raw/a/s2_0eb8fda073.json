@@ -1,0 +1,57 @@
+{
+  "id": "s2_0eb8fda073",
+  "system": "A",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between fxe3 and Bxe3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/1ppp1ppp/p4n2/4p3/2BnP3/3PbN2/PPP2PPP/RNBQKR2 w Qkq - 2 8"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "fxe3",
+    "move_a_uci": "f2e3",
+    "move_b_san": "Bxe3",
+    "move_b_uci": "c1e3",
+    "ref_cp": [
+      419,
+      420
+    ],
+    "ref_gap_expected": 0.00053,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 82739.3,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 252,
+    "cached_tokens": 0,
+    "output_tokens": 12359,
+    "reasoning_tokens": 12246,
+    "calls": 1,
+    "cost_usd": 0.006205
+  },
+  "error": null,
+  "answer": "Play Bxe3: the bishop on c1 can reach e3 because d2 is empty. It removes the same bishop while developing your bishop and keeping the f-pawn in place, so you avoid doubled e-pawns; fxe3 is legal, but leaves your bishop undeveloped and creates pawns on e3 and e4. The open f-file after fxe3 is a possible benefit, but it generally doesn\u2019t outweigh the cleaner structure and development from Bxe3.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

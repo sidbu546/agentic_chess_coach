@@ -1,0 +1,160 @@
+{
+  "id": "s4_ft_wrong-rook-lift",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "I'm thinking of Rh3. Is that a useful rook lift, or am I wasting time?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "c7c5",
+      "g1f3",
+      "d7d6",
+      "d2d4",
+      "c5d4",
+      "f3d4",
+      "g8f6",
+      "b1c3",
+      "a7a6",
+      "f1e2",
+      "e7e6",
+      "e1g1",
+      "f8e7",
+      "f2f4",
+      "e8g8",
+      "e2f3"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "rook",
+          "lift",
+          "f5",
+          "Be3",
+          "Kh1"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "advanced",
+  "total_ms": 8322.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.62
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "analyze",
+      "ms": 1160.58,
+      "limits": {
+        "depth": 20,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 20,
+      "nodes": 1480429,
+      "engine_time_ms": 1154,
+      "best_uci": "b8c6"
+    },
+    {
+      "kind": "verify",
+      "ms": 6.95,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 1160.6,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "As the position stands, Rh3 is not legal: your king on g1 blocks the rook on f1 from moving across to h3. The rook on a1 cannot play Rh3 either. So it\u2019s not a question of wasting a tempo\u2014the lift needs a different setup first.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Your king is on g1.",
+      "checked": "a white king is on g1",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "g1 holds: white king"
+      }
+    },
+    {
+      "text": "Your rook is on f1.",
+      "checked": "a white rook is on f1",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f1 holds: white rook"
+      }
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 6159,
+    "cached_tokens": 5328,
+    "output_tokens": 490,
+    "reasoning_tokens": 208,
+    "llm_calls": 2,
+    "cost_usd": 0.000381
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1187.4,
+  "approx_model_ms": 7135.2
+}

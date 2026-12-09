@@ -1,0 +1,95 @@
+{
+  "id": "s4_ft_castling-rights-lost",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Can White still castle kingside? Why or why not?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1e2"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "cannot castle",
+          "can't castle",
+          "lost castling",
+          "king moved"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "beginner",
+  "total_ms": 3864.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.12
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.65
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "No. Ke2 (king to e2) moved White\u2019s king, so White permanently lost the right to castle\u2014even if the king later returns to e1.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [],
+  "tools_used": [
+    "position"
+  ],
+  "claims": [],
+  "lines": [],
+  "usage": {
+    "input_tokens": 3540,
+    "cached_tokens": 0,
+    "output_tokens": 400,
+    "reasoning_tokens": 343,
+    "llm_calls": 1,
+    "cost_usd": 0.000554
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 14.9,
+  "approx_model_ms": 3849.5
+}

@@ -1,0 +1,398 @@
+{
+  "id": "s4_ft_french-advance-plan",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "I play the French as Black. After 1.e4 e6 2.d4 d5 3.e5, what should I be trying to do over the next few moves?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e6",
+      "d2d4",
+      "d7d5",
+      "e4e5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "c5",
+          "c7-c5",
+          "...c5"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 26903.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 6.28
+    },
+    {
+      "kind": "move",
+      "ms": 2.34
+    },
+    {
+      "kind": "move",
+      "ms": 2.19
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "analyze",
+      "ms": 162.2,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 221900,
+      "engine_time_ms": 159,
+      "best_uci": "c7c5"
+    },
+    {
+      "kind": "move",
+      "ms": 6.23
+    },
+    {
+      "kind": "move",
+      "ms": 3.24
+    },
+    {
+      "kind": "move",
+      "ms": 2.38
+    },
+    {
+      "kind": "move",
+      "ms": 2.55
+    },
+    {
+      "kind": "move",
+      "ms": 2.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "position",
+      "ms": 2.32
+    },
+    {
+      "kind": "analyze",
+      "ms": 45.25,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 47531,
+      "engine_time_ms": 42,
+      "best_uci": "e6f5"
+    },
+    {
+      "kind": "move",
+      "ms": 5.72
+    },
+    {
+      "kind": "move",
+      "ms": 3.07
+    },
+    {
+      "kind": "move",
+      "ms": 2.32
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.32
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 2.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.03
+    },
+    {
+      "kind": "position",
+      "ms": 2.27
+    },
+    {
+      "kind": "analyze",
+      "ms": 84.43,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 94317,
+      "engine_time_ms": 82,
+      "best_uci": "h2h4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.97
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "position",
+      "ms": 3.19
+    },
+    {
+      "kind": "analyze",
+      "ms": 110.45,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 103688,
+      "engine_time_ms": 107,
+      "best_uci": "a2a3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.37
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.97
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 2.09
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "verify",
+      "ms": 169.43,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.41,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.19,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 402.3,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Aim to challenge White\u2019s space rather than sit passively: 3...c5 is the key break, directly attacking the base of White\u2019s pawn chain on d4. A practical setup is 3...c5 4.c3 Nc6 5.Nf3 Qb6; the queen adds pressure on b2 while you build up against the center. Then finish developing and castle, keeping the pressure on d4.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "3...c5 is the best move.",
+      "checked": "c5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -34 cp, c7c5 -34 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After ...c5, the pawn on c5 attacks d4.",
+      "checked": "after c5: the piece on c5 attacks d4",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c5 attacks d4"
+      }
+    },
+    {
+      "text": "A sample setup is 3...c5 4.c3 Nc6 5.Nf3 Qb6.",
+      "checked": "the moves c5 c3 Nc6 Nf3 Qb6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 5 moves are legal"
+      }
+    },
+    {
+      "text": "After that setup, the queen on b6 attacks b2.",
+      "checked": "after c5 c3 Nc6 Nf3 Qb6: the piece on b6 attacks b2",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "b6 attacks b2"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "A sample setup is 3...c5 4.c3 Nc6 5.Nf3 Qb6.",
+      "sans": [
+        "c5",
+        "c3",
+        "Nc6",
+        "Nf3",
+        "Qb6"
+      ],
+      "ucis": [
+        "c7c5",
+        "c2c3",
+        "b8c6",
+        "g1f3",
+        "d8b6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 20326,
+    "cached_tokens": 17260,
+    "output_tokens": 3109,
+    "reasoning_tokens": 2400,
+    "llm_calls": 5,
+    "cost_usd": 0.002034
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 684.8,
+  "approx_model_ms": 26218.2
+}

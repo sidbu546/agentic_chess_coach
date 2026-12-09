@@ -1,0 +1,132 @@
+{
+  "id": "s4_structure-doubled-pawns",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "What happened to White's pawn structure after bxc3?",
+  "position": {
+    "moves": [
+      "d2d4",
+      "g8f6",
+      "c2c4",
+      "e7e6",
+      "b1c3",
+      "f8b4",
+      "a2a3",
+      "b4c3",
+      "b2c3"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "doubled"
+        ]
+      },
+      {
+        "claim_checked": "doubled c-pawns"
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "structure-doubled-pawns"
+  },
+  "level": "intermediate",
+  "total_ms": 6412.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 4.82
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "move",
+      "ms": 2.47
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "verify",
+      "ms": 6.2,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "answer": "After 5. bxc3, White has doubled c-pawns on c3 and c4. The b-pawn has moved off the b-file, leaving it semi-open for White; the doubled pawns give central presence but can be harder to advance or defend as a pair.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [],
+  "tools_used": [
+    "position",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "White has doubled c-pawns on c3 and c4.",
+      "checked": "white has doubled c-pawns",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "white has 2 pawn(s) on the c-file"
+      }
+    },
+    {
+      "text": "The b-file is semi-open for White.",
+      "checked": "the b-file is semi-open for white",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b-file is semi-open for white (black pawns on it)"
+      }
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 3456,
+    "cached_tokens": 3005,
+    "output_tokens": 787,
+    "reasoning_tokens": 516,
+    "llm_calls": 1,
+    "cost_usd": 0.000469
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 28.2,
+  "approx_model_ms": 6383.7
+}

@@ -1,0 +1,650 @@
+{
+  "id": "s1_60422d6041",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxe4.",
+  "position": {
+    "moves": [],
+    "start_fen": "1k1r4/1bp4p/p2r2p1/2N2pq1/4P3/3R4/PPP1Q1PP/3R2K1 b - - 0 26"
+  },
+  "ground_truth": {
+    "contrast_uci": "b7e4",
+    "expected_san": "fxe4",
+    "expected_uci": "f5e4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f5e4",
+      "c5e4",
+      "b7e4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 64717.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.71
+    },
+    {
+      "kind": "review-move",
+      "ms": 295.81,
+      "move": "d6d3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.457166
+    },
+    {
+      "kind": "review-move",
+      "ms": 4.38,
+      "move": "f5e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "analyze",
+      "ms": 127.29,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 176577,
+      "engine_time_ms": 122,
+      "best_uci": "f5e4"
+    },
+    {
+      "kind": "review-move",
+      "ms": 284.91,
+      "move": "b7e4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.349486
+    },
+    {
+      "kind": "move",
+      "ms": 5.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.95
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.75
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.93
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "position",
+      "ms": 1.99
+    },
+    {
+      "kind": "analyze",
+      "ms": 21.89,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 19748,
+      "engine_time_ms": 19,
+      "best_uci": "c7d6"
+    },
+    {
+      "kind": "move",
+      "ms": 4.93
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 2.21
+    },
+    {
+      "kind": "move",
+      "ms": 2.59
+    },
+    {
+      "kind": "move",
+      "ms": 1.99
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.66
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "position",
+      "ms": 1.81
+    },
+    {
+      "kind": "analyze",
+      "ms": 24.68,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 27372,
+      "engine_time_ms": 22,
+      "best_uci": "c2c3"
+    },
+    {
+      "kind": "move",
+      "ms": 3.75
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 2.02
+    },
+    {
+      "kind": "move",
+      "ms": 2.69
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "position",
+      "ms": 2.21
+    },
+    {
+      "kind": "analyze",
+      "ms": 48.54,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 54742,
+      "engine_time_ms": 46,
+      "best_uci": "g5c1"
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 2.32
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 2.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.76
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.45
+    },
+    {
+      "kind": "move",
+      "ms": 1.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.3
+    },
+    {
+      "kind": "move",
+      "ms": 1.31
+    },
+    {
+      "kind": "move",
+      "ms": 1.32
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.21
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.1
+    },
+    {
+      "kind": "move",
+      "ms": 1.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.12
+    },
+    {
+      "kind": "move",
+      "ms": 1.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.34
+    },
+    {
+      "kind": "move",
+      "ms": 1.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.01
+    },
+    {
+      "kind": "move",
+      "ms": 1.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.06
+    },
+    {
+      "kind": "move",
+      "ms": 1.35
+    },
+    {
+      "kind": "move",
+      "ms": 1.02
+    },
+    {
+      "kind": "verify",
+      "ms": 66.76,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.86,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.2,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.16,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 7,
+  "engine_wall_ms": 807.5,
+  "review_move_calls": 3,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 295.81,
+      "move": "d6d3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.457166
+    },
+    {
+      "kind": "review-move",
+      "ms": 4.38,
+      "move": "f5e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 284.91,
+      "move": "b7e4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.349486
+    }
+  ],
+  "error": null,
+  "answer": "26...fxe4! is the strongest move. In the main line, 26...fxe4 27.Nxe4 Bxe4 28.Rxd6 Qc5+ 29.Qf2 Qxf2+ 30.Kxf2 Rxd6 31.Rxd6 cxd6 leaves Black with a bishop on e4 and a two-pawn material edge. Compare 26...Bxe4 27.Rxd6 Rxd6 28.Rxd6 cxd6 29.Nxa6+ Kc8 30.c3: White keeps the knight and takes the a-pawn with check. The practical lesson is to take on e4 with the f-pawn first.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "26...fxe4 is the strongest move.",
+      "checked": "fxe4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 480 cp, f5e4 480 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The main line is 26...fxe4 27.Nxe4 Bxe4 28.Rxd6 Qc5+ 29.Qf2 Qxf2+ 30.Kxf2 Rxd6 31.Rxd6 cxd6.",
+      "checked": "the moves fxe4 Nxe4 Bxe4 Rxd6 Qc5+ Qf2 Qxf2+ Kxf2 Rxd6 Rxd6 cxd6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 11 moves are legal"
+      }
+    },
+    {
+      "text": "After that line, Black has a two-pawn material edge.",
+      "checked": "after fxe4 Nxe4 Bxe4 Rxd6 Qc5+ Qf2 Qxf2+ Kxf2 Rxd6 Rxd6 cxd6: Black is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "material balance is -200 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "Black's bishop remains on e4 after that line.",
+      "checked": "after fxe4 Nxe4 Bxe4 Rxd6 Qc5+ Qf2 Qxf2+ Kxf2 Rxd6 Rxd6 cxd6: a black bishop is on e4",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "e4 holds: black bishop"
+      }
+    },
+    {
+      "text": "The contrast line is 26...Bxe4 27.Rxd6 Rxd6 28.Rxd6 cxd6 29.Nxa6+ Kc8 30.c3.",
+      "checked": "the moves Bxe4 Rxd6 Rxd6 Rxd6 cxd6 Nxa6+ Kc8 c3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    },
+    {
+      "text": "White's knight remains on a6 after the contrast line.",
+      "checked": "after Bxe4 Rxd6 Rxd6 Rxd6 cxd6 Nxa6+ Kc8 c3: a white knight is on a6",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "a6 holds: white knight"
+      }
+    },
+    {
+      "text": "29.Nxa6+ checks Black.",
+      "checked": "after Bxe4 Rxd6 Rxd6 Rxd6 cxd6 Nxa6+: black is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "black is in check"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The main line is 26...fxe4 27.Nxe4 Bxe4 28.Rxd6 Qc5+ 29.Qf2 Qxf2+ 30.Kxf2 Rxd6 31.Rxd6 cxd6.",
+      "sans": [
+        "fxe4",
+        "Nxe4",
+        "Bxe4",
+        "Rxd6",
+        "Qc5+",
+        "Qf2",
+        "Qxf2+",
+        "Kxf2",
+        "Rxd6",
+        "Rxd6",
+        "cxd6"
+      ],
+      "ucis": [
+        "f5e4",
+        "c5e4",
+        "b7e4",
+        "d3d6",
+        "g5c5",
+        "e2f2",
+        "c5f2",
+        "g1f2",
+        "d8d6",
+        "d1d6",
+        "c7d6"
+      ]
+    },
+    {
+      "title": "The contrast line is 26...Bxe4 27.Rxd6 Rxd6 28.Rxd6 cxd6 29.Nxa6+ Kc8 30.c3.",
+      "sans": [
+        "Bxe4",
+        "Rxd6",
+        "Rxd6",
+        "Rxd6",
+        "cxd6",
+        "Nxa6+",
+        "Kc8",
+        "c3"
+      ],
+      "ucis": [
+        "b7e4",
+        "d3d6",
+        "d8d6",
+        "d1d6",
+        "c7d6",
+        "c5a6",
+        "b8c8",
+        "c2c3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 38741,
+    "cached_tokens": 32009,
+    "output_tokens": 8561,
+    "reasoning_tokens": 7201,
+    "llm_calls": 6,
+    "cost_usd": 0.005274
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1016.7,
+  "approx_model_ms": 63701.1
+}

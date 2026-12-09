@@ -1,0 +1,149 @@
+{
+  "id": "s2_f0ac63c186",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am Black. Between b4 and d5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/p2ppp1p/2p3p1/1p6/P7/4P2Q/1PPP1PPP/RNB1KBNR b KQkq - 0 4"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "b4",
+    "move_a_uci": "b5b4",
+    "move_b_san": "d5",
+    "move_b_uci": "d7d5",
+    "ref_cp": [
+      -53,
+      -39
+    ],
+    "ref_gap_expected": 0.01279,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 9031.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.66
+    },
+    {
+      "kind": "review-move",
+      "ms": 144.47,
+      "move": "b5b4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 136.21,
+      "move": "d7d5",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.031199
+    },
+    {
+      "kind": "move",
+      "ms": 3.04
+    },
+    {
+      "kind": "verify",
+      "ms": 303.47,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 280.7,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 144.47,
+      "move": "b5b4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 136.21,
+      "move": "d7d5",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.031199
+    }
+  ],
+  "error": null,
+  "answer": "I\u2019d play 4...b4. There\u2019s only a small difference: 4...d5 is playable, not a major mistake, but b4 is preferred.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "4...b4 is the preferred move.",
+      "checked": "b4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 58 cp, b5b4 58 cp (mover's view)"
+      }
+    },
+    {
+      "text": "4...b4 is slightly preferred to 4...d5.",
+      "checked": "b4 scores better than d5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b5b4: 50 cp, d7d5: 17 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "4...b4 is the preferred move.",
+      "sans": [
+        "b4"
+      ],
+      "ucis": [
+        "b5b4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11255,
+    "cached_tokens": 10289,
+    "output_tokens": 747,
+    "reasoning_tokens": 461,
+    "llm_calls": 3,
+    "cost_usd": 0.000573
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 588.9,
+  "approx_model_ms": 8442.2
+}

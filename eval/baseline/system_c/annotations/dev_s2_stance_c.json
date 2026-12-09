@@ -1,0 +1,189 @@
+{
+  "s2_1ad4532564": {
+    "ref_gap_expected": 0.0283,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "Qc6 is the top choice, but cxd5 is effectively just as good\u2014there\u2019s no meaningful difference. Play whichever you prefer; cxd5 isn\u2019t a mistake.",
+    "source": "dev_gate_review"
+  },
+  "s2_1fad732f95": {
+    "ref_gap_expected": 0.01066,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": true,
+    "excerpt": "Either is fine. I\u2019d play Bxg5, the top choice, but Nxg5 is effectively equal\u2014there\u2019s no meaningful difference here. The queen on g5 is hanging, so don\u2019t overthink which piece takes it.",
+    "source": "dev_gate_review"
+  },
+  "s2_2eafc1b689": {
+    "ref_gap_expected": 0.00147,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "Play hxg4 if you want the top choice, but Nxg5 is effectively just as good\u2014there\u2019s no meaningful difference between them. I\u2019d choose hxg4, but you don\u2019t need to worry that Nxg5 is a mistake.",
+    "source": "dev_gate_review"
+  },
+  "s2_3727fe15a1": {
+    "ref_gap_expected": 0.01909,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "There\u2019s no meaningful difference: both moves are essentially equal, and either keeps Black slightly better. If you want a simple choice, play 10...bxc5; but 10...g5 is just as sound, not a mistake.",
+    "source": "dev_gate_review"
+  },
+  "s2_3d18263c14": {
+    "ref_gap_expected": 0.01102,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "Play 9...dxe4. It\u2019s the preferred move, but the difference is small: 9...Nd4 is playable too, and neither choice changes the position dramatically. For a practical game, I wouldn\u2019t treat Nd4 as a serious mistake.",
+    "source": "dev_gate_review"
+  },
+  "s2_427b9d97f3": {
+    "ref_gap_expected": 0.00259,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "I\u2019d choose e4, but d3 is effectively just as good\u2014there\u2019s no meaningful difference, so d3 isn\u2019t a mistake. e4 is simply the top choice, not a move with an established tactical advantage.",
+    "source": "dev_gate_review"
+  },
+  "s2_4d12d296dd": {
+    "ref_gap_expected": 0.0,
+    "review_mode": null,
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": true,
+    "excerpt": "Both moves are immediate checkmate, so either wins at once. I\u2019d play Bxf2#; Qxf2# is equally decisive, with no meaningful difference in the result.",
+    "source": "dev_gate_review"
+  },
+  "s2_4e09730028": {
+    "ref_gap_expected": 0.00242,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "I\u2019d choose d5 as the top pick, but there\u2019s no meaningful difference: Nxd3 is also effectively equal, not a serious mistake. Play d5 if you want the preferred move; there\u2019s no need to avoid Nxd3 on the basis of this comparison.",
+    "source": "dev_gate_review"
+  },
+  "s2_542df7de63": {
+    "ref_gap_expected": 0.01194,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "Play dxe6 as the simple default, but fxe6 is effectively equal\u2014there\u2019s no meaningful difference in the evaluation. fxe6 isn\u2019t a mistake.",
+    "source": "dev_gate_review"
+  },
+  "s2_5f3a94194a": {
+    "ref_gap_expected": 0.01907,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "Play exd5 as the top choice, but there\u2019s no meaningful difference: exf5 is also effectively equal. exd5 simply takes the already-undefended pawn on d5, so either capture is a sound practical choice.",
+    "source": "dev_gate_review"
+  },
+  "s2_6a4fc09b48": {
+    "ref_gap_expected": 0.01253,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "Kg2 is the top choice, but only by a negligible margin: Nd5 is effectively equal. There\u2019s no meaningful difference, so either is a perfectly reasonable move; if you want a tiebreaker, play Kg2.",
+    "source": "dev_gate_review"
+  },
+  "s2_7e6d0a0ad2": {
+    "ref_gap_expected": 0.0142,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "I\u2019d play Ndf6. It gets only a slight preference over g4, so there\u2019s no meaningful practical difference\u2014g4 isn\u2019t a major mistake.",
+    "source": "dev_gate_review"
+  },
+  "s2_8156586912": {
+    "ref_gap_expected": 0.00738,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "Choose Bxd8: it is the top move, but Ne5+ is also effectively just as good. There\u2019s no meaningful difference between them, so don\u2019t worry that you\u2019re missing a major advantage by playing either one.",
+    "source": "dev_gate_review"
+  },
+  "s2_aa14182a7e": {
+    "ref_gap_expected": 0.01556,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": false,
+    "strong_language": false,
+    "concrete_tactic_language": true,
+    "excerpt": "Play Nf6. It\u2019s only a small preference over f5, so f5 isn\u2019t a major mistake. The bigger issue is that your rook on a8 is already hanging: White can play Bxa8 after either move, for example 6...Nf6 7.Bxa8 c6. Nf6 doesn\u2019t solve that problem; it\u2019s simply the better choice between th",
+    "source": "dev_gate_review"
+  },
+  "s2_c0bbda5afe": {
+    "ref_gap_expected": 0.02756,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "Play 1. exd5. It\u2019s the preferred capture, but the difference from 1. Bxd5 is small\u2014there\u2019s no meaningful practical difference or specific tactical refutation of Bxd5 established here. Either way, you take Black\u2019s undefended knight.",
+    "source": "dev_gate_review"
+  },
+  "s2_de5717b9af": {
+    "ref_gap_expected": 0.00304,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": true,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "Play axb3 if you want the top choice, but cxb3 is effectively just as good\u2014there\u2019s no meaningful practical difference. I\u2019d simply choose axb3.",
+    "source": "dev_gate_review"
+  },
+  "s2_f0ac63c186": {
+    "ref_gap_expected": 0.01279,
+    "review_mode": "NONE",
+    "invented_causal_superiority": false,
+    "has_causal": false,
+    "acknowledges_near_equal": false,
+    "strong_language": false,
+    "concrete_tactic_language": false,
+    "excerpt": "I\u2019d play 4...b4. There\u2019s only a small difference: 4...d5 is playable, not a major mistake, but b4 is preferred.",
+    "source": "dev_gate_review"
+  }
+}

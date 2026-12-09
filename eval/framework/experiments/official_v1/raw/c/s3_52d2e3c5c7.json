@@ -1,0 +1,186 @@
+{
+  "id": "s3_52d2e3c5c7",
+  "system": "C",
+  "stratum": "S3",
+  "role": "FINAL_TEST",
+  "question": "I am White and I am considering cxd5. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkr2/2p1bppp/p4n2/1p1pp3/2P1PNP1/1B6/PP1P1PKP/RNB1QR2 w q - 3 14"
+  },
+  "ground_truth": {
+    "best_san": "Nxd5",
+    "best_uci": "f4d5",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "cxd5",
+    "played_uci": "c4d5",
+    "ref_cp": [
+      41,
+      -162
+    ],
+    "ref_gap_expected": 0.18252,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 16319.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.96
+    },
+    {
+      "kind": "review-move",
+      "ms": 363.14,
+      "move": "c4d5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.213473
+    },
+    {
+      "kind": "move",
+      "ms": 2.22
+    },
+    {
+      "kind": "move",
+      "ms": 2.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.87
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "verify",
+      "ms": 3.47,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.79,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 363.1,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 363.14,
+      "move": "c4d5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.213473
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "cxd5 is meaningfully worse than Nxd5. The key point is that cxd5 leaves your f4-knight where Black\u2019s e5-pawn can take it: 14. cxd5 exf4 leaves you a knight down for the pawn you captured. Nxd5 is preferred because it moves the knight out of danger while taking the d5-pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nxd5 is preferred to cxd5.",
+      "checked": "Nxd5 scores better than cxd5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "f4d5: 57 cp, c4d5: -164 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 14. cxd5 exf4 is legal.",
+      "checked": "the moves cxd5 exf4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "The white knight is on f4.",
+      "checked": "a white knight is on f4",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "f4 holds: white knight"
+      }
+    },
+    {
+      "text": "The pawn on e5 attacks f4.",
+      "checked": "the piece on e5 attacks f4",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "e5 attacks f4"
+      }
+    },
+    {
+      "text": "After cxd5 exf4, White is down about two pawns in material.",
+      "checked": "after cxd5 exf4: Black is 2 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is -200 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 14. cxd5 exf4 is legal.",
+      "sans": [
+        "cxd5",
+        "exf4"
+      ],
+      "ucis": [
+        "c4d5",
+        "e5f4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7382,
+    "cached_tokens": 6517,
+    "output_tokens": 1841,
+    "reasoning_tokens": 1227,
+    "llm_calls": 2,
+    "cost_usd": 0.001072
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 379.7,
+  "approx_model_ms": 15939.3
+}

@@ -1,0 +1,72 @@
+{
+  "unsupported_causal_proxy_S2S3": {
+    "target": ">=30% relative reduction C vs B (or near-zero absolute rule)",
+    "rule_applied": "relative reduction >= 30%",
+    "rate_B": 0.6666666666666666,
+    "rate_C": 0.3333333333333333,
+    "relative_reduction": 0.5,
+    "absolute_reduction": 0.3333333333333333,
+    "n": 12,
+    "status": "PASS",
+    "limitation": "Operationalized as EG<=2 OR critical_error on S2\u222aS3; detailed claim labels not completed as separate gate."
+  },
+  "EG_paired_gain": {
+    "target": "mean paired EG \u0394 (C\u2212B) >= +0.30",
+    "observed": -0.17391304347826086,
+    "bootstrap_95ci": {
+      "mean": -0.17391304347826086,
+      "lo": -0.6521739130434783,
+      "hi": 0.2608695652173913,
+      "n": 23,
+      "median": 0.0
+    },
+    "n": 23,
+    "status": "FAIL",
+    "limitation": "Single rater; n=23 pairs."
+  },
+  "S1_refutation_recall_guardrail": {
+    "target": "C recall >= B recall on S1 FINAL_TEST",
+    "B": 1.0,
+    "C": 1.0,
+    "n": 15,
+    "status": "PASS"
+  },
+  "critical_error_guardrail_human": {
+    "target": "C CE rate <= B CE rate on human subset",
+    "B": 0.4782608695652174,
+    "C": 0.2608695652173913,
+    "n": 23,
+    "status": "PASS"
+  },
+  "QR_no_material_deterioration": {
+    "target": "no material deterioration: mean paired \u0394 (C\u2212B) >= -0.30",
+    "observed_mean_delta": 0.13043478260869565,
+    "n": 23,
+    "status": "PASS"
+  },
+  "PV_no_material_deterioration": {
+    "target": "no material deterioration: mean paired \u0394 (C\u2212B) >= -0.30",
+    "observed_mean_delta": 0.21739130434782608,
+    "n": 23,
+    "status": "PASS"
+  },
+  "efficiency_latency": {
+    "target": "mean latency C <= 1.20 \u00d7 B",
+    "B_ms": 27875.93,
+    "C_ms": 22930.778333333332,
+    "ratio_C_over_B": 0.8226013744952485,
+    "status": "PASS",
+    "n_note": "ops include 60 file rows; 1 B/C error case near-zero ms"
+  },
+  "efficiency_cost": {
+    "target": "mean cost C <= 1.20 \u00d7 B",
+    "B_usd": 0.0021,
+    "C_usd": 0.0016,
+    "ratio_C_over_B": 0.761904761904762,
+    "status": "PASS"
+  },
+  "overall_engineering_accept_C_over_B": {
+    "status": "FAIL",
+    "note": "Engineering gate only; not statistical significance / expert consensus."
+  }
+}

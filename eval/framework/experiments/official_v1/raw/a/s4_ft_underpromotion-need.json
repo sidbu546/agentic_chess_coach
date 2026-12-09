@@ -1,0 +1,55 @@
+{
+  "id": "s4_ft_underpromotion-need",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "White to move: what is the best promotion choice and why?",
+  "position": {
+    "moves": [],
+    "start_fen": "6nk/6P1/6K1/8/8/8/8/8 w - - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "N",
+          "knight",
+          "underpromot"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "advanced",
+  "total_ms": 10304.1,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 216,
+    "cached_tokens": 0,
+    "output_tokens": 1109,
+    "reasoning_tokens": 1034,
+    "calls": 1,
+    "cost_usd": 0.000576
+  },
+  "error": null,
+  "answer": "There is no legal promotion: g8 is occupied by Black\u2019s knight, and the pawn cannot move forward onto it. The pawn attacks the black king on h8, so the position is also illegal with White to move\u2014the side that just moved would have left its own king in check.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

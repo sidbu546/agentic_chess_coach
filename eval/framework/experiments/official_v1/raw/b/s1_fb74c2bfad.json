@@ -1,0 +1,263 @@
+{
+  "id": "s1_fb74c2bfad",
+  "system": "B",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxc3.",
+  "position": {
+    "moves": [],
+    "start_fen": "r5k1/p2b1pp1/7p/P2P4/1pr5/2q2N2/2Q2PPP/2R1R1K1 w - - 0 25"
+  },
+  "ground_truth": {
+    "contrast_uci": "c2c3",
+    "expected_san": "Qb1",
+    "expected_uci": "c2b1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "c2b1",
+      "a8c8",
+      "c1c3"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 57792.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 3.33
+    },
+    {
+      "kind": "analyze",
+      "ms": 167.19,
+      "limits": {
+        "depth": 16,
+        "multipv": 4
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 208236,
+      "engine_time_ms": 164,
+      "best_uci": "c2b1"
+    },
+    {
+      "kind": "compare",
+      "ms": 78.23,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 3.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.96
+    },
+    {
+      "kind": "position",
+      "ms": 1.98
+    },
+    {
+      "kind": "analyze",
+      "ms": 20.99,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 28186,
+      "engine_time_ms": 18,
+      "best_uci": "c1e1"
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 2.48
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.74
+    },
+    {
+      "kind": "verify",
+      "ms": 41.68,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.75,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 266.4,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "25. Qb1! is strongest; White is roughly 2.8 pawns better. It moves your queen off the c-file and clears c2, so Rc1 attacks Qc3 with Black\u2019s rook on c4 lined up behind it. For example, 25. Qb1 Rac8 26. Rxc3 bxc3 27. Rc1 wins Black\u2019s queen for a rook while keeping your queen. By contrast, 25. Qxc3? Rxc3 trades queens; if 26. Rxc3, then 26...bxc3 trades rooks too, and Black\u2019s active position leaves White slightly worse. The takeaway: keep the x-ray rather than cashing it in for a queen trade.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "25. Qb1! is strongest.",
+      "checked": "Qb1 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 282 cp, c2b1 282 cp (mover's view)"
+      }
+    },
+    {
+      "text": "After Qb1, Rc1 attacks Qc3.",
+      "checked": "after Qb1: the piece on c1 attacks c3",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c1 attacks c3"
+      }
+    },
+    {
+      "text": "25. Qb1 Rac8 26. Rxc3 bxc3 27. Rc1 is a legal line.",
+      "checked": "the moves Qb1 Rac8 Rxc3 bxc3 Rc1 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 5 moves are legal"
+      }
+    },
+    {
+      "text": "Qb1 is better than Qxc3.",
+      "checked": "Qb1 scores better than Qxc3 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "c2b1: 284 cp, c2c3: -32 cp (mover's view)"
+      }
+    },
+    {
+      "text": "25. Qxc3 Rxc3 26. Rxc3 bxc3 is a legal line.",
+      "checked": "the moves Qxc3 Rxc3 Rxc3 bxc3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "25. Qb1 Rac8 26. Rxc3 bxc3 27. Rc1 is a legal line.",
+      "sans": [
+        "Qb1",
+        "Rac8",
+        "Rxc3",
+        "bxc3",
+        "Rc1"
+      ],
+      "ucis": [
+        "c2b1",
+        "a8c8",
+        "c1c3",
+        "b4c3",
+        "e1c1"
+      ]
+    },
+    {
+      "title": "25. Qxc3 Rxc3 26. Rxc3 bxc3 is a legal line.",
+      "sans": [
+        "Qxc3",
+        "Rxc3",
+        "Rxc3",
+        "bxc3"
+      ],
+      "ucis": [
+        "c2c3",
+        "c4c3",
+        "c1c3",
+        "b4c3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 19748,
+    "cached_tokens": 10781,
+    "output_tokens": 8259,
+    "reasoning_tokens": 7504,
+    "llm_calls": 4,
+    "cost_usd": 0.005134
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 340.6,
+  "approx_model_ms": 57451.9
+}

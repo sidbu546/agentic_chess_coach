@@ -1,0 +1,54 @@
+{
+  "id": "s1_901d39e6e4",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxc5.",
+  "position": {
+    "moves": [],
+    "start_fen": "1r4k1/5pb1/pp3qp1/2p2P1R/8/5BR1/PPQ3KP/4r3 w - - 1 31"
+  },
+  "ground_truth": {
+    "contrast_uci": "c2c5",
+    "expected_san": "fxg6",
+    "expected_uci": "f5g6",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f5g6",
+      "f6b2",
+      "c2b2"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 100875.3,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 245,
+    "cached_tokens": 0,
+    "output_tokens": 15109,
+    "reasoning_tokens": 15014,
+    "calls": 1,
+    "cost_usd": 0.007579
+  },
+  "error": null,
+  "answer": "Qc3! attacks the queen on f6 along the clear diagonal, and Black cannot answer Qxc3 because bxc3 would take the queen. It also blocks the queen\u2019s route to b2. By contrast, Qxc5 grabs a pawn but allows Qxb2, so White\u2019s gain is much less clear; after Qc3, you can take c5 once the queen moves.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

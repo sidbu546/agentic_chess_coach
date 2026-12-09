@@ -1,0 +1,324 @@
+{
+  "id": "s1_69692a875c",
+  "system": "C",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxb6.",
+  "position": {
+    "moves": [],
+    "start_fen": "3r1k1r/Q7/1p4q1/2p4p/P1n1pP1P/2P3P1/2P1RP2/4R1K1 w - - 2 30"
+  },
+  "ground_truth": {
+    "contrast_uci": "a7b6",
+    "expected_san": "Rxe4",
+    "expected_uci": "e2e4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e2e4",
+      "h8h7",
+      "e4e7"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 28348.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.27
+    },
+    {
+      "kind": "analyze",
+      "ms": 2.61,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 204812,
+      "engine_time_ms": 142,
+      "best_uci": "e2e4"
+    },
+    {
+      "kind": "review-move",
+      "ms": 10017.43,
+      "move": "a7b6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.575876
+    },
+    {
+      "kind": "review-move",
+      "ms": 1.2,
+      "move": "e2e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 1.81
+    },
+    {
+      "kind": "move",
+      "ms": 2.9
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.19
+    },
+    {
+      "kind": "position",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.72
+    },
+    {
+      "kind": "position",
+      "ms": 1.62
+    },
+    {
+      "kind": "analyze",
+      "ms": 1536.63,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 24203,
+      "engine_time_ms": 9,
+      "best_uci": "e2e4"
+    },
+    {
+      "kind": "analyze",
+      "ms": 1612.9,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 106840,
+      "engine_time_ms": 78,
+      "best_uci": "e7d7"
+    },
+    {
+      "kind": "move",
+      "ms": 1.17
+    },
+    {
+      "kind": "move",
+      "ms": 1.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.07
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.27
+    },
+    {
+      "kind": "move",
+      "ms": 1.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.04
+    },
+    {
+      "kind": "verify",
+      "ms": 2.06,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.27,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 13170.8,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 10017.43,
+      "move": "a7b6",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.575876
+    },
+    {
+      "kind": "review-move",
+      "ms": 1.2,
+      "move": "e2e4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Rxe4! is the strongest move: take the e4-pawn while keeping your queen. In the sample line 30. Rxe4 Rh7 31. Re7 Rh6, White has won a pawn and the rook reaches the seventh rank. By contrast, 30. Qxb6? allows 30...Qxb6: Black\u2019s queen takes yours, leaving White down a queen for a pawn.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Rxe4 is the strongest move.",
+      "checked": "Rxe4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 242 cp, e2e4 242 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The sample line 30. Rxe4 Rh7 31. Re7 Rh6 is legal.",
+      "checked": "the moves Rxe4 Rh7 Re7 Rh6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "The pawn on e4 is Black\u2019s.",
+      "checked": "a black pawn is on e4",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "e4 holds: black pawn"
+      }
+    },
+    {
+      "text": "The line 30. Qxb6 Qxb6 is legal.",
+      "checked": "the moves Qxb6 Qxb6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "After 30. Qxb6 Qxb6, White is down about a queen\u2019s worth of material.",
+      "checked": "after Qxb6 Qxb6: Black is 8 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "material balance is -800 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The sample line 30. Rxe4 Rh7 31. Re7 Rh6 is legal.",
+      "sans": [
+        "Rxe4",
+        "Rh7",
+        "Re7",
+        "Rh6"
+      ],
+      "ucis": [
+        "e2e4",
+        "h8h7",
+        "e4e7",
+        "h7h6"
+      ]
+    },
+    {
+      "title": "The line 30. Qxb6 Qxb6 is legal.",
+      "sans": [
+        "Qxb6",
+        "Qxb6"
+      ],
+      "ucis": [
+        "a7b6",
+        "g6b6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 21990,
+    "cached_tokens": 18922,
+    "output_tokens": 1782,
+    "reasoning_tokens": 1045,
+    "llm_calls": 5,
+    "cost_usd": 0.001387
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 13200.6,
+  "approx_model_ms": 15148.1
+}

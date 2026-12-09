@@ -1,0 +1,36 @@
+{
+  "schema_version": "run_manifest_v1.0",
+  "system_id": "A",
+  "protocol_version": "1.0",
+  "dataset_version": "final_test_v1.0",
+  "dataset_role": "FINAL_TEST",
+  "provider": "openrouter",
+  "openai_base_url": "https://openrouter.ai/api/v1",
+  "model_alias": "~openai/gpt-luna-latest",
+  "model_resolved": "openai/gpt-6-luna",
+  "effort_fast": "low",
+  "effort_deep": "high",
+  "sampling_settings": {
+    "note": "provider defaults; record actuals at run time"
+  },
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  },
+  "engine_version": null,
+  "search_budgets": {},
+  "execution": {
+    "interleave_with": [
+      "B",
+      "C"
+    ],
+    "max_tool_rounds": 0,
+    "note": "Vanilla Luna: position + question + level only; no tools"
+  },
+  "learning_eligible_outputs": false,
+  "pinned_at": "2026-11-27T11:10:42.775444+00:00",
+  "model_resolved_note": "Alias ~openai/gpt-luna-latest. System A Responses API returned model openai/gpt-6-luna. B/C coach traces often retain the alias string; treat contemporaneous interleaved runs as the primary drift control."
+}

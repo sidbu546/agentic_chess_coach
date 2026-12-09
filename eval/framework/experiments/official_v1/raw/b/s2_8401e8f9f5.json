@@ -1,0 +1,348 @@
+{
+  "id": "s2_8401e8f9f5",
+  "system": "B",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between Bxd2 and Qxd2, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk2r/p1pp2pp/1pn5/4ppN1/2B1P1n1/P1NP1P2/1PPbK1PP/R1BQ3R w kq - 0 10"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Bxd2",
+    "move_a_uci": "c1d2",
+    "move_b_san": "Qxd2",
+    "move_b_uci": "d1d2",
+    "ref_cp": [
+      439,
+      391
+    ],
+    "ref_gap_expected": 0.0259,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 35809.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 6.01
+    },
+    {
+      "kind": "compare",
+      "ms": 78.18,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "analyze",
+      "ms": 92.08,
+      "limits": {
+        "depth": 16,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 108159,
+      "engine_time_ms": 87,
+      "best_uci": "c1d2"
+    },
+    {
+      "kind": "move",
+      "ms": 5.03
+    },
+    {
+      "kind": "move",
+      "ms": 2.82
+    },
+    {
+      "kind": "position",
+      "ms": 3.07
+    },
+    {
+      "kind": "analyze",
+      "ms": 27.67,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 43366,
+      "engine_time_ms": 24,
+      "best_uci": "d2g5"
+    },
+    {
+      "kind": "move",
+      "ms": 5.33
+    },
+    {
+      "kind": "move",
+      "ms": 2.36
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "position",
+      "ms": 2.83
+    },
+    {
+      "kind": "analyze",
+      "ms": 21.24,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 30679,
+      "engine_time_ms": 18,
+      "best_uci": "c8a6"
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.23
+    },
+    {
+      "kind": "move",
+      "ms": 1.24
+    },
+    {
+      "kind": "move",
+      "ms": 1.19
+    },
+    {
+      "kind": "move",
+      "ms": 1.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.4
+    },
+    {
+      "kind": "verify",
+      "ms": 19.9,
+      "n_claims": 6
+    },
+    {
+      "kind": "verify",
+      "ms": 1.65,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.61,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 219.2,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Play Bxd2. It\u2019s a small but real improvement\u2014about 0.4 pawns by evaluation, not a dramatic difference. Bxd2 develops your c1-bishop to d2 and keeps your queen on d1; Qxd2 puts the queen on d2 and leaves the bishop on c1. In either case, the g5-knight isn\u2019t simply lost: 10. Bxd2 Qxg5 11. Bxg5 or 10. Qxd2 Qxg5 11. Qxg5. So prefer Bxd2 for the piece activity, but Qxd2 is still strong.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "compare_moves",
+    "analyze_position",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxd2 is the preferred move.",
+      "checked": "Bxd2 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 475 cp, c1d2 475 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bxd2 is better than Qxd2.",
+      "checked": "Bxd2 scores better than Qxd2 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c1d2: 459 cp, d1d2: 418 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Bxd2 is legal.",
+      "checked": "Bxd2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "c1d2 is legal"
+      }
+    },
+    {
+      "text": "Qxd2 is legal.",
+      "checked": "Qxd2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "d1d2 is legal"
+      }
+    },
+    {
+      "text": "After Bxd2, White's bishop is on d2.",
+      "checked": "after Bxd2: a white bishop is on d2",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "d2 holds: white bishop"
+      }
+    },
+    {
+      "text": "After Bxd2, White's queen remains on d1.",
+      "checked": "after Bxd2: a white queen is on d1",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "d1 holds: white queen"
+      }
+    },
+    {
+      "text": "After Qxd2, White's queen is on d2.",
+      "checked": "after Qxd2: a white queen is on d2",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "d2 holds: white queen"
+      }
+    },
+    {
+      "text": "After Qxd2, White's bishop remains on c1.",
+      "checked": "after Qxd2: a white bishop is on c1",
+      "verdict": "supported",
+      "result": {
+        "id": "c7",
+        "verdict": "supported",
+        "reason": "c1 holds: white bishop"
+      }
+    },
+    {
+      "text": "The line 10. Bxd2 Qxg5 11. Bxg5 is legal.",
+      "checked": "the moves Bxd2 Qxg5 Bxg5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c8",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "The line 10. Qxd2 Qxg5 11. Qxg5 is legal.",
+      "checked": "the moves Qxd2 Qxg5 Qxg5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c9",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line 10. Bxd2 Qxg5 11. Bxg5 is legal.",
+      "sans": [
+        "Bxd2",
+        "Qxg5",
+        "Bxg5"
+      ],
+      "ucis": [
+        "c1d2",
+        "d8g5",
+        "d2g5"
+      ]
+    },
+    {
+      "title": "The line 10. Qxd2 Qxg5 11. Qxg5 is legal.",
+      "sans": [
+        "Qxd2",
+        "Qxg5",
+        "Qxg5"
+      ],
+      "ucis": [
+        "d1d2",
+        "d8g5",
+        "d2g5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 22138,
+    "cached_tokens": 17896,
+    "output_tokens": 4628,
+    "reasoning_tokens": 3426,
+    "llm_calls": 5,
+    "cost_usd": 0.002917
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 286.2,
+  "approx_model_ms": 35522.9
+}

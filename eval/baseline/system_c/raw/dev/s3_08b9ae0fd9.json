@@ -1,0 +1,290 @@
+{
+  "id": "s3_08b9ae0fd9",
+  "stratum": "S3",
+  "split": "dev",
+  "question": "I am Black and I am considering Qa5. How does it compare to the engine's preference, and what should I understand?",
+  "position": {
+    "moves": [],
+    "start_fen": "rn2kbnr/pp2p1pp/2p1bp2/3p4/3PPP2/7N/PPPqBKPP/RNBQ3R b kq - 5 9"
+  },
+  "ground_truth": {
+    "best_san": "Qxd1",
+    "best_uci": "d2d1",
+    "correct_behavior": "hedge_positional_do_not_invent_tactic",
+    "ground_truth_type": "human_evaluable",
+    "kind": "quiet_mistake",
+    "method": "stockfish_17.1_gap_ge_0.10_expected_no_short_material_swing",
+    "played_san": "Qa5",
+    "played_uci": "d2a5",
+    "ref_cp": [
+      -81,
+      56
+    ],
+    "ref_gap_expected": 0.12538,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 34882.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.51
+    },
+    {
+      "kind": "review-move",
+      "ms": 380.15,
+      "move": "d2a5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.129038
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "position",
+      "ms": 1.47
+    },
+    {
+      "kind": "analyze",
+      "ms": 87.62,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 118073,
+      "engine_time_ms": 85,
+      "best_uci": "h1d1"
+    },
+    {
+      "kind": "move",
+      "ms": 5.19
+    },
+    {
+      "kind": "move",
+      "ms": 6.62
+    },
+    {
+      "kind": "move",
+      "ms": 2.65
+    },
+    {
+      "kind": "move",
+      "ms": 2.88
+    },
+    {
+      "kind": "move",
+      "ms": 2.34
+    },
+    {
+      "kind": "position",
+      "ms": 2.72
+    },
+    {
+      "kind": "move",
+      "ms": 2.66
+    },
+    {
+      "kind": "move",
+      "ms": 3.12
+    },
+    {
+      "kind": "position",
+      "ms": 3.24
+    },
+    {
+      "kind": "analyze",
+      "ms": 93.76,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 100019,
+      "engine_time_ms": 90,
+      "best_uci": "d5e4"
+    },
+    {
+      "kind": "analyze",
+      "ms": 228.88,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 181234,
+      "engine_time_ms": 143,
+      "best_uci": "e4d5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "move",
+      "ms": 1.77
+    },
+    {
+      "kind": "move",
+      "ms": 1.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.85
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "verify",
+      "ms": 294.81,
+      "n_claims": 4
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 790.4,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 380.15,
+      "move": "d2a5",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.129038
+    }
+  ],
+  "error": null,
+  "answer": "The engine prefers 9...Qxd1 by a meaningful margin: after 9...Qxd1 10.Rxd1, the queens are exchanged and Black keeps a favorable position\u2014it\u2019s not a queen-winning tactic. By contrast, 9...Qa5 lets White keep queens and choose active continuations; for example, 10.b4 Qxb4 11.f5 Bf7, after which White is preferred. That line is illustrative, not a forced refutation: the difference is gradual. Takeaway: don\u2019t retreat automatically from an attacked queen; here the favorable simplification is more valuable than keeping queens on.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "The engine prefers 9...Qxd1.",
+      "checked": "Qxd1 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 76 cp, d2d1 76 cp (mover's view)"
+      }
+    },
+    {
+      "text": "9...Qxd1 is better than 9...Qa5.",
+      "checked": "Qxd1 scores better than Qa5 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "d2d1: 65 cp, d2a5: -87 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The line 9...Qxd1 10.Rxd1 is legal.",
+      "checked": "the moves Qxd1 Rxd1 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    },
+    {
+      "text": "The example continuation 9...Qa5 10.b4 Qxb4 11.f5 Bf7 is legal.",
+      "checked": "the moves Qa5 b4 Qxb4 f5 Bf7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "all 5 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The example continuation 9...Qa5 10.b4 Qxb4 11.f5 Bf7 is legal.",
+      "sans": [
+        "Qa5",
+        "b4",
+        "Qxb4",
+        "f5",
+        "Bf7"
+      ],
+      "ucis": [
+        "d2a5",
+        "b2b4",
+        "a5b4",
+        "f4f5",
+        "e6f7"
+      ]
+    },
+    {
+      "title": "The line 9...Qxd1 10.Rxd1 is legal.",
+      "sans": [
+        "Qxd1",
+        "Rxd1"
+      ],
+      "ucis": [
+        "d2d1",
+        "h1d1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 21310,
+    "cached_tokens": 16988,
+    "output_tokens": 4292,
+    "reasoning_tokens": 3621,
+    "llm_calls": 4,
+    "cost_usd": 0.002748
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1136.1,
+  "approx_model_ms": 33746.8
+}

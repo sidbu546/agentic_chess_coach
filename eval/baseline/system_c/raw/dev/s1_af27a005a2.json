@@ -1,0 +1,268 @@
+{
+  "id": "s1_af27a005a2",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Rxa1.",
+  "position": {
+    "moves": [],
+    "start_fen": "r2q1rk1/2b2ppp/5nn1/1Qp5/4P3/2PP1N1P/1B1N1PP1/R4RK1 b - - 0 18"
+  },
+  "ground_truth": {
+    "contrast_uci": "a8a1",
+    "expected_san": "Rb8",
+    "expected_uci": "a8b8",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "a8b8",
+      "b5c5",
+      "b8b2"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 31849.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.88
+    },
+    {
+      "kind": "analyze",
+      "ms": 209.49,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 248516,
+      "engine_time_ms": 205,
+      "best_uci": "a8b8"
+    },
+    {
+      "kind": "review-move",
+      "ms": 430.17,
+      "move": "a8a1",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.338414
+    },
+    {
+      "kind": "move",
+      "ms": 2.39
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 2.51
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.71
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.5
+    },
+    {
+      "kind": "verify",
+      "ms": 303.55,
+      "n_claims": 6
+    },
+    {
+      "kind": "verify",
+      "ms": 1.33,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 639.7,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 430.17,
+      "move": "a8a1",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.338414
+    }
+  ],
+  "error": null,
+  "answer": "18...Rb8! is strongest. The c5-pawn looks free, but if 19.Qxc5, the queen leaves b5 and 19...Rxb2 wins White\u2019s bishop down the b-file. By contrast, 18...Rxa1? 19.Rxa1 Re8 20.Qxc5 lets White take the pawn without that counterplay, and the position turns in White\u2019s favor. The practical lesson: keep the rook active while the queen on b5 is blocking its route to b2.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "18...Rb8 is the strongest move.",
+      "checked": "Rb8 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 129 cp, a8b8 129 cp (mover's view)"
+      }
+    },
+    {
+      "text": "The c5-pawn is attacked and undefended.",
+      "checked": "the piece on c5 is attacked and undefended",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c5 is hanging",
+        "facts": [
+          {
+            "kind": "hanging",
+            "piece": {
+              "square": "c5",
+              "type": "pawn",
+              "color": "black"
+            },
+            "attackers": [
+              {
+                "square": "b5",
+                "type": "queen",
+                "color": "white"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "White has a bishop on b2.",
+      "checked": "a white bishop is on b2",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "b2 holds: white bishop"
+      }
+    },
+    {
+      "text": "After 18...Rb8 19.Qxc5, the rook on b8 attacks b2.",
+      "checked": "after Rb8 Qxc5: the piece on b8 attacks b2",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "b8 attacks b2"
+      }
+    },
+    {
+      "text": "18...Rb8 19.Qxc5 Rxb2 is a legal line.",
+      "checked": "the moves Rb8 Qxc5 Rxb2 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "18...Rb8 is substantially better than 18...Rxa1.",
+      "checked": "Rb8 scores better than Rxa1 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "a8b8: 138 cp, a8a1: -206 cp (mover's view)"
+      }
+    },
+    {
+      "text": "18...Rxa1 19.Rxa1 Re8 20.Qxc5 is a legal line.",
+      "checked": "the moves Rxa1 Rxa1 Re8 Qxc5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "18...Rxa1 19.Rxa1 Re8 20.Qxc5 is a legal line.",
+      "sans": [
+        "Rxa1",
+        "Rxa1",
+        "Re8",
+        "Qxc5"
+      ],
+      "ucis": [
+        "a8a1",
+        "f1a1",
+        "f8e8",
+        "b5c5"
+      ]
+    },
+    {
+      "title": "18...Rb8 19.Qxc5 Rxb2 is a legal line.",
+      "sans": [
+        "Rb8",
+        "Qxc5",
+        "Rxb2"
+      ],
+      "ucis": [
+        "a8b8",
+        "b5c5",
+        "b8b2"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11798,
+    "cached_tokens": 10489,
+    "output_tokens": 4127,
+    "reasoning_tokens": 3252,
+    "llm_calls": 3,
+    "cost_usd": 0.002299
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 964.8,
+  "approx_model_ms": 30884.6
+}

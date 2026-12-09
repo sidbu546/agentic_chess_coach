@@ -1,0 +1,56 @@
+{
+  "id": "s4_ft_perpetual-check-draw",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "I'm down material. Is there a perpetual check or forced draw for Black?",
+  "position": {
+    "moves": [],
+    "start_fen": "6k1/5ppp/8/8/8/5q2/5PPP/6QK b - - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "perpetual",
+          "check",
+          "draw",
+          "Qg"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 39283.4,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 224,
+    "cached_tokens": 0,
+    "output_tokens": 5790,
+    "reasoning_tokens": 5696,
+    "calls": 1,
+    "cost_usd": 0.002917
+  },
+  "error": null,
+  "answer": "No forced perpetual or draw is apparent. Material is actually equal\u2014each side has a queen and three pawns\u2014but your queen on f3 is attacked by the g2-pawn, so move it, for example with 1...Qe2. The tempting 1...Qxg2+? fails to 2.Kxg2, and there are no other forcing checks.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

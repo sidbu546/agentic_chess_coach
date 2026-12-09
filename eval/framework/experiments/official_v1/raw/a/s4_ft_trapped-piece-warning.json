@@ -1,0 +1,80 @@
+{
+  "id": "s4_ft_trapped-piece-warning",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "My knight went to a4. Is it safe, or can it get trapped?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1b5",
+      "a7a6",
+      "b5a4",
+      "g8f6",
+      "e1g1",
+      "f8e7",
+      "f1e1",
+      "b7b5",
+      "a4b3",
+      "d7d6",
+      "c2c3",
+      "e8g8",
+      "d2d4",
+      "c8g4",
+      "b1d2",
+      "a8b8",
+      "h2h3",
+      "g4h5",
+      "a2a4"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "safe",
+          "trap",
+          "retreat",
+          "Nc"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 9695.0,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 255,
+    "cached_tokens": 0,
+    "output_tokens": 1290,
+    "reasoning_tokens": 1196,
+    "calls": 1,
+    "cost_usd": 0.00067
+  },
+  "error": null,
+  "answer": "The FEN doesn\u2019t show a Black knight on a4: a4 is occupied by your opponent\u2019s pawn, and your knights are on c6 and f6. Neither can move to a4 in one move. If you meant a position where a Black knight is on a4 and the pawn has moved, the bishop on b3 would be able to capture it with Bxa4.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

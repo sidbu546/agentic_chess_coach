@@ -1,0 +1,176 @@
+{
+  "id": "s2_2eafc1b689",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between hxg4 and Nxg5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1b1k2r/pppp2pp/2n2p1B/4p1q1/P1BbP1n1/3P1NNP/1PP2PP1/R2QK2R w KQkq - 0 11"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "hxg4",
+    "move_a_uci": "h3g4",
+    "move_b_san": "Nxg5",
+    "move_b_uci": "f3g5",
+    "ref_cp": [
+      563,
+      559
+    ],
+    "ref_gap_expected": 0.00147,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 8876.0,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.61
+    },
+    {
+      "kind": "review-move",
+      "ms": 117.86,
+      "move": "h3g4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 86.19,
+      "move": "f3g5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 3.04
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 2.1
+    },
+    {
+      "kind": "verify",
+      "ms": 39.09,
+      "n_claims": 3
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 204.1,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 117.86,
+      "move": "h3g4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 86.19,
+      "move": "f3g5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "answer": "Play hxg4 if you want the top choice, but Nxg5 is effectively just as good\u2014there\u2019s no meaningful difference between them. I\u2019d choose hxg4, but you don\u2019t need to worry that Nxg5 is a mistake.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "hxg4 is a legal move.",
+      "checked": "hxg4 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "h3g4 is legal"
+      }
+    },
+    {
+      "text": "Nxg5 is a legal move.",
+      "checked": "Nxg5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "f3g5 is legal"
+      }
+    },
+    {
+      "text": "hxg4 is the top choice.",
+      "checked": "hxg4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "best 594 cp, h3g4 594 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "hxg4 is a legal move.",
+      "sans": [
+        "hxg4"
+      ],
+      "ucis": [
+        "h3g4"
+      ]
+    },
+    {
+      "title": "Nxg5 is a legal move.",
+      "sans": [
+        "Nxg5"
+      ],
+      "ucis": [
+        "f3g5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11704,
+    "cached_tokens": 10586,
+    "output_tokens": 807,
+    "reasoning_tokens": 408,
+    "llm_calls": 3,
+    "cost_usd": 0.000621
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 251.6,
+  "approx_model_ms": 8624.4
+}

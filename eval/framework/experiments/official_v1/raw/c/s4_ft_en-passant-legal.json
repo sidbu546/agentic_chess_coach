@@ -1,0 +1,153 @@
+{
+  "id": "s4_ft_en-passant-legal",
+  "system": "C",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Black just played ...c5. Can White capture en passant, and is it a good idea?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbqkbnr/pp1ppppp/8/2pP4/8/8/PPP1PPPP/RNBQKBNR w KQkq c6 0 2"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "en passant",
+          "ep",
+          "dxc6",
+          "c6"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 14720.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.98
+    },
+    {
+      "kind": "analyze",
+      "ms": 1.98,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 248179,
+      "engine_time_ms": 202,
+      "best_uci": "b1c3"
+    },
+    {
+      "kind": "review-move",
+      "ms": 4394.16,
+      "move": "d5c6",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.096942
+    },
+    {
+      "kind": "move",
+      "ms": 1.13
+    },
+    {
+      "kind": "verify",
+      "ms": 2.06,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 4396.1,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 4394.16,
+      "move": "d5c6",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.096942
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "Yes. 2. dxc6 is legal en passant: White\u2019s d-pawn captures the c-pawn as though it had moved only one square. It\u2019s playable, though the preference for 2. e4 is small; there\u2019s no specific tactical refutation of capturing.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "2. dxc6 is legal en passant.",
+      "checked": "dxc6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "d5c6 is legal"
+      }
+    },
+    {
+      "text": "The preference for 2. e4 over capturing is small.",
+      "checked": "e4 scores better than dxc6 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e2e4: 111 cp, d5c6: 11 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "2. dxc6 is legal en passant.",
+      "sans": [
+        "dxc6"
+      ],
+      "ucis": [
+        "d5c6"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11197,
+    "cached_tokens": 10181,
+    "output_tokens": 1022,
+    "reasoning_tokens": 689,
+    "llm_calls": 3,
+    "cost_usd": 0.000714
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 4402.3,
+  "approx_model_ms": 10318.4
+}

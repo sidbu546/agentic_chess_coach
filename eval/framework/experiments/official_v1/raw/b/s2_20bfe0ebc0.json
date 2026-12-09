@@ -1,0 +1,291 @@
+{
+  "id": "s2_20bfe0ebc0",
+  "system": "B",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between Ne5 and cxd5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqk1r1/1pp2ppp/p1nbpn2/3p4/N1PP1BP1/5N1P/PP2PP2/1R1QKBR1 w q - 0 11"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Ne5",
+    "move_a_uci": "f3e5",
+    "move_b_san": "cxd5",
+    "move_b_uci": "c4d5",
+    "ref_cp": [
+      38,
+      29
+    ],
+    "ref_gap_expected": 0.00825,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 32962.3,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.87
+    },
+    {
+      "kind": "move",
+      "ms": 9.8
+    },
+    {
+      "kind": "move",
+      "ms": 10.65
+    },
+    {
+      "kind": "position",
+      "ms": 6.58
+    },
+    {
+      "kind": "position",
+      "ms": 6.84
+    },
+    {
+      "kind": "analyze",
+      "ms": 412.79,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 540321,
+      "engine_time_ms": 403,
+      "best_uci": "f3e5"
+    },
+    {
+      "kind": "analyze",
+      "ms": 621.26,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 181350,
+      "engine_time_ms": 142,
+      "best_uci": "d5c4"
+    },
+    {
+      "kind": "analyze",
+      "ms": 744.6,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 162378,
+      "engine_time_ms": 124,
+      "best_uci": "e6d5"
+    },
+    {
+      "kind": "compare",
+      "ms": 943.38,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 6.1
+    },
+    {
+      "kind": "move",
+      "ms": 2.43
+    },
+    {
+      "kind": "position",
+      "ms": 2.95
+    },
+    {
+      "kind": "analyze",
+      "ms": 45.96,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 36450,
+      "engine_time_ms": 43,
+      "best_uci": "d5c6"
+    },
+    {
+      "kind": "move",
+      "ms": 2.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 2.05
+    },
+    {
+      "kind": "move",
+      "ms": 1.86
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 2.15
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.78
+    },
+    {
+      "kind": "verify",
+      "ms": 2.4,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.84,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.94,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 2768.0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "I\u2019d play Ne5, but the difference is small\u2014cxd5 is also sound. Ne5 is the more useful one-move tidy-up: the knight supports c4 and stands between Bd6 and your Bf4, neutralizing the bishop\u2019s pressure while keeping the central tension. With cxd5, you trade that tension; for example, cxd5 exd5 Bxd6 Qxd6, and White gets a semi-open c-file. So choose Ne5 for activity, cxd5 if you prefer the simpler central exchange.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "compare_moves",
+    "analyze_position",
+    "explore_line",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "analyze",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Ne5 is a legal move here.",
+      "checked": "Ne5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "f3e5 is legal"
+      }
+    },
+    {
+      "text": "After Ne5, the knight on e5 defends c4.",
+      "checked": "after Ne5: the piece on e5 defends c4",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "e5 defends c4"
+      }
+    },
+    {
+      "text": "The line cxd5 exd5 Bxd6 Qxd6 is legal.",
+      "checked": "the moves cxd5 exd5 Bxd6 Qxd6 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 4 moves are legal"
+      }
+    },
+    {
+      "text": "After cxd5 exd5, the c-file is semi-open for White.",
+      "checked": "after cxd5 exd5: the c-file is semi-open for white",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "c-file is semi-open for white (black pawns on it)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "The line cxd5 exd5 Bxd6 Qxd6 is legal.",
+      "sans": [
+        "cxd5",
+        "exd5",
+        "Bxd6",
+        "Qxd6"
+      ],
+      "ucis": [
+        "c4d5",
+        "e6d5",
+        "f4d6",
+        "d8d6"
+      ]
+    },
+    {
+      "title": "Ne5 is a legal move here.",
+      "sans": [
+        "Ne5"
+      ],
+      "ucis": [
+        "f3e5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 14548,
+    "cached_tokens": 10330,
+    "output_tokens": 4674,
+    "reasoning_tokens": 4011,
+    "llm_calls": 3,
+    "cost_usd": 0.002862
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 2838.3,
+  "approx_model_ms": 30124.0
+}

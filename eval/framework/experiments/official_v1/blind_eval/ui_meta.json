@@ -1,0 +1,7 @@
+{
+  "experiment_id": "official_v1_final_test_bc24",
+  "n": 23,
+  "packet": "blind_packet.json",
+  "chess_api": "http://127.0.0.1:8064",
+  "note": "Serve this directory; open rater.html?data=blind_packet.json&rater=jeet"
+}

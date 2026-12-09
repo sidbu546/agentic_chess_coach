@@ -1,0 +1,54 @@
+{
+  "id": "s1_fb647d6d71",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Nxe6.",
+  "position": {
+    "moves": [],
+    "start_fen": "6Q1/5p2/p3pk1p/1p4N1/2n3n1/2P3P1/PPq2PP1/3rB1K1 w - - 2 33"
+  },
+  "ground_truth": {
+    "contrast_uci": "g5e6",
+    "expected_san": "Qxf7+",
+    "expected_uci": "g8f7",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "g8f7",
+      "f6e5",
+      "f7e6"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 112631.4,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 252,
+    "cached_tokens": 0,
+    "output_tokens": 15326,
+    "reasoning_tokens": 15198,
+    "calls": 1,
+    "cost_usd": 0.007688
+  },
+  "error": null,
+  "answer": "33.Qxf7+! is the strongest move: the knight on g5 protects the queen on f7, so Black cannot take it, and 33...Ke5 is the only legal king move. Then 34.Nf3+! keeps the king under attack and prevents Black from using ...Rxe1+ as a countercheck. By contrast, 33.Nxe6 moves the knight away from its duty of guarding f7, so the queen check no longer works\u2014Black can take the queen with ...Kxf7 if you try it.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

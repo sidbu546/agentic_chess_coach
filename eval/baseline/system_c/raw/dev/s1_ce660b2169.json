@@ -1,0 +1,194 @@
+{
+  "id": "s1_ce660b2169",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Qxh4.",
+  "position": {
+    "moves": [],
+    "start_fen": "4q1k1/5p2/1p3QpB/2pP4/7n/r1P3P1/r4PKP/5R2 w - - 4 25"
+  },
+  "ground_truth": {
+    "contrast_uci": "f6h4",
+    "expected_san": "gxh4",
+    "expected_uci": "g3h4",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "g3h4",
+      "e8e4",
+      "g2g1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 24278.7,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.82
+    },
+    {
+      "kind": "analyze",
+      "ms": 102.03,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 134625,
+      "engine_time_ms": 98,
+      "best_uci": "g3h4"
+    },
+    {
+      "kind": "review-move",
+      "ms": 83.55,
+      "move": "g3h4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 195.89,
+      "move": "f6h4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.524899
+    },
+    {
+      "kind": "move",
+      "ms": 2.45
+    },
+    {
+      "kind": "verify",
+      "ms": 132.91,
+      "n_claims": 5
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 381.5,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 83.55,
+      "move": "g3h4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 195.89,
+      "move": "f6h4",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "GRADUAL",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 3,
+      "expected_delta": 0.524899
+    }
+  ],
+  "error": null,
+  "answer": "Play 25. gxh4: White is in check, and this removes the checking knight with the g-pawn while keeping your queen on f6. Qxh4 is a substantial downgrade; the practical difference is that it moves your active queen to h4 instead. I wouldn\u2019t describe Qxh4 as losing to one clear tactical shot\u2014the safer takeaway is to use the pawn to take the knight and preserve the queen\u2019s activity.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "25. gxh4 is the strongest move.",
+      "checked": "gxh4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 614 cp, g3h4 614 cp (mover's view)"
+      }
+    },
+    {
+      "text": "White is in check.",
+      "checked": "white is in check",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "white is in check"
+      }
+    },
+    {
+      "text": "The checking piece is Black's knight on h4.",
+      "checked": "a black knight is on h4",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "h4 holds: black knight"
+      }
+    },
+    {
+      "text": "25. gxh4 is a substantial improvement over 25. Qxh4.",
+      "checked": "gxh4 scores better than Qxh4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "g3h4: 609 cp, f6h4: -134 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Your queen is on f6.",
+      "checked": "a white queen is on f6",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "f6 holds: white queen"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "25. gxh4 is the strongest move.",
+      "sans": [
+        "gxh4"
+      ],
+      "ucis": [
+        "g3h4"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 15889,
+    "cached_tokens": 14410,
+    "output_tokens": 2895,
+    "reasoning_tokens": 2243,
+    "llm_calls": 4,
+    "cost_usd": 0.001739
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 518.6,
+  "approx_model_ms": 23760.1
+}

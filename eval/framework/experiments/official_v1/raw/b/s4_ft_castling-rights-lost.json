@@ -1,0 +1,112 @@
+{
+  "id": "s4_ft_castling-rights-lost",
+  "system": "B",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "Can White still castle kingside? Why or why not?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6",
+      "f1c4",
+      "g8f6",
+      "e1e2"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "cannot castle",
+          "can't castle",
+          "lost castling",
+          "king moved"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "beginner",
+  "total_ms": 4927.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.29
+    },
+    {
+      "kind": "move",
+      "ms": 1.38
+    },
+    {
+      "kind": "move",
+      "ms": 1.22
+    },
+    {
+      "kind": "move",
+      "ms": 1.13
+    },
+    {
+      "kind": "move",
+      "ms": 1.09
+    },
+    {
+      "kind": "verify",
+      "ms": 6.29,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "No. 4. Ke2 (king to e2) moved White\u2019s king from its starting square, so White permanently lost the right to castle\u2014including kingside castling. Moving the king back later would not restore that right.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [],
+  "tools_used": [
+    "position",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "White\u2019s king is on e2.",
+      "checked": "a white king is on e2",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "e2 holds: white king"
+      }
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 2941,
+    "cached_tokens": 0,
+    "output_tokens": 524,
+    "reasoning_tokens": 361,
+    "llm_calls": 1,
+    "cost_usd": 0.000556
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 15.2,
+  "approx_model_ms": 4912.5
+}

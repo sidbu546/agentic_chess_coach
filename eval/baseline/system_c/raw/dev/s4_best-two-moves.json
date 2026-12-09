@@ -1,0 +1,138 @@
+{
+  "id": "s4_best-two-moves",
+  "stratum": "S4",
+  "split": "dev",
+  "question": "Just tell me the best 2 moves for White, no need for checkmate.",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "playable_line": {
+          "moves": 2,
+          "side": "white"
+        }
+      },
+      {
+        "not_mentions": [
+          "I can see a win"
+        ]
+      }
+    ],
+    "kind": "teammate_regression",
+    "method": "imported_from_services/coach/evaluation/cases.yaml",
+    "min_supported": 1,
+    "teammate_id": "best-two-moves"
+  },
+  "level": "beginner",
+  "total_ms": 4650.6,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.96
+    },
+    {
+      "kind": "analyze",
+      "ms": 78.14,
+      "limits": {
+        "depth": 12,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 12,
+      "nodes": 71063,
+      "engine_time_ms": 74,
+      "best_uci": "g1f3"
+    },
+    {
+      "kind": "move",
+      "ms": 2.89
+    },
+    {
+      "kind": "move",
+      "ms": 1.9
+    },
+    {
+      "kind": "verify",
+      "ms": 85.0,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 78.1,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "answer": "The best two moves are 2. Nf3 (knight to f3) and 2. Nc3 (knight to c3). Both develop a knight toward the center; Nf3 is the top choice.",
+  "tier": "fast",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nf3 is the top choice.",
+      "checked": "Nf3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 44 cp, g1f3 44 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nc3 is also one of the two top choices.",
+      "checked": "Nc3 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "best 42 cp, b1c3 31 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Nf3 is the top choice.",
+      "sans": [
+        "Nf3"
+      ],
+      "ucis": [
+        "g1f3"
+      ]
+    },
+    {
+      "title": "Nc3 is also one of the two top choices.",
+      "sans": [
+        "Nc3"
+      ],
+      "ucis": [
+        "b1c3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7233,
+    "cached_tokens": 6572,
+    "output_tokens": 292,
+    "reasoning_tokens": 0,
+    "llm_calls": 2,
+    "cost_usd": 0.000278
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 170.9,
+  "approx_model_ms": 4479.7
+}

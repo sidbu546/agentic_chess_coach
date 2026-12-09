@@ -1,0 +1,329 @@
+{
+  "id": "s1_c671b57778",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxg3.",
+  "position": {
+    "moves": [],
+    "start_fen": "5k2/1p5p/p2N1pp1/5b2/2P5/1P2p1P1/P4bBP/B1R2K2 b - - 0 27"
+  },
+  "ground_truth": {
+    "contrast_uci": "f2g3",
+    "expected_san": "Bd3#",
+    "expected_uci": "f5d3",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "f5d3"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 25766.2,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.73
+    },
+    {
+      "kind": "analyze",
+      "ms": 67.08,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 177291,
+      "engine_time_ms": 63,
+      "best_uci": "f5d3"
+    },
+    {
+      "kind": "analyze",
+      "ms": 12.85,
+      "limits": {
+        "depth": 16,
+        "multipv": 1
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 356,
+      "engine_time_ms": 7,
+      "best_uci": "f5d3"
+    },
+    {
+      "kind": "review-move",
+      "ms": 27.36,
+      "move": "f5d3",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 122.76,
+      "move": "f2g3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.944741
+    },
+    {
+      "kind": "move",
+      "ms": 3.39
+    },
+    {
+      "kind": "position",
+      "ms": 2.86
+    },
+    {
+      "kind": "move",
+      "ms": 4.59
+    },
+    {
+      "kind": "move",
+      "ms": 2.65
+    },
+    {
+      "kind": "position",
+      "ms": 2.67
+    },
+    {
+      "kind": "analyze",
+      "ms": 18.15,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 36779,
+      "engine_time_ms": 15,
+      "best_uci": "f5g4"
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 2.01
+    },
+    {
+      "kind": "move",
+      "ms": 2.2
+    },
+    {
+      "kind": "move",
+      "ms": 1.98
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "verify",
+      "ms": 6.17,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 2.08,
+      "n_claims": 1
+    },
+    {
+      "kind": "move",
+      "ms": 2.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "position",
+      "ms": 1.92
+    },
+    {
+      "kind": "move",
+      "ms": 2.14
+    },
+    {
+      "kind": "move",
+      "ms": 1.8
+    },
+    {
+      "kind": "move",
+      "ms": 1.53
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "verify",
+      "ms": 2.89,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.83,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 5,
+  "engine_wall_ms": 248.2,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 27.36,
+      "move": "f5d3",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 122.76,
+      "move": "f2g3",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "MULTIPLE_STRONG_REPLIES",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 3,
+      "expected_delta": 0.944741
+    }
+  ],
+  "error": null,
+  "answer": "Black\u2019s strongest move is 27...Bd3#: it is immediate checkmate, so don\u2019t spend a move taking the pawn with 27...Bxg3. After 27...Bxg3 28.hxg3, White has captured the bishop and the material balance rises to about nine pawns in White\u2019s favor. The takeaway: look for forcing checks before grabbing material\u2014here the bishop check ends the game.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "analyze_position",
+    "analyze_position",
+    "review_move",
+    "review_move",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Black\u2019s strongest move is 27...Bd3#.",
+      "checked": "Bd3# is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 10000 cp, f5d3 10000 cp (mover's view)"
+      }
+    },
+    {
+      "text": "27...Bd3# is immediate checkmate for Black.",
+      "checked": "after Bd3#: it is checkmate; black wins",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "the position is checkmate; black wins"
+      }
+    },
+    {
+      "text": "The line 27...Bd3# is legal.",
+      "checked": "the moves Bd3# can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 1 moves are legal"
+      }
+    },
+    {
+      "text": "After 27...Bxg3 28.hxg3, White has captured the bishop and the material balance is about nine pawns in White\u2019s favor.",
+      "checked": "after Bxg3 hxg3: White is 9 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is 900 cp (White minus Black)"
+      }
+    },
+    {
+      "text": "27...Bxg3 28.hxg3 is a legal line.",
+      "checked": "the moves Bxg3 hxg3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "all 2 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "27...Bxg3 28.hxg3 is a legal line.",
+      "sans": [
+        "Bxg3",
+        "hxg3"
+      ],
+      "ucis": [
+        "f2g3",
+        "h2g3"
+      ]
+    },
+    {
+      "title": "Black\u2019s strongest move is 27...Bd3#.",
+      "sans": [
+        "Bd3#"
+      ],
+      "ucis": [
+        "f5d3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 29998,
+    "cached_tokens": 25598,
+    "output_tokens": 2881,
+    "reasoning_tokens": 1509,
+    "llm_calls": 6,
+    "cost_usd": 0.002136
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 306.9,
+  "approx_model_ms": 25459.3
+}

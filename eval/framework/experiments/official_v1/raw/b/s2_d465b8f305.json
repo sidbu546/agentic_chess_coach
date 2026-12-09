@@ -1,0 +1,340 @@
+{
+  "id": "s2_d465b8f305",
+  "system": "B",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between Nxa6 and Bxa6, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbq1knr/p1ppb1pp/Bp3p2/4p3/1PP1P3/P2P4/5PPP/R1BQKNNR b KQ - 0 10"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Nxa6",
+    "move_a_uci": "b8a6",
+    "move_b_san": "Bxa6",
+    "move_b_uci": "c8a6",
+    "ref_cp": [
+      -263,
+      -251
+    ],
+    "ref_gap_expected": 0.0089,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 35552.9,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 6.63
+    },
+    {
+      "kind": "compare",
+      "ms": 145.19,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 7.14
+    },
+    {
+      "kind": "move",
+      "ms": 8.82
+    },
+    {
+      "kind": "move",
+      "ms": 3.59
+    },
+    {
+      "kind": "move",
+      "ms": 3.61
+    },
+    {
+      "kind": "position",
+      "ms": 3.09
+    },
+    {
+      "kind": "position",
+      "ms": 3.72
+    },
+    {
+      "kind": "analyze",
+      "ms": 24.1,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 18263,
+      "engine_time_ms": 20,
+      "best_uci": "a6b7"
+    },
+    {
+      "kind": "analyze",
+      "ms": 36.46,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 15398,
+      "engine_time_ms": 14,
+      "best_uci": "a6c5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.18
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.7
+    },
+    {
+      "kind": "move",
+      "ms": 1.79
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 1.62
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.52
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "verify",
+      "ms": 33.46,
+      "n_claims": 4
+    },
+    {
+      "kind": "verify",
+      "ms": 1.75,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.54,
+      "n_claims": 2
+    },
+    {
+      "kind": "move",
+      "ms": 2.28
+    },
+    {
+      "kind": "move",
+      "ms": 1.88
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "move",
+      "ms": 1.84
+    },
+    {
+      "kind": "move",
+      "ms": 1.57
+    },
+    {
+      "kind": "move",
+      "ms": 1.64
+    },
+    {
+      "kind": "move",
+      "ms": 1.56
+    },
+    {
+      "kind": "move",
+      "ms": 1.6
+    },
+    {
+      "kind": "move",
+      "ms": 1.68
+    },
+    {
+      "kind": "verify",
+      "ms": 2.58,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.88,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.82,
+      "n_claims": 2
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 205.8,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "Play 10...Nxa6: it\u2019s the top choice. The practical difference is piece placement: Nxa6 leaves your bishop on c8 and puts the knight on a6; Bxa6 moves the bishop to a6 and leaves the knight on b8. If White tries b5, ...Nc5 is available after Nxa6, while ...Bb7 is a retreat after Bxa6.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "analyze",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Nxa6 is the top choice.",
+      "checked": "Nxa6 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 311 cp, b8a6 311 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Nxa6 leaves your bishop on c8 and puts the knight on a6.",
+      "checked": "after Nxa6: a black bishop is on c8",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "c8 holds: black bishop"
+      }
+    },
+    {
+      "text": "Nxa6 leaves your bishop on c8 and puts the knight on a6.",
+      "checked": "after Nxa6: a black knight is on a6",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "a6 holds: black knight"
+      }
+    },
+    {
+      "text": "Bxa6 moves the bishop to a6 and leaves the knight on b8.",
+      "checked": "after Bxa6: a black bishop is on a6",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "a6 holds: black bishop"
+      }
+    },
+    {
+      "text": "Bxa6 moves the bishop to a6 and leaves the knight on b8.",
+      "checked": "after Bxa6: a black knight is on b8",
+      "verdict": "supported",
+      "result": {
+        "id": "c4",
+        "verdict": "supported",
+        "reason": "b8 holds: black knight"
+      }
+    },
+    {
+      "text": "If White tries b5, ...Nc5 is available after Nxa6.",
+      "checked": "the moves Nxa6 b5 Nc5 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c5",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "If White tries b5, ...Bb7 is a retreat after Bxa6.",
+      "checked": "the moves Bxa6 b5 Bb7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c6",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "If White tries b5, ...Nc5 is available after Nxa6.",
+      "sans": [
+        "Nxa6",
+        "b5",
+        "Nc5"
+      ],
+      "ucis": [
+        "b8a6",
+        "b4b5",
+        "a6c5"
+      ]
+    },
+    {
+      "title": "If White tries b5, ...Bb7 is a retreat after Bxa6.",
+      "sans": [
+        "Bxa6",
+        "b5",
+        "Bb7"
+      ],
+      "ucis": [
+        "c8a6",
+        "b4b5",
+        "a6b7"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 20695,
+    "cached_tokens": 14401,
+    "output_tokens": 5487,
+    "reasoning_tokens": 3677,
+    "llm_calls": 4,
+    "cost_usd": 0.003517
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 316.5,
+  "approx_model_ms": 35236.4
+}

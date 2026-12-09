@@ -1,0 +1,34 @@
+{
+  "A": {
+    "n_files": 60,
+    "n_ok": 60,
+    "n_errors": 0,
+    "error_ids": [],
+    "error_messages": {},
+    "missing_ids": []
+  },
+  "B": {
+    "n_files": 60,
+    "n_ok": 59,
+    "n_errors": 1,
+    "error_ids": [
+      "s4_ft_underpromotion-need"
+    ],
+    "error_messages": {
+      "s4_ft_underpromotion-need": "ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)"
+    },
+    "missing_ids": []
+  },
+  "C": {
+    "n_files": 60,
+    "n_ok": 59,
+    "n_errors": 1,
+    "error_ids": [
+      "s4_ft_underpromotion-need"
+    ],
+    "error_messages": {
+      "s4_ft_underpromotion-need": "ChessApiError: start_fen is not a legal chess position (<Status.OPPOSITE_CHECK: 1024>)"
+    },
+    "missing_ids": []
+  }
+}

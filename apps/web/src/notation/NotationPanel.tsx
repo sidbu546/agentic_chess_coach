@@ -45,10 +45,10 @@ export function NotationPanel({ embedded = false }: { embedded?: boolean }) {
         <MoveTree />
       </ScrollArea>
       <Group className="move-controls" grow gap={4}>
-        <Control label="Start (↑)" onClick={start} disabled={atStart} icon={<IconChevronsLeft size={18} />} />
+        <Control label="Start (Home)" onClick={start} disabled={atStart} icon={<IconChevronsLeft size={18} />} />
         <Control label="Previous (←)" onClick={prev} disabled={atStart} icon={<IconChevronLeft size={18} />} />
         <Control label="Next (→)" onClick={next} disabled={atEnd} icon={<IconChevronRight size={18} />} />
-        <Control label="End (↓)" onClick={end} disabled={atEnd} icon={<IconChevronsRight size={18} />} />
+        <Control label="End (End)" onClick={end} disabled={atEnd} icon={<IconChevronsRight size={18} />} />
       </Group>
     </>
   );

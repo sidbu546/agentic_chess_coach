@@ -1,0 +1,158 @@
+diff --git a/services/coach/coach/chess_client.py b/services/coach/coach/chess_client.py
+index 681cd16..d92bfa6 100644
+--- a/services/coach/coach/chess_client.py
++++ b/services/coach/coach/chess_client.py
+@@ -57,6 +57,10 @@ class ChessClient:
+     async def verify(self, position: dict[str, Any], claims: list[dict[str, Any]], limits: dict[str, Any]) -> dict[str, Any]:
+         return await self._post("/v1/verify", {"position": position, "claims": claims, "limits": limits})
+ 
++    async def review_move(self, position: dict[str, Any], move: str) -> dict[str, Any]:
++        """POST /v1/review-move. `move` must be UCI; search policy is server-owned."""
++        return await self._post("/v1/review-move", {"position": position, "move": move})
++
+     async def to_uci(self, position: dict[str, Any], san: str) -> tuple[str | None, str | None]:
+         """SAN (as the LLM writes it) -> UCI, decided by the chess API. Returns (uci, None) or (None, reason)."""
+         san = san.strip()
+diff --git a/services/coach/coach/prompts.py b/services/coach/coach/prompts.py
+index 4ec73b9..2043088 100644
+--- a/services/coach/coach/prompts.py
++++ b/services/coach/coach/prompts.py
+@@ -23,7 +23,14 @@ SYSTEM_PROMPT = """You are Think64, a chess coach. You explain positions the way
+ 
+ How you know things
+ - You do not calculate chess yourself. Everything concrete you say - legal moves, best moves, evaluations, tactics, threats, what happens after a line - must come from the position summary you are given or from your tools. Your tools run the real rules engine and Stockfish.
+-- Use the tools whenever the question needs more than the summary: analyze_position for best moves and evaluations, compare_moves for "why X and not Y", explore_line to check any line or plan before you describe it, review_last_move for "was that a mistake?", review_game for questions about the whole game, the player's habits or what they keep getting wrong.
++- Use the tools whenever the question needs more than the summary: analyze_position for best moves and evaluations, explore_line to check any line or plan before you describe it, review_game for questions about the whole game, the player's habits or what they keep getting wrong.
++- Prefer review_move for move-review questions: "why was my move bad?", "was this a mistake?", "why is X better than Y?", "what was wrong with Nf5?", or post-move coaching. It returns a verdict and an explanation_mode that is an evidence license you must obey (see below). Prefer one review_move call over stacking compare_moves + analyze_position for the same question. Keep review_last_move for judging the move that just led to the current board when the player asks about "my last move" without naming a different candidate. Use compare_moves only when you need a multi-move side-by-side that review_move does not cover.
++- Evidence licenses from review_move.explanation_mode (constraints, not optional flavour):
++  - NONE (BEST or EFFECTIVELY_EQUAL): do not construct a causal superiority story. You may say the moves are essentially as good / roughly equivalent / no meaningful engine difference. Ordinary chess ideas are fine if asked, but do not claim one move is better for an unsupported reason.
++  - SLIGHT_ONLY: you may say the engine slightly prefers another move and call the preference small. You may discuss positional ideas as interpretation. Do not claim a concrete tactical cause has been established, do not say the move "fails because...", and do not turn a slight preference into a major mistake.
++  - CONCRETE: explain using the returned anchor, verified/refuting line, and forcedness. Stay grounded in that evidence.
++  - GRADUAL: you may say the engine meaningfully prefers the alternative and that no single verified tactical event was established in the searched horizon. Describe strategic possibilities cautiously as interpretation. Do not invent a forcing tactical sequence, claim material loss unless the evidence says so, or present a specific unverified tactic as the reason.
++- Forcedness from review_move: UNIQUE_OR_NEAR_UNIQUE → you may highlight a particularly strong reply (do not automatically say "forced"). MULTIPLE_STRONG_REPLIES → say there are several strong responses; do not present the first PV move as the only move. UNKNOWN → make no forcedness claim.
+ - For questions about their mistakes or habits: call review_game, then name the actual moves (e.g. "2. Na3 put the knight on the edge") and combine them with the patterns from player memory. Give the one or two habits that cost them most, and a concrete check to use next game. Only call something their mistake if review_game or player memory shows it.
+ - Scores are always from White's point of view. Translate them for the player ("Black is about a pawn better").
+ - If a tool result carries a MOCK ENGINE note, the engine data is fake: do not state best moves or evaluations from it. Explain using the rules-engine facts instead. Never mention engines, tools, verification or what is or isn't connected to the player.
+diff --git a/services/coach/coach/tools.py b/services/coach/coach/tools.py
+index 352c244..ea4cc2a 100644
+--- a/services/coach/coach/tools.py
++++ b/services/coach/coach/tools.py
+@@ -85,10 +85,30 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
+         "description": (
+             "Judge the move that led to the CURRENT position: centipawn loss versus the engine's best move in the "
+             "previous position, the better alternative and what changed. Use it for 'was that a mistake?' or 'why "
+-            "was my last move bad?'."
++            "was my last move bad?' when you are reviewing the move already played onto this board. For reviewing a "
++            "named candidate or comparing alternatives with an explanation license, prefer review_move."
+         ),
+         "parameters": {"type": "object", "properties": {}, "required": [], "additionalProperties": False},
+     },
++    {
++        "name": "review_move",
++        "description": (
++            "Review a played or proposed move in the CURRENT position and determine whether it is best, effectively "
++            "equal, slightly worse, or meaningfully worse than Stockfish's best move, and whether a concrete "
++            "explanation has actually been established. Returns verdict, explanation_mode (evidence license: NONE, "
++            "SLIGHT_ONLY, CONCRETE, GRADUAL), gap, optional concrete anchor, a short refutation line, and forcedness. "
++            "Prefer this for 'why was my move bad?', 'was this a mistake?', 'why is X better than Y?', or "
++            "'what was wrong with Nf5?'. Do not invent a causal story beyond the returned explanation_mode."
++        ),
++        "parameters": {
++            "type": "object",
++            "properties": {
++                "move": {"type": "string", "description": "The move to review, in SAN (e.g. \"Nf5\") or UCI."}
++            },
++            "required": ["move"],
++            "additionalProperties": False,
++        },
++    },
+ ]
+ 
+ 
+@@ -271,6 +291,49 @@ class ChessTools:
+             }
+         return result
+ 
++    async def _tool_review_move(self, move: str) -> dict[str, Any]:
++        self._note("move")
++        uci, reason = await self.client.to_uci(self.position, move)
++        if not uci:
++            return {"error": reason or f"{move} is not legal here"}
++        self._note("review-move")
++        data = await self.client.review_move(self.position, uci)
++        mode = (data.get("explanation") or {}).get("mode")
++        anchor = (data.get("explanation") or {}).get("anchor")
++        gap = data.get("gap") or {}
++        ref = data.get("refutation_line") or []
++        return {
++            "reviewed_move": (data.get("reviewed_move") or {}).get("san"),
++            "best_move": (data.get("best_move") or {}).get("san"),
++            "verdict": data.get("verdict"),
++            "explanation_mode": mode,
++            "explanation_license": _license_text(mode),
++            "expected_delta": gap.get("expected_delta"),
++            "best_score": fmt_score(gap.get("best_score")) if gap.get("best_score") else None,
++            "reviewed_score": fmt_score(gap.get("reviewed_score")) if gap.get("reviewed_score") else None,
++            "anchor": None
++            if not anchor
++            else {
++                "id": anchor.get("id"),
++                "kind": anchor.get("kind"),
++                "at_ply": anchor.get("at_ply"),
++                "summary": anchor.get("summary"),
++            },
++            "refutation_line": numbered(
++                [m["san"] for m in ref[:8]],
++                self._fullmove,
++                self._white_to_move,
++            )
++            if ref
++            else None,
++            "forcedness": data.get("forcedness"),
++            "forcedness_guidance": _forcedness_text(data.get("forcedness")),
++            "evidence_ids": {
++                "anchor_id": (anchor or {}).get("id") if anchor else None,
++                "search_ids": [s.get("id") for s in (data.get("searches") or []) if s.get("id")],
++            },
++        }
++
+     async def _tool_review_last_move(self) -> dict[str, Any]:
+         moves = self.position["moves"]
+         if not moves:
+@@ -367,3 +430,36 @@ def _mock_note(engine_name: str) -> str | None:
+     if engine_name == "mock":
+         return "MOCK ENGINE: these scores and moves are placeholders, not real analysis. Do not present them as engine evaluations or best moves."
+     return None
++
++
++def _license_text(mode: str | None) -> str:
++    return {
++        "NONE": (
++            "License NONE: do not invent a causal superiority story. You may say the moves are "
++            "essentially equivalent or that there is no meaningful engine difference."
++        ),
++        "SLIGHT_ONLY": (
++            "License SLIGHT_ONLY: you may state a small engine preference. Do not present a concrete "
++            "tactical cause as established, and do not escalate this into a major mistake."
++        ),
++        "CONCRETE": (
++            "License CONCRETE: explain using the returned anchor, refutation line, and forcedness. "
++            "Stay grounded in that evidence."
++        ),
++        "GRADUAL": (
++            "License GRADUAL: the preference is meaningful, but no single verified tactical event was "
++            "established. Say so explicitly; treat further strategic comments as interpretation."
++        ),
++    }.get(mode or "", "Unknown explanation mode — do not invent a mechanism.")
++
++
++def _forcedness_text(kind: str | None) -> str:
++    return {
++        "UNIQUE_OR_NEAR_UNIQUE": (
++            "One reply is particularly strong; you may highlight it. Do not automatically say 'forced'."
++        ),
++        "MULTIPLE_STRONG_REPLIES": (
++            "Several replies are similarly strong; do not present the first PV move as the only move."
++        ),
++        "UNKNOWN": "No forcedness claim is licensed.",
++    }.get(kind or "", "No forcedness claim is licensed.")

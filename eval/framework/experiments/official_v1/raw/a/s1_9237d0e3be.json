@@ -1,0 +1,54 @@
+{
+  "id": "s1_9237d0e3be",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Bxe3+.",
+  "position": {
+    "moves": [],
+    "start_fen": "r3k2r/1pp2p2/p1np4/2b3P1/2P1pN2/1P2P1Pb/PB1P1KBq/1R1Q1R2 b kq - 3 17"
+  },
+  "ground_truth": {
+    "contrast_uci": "c5e3",
+    "expected_san": "Bxg2",
+    "expected_uci": "h3g2",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h3g2",
+      "f4g2",
+      "c6b4"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 31638.5,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 259,
+    "cached_tokens": 0,
+    "output_tokens": 4637,
+    "reasoning_tokens": 4543,
+    "calls": 1,
+    "cost_usd": 0.002344
+  },
+  "error": null,
+  "answer": "17...Qxg2+! wins the bishop: the queen checks the king on f2, and ...Bh3 protects the queen on g2, so Kxg2 is illegal. The king must move, leaving Black a bishop up. By contrast, 17...Bxe3+? can simply be met by Kxe3\u2014the bishop on e3 is not protected.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

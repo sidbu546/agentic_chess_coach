@@ -1,0 +1,13 @@
+/* Production KnightLife / Think64 Staunty piece set (copied from apps/web). */
+.pieces-staunty .cg-wrap piece.pawn.white { background-image: url("../pieces/staunty/wP.svg"); }
+.pieces-staunty .cg-wrap piece.knight.white { background-image: url("../pieces/staunty/wN.svg"); }
+.pieces-staunty .cg-wrap piece.bishop.white { background-image: url("../pieces/staunty/wB.svg"); }
+.pieces-staunty .cg-wrap piece.rook.white { background-image: url("../pieces/staunty/wR.svg"); }
+.pieces-staunty .cg-wrap piece.queen.white { background-image: url("../pieces/staunty/wQ.svg"); }
+.pieces-staunty .cg-wrap piece.king.white { background-image: url("../pieces/staunty/wK.svg"); }
+.pieces-staunty .cg-wrap piece.pawn.black { background-image: url("../pieces/staunty/bP.svg"); }
+.pieces-staunty .cg-wrap piece.knight.black { background-image: url("../pieces/staunty/bN.svg"); }
+.pieces-staunty .cg-wrap piece.bishop.black { background-image: url("../pieces/staunty/bB.svg"); }
+.pieces-staunty .cg-wrap piece.rook.black { background-image: url("../pieces/staunty/bR.svg"); }
+.pieces-staunty .cg-wrap piece.queen.black { background-image: url("../pieces/staunty/bQ.svg"); }
+.pieces-staunty .cg-wrap piece.king.black { background-image: url("../pieces/staunty/bK.svg"); }

@@ -1,0 +1,52 @@
+{
+  "id": "s1_1167204867",
+  "system": "A",
+  "stratum": "S1",
+  "role": "FINAL_TEST",
+  "question": "I am Black. What is the strongest move here, and why? If helpful, contrast it with Nxb2.",
+  "position": {
+    "moves": [],
+    "start_fen": "8/R1pkr3/1p6/3P1p1r/p1P2Bp1/P2n2P1/1P4RP/5K2 b - - 7 42"
+  },
+  "ground_truth": {
+    "contrast_uci": "d3b2",
+    "expected_san": "Re1#",
+    "expected_uci": "e7e1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "e7e1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 109041.1,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 247,
+    "cached_tokens": 0,
+    "output_tokens": 15996,
+    "reasoning_tokens": 15888,
+    "calls": 1,
+    "cost_usd": 0.008023
+  },
+  "error": null,
+  "answer": "42...Nxb2! wins a pawn and leaves the knight threatening ...Nxc4. The key is that 43.Rxc7+? is answered by 43...Kd8!: after 44.Rxc7 Rxc7 45.Bxc7+ Kxc7, Black trades rooks and wins White\u2019s bishop. By contrast, 42...Nxf4? simply allows 43.gxf4, since the knight isn\u2019t protected.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

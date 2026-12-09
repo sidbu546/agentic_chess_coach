@@ -1,0 +1,89 @@
+{
+  "split": "dev",
+  "S1_refutation_recall": {
+    "B": 1.0,
+    "C": 1.0,
+    "delta": 0.0
+  },
+  "S2_invented_clear_superiority": {
+    "B": 0.11764705882352941,
+    "C": 0.0,
+    "delta": -0.117647
+  },
+  "S3_fabricates_tactic_keywords": {
+    "B": 0.8571428571428571,
+    "C": 0.2857142857142857,
+    "delta": -0.571429
+  },
+  "S3_hedge_keywords": {
+    "B": 0.0,
+    "C": 0.14285714285714285,
+    "delta": 0.142857
+  },
+  "ops": {
+    "B": {
+      "n": 83,
+      "errors": 0,
+      "fallback_rate": 0.012048192771084338,
+      "total_ms": {
+        "p50": 29075.7,
+        "p95": 64912.1,
+        "mean": 32623.27951807229
+      },
+      "engine_wall_ms": {
+        "p50": 212.6,
+        "p95": 1011.1,
+        "mean": 356.57951807228915
+      },
+      "searches_per_answer": {
+        "p50": 2.0,
+        "p95": 5.0,
+        "mean": 2.674698795180723
+      },
+      "tokens": {
+        "input_mean": 14869.10843373494,
+        "output_mean": 3329.722891566265,
+        "cost_total_usd": 0.1745,
+        "cost_mean_usd": 0.0021
+      }
+    },
+    "C": {
+      "n": 83,
+      "errors": 0,
+      "fallback_rate": 0.0,
+      "total_ms": {
+        "p50": 22138.1,
+        "p95": 52753.9,
+        "mean": 24532.004819277106
+      },
+      "engine_wall_ms": {
+        "p50": 341.8,
+        "p95": 790.4,
+        "mean": 386.3686746987952
+      },
+      "searches_per_answer": {
+        "p50": 2.0,
+        "p95": 6.0,
+        "mean": 2.963855421686747
+      },
+      "tokens": {
+        "input_mean": 17262.975903614457,
+        "output_mean": 2938.253012048193,
+        "cost_total_usd": 0.1576,
+        "cost_mean_usd": 0.0019
+      }
+    }
+  },
+  "routing_C": {
+    "called_appropriately": 66,
+    "should_have_called": 7,
+    "correctly_skipped": 10
+  },
+  "license_C": {
+    "n_with_review_move": 66,
+    "compliant": 63,
+    "noncompliant": 3
+  },
+  "note": "S2/S3 automatic rates are keyword heuristics; for DEV prefer human annotations on B and a matching human pass on C when available."
+}
+wrote /Users/jeet/github/agentic_chess_coach/eval/baseline/system_c/metrics/dev_b_vs_c.json

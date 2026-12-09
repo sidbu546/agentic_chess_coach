@@ -1,0 +1,55 @@
+{
+  "id": "s4_ft_endgame-king-opposition",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "How should White proceed in this king-and-pawn ending?",
+  "position": {
+    "moves": [],
+    "start_fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "opposition",
+          "king",
+          "pawn"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "intermediate",
+  "total_ms": 44728.0,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 218,
+    "cached_tokens": 0,
+    "output_tokens": 7020,
+    "reasoning_tokens": 6919,
+    "calls": 1,
+    "cost_usd": 0.003532
+  },
+  "error": null,
+  "answer": "White cannot force a win: Black\u2019s king is already blockading the pawn. White can sidestep to free it with 1.Kd3 (or 1.Kf3), but Black holds with 1...Kd5, keeping the opposition; after 2.e3, Black can continue to guard the promotion route. Don\u2019t push the pawn into the king\u2019s control\u2014this is a draw with accurate defense.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

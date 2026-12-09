@@ -1,0 +1,245 @@
+{
+  "id": "s2_d4b3d6544b",
+  "system": "B",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am White. Between d4 and a3, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r2q1b1r/1pp1kppp/p2p1n2/n2Bp3/N3P1bP/5N2/PPPP1PPR/R1BQK3 w Q - 8 11"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "d4",
+    "move_a_uci": "d2d4",
+    "move_b_san": "a3",
+    "move_b_uci": "a2a3",
+    "ref_cp": [
+      -68,
+      -73
+    ],
+    "ref_gap_expected": 0.00453,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 31703.5,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 5.03
+    },
+    {
+      "kind": "analyze",
+      "ms": 542.76,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 707339,
+      "engine_time_ms": 538,
+      "best_uci": "a2a3"
+    },
+    {
+      "kind": "compare",
+      "ms": 983.37,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 4.2
+    },
+    {
+      "kind": "move",
+      "ms": 6.48
+    },
+    {
+      "kind": "move",
+      "ms": 2.26
+    },
+    {
+      "kind": "move",
+      "ms": 2.73
+    },
+    {
+      "kind": "move",
+      "ms": 2.64
+    },
+    {
+      "kind": "move",
+      "ms": 2.36
+    },
+    {
+      "kind": "move",
+      "ms": 2.3
+    },
+    {
+      "kind": "position",
+      "ms": 2.9
+    },
+    {
+      "kind": "move",
+      "ms": 2.78
+    },
+    {
+      "kind": "position",
+      "ms": 3.8
+    },
+    {
+      "kind": "analyze",
+      "ms": 213.6,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 286737,
+      "engine_time_ms": 210,
+      "best_uci": "e7e8"
+    },
+    {
+      "kind": "analyze",
+      "ms": 416.9,
+      "limits": {
+        "depth": 14,
+        "multipv": 2
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 14,
+      "nodes": 285986,
+      "engine_time_ms": 208,
+      "best_uci": "b7b5"
+    },
+    {
+      "kind": "move",
+      "ms": 2.3
+    },
+    {
+      "kind": "move",
+      "ms": 2.11
+    },
+    {
+      "kind": "move",
+      "ms": 1.63
+    },
+    {
+      "kind": "verify",
+      "ms": 255.82,
+      "n_claims": 2
+    },
+    {
+      "kind": "verify",
+      "ms": 1.37,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 4,
+  "engine_wall_ms": 2156.6,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "I\u2019d lean 11. d4 for the direct central challenge: it attacks Black\u2019s e5-pawn. 11. a3 is also sound, but is a quieter queenside option that prepares b4 against the knight on a5. The difference is small\u2014choose d4 for central play, or a3 if you prefer that queenside plan.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves",
+    "explore_line",
+    "explore_line"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "11. d4 is my slight preference.",
+      "checked": "d4 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best -75 cp, d2d4 -75 cp (mover's view)"
+      }
+    },
+    {
+      "text": "11. a3 is legal.",
+      "checked": "a3 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "a2a3 is legal"
+      }
+    },
+    {
+      "text": "After 11. d4, the pawn on d4 attacks e5.",
+      "checked": "after d4: the piece on d4 attacks e5",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "d4 attacks e5"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "11. d4 is my slight preference.",
+      "sans": [
+        "d4"
+      ],
+      "ucis": [
+        "d2d4"
+      ]
+    },
+    {
+      "title": "11. a3 is legal.",
+      "sans": [
+        "a3"
+      ],
+      "ucis": [
+        "a2a3"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11944,
+    "cached_tokens": 8933,
+    "output_tokens": 4451,
+    "reasoning_tokens": 3934,
+    "llm_calls": 3,
+    "cost_usd": 0.002616
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 2457.3,
+  "approx_model_ms": 29246.2
+}

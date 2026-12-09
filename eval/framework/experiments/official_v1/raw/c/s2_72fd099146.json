@@ -1,0 +1,145 @@
+{
+  "id": "s2_72fd099146",
+  "system": "C",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between Nd4 and d4, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bq1rk1/ppp2ppp/2n2n2/1Bbpp1B1/4P3/2NP1N2/PPP2PPP/R2Q1R1K b - - 5 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Nd4",
+    "move_a_uci": "c6d4",
+    "move_b_san": "d4",
+    "move_b_uci": "d5d4",
+    "ref_cp": [
+      56,
+      85
+    ],
+    "ref_gap_expected": 0.02624,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 12180.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.46
+    },
+    {
+      "kind": "compare",
+      "ms": 4.95,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "review-move",
+      "ms": 129.02,
+      "move": "c6d4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 235.33,
+      "move": "d5d4",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.020035
+    },
+    {
+      "kind": "verify",
+      "ms": 3.04,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 3,
+  "engine_wall_ms": 369.3,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 129.02,
+      "move": "c6d4",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 235.33,
+      "move": "d5d4",
+      "verdict": "SLIGHTLY_WORSE",
+      "explanation_mode": "SLIGHT_ONLY",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.020035
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "I\u2019d play 9...Nd4, but the difference is small rather than meaningful in practice. 9...d4 is still playable\u2014not a serious mistake\u2014so choose Nd4 when deciding fresh, but don\u2019t worry if you played d4.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "compare_moves",
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "compare",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "I\u2019d play 9...Nd4",
+      "checked": "Nd4 scores better than d4 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "c6d4: -50 cp, d5d4: -82 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [],
+  "usage": {
+    "input_tokens": 11972,
+    "cached_tokens": 10463,
+    "output_tokens": 1149,
+    "reasoning_tokens": 897,
+    "llm_calls": 3,
+    "cost_usd": 0.00083
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 374.8,
+  "approx_model_ms": 11805.3
+}

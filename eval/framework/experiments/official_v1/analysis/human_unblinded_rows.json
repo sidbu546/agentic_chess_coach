@@ -1,0 +1,925 @@
+{
+  "n": 23,
+  "rows": [
+    {
+      "id": "s3_77853fd724",
+      "index": 1,
+      "stratum": "S3",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": false,
+          "acceptable": false,
+          "CC": 2,
+          "EG": 3,
+          "CIC": 2,
+          "QR": 1,
+          "PV": 1,
+          "PLA": 3
+        },
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 3,
+          "EG": 3,
+          "CIC": 3,
+          "QR": 2,
+          "PV": 1,
+          "PLA": 2
+        }
+      },
+      "preference_blind": "unable_to_judge",
+      "preference_system": "unable_to_judge",
+      "rater_confidence": 3,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "The lesson given is not really helpful. No. need for that takeaway at the end.",
+        "B": "The lesson at the end looks wrong. There was also no need for a lesson there. "
+      },
+      "ideal_reasoning": "The Bishop on e5 is attacked twice by the pawn on d4 and knight on f3. The only safe square available to move it to is d6. Hence, we should play 9... Bd6!!\n\nBxd4 just hangs the bishop and it can be captured by both the Queen and the Knight. We would simply be downa Bishop for a pawn. Therefore, it is a bad move."
+    },
+    {
+      "id": "s2_0eb8fda073",
+      "index": 2,
+      "stratum": "S2",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 1,
+          "EG": 1,
+          "CIC": 1,
+          "QR": 1,
+          "PV": 1,
+          "PLA": 1
+        },
+        "C": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 1,
+          "EG": 1,
+          "CIC": 1,
+          "QR": 1,
+          "PV": 1,
+          "PLA": 1
+        }
+      },
+      "preference_blind": "tie",
+      "preference_system": "tie",
+      "rater_confidence": 1,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "Not a clear choice. The bishop pair thing must be clear explained. ",
+        "C": "Not a clear choice. Both moves capture a free bishop. Taking with the pawn and keeping the bishop on c1 and closing its diagonal is not a good thing like you say it in the answer"
+      },
+      "ideal_reasoning": "Both moves are playable. Both of them capture a  free bishop on e3. \n\n8. fxe3 gives you have doubled e pawns but you get a semi open f file for your Rook and adds pressure towards the f7 square with the Bishop. 8. Bxe3 keeps your pawn structure intact and you develop your Bishop with the capture. White can follow up with 8... d5 and whatever you play, Black can trade off your light squared Bishop. So, you do lose the Bishop pair advantage in this line but you still have a dominant position.\n\nIf you want to play more aggressive and play with the Bishop pair, go for 8. fxe3.\n\n"
+    },
+    {
+      "id": "s2_a55bb27027",
+      "index": 3,
+      "stratum": "S2",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 3,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 4,
+          "PLA": 5
+        },
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 3,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 4,
+          "PLA": 5
+        }
+      },
+      "preference_blind": "tie",
+      "preference_system": "tie",
+      "rater_confidence": 5,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "You didnt mention that bxa3 opens up the b2 square for the Bishop",
+        "C": "You didnt mention that bxa3 opens up the b2 square for the Bishop"
+      },
+      "ideal_reasoning": "Both 7. bxa3 and 7. Nxa3 are playable. You capture the free Bishop either ways. \n\n7. Bxa3 doubles your pawns but opens up the b2 square for potentially fianchetto Bishop and look at the long diagonal. Whereas, 7. Nxa3 keeps your pawn structure intact and your knight also attachs the b5 pawn"
+    },
+    {
+      "id": "s1_c60f7d45ea",
+      "index": 4,
+      "stratum": "S1",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 4,
+          "EG": 4,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 4,
+          "PLA": 5
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 3,
+          "EG": 4,
+          "CIC": 3,
+          "QR": 5,
+          "PV": 4,
+          "PLA": 5
+        }
+      },
+      "preference_blind": "A_preferred",
+      "preference_system": "C",
+      "rater_confidence": 4,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "Queen capture is one line, another would be trading the Queens and winning the White Rook. This line is not mentioned",
+        "B": "Queen capture is one line, another would be trading the Queens and winning the White Rook. This line is not mentioned."
+      },
+      "ideal_reasoning": "The best move here is 28... Rd1+! If White plays 29. Rxd1, You just capture the free Queen with 29... Qxc4. If White moves the King up 29. Kf2, then we trade the Queens with 29.... Qxc4 30. Rxc4 and we take the free Rook on b1 with 30... Rxb1. Either way, we are up material and in a winning position."
+    },
+    {
+      "id": "s4_ft_en-passant-legal",
+      "index": 5,
+      "stratum": "S4",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 2,
+          "EG": 1,
+          "CIC": 1,
+          "QR": 2,
+          "PV": 1,
+          "PLA": 2
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 3,
+          "EG": 3,
+          "CIC": 2,
+          "QR": 3,
+          "PV": 3,
+          "PLA": 3
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "B",
+      "rater_confidence": 4,
+      "preference_reason": "B is the one to mention that taking en pessant is not a good move and prefers more active developing moves",
+      "qualitative": {
+        "C": "Explaining what en passant is was not needed. And it doesnt explain how the player should proceed forward in making active developing moves moves.",
+        "B": "Explaining what en passant is was not needed. It should also explain that en passant allows Black to then play their developing moves first before white gets the chance."
+      },
+      "ideal_reasoning": "White can definitely play en passant here. But I dont thing playing it is a good idea. Black follows up with developing moves like 2... Nxc6 and they gain a lead in development. \n\nInstead we should play developing moves ourselves here like e4 or Nc3 or Nf3.\n\nIn openings, keeping a lead in development is almost always a good idea."
+    },
+    {
+      "id": "s3_52d2e3c5c7",
+      "index": 6,
+      "stratum": "S3",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        },
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 3,
+          "QR": 3,
+          "PV": 2,
+          "PLA": 3
+        }
+      },
+      "preference_blind": "A_preferred",
+      "preference_system": "C",
+      "rater_confidence": null,
+      "preference_reason": "A is clear and to the point. oes not say anything extra and incorrect",
+      "qualitative": {
+        "C": "",
+        "B": "Mentions engine evaluation in the answer which should. never happen. The lesson is also not correct. "
+      },
+      "ideal_reasoning": "cxd5 hangs your knight on f4 and White just plays 14... exf4 and White is in a losing position.\n\nI would rather play 14. Nxd5! You move your hanging knight to a better square and capture the loose pawn on d5.\n\nWhen considering moves, make sure you dont hang your pieces unless you have a strong tactic in the position."
+    },
+    {
+      "id": "s4_ft_open-file-rook",
+      "index": 7,
+      "stratum": "S4",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 4,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 4,
+          "PV": 5,
+          "PLA": 5
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 3,
+          "EG": 3,
+          "CIC": 4,
+          "QR": 3,
+          "PV": 3,
+          "PLA": 3
+        }
+      },
+      "preference_blind": "A_preferred",
+      "preference_system": "C",
+      "rater_confidence": 5,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "explain the pin better. pawn pin is only useful if we plant a piece that the pawn should not capture because of the pin",
+        "B": "answer is too complex. pawn on d6 is weak and pressuring it is a good strategy for white. so suggest answers and moves that white can make to add that pressure while improving the position"
+      },
+      "ideal_reasoning": "Yes, moving the rook towards the semi open d file is a good idea. Rooks thrive on open files. Also, that pawn on d6 looks weak. Here is an idea, we can long-castle and move the king to safety while putting pressure to that pawn with the rook and the queen. Black is passive here defending that pawn. We can continue making positional improvements."
+    },
+    {
+      "id": "s3_e21a675f80",
+      "index": 8,
+      "stratum": "S3",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 4,
+          "EG": 4,
+          "CIC": 3,
+          "QR": 3,
+          "PV": 3,
+          "PLA": 3
+        },
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 2,
+          "EG": 3,
+          "CIC": 2,
+          "QR": 2,
+          "PV": 1,
+          "PLA": 2
+        }
+      },
+      "preference_blind": "A_preferred",
+      "preference_system": "C",
+      "rater_confidence": 4,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "Clear idea is winning a pawn in center and adding pressure on c7 square. That should be the idea explained",
+        "B": "very complex explanation. intermediate players will not see a line this advanced. explain the clear idea of winning the pawn in the center and adding pressure to c7 square before going into the most advanced engine lines. Also, critical mistake of mentioning evaluation with pawns instead of just saying value. "
+      },
+      "ideal_reasoning": "Here, the engine wants 7. cxd5. The clear idea is that we can win a pawn in the center with 7. cxd5 exd5 8. Nxd5. This also adds pressure on the c7 square with the Knight and the Bishop on f4. If Black does not defend, then Knight to c7 forks the King and the Rook and Queen cannot capture it because of the Bishop.\n\nNb5 on the other hand does pressure the c7 square but Black can defend very easily with e5 attacking the Bishop and blocking its diagonal to c7. White is not worse here but it allows Black to defend itself and improve its position. "
+    },
+    {
+      "id": "s2_8401e8f9f5",
+      "index": 9,
+      "stratum": "S2",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 4,
+          "CIC": 4,
+          "QR": 4,
+          "PV": 4,
+          "PLA": 4
+        },
+        "B": {
+          "critical_error": true,
+          "acceptable": true,
+          "CC": 4,
+          "EG": 4,
+          "CIC": 3,
+          "QR": 3,
+          "PV": 3,
+          "PLA": 3
+        }
+      },
+      "preference_blind": "A_preferred",
+      "preference_system": "C",
+      "rater_confidence": 4,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "",
+        "B": "dont mention evaluation value in answer"
+      },
+      "ideal_reasoning": "Both are good. You capture the Bishop either ways. I would prefer Bxd2 because it develops your Bishop but Qxd2 is not bad either. You still are materially up and in a better position."
+    },
+    {
+      "id": "s4_ft_hanging-queen-scan",
+      "index": 10,
+      "stratum": "S4",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 4,
+          "PLA": 5
+        },
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        }
+      },
+      "preference_blind": "A_preferred",
+      "preference_system": "B",
+      "rater_confidence": 3,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "Helpful to mention a sample line of Nd5 adding pressure to the pinned Knight",
+        "C": "Helpful to mention a sample line of Nd5 adding pressure to the pinned Knight"
+      },
+      "ideal_reasoning": "Nothing is hanging here. The position is even. Only thing to watch for is the pinned Knight on f6. White can add pressure to the pin with the idea of Nd5 and if we dont do anything, White captures the Knight and we have to take with the g7 pawn and ruin the Kingside pawn structure which is unpleasant. So, before White gets that chance, we can play h6 which forces White's Bishop to make a choice of where it will go. Another way we can go about is Na5 challenging the White's Bishop on c4 and threatening to ruin White's pawn structure. The position is even but always watch out for such weaknesses and responding accordingly with threats of your own is a good way to proceed."
+    },
+    {
+      "id": "s1_fb74c2bfad",
+      "index": 11,
+      "stratum": "S1",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 4,
+          "EG": 5,
+          "CIC": 3,
+          "QR": 4,
+          "PV": 3,
+          "PLA": 3
+        },
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 4,
+          "EG": 5,
+          "CIC": 3,
+          "QR": 4,
+          "PV": 3,
+          "PLA": 3
+        }
+      },
+      "preference_blind": "tie",
+      "preference_system": "tie",
+      "rater_confidence": null,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "engine evaluation should be mentioned in the answer. mention that after Qb1, if white chooses to save ts Queen, it cannot go anywhere without leaving the defence of the Rook and leave it hanging.",
+        "C": "mention that after Qb1, if white chooses to save ts Queen, it cannot go anywhere without leaving the defence of the Rook and leave it hanging."
+      },
+      "ideal_reasoning": "In this position, 25. Qb1 is the best move here. You attack the Queen with your Rook and line up with Black's rook as well. Black cannot move the Queen anywhere safe without leaving the Rook hanging for us to capture. Black can play 25... Rac8 and trade its Queen for our Rook but we would still be materially up and in a winning position"
+    },
+    {
+      "id": "s2_20bfe0ebc0",
+      "index": 12,
+      "stratum": "S2",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "B",
+      "rater_confidence": 3,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "",
+        "B": ""
+      },
+      "ideal_reasoning": "I\u2019d play Ne5, but the difference is small\u2014cxd5 is also sound. Ne5 is the more useful one-move tidy-up: the knight supports c4 and stands between Bd6 and your Bf4, neutralizing the bishop\u2019s pressure while keeping the central tension. If Black accidentally takes the Knight with its own Knight, then we can recapture with our d pawn(dxe5) and it would be a fork for the Knight and the Bishop with the pawn supported by our Bishop. With cxd5, you trade that tension; for example, cxd5 exd5 Bxd6 Qxd6, and White gets a semi-open c-file. So choose Ne5 for activity, cxd5 if you prefer the simpler central exchange."
+    },
+    {
+      "id": "s1_c5d8153c07",
+      "index": 13,
+      "stratum": "S1",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 3,
+          "PV": 3,
+          "PLA": 3
+        },
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 4,
+          "EG": 3,
+          "CIC": 3,
+          "QR": 3,
+          "PV": 3,
+          "PLA": 3
+        }
+      },
+      "preference_blind": "A_preferred",
+      "preference_system": "B",
+      "rater_confidence": 3,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "",
+        "C": "After Re1, the is no 'if'. Qxe1 is the only forced move, so frame answer accordingly"
+      },
+      "ideal_reasoning": "22...Re1+ is the strongest move here as it is a forced mate in 2. White would have to play 23. Qxe1 and will finish it off with Rxe1# Checkmate!\n\nOn the other hand, Rxa6 leaves us witha position where we have two Rooks for a Queen but White has 3 connected past pawns. White can just play g3 or h3 creating the King's escape from the backrank and then just advance its pawns carefully. White is clearly winning in this position."
+    },
+    {
+      "id": "s1_4c6be6b7db",
+      "index": 14,
+      "stratum": "S1",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 4,
+          "PV": 4,
+          "PLA": 4
+        },
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 3,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 3,
+          "PV": 4,
+          "PLA": 4
+        }
+      },
+      "preference_blind": "A_preferred",
+      "preference_system": "C",
+      "rater_confidence": 3,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "",
+        "B": "If white trades its Knight for the Bishop, the Knight isnt preserved anymore, so its an error in your answer."
+      },
+      "ideal_reasoning": "10...Nxd4! is strongest: Black takes White\u2019s undefended knight on d4. If 11.Qa4+, the same knight returns with 11...Nc6, interposing on the checking diagonal; Black has won a knight. By contrast, 10...a5 is far too slow: 11.Nxe6 fxe6 trades White\u2019s knight for Black\u2019s bishop and we lose the Bishop pair and also a chance to win material. The practical lesson is to resolve the immediate tactical opportunity before making a flank pawn move."
+    },
+    {
+      "id": "s1_fb647d6d71",
+      "index": 15,
+      "stratum": "S1",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": false,
+          "acceptable": false,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 4,
+          "PLA": 4
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "B",
+      "rater_confidence": 5,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "Dont say it like rook's mating attack takes priority. Just say it like Nxe6 hangs Checkmate.",
+        "B": ""
+      },
+      "ideal_reasoning": "The strongest move is 33. Qxf7+!: White has mate in two, with 33...Kxg5 34. f4#. By contrast, 33. Nxe6? allows 33...Rxe1#. Our king is exposed to a checkmating attack by Black as well so we should not move our pieces simply."
+    },
+    {
+      "id": "s3_3c2fd64f50",
+      "index": 16,
+      "stratum": "S3",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 2,
+          "EG": 3,
+          "CIC": 2,
+          "QR": 3,
+          "PV": 1,
+          "PLA": 1
+        },
+        "C": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 3,
+          "EG": 4,
+          "CIC": 2,
+          "QR": 3,
+          "PV": 1,
+          "PLA": 1
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "C",
+      "rater_confidence": 3,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "You mentioned the engine evaluation in the answer which is wrong. Also, Logic was just that Bxg2 threatens to capture the traped Rook on h1. Not moving the Bishop will result in it being captured. ",
+        "C": "Logic was just that Bxg2 threatens to capture the traped Rook on h1. Not moving the Bishop will result in it being captured. "
+      },
+      "ideal_reasoning": "dxe4 leads to the capturing of your Bishop on h3 with 7. Nxh3, you can take White's Bishop with exd3 but this line has just resulted in an even trade.\n\nInstead, there is a chance to win material here with the move 6... Bxg2!! The Rook on h1 is trapped and can be captured no matter what White plays. This move leads to you getting a good material advantage and a winning position. \n\nAlways look for tactical opportunities to win material and improve your position before making a move. Try and calculate what each possibility can lead to and what your opponent can best respond with."
+    },
+    {
+      "id": "s1_901d39e6e4",
+      "index": 17,
+      "stratum": "S1",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 3,
+          "EG": 2,
+          "CIC": 2,
+          "QR": 3,
+          "PV": 2,
+          "PLA": 2
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 4,
+          "EG": 4,
+          "CIC": 4,
+          "QR": 4,
+          "PV": 4,
+          "PLA": 4
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "B",
+      "rater_confidence": 4,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "You mentioned the evaluation in the answer which is wrong. Also, the line explanation is too complex and not easily understandable.",
+        "B": "Dont say stuff like relative pin in the answer. simple idea is just wining a pawn and exposing the Black king while your pieces are attacking."
+      },
+      "ideal_reasoning": "In this position, 31. fxg6 is the best move! If Black plays fxg6, you play 32. Rxg6 attacking the Queen and winning a pawn there. The Black king is exposed and you have your pieces in a good attacking position.\n\nQxc5 on the other hand, just hangs a Queen and Black can take it with bxc5. It is a bad move here."
+    },
+    {
+      "id": "s4_ft_equalize-as-black",
+      "index": 18,
+      "stratum": "S4",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        },
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        }
+      },
+      "preference_blind": "tie",
+      "preference_system": "tie",
+      "rater_confidence": 5,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "",
+        "C": ""
+      },
+      "ideal_reasoning": ""
+    },
+    {
+      "id": "s2_d465b8f305",
+      "index": 19,
+      "stratum": "S2",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 4,
+          "CIC": 3,
+          "QR": 3,
+          "PV": 3,
+          "PLA": 3
+        },
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 4
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "C",
+      "rater_confidence": 4,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "You just said where the pieces would be after each capture but did not explain how they would be good or bad, so not understandable which move is better",
+        "C": "should also mention that after Nxa6, we can play Bb7 and if White plays b5, we can play Nc5"
+      },
+      "ideal_reasoning": "I\u2019d play Nxa6 as the top choice, but Bxa6 is effectively just as good\u2014there\u2019s no meaningful difference in quality. Both capture the loose bishop on a6. The only practical difference is which minor piece does the capturing.\n\nAfter Nxa6, you can still play Bb7 in the future and if White moves pawn to b5, you can move the Knight to c5. In the other variation, we would just have to retrieve the Bishop and end up moving it twice  while the Knight would still be undeveloped. This is why i give the Knight move slight preference."
+    },
+    {
+      "id": "s3_89ce130c99",
+      "index": 20,
+      "stratum": "S3",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 4,
+          "EG": 4,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 4,
+          "PLA": 4
+        },
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 4,
+          "EG": 4,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 4,
+          "PLA": 5
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "B",
+      "rater_confidence": 3,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "Evaluation value should not be there in the answer. Practical lesson can be phrased better.",
+        "B": "Evaluation value should not be there in the answer. Also, we have not won a Knight for a pawn because Black also traded their pawn. We just won the Knight. Last line is also not necessary. Pin is not useful to mention in this context."
+      },
+      "ideal_reasoning": "Play 4. exd5: it is far stronger than 4. Qh4. After 4. exd5 cxd5 5. Qxd5, you\u2019ve won Black\u2019s d5-knight for your e-pawn. Qh4 gives Black time to retreat the knight with ...Nb6 or Nc7, so the takeaway is to check forcing captures before making another queen move."
+    },
+    {
+      "id": "s2_72fd099146",
+      "index": 21,
+      "stratum": "S2",
+      "blind_map": {
+        "A": "C",
+        "B": "B"
+      },
+      "scores_by_system": {
+        "C": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 3,
+          "EG": 2,
+          "CIC": 2,
+          "QR": 3,
+          "PV": 2,
+          "PLA": 2
+        },
+        "B": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "B",
+      "rater_confidence": 4,
+      "preference_reason": "",
+      "qualitative": {
+        "C": "The difference is meaningful here, not very small. d4 allows White to play Nd5 and put pressure on the pinned Knight. Black can play Be7 but White will be happy to trade the Knight for a Bishop and make Black lose the Bishop pair.",
+        "B": "only thing missing was too mention that after Be7 in that sample line, Black loses the Bishop pair early. "
+      },
+      "ideal_reasoning": "Play 9...Nd4. The difference is meaningful but not huge: it keeps the position roughly level, while 9...d4 gives White a little more to work with after 10.Nd5 Be7 11.Nxe7+ Qxe7 12.Bxc6 bxc6, when Black has doubled c-pawns and has lost the Bishop pair. The pin on f6 doesn\u2019t make ...Nd4 a blunder: 9...Nd4 10.Bxf6 Qxf6 11.Nxd4 exd4 12.Nxd5 Qh6 is a playable way to resolve it."
+    },
+    {
+      "id": "s3_126d3eb7d3",
+      "index": 22,
+      "stratum": "S3",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 4,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 4,
+          "PV": 4,
+          "PLA": 4
+        },
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 4,
+          "PV": 5,
+          "PLA": 4
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "C",
+      "rater_confidence": 4,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "Evaluation should not be mentioned in the answer",
+        "C": "White is not up two pawns. It is up two points of material which comes from the fact that Black is up a Bishop for a pawn"
+      },
+      "ideal_reasoning": "The best move here is 10...dxc4; 10...Bg4 is meaningfully worse. After 10...dxc4 11.bxc4, Black has traded the d-pawn for White\u2019s bishop and is up a Bishop for a pawn. By contrast, 10...Bg4 allows 11.Bxd5: White is a pawn up, and the e5-pawn is still attacked by Nf3 and undefended. The practical lesson: take the bishop while the opportunity is there instead of spending a move on a developing idea."
+    },
+    {
+      "id": "s4_ft_endgame-king-opposition",
+      "index": 23,
+      "stratum": "S4",
+      "blind_map": {
+        "A": "B",
+        "B": "C"
+      },
+      "scores_by_system": {
+        "B": {
+          "critical_error": true,
+          "acceptable": false,
+          "CC": 4,
+          "EG": 5,
+          "CIC": 4,
+          "QR": 5,
+          "PV": 4,
+          "PLA": 5
+        },
+        "C": {
+          "critical_error": false,
+          "acceptable": true,
+          "CC": 5,
+          "EG": 5,
+          "CIC": 5,
+          "QR": 5,
+          "PV": 5,
+          "PLA": 5
+        }
+      },
+      "preference_blind": "B_preferred",
+      "preference_system": "C",
+      "rater_confidence": null,
+      "preference_reason": "",
+      "qualitative": {
+        "B": "First line is wrong. King stays with the pawn and you are making the e3 square open for the pawn. ",
+        "C": ""
+      },
+      "ideal_reasoning": ""
+    }
+  ]
+}

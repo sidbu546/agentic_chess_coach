@@ -1,0 +1,160 @@
+{
+  "id": "s2_5d2de9d25b",
+  "system": "B",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between b6 and Ke8, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbk1b1r/qppn1ppp/p3p3/2Pp4/NP1P4/P7/4PPPP/R1BQKBNR b KQ - 0 10"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "b6",
+    "move_a_uci": "b7b6",
+    "move_b_san": "Ke8",
+    "move_b_uci": "d8e8",
+    "ref_cp": [
+      163,
+      170
+    ],
+    "ref_gap_expected": 0.00587,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 12451.3,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 4.77
+    },
+    {
+      "kind": "analyze",
+      "ms": 504.47,
+      "limits": {
+        "depth": 16,
+        "multipv": 3
+      },
+      "engine": {
+        "name": "Stockfish",
+        "version": "17.1"
+      },
+      "depth": 16,
+      "nodes": 632583,
+      "engine_time_ms": 498,
+      "best_uci": "f8e7"
+    },
+    {
+      "kind": "compare",
+      "ms": 803.95,
+      "limits": {
+        "depth": 16
+      },
+      "n_moves": 2
+    },
+    {
+      "kind": "move",
+      "ms": 6.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.81
+    },
+    {
+      "kind": "move",
+      "ms": 2.38
+    },
+    {
+      "kind": "move",
+      "ms": 2.13
+    },
+    {
+      "kind": "verify",
+      "ms": 2.15,
+      "n_claims": 1
+    },
+    {
+      "kind": "verify",
+      "ms": 1.92,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 1308.4,
+  "review_move_calls": 0,
+  "review_move_events": [],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": false,
+    "verifier": true,
+    "explanation_licenses": false
+  },
+  "answer": "I\u2019d choose 10...b6: it immediately attacks the advanced c5-pawn. 10...Ke8 is also playable, but it\u2019s a quiet king move that doesn\u2019t put the same immediate pressure on White. The difference is small, not a tactical verdict; you can still play ...Ke8 next: 10...b6 11.Nf3 Ke8.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "analyze_position",
+    "compare_moves"
+  ],
+  "tools_used": [
+    "position",
+    "analyze",
+    "move",
+    "compare",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "10...b6 11.Nf3 Ke8 is a legal continuation.",
+      "checked": "the moves b6 Nf3 Ke8 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "all 3 moves are legal"
+      }
+    },
+    {
+      "text": "After 10...b6, the black pawn on b6 attacks the white pawn on c5.",
+      "checked": "after b6: the piece on b6 attacks c5",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "b6 attacks c5"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "10...b6 11.Nf3 Ke8 is a legal continuation.",
+      "sans": [
+        "b6",
+        "Nf3",
+        "Ke8"
+      ],
+      "ucis": [
+        "b7b6",
+        "g1f3",
+        "d8e8"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 6342,
+    "cached_tokens": 5252,
+    "output_tokens": 1432,
+    "reasoning_tokens": 1034,
+    "llm_calls": 2,
+    "cost_usd": 0.000878
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 1330.6,
+  "approx_model_ms": 11120.8
+}

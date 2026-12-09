@@ -1,0 +1,250 @@
+{
+  "id": "s1_2d98cbf387",
+  "stratum": "S1",
+  "split": "dev",
+  "question": "I am White. What is the strongest move here, and why? If helpful, contrast it with Kg2.",
+  "position": {
+    "moves": [],
+    "start_fen": "4k3/4Pq1p/6p1/rr1p2Q1/2p3P1/6nP/PP6/4RR1K w - - 1 32"
+  },
+  "ground_truth": {
+    "contrast_uci": "h1g2",
+    "expected_san": "Kg1",
+    "expected_uci": "h1g1",
+    "kind": "tactical_best_move",
+    "method": "lichess_puzzle_only_move",
+    "solution_line_uci": [
+      "h1g1",
+      "f7f1",
+      "e1f1"
+    ]
+  },
+  "level": "intermediate",
+  "total_ms": 46991.4,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.37
+    },
+    {
+      "kind": "review-move",
+      "ms": 103.38,
+      "move": "h1g1",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 221.61,
+      "move": "h1g2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.665294
+    },
+    {
+      "kind": "move",
+      "ms": 2.4
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.61
+    },
+    {
+      "kind": "move",
+      "ms": 2.08
+    },
+    {
+      "kind": "move",
+      "ms": 1.91
+    },
+    {
+      "kind": "move",
+      "ms": 1.73
+    },
+    {
+      "kind": "move",
+      "ms": 1.58
+    },
+    {
+      "kind": "move",
+      "ms": 1.67
+    },
+    {
+      "kind": "move",
+      "ms": 1.82
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "move",
+      "ms": 1.33
+    },
+    {
+      "kind": "move",
+      "ms": 1.42
+    },
+    {
+      "kind": "move",
+      "ms": 1.37
+    },
+    {
+      "kind": "move",
+      "ms": 1.54
+    },
+    {
+      "kind": "move",
+      "ms": 1.49
+    },
+    {
+      "kind": "verify",
+      "ms": 176.09,
+      "n_claims": 3
+    },
+    {
+      "kind": "verify",
+      "ms": 1.58,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 325.0,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 103.38,
+      "move": "h1g1",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 221.61,
+      "move": "h1g2",
+      "verdict": "MEANINGFULLY_WORSE",
+      "explanation_mode": "CONCRETE",
+      "forcedness": "UNIQUE_OR_NEAR_UNIQUE",
+      "anchor_kind": "MATERIAL_LOSS",
+      "n_searches": 4,
+      "expected_delta": 0.665294
+    }
+  ],
+  "error": null,
+  "answer": "Kg1 is the strongest move. If 32.Kg2, Black has the concrete check 32...Rxb2+; after 33.Kg1 Nxf1 34.Rxf1 Qxe7, Black has taken the b-pawn and exchanged the knight for your rook. Kg1 avoids giving Black that check-tempo.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Kg1 is the strongest move.",
+      "checked": "Kg1 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 452 cp, h1g1 452 cp (mover's view)"
+      }
+    },
+    {
+      "text": "Kg1 is preferred to Kg2.",
+      "checked": "Kg1 scores better than Kg2 for the side to move",
+      "verdict": "supported",
+      "result": {
+        "id": "c1",
+        "verdict": "supported",
+        "reason": "h1g1: 422 cp, h1g2: -450 cp (mover's view)"
+      }
+    },
+    {
+      "text": "If 32.Kg2, the line 32...Rxb2+ 33.Kg1 Nxf1 34.Rxf1 Qxe7 35.Qf4 Kd7 is legal.",
+      "checked": "the moves Kg2 Rxb2+ Kg1 Nxf1 Rxf1 Qxe7 Qf4 Kd7 can be played",
+      "verdict": "supported",
+      "result": {
+        "id": "c2",
+        "verdict": "supported",
+        "reason": "all 8 moves are legal"
+      }
+    },
+    {
+      "text": "After that line\u2019s captures through 34...Qxe7, Black is ahead by six pawns in material.",
+      "checked": "after Kg2 Rxb2+ Kg1 Nxf1 Rxf1 Qxe7: Black is 6 pawns up in material",
+      "verdict": "supported",
+      "result": {
+        "id": "c3",
+        "verdict": "supported",
+        "reason": "material balance is -600 cp (White minus Black)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "If 32.Kg2, the line 32...Rxb2+ 33.Kg1 Nxf1 34.Rxf1 Qxe7 35.Qf4 Kd7 is legal.",
+      "sans": [
+        "Kg2",
+        "Rxb2+",
+        "Kg1",
+        "Nxf1",
+        "Rxf1",
+        "Qxe7",
+        "Qf4",
+        "Kd7"
+      ],
+      "ucis": [
+        "h1g2",
+        "b5b2",
+        "g2g1",
+        "g3f1",
+        "e1f1",
+        "f7e7",
+        "g5f4",
+        "e8d7"
+      ]
+    },
+    {
+      "title": "Kg1 is the strongest move.",
+      "sans": [
+        "Kg1"
+      ],
+      "ucis": [
+        "h1g1"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 11540,
+    "cached_tokens": 10311,
+    "output_tokens": 6160,
+    "reasoning_tokens": 5573,
+    "llm_calls": 3,
+    "cost_usd": 0.003306
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 529.3,
+  "approx_model_ms": 46462.1
+}

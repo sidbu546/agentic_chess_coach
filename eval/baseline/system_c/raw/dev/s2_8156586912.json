@@ -1,0 +1,139 @@
+{
+  "id": "s2_8156586912",
+  "stratum": "S2",
+  "split": "dev",
+  "question": "I am White. Between Ne5+ and Bxd8, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "rnbq1b1r/2pk1ppp/p3p3/1p1p2B1/1PPPn3/2N2N2/P1Q1PPPP/1R2KB1R w K - 3 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Ne5+",
+    "move_a_uci": "f3e5",
+    "move_b_san": "Bxd8",
+    "move_b_uci": "g5d8",
+    "ref_cp": [
+      634,
+      610
+    ],
+    "ref_gap_expected": 0.00738,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 5878.8,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 1.54
+    },
+    {
+      "kind": "review-move",
+      "ms": 75.96,
+      "move": "g5d8",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 128.94,
+      "move": "f3e5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.002728
+    },
+    {
+      "kind": "move",
+      "ms": 2.5
+    },
+    {
+      "kind": "verify",
+      "ms": 31.58,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 2,
+  "engine_wall_ms": 204.9,
+  "review_move_calls": 2,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 75.96,
+      "move": "g5d8",
+      "verdict": "BEST",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 1,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "review-move",
+      "ms": 128.94,
+      "move": "f3e5",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.002728
+    }
+  ],
+  "error": null,
+  "answer": "Choose Bxd8: it is the top move, but Ne5+ is also effectively just as good. There\u2019s no meaningful difference between them, so don\u2019t worry that you\u2019re missing a major advantage by playing either one.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "tools_called": [
+    "review_move",
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Bxd8 is the top move.",
+      "checked": "Bxd8 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 594 cp, g5d8 594 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Bxd8 is the top move.",
+      "sans": [
+        "Bxd8"
+      ],
+      "ucis": [
+        "g5d8"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7503,
+    "cached_tokens": 6534,
+    "output_tokens": 577,
+    "reasoning_tokens": 335,
+    "llm_calls": 2,
+    "cost_usd": 0.000451
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 240.5,
+  "approx_model_ms": 5638.3
+}

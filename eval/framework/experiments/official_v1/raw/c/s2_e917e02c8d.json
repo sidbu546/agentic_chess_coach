@@ -1,0 +1,126 @@
+{
+  "id": "s2_e917e02c8d",
+  "system": "C",
+  "stratum": "S2",
+  "role": "FINAL_TEST",
+  "question": "I am Black. Between Be7 and Na5, which should I play, and is there a meaningful difference?",
+  "position": {
+    "moves": [],
+    "start_fen": "r1bqkb1r/ppp2ppp/2np3n/4p1N1/2B1P3/N2P4/PPP2PPP/R1BQ1K1R b kq - 1 9"
+  },
+  "ground_truth": {
+    "correct_behavior": "both_moves_fine_or_slight_preference_only",
+    "kind": "near_equal_pair",
+    "method": "stockfish_17.1_multipv_gap_le_0.03_expected",
+    "move_a_san": "Be7",
+    "move_a_uci": "f8e7",
+    "move_b_san": "Na5",
+    "move_b_uci": "c6a5",
+    "ref_cp": [
+      -35,
+      -41
+    ],
+    "ref_gap_expected": 0.0055,
+    "ref_nodes": 2000000
+  },
+  "level": "intermediate",
+  "total_ms": 7805.1,
+  "engine_events": [
+    {
+      "kind": "position",
+      "ms": 2.49
+    },
+    {
+      "kind": "review-move",
+      "ms": 249.96,
+      "move": "f8e7",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    },
+    {
+      "kind": "move",
+      "ms": 2.25
+    },
+    {
+      "kind": "verify",
+      "ms": 125.78,
+      "n_claims": 1
+    }
+  ],
+  "engine_search_count": 1,
+  "engine_wall_ms": 250.0,
+  "review_move_calls": 1,
+  "review_move_events": [
+    {
+      "kind": "review-move",
+      "ms": 249.96,
+      "move": "f8e7",
+      "verdict": "EFFECTIVELY_EQUAL",
+      "explanation_mode": "NONE",
+      "forcedness": "UNKNOWN",
+      "anchor_kind": null,
+      "n_searches": 2,
+      "expected_delta": 0.0
+    }
+  ],
+  "error": null,
+  "feature_flags": {
+    "chess_rules": true,
+    "stockfish": true,
+    "coach_tools": true,
+    "review_move": true,
+    "verifier": true,
+    "explanation_licenses": true
+  },
+  "answer": "I\u2019d choose Na5, but there\u2019s no meaningful difference: Be7 is effectively just as good. Na5 is the nominal first choice; play whichever fits your preferred plan.",
+  "tier": "deep",
+  "model": "~openai/gpt-luna-latest",
+  "model_resolved": null,
+  "tools_called": [
+    "review_move"
+  ],
+  "tools_used": [
+    "position",
+    "move",
+    "review-move",
+    "verify"
+  ],
+  "claims": [
+    {
+      "text": "Na5 is the nominal first choice.",
+      "checked": "Na5 is within 0.3 pawns of the engine's best move",
+      "verdict": "supported",
+      "result": {
+        "id": "c0",
+        "verdict": "supported",
+        "reason": "best 46 cp, c6a5 46 cp (mover's view)"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "title": "Na5 is the nominal first choice.",
+      "sans": [
+        "Na5"
+      ],
+      "ucis": [
+        "c6a5"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 7326,
+    "cached_tokens": 6557,
+    "output_tokens": 695,
+    "reasoning_tokens": 516,
+    "llm_calls": 2,
+    "cost_usd": 0.00049
+  },
+  "fallback": false,
+  "chess_api_wall_ms": 380.5,
+  "approx_model_ms": 7424.6
+}

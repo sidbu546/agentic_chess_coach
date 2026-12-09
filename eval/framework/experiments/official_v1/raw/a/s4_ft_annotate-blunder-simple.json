@@ -1,0 +1,60 @@
+{
+  "id": "s4_ft_annotate-blunder-simple",
+  "system": "A",
+  "stratum": "S4",
+  "role": "FINAL_TEST",
+  "question": "I just played Qh5 as White. Was that a mistake, and what should I learn?",
+  "position": {
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "d1h5"
+    ],
+    "start_fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  "ground_truth": {
+    "checks": [
+      {
+        "mentions_any": [
+          "queen",
+          "early",
+          "Nf6",
+          "develop"
+        ]
+      }
+    ],
+    "kind": "regression_general",
+    "method": "authored_final_test_v1"
+  },
+  "level": "beginner",
+  "total_ms": 16450.8,
+  "engine_events": [],
+  "engine_search_count": 0,
+  "engine_wall_ms": 0.0,
+  "tools_called": [],
+  "tools_used": [],
+  "claims": [],
+  "lines": [],
+  "review_move_calls": 0,
+  "fallback": false,
+  "model": "openai/gpt-6-luna",
+  "model_resolved": "openai/gpt-6-luna",
+  "tier": "vanilla",
+  "usage": {
+    "input_tokens": 241,
+    "cached_tokens": 0,
+    "output_tokens": 2182,
+    "reasoning_tokens": 2070,
+    "calls": 1,
+    "cost_usd": 0.001115
+  },
+  "error": null,
+  "answer": "It isn\u2019t a serious blunder, but it\u2019s a little premature: your queen is out before your pieces, and Black can develop with tempo. Black\u2019s simple reply is 2...Nc6, which develops a knight and protects the e5 pawn, so Qxe5 would lose your queen to ...Nxe5. Learn to develop your knights and bishops and fight for the center first; bring the queen out early only when there\u2019s a clear, safe reason.",
+  "feature_flags": {
+    "chess_rules": false,
+    "stockfish": false,
+    "coach_tools": false,
+    "review_move": false,
+    "verifier": false
+  }
+}

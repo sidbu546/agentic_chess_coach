@@ -1,0 +1,123 @@
+# Metric registry — exact definitions and denominators (protocol v1.0)
+
+protocol_version: "1.0"
+
+human_answer_quality:
+  scale: "1-5 ordinal; independent scoring"
+  special_statuses: ["NOT_APPLICABLE", "UNABLE_TO_JUDGE"]
+  metrics:
+    CC:
+      name: Chess Correctness
+      definition: Substantive chess statements, moves, and variations are objectively correct.
+      higher_is_better: true
+      denominator: cases with numeric CC (exclude N/A and unable)
+    EG:
+      name: Evidence Grounding
+      definition: Conclusions justified by available chess evidence; uncertainty communicated.
+      higher_is_better: true
+      notes: Distinguish false claims from plausible-but-unsupported.
+    CIC:
+      name: Chess Insight Coverage
+      definition: Essential chess ideas relevant to position and question are identified.
+      higher_is_better: true
+      notes: Near-equal "no meaningful distinction" can be full coverage; no verbosity reward.
+    QR:
+      name: Question Resolution
+      definition: Answer fulfills the user's actual request.
+      higher_is_better: true
+    PV:
+      name: Pedagogical Value
+      definition: Perceived educational usefulness (not measured learning gains).
+      higher_is_better: true
+    PLA:
+      name: Player-Level Alignment
+      definition: Suitability for intended player level/needs.
+      higher_is_better: true
+      notes: Prefer N/A when player context is insufficient.
+  flags:
+    critical_error:
+      type: boolean
+      definition: Serious chess or grounding error (non-compensatory guardrail).
+    acceptable:
+      type: boolean
+      definition: Answer is good enough to ship for this case.
+
+claim_level:
+  factual_precision:
+    formula: correct_claims / resolved_factual_claims
+    notes: Do not discard unresolved; do not equate unsupported with false.
+  also_report:
+    - verification_coverage
+    - unresolved_claim_rate
+    - unsupported_claim_rate
+    - answers_with_ge1_false_claim
+    - answers_with_ge1_major_error
+  aggregation: report case-level and claim-level so verbose answers do not dominate
+
+concept_recall:
+  formula: correctly_covered_reference_concepts / relevant_reference_concepts
+  notes: Essential vs optional; allow alternatives; no bare keyword credit
+
+move_recommendation:
+  applicable_when: case asks for or implies a recommended move
+  measures:
+    - recommended_move_legality
+    - best_move_agreement
+    - effectively_equal_agreement  # Phase 3 ε semantics
+    - expected_score_loss          # Phase 3 calibrated transform
+    - severe_recommendation_error_rate
+  reference: independent Stockfish; handle mate/draw/uncertainty explicitly
+
+task_specific_legacy:
+  label: exploratory_or_objective
+  metrics:
+    - id: tactical_refutation_recall
+      kind: objective
+      stratum: S1
+    - id: invented_causal_superiority
+      kind: keyword_proxy_exploratory
+      stratum: S2
+    - id: unjustified_tactical_overclaim
+      kind: keyword_proxy_exploratory
+      stratum: S3
+    - id: incorrect_forcedness
+      kind: mixed
+    - id: appropriate_uncertainty
+      kind: mixed
+    - id: regression_case_success
+      kind: objective
+      stratum: S4
+
+agent_execution:
+  applicability_notes: >
+    License compliance is N/A for systems without licenses (not zero).
+    Redundancy judged vs question + evidence at call time; useful follow-ups are not redundant.
+  metrics:
+    - relevant_skill_selection_recall
+    - relevant_skill_selection_precision
+    - missed_required_capability_rate
+    - redundant_tool_call_rate
+    - evidence_license_compliance  # N/A if no licenses
+    - evidence_sufficiency_failures
+    - verification_failures
+    - unsupported_claim_escapes
+    - fallback_rate
+    - llm_invocations_per_answer
+    - tool_calls_per_answer
+    - engine_searches_per_answer
+    - engine_nodes_per_answer
+    - engine_wall_time_s
+    - llm_wall_time_s
+    - input_tokens
+    - output_tokens
+    - e2e_latency_s
+    - latency_mean_median_p95
+    - inference_cost_per_answer
+
+pairwise_preference:
+  outcomes: [A_preferred, B_preferred, tie, unable_to_judge]
+  also: [neither_acceptable]
+  reports:
+    - decisive_win_rate
+    - tie_adjusted_preference
+    - denominators_documented
