@@ -1,156 +1,109 @@
-"""Deterministic sacrifice screening for Brilliant candidates (Phase 9B).
-
-Does not copy En Croissant or Chess.com source. Uses our material inventory
-and inexpensive legal-capture / continuation checks.
-"""
+"""Screen newly offered material using bounded legal target exchanges."""
 from __future__ import annotations
 
+from dataclasses import asdict
 from typing import Any
 
 import chess
 
 from ..rules import material
+from ..rules.exchange import ExchangeBudget, evaluate_exchange
 from .methodology import (
-    BRILLIANT_MAX_PRIOR_EXPECTED,
-    BRILLIANT_MIN_AFTER_EXPECTED,
-    BRILLIANT_MIN_MATERIAL_CP,
-    expected_score,
-    score_to_mover_cp,
+    BRILLIANT_MAX_PRIOR_EXPECTED, BRILLIANT_MIN_AFTER_EXPECTED,
+    BRILLIANT_MIN_MATERIAL_CP, expected_score, score_to_mover_cp,
 )
 
-
-def _mover_balance(board: chess.Board, mover_is_white: bool) -> int:
-    bal = material.balance(board)  # white-minus-black cp
-    return bal if mover_is_white else -bal
+MAX_TARGETS = 4
 
 
 def screen_sacrifice(
-    board_before: chess.Board,
-    move: chess.Move,
-    *,
-    played_score: dict[str, Any] | None,
-    best_score: dict[str, Any] | None,
+    board_before: chess.Board, move: chess.Move, *,
+    played_score: dict | None, best_score: dict | None, budget: ExchangeBudget | None = None,
 ) -> dict[str, Any]:
-    """Return sacrifice evidence for a played move. Never awards Brilliant alone."""
-    mover_is_white = board_before.turn == chess.WHITE
-    out: dict[str, Any] = {
-        "candidate": False,
-        "kind": None,
-        "material_delta_cp": 0,
-        "hanging_after": False,
-        "reasons": [],
-        "eligible_brilliant_material": False,
-    }
-
-    if move not in board_before.legal_moves:
-        out["reasons"].append("illegal_move")
+    mover = board_before.turn
+    out = dict(candidate=False, eligible_brilliant_material=False, kind="non_sacrificial",
+               material_delta_cp=0, hanging_after=False, effective_material_risk_cp=None,
+               move=move.uci(), status="screened", reasons=[], exchanges=[])
+    if not board_before.is_legal(move):
+        out.update(status="unsupported", reasons=["illegal_move"])
         return out
-
-    before_bal = _mover_balance(board_before, mover_is_white)
-    opponent = not board_before.turn
+    before = material.balance(board_before) * (1 if mover else -1)
     after = board_before.copy(stack=False)
     after.push(move)
-    after_bal = _mover_balance(after, mover_is_white)
-    delta = after_bal - before_bal  # negative ⇒ mover lost nominal material on this ply
-    out["material_delta_cp"] = delta
+    delta = material.balance(after) * (1 if mover else -1) - before
+    out.update(before_balance_cp=before, material_delta_cp=delta,
+               after_balance_cp=before + delta,
+               hanging_after=after.is_attacked_by(after.turn, move.to_square))
+    victim = board_before.piece_type_at(move.to_square)
+    # Prefer the moved piece; also inspect exposed bystanders (e.g. a defender moved).
+    targets = []
+    for sq in chess.scan_forward(after.occupied_co[mover] & ~after.kings & ~after.pawns):
+        if after.is_attacked_by(after.turn, sq):
+            targets.append(sq)
+    targets.sort(key=lambda sq: (sq != move.to_square, -material.NOMINAL_VALUE[after.piece_type_at(sq)], sq))
+    unresolved = len(targets) > MAX_TARGETS
+    if unresolved:
+        out["reasons"].append("target_limit")
+    risk = 0
+    for sq in targets[:MAX_TARGETS]:
+        local = evaluate_exchange(after, sq, budget=budget)
+        entry = {"after": asdict(local)}
+        out["exchanges"].append(entry)
+        if local.balance_cp is None:
+            unresolved = True
+            continue
+        loss = max(0, before - local.balance_cp)
+        entry["net_concession_cp"] = loss
+        risk = max(risk, loss)
+        exchange = (sq == move.to_square and after.piece_type_at(sq) in (chess.ROOK, chess.QUEEN)
+                    and victim in (chess.KNIGHT, chess.BISHOP))
+        threshold = 200 if exchange else BRILLIANT_MIN_MATERIAL_CP
+        if loss < threshold:
+            continue
 
-    captured = board_before.piece_at(move.to_square)
-    moved_piece = board_before.piece_at(move.from_square)
-    cap_val = material.NOMINAL_VALUE.get(captured.piece_type, 0) if captured else 0
-    mov_val = material.NOMINAL_VALUE.get(moved_piece.piece_type, 0) if moved_piece else 0
+        # Static before/after exposure comparison, not a legal pass in a game line.
+        origin = move.from_square if sq == move.to_square else sq
+        if board_before.is_castling(move) and not board_before.piece_at(origin):
+            unresolved = True
+            entry["novelty"] = "unresolved_castling_rook"
+            continue
+        previous_loss = 0
+        if board_before.is_attacked_by(not mover, origin):
+            prior = board_before.copy(stack=False)
+            prior.turn = not mover
+            prior.ep_square = None
+            if not prior.is_valid():
+                unresolved = True
+                entry["novelty"] = "unresolved_prior_turn"
+                continue
+            old = evaluate_exchange(prior, origin, budget=budget)
+            entry["prior_static"] = asdict(old)
+            if old.balance_cp is None:
+                unresolved = True
+                continue
+            previous_loss = max(0, before - old.balance_cp)
+        entry["additional_risk_cp"] = loss - previous_loss
+        if loss - previous_loss < threshold:
+            entry["novelty"] = "pre_existing_or_insufficient_increase"
+            continue
+        entry["novelty"] = "increased" if previous_loss else "new"
+        out.update(candidate=True, eligible_brilliant_material=True,
+                   kind="exchange_sacrifice" if exchange else "hanging_piece_sacrifice",
+                   effective_material_risk_cp=loss, status="established_local",
+                   target=chess.square_name(sq))
+        out["reasons"].append("new_local_material_concession")
+        break
 
-    # Opponent (side that moves next) can capture the moved piece immediately?
-    # Must use pre-push opponent color — after.push flips turn.
-    hanging = after.is_attacked_by(opponent, move.to_square)
-    out["hanging_after"] = hanging
-
-    # Immediate inventory loss, or hanging gift: piece left en prise without adequate capture.
-    # 300cp threshold is NOMINAL material inventory (knight/bishop+), not engine eval.
-    immediate_lost = max(0, -delta)
-    hanging_exposure = mov_val if (hanging and captured is None) else 0
-    if hanging and captured is not None and mov_val > cap_val:
-        hanging_exposure = max(hanging_exposure, mov_val - cap_val)
-    lost = max(immediate_lost, hanging_exposure)
-    out["effective_material_risk_cp"] = lost
-
-    # Ordinary capture that gains material and is not a hanging under-compensation.
-    if delta >= 0 and hanging_exposure < BRILLIANT_MIN_MATERIAL_CP and not (
-        hanging and moved_piece and moved_piece.piece_type in (chess.ROOK, chess.QUEEN) and captured
-        and captured.piece_type in (chess.KNIGHT, chess.BISHOP) and (mov_val - cap_val) >= 200
-    ):
-        if delta > 0 or not hanging:
-            out["kind"] = "non_sacrificial"
-            out["reasons"].append("no_net_material_loss")
-            return out
-
-    # Exchange sacrifice: rook/queen for a minor (nominal net ≈200) while en prise.
-    is_exchange_sac = (
-        moved_piece is not None
-        and moved_piece.piece_type in (chess.ROOK, chess.QUEEN)
-        and captured is not None
-        and captured.piece_type in (chess.KNIGHT, chess.BISHOP)
-        and (mov_val - cap_val) >= 200
-        and hanging
-    )
-
-    # Pawn-only / sub-piece concessions are not Brilliant material (unless exchange sac).
-    if lost < BRILLIANT_MIN_MATERIAL_CP and not is_exchange_sac:
-        out["kind"] = "pawn_or_small"
-        out["reasons"].append("below_piece_sacrifice_threshold")
-        return out
-
-    # Ordinary equal/favorable capture-exchanges (e.g. QxQ, NxN).
-    if captured is not None and moved_piece is not None:
-        if cap_val >= mov_val and immediate_lost <= 100 and not hanging:
-            out["kind"] = "exchange"
-            out["reasons"].append("equal_or_favorable_capture_exchange")
-            return out
-        if cap_val >= mov_val and immediate_lost <= 100 and hanging and mov_val == cap_val:
-            # Equal trade leaving the capturing piece en prise is still an exchange, not a sac gift.
-            out["kind"] = "exchange"
-            out["reasons"].append("equal_or_favorable_capture_exchange")
-            return out
-
-    # Not en prise after a capture with inventory loss: temporary/tactical unless piece-for-less.
-    if not hanging and captured is not None and not is_exchange_sac:
-        out["kind"] = "temporary_or_forced"
-        out["reasons"].append("material_lost_but_piece_not_en_prise")
-        if immediate_lost >= BRILLIANT_MIN_MATERIAL_CP and cap_val < 300:
-            out["candidate"] = True
-            out["eligible_brilliant_material"] = True
-            out["kind"] = "piece_for_less"
-        return out
-
-    if is_exchange_sac:
-        out["candidate"] = True
-        out["eligible_brilliant_material"] = True
-        out["kind"] = "exchange_sacrifice"
-        out["reasons"].append("rook_or_queen_for_minor_en_prise")
-    elif hanging and lost >= BRILLIANT_MIN_MATERIAL_CP:
-        out["candidate"] = True
-        out["eligible_brilliant_material"] = True
-        out["kind"] = "hanging_piece_sacrifice"
-        out["reasons"].append("moved_piece_en_prise_material_risk")
-    elif immediate_lost >= BRILLIANT_MIN_MATERIAL_CP:
-        out["candidate"] = True
-        out["eligible_brilliant_material"] = True
-        out["kind"] = "material_concession"
-        out["reasons"].append("net_piece_value_conceded")
-
-    # Position viability / not already winning filters (score-based).
-    if best_score is not None:
-        prior_cp = score_to_mover_cp(best_score, mover_is_white)
-        prior_es = expected_score(prior_cp)
-        out["prior_expected"] = prior_es
-        if prior_es >= BRILLIANT_MAX_PRIOR_EXPECTED:
-            out["candidate"] = False
-            out["reasons"].append("already_overwhelmingly_winning")
-    if played_score is not None:
-        after_cp = score_to_mover_cp(played_score, mover_is_white)
-        after_es = expected_score(after_cp)
-        out["after_expected"] = after_es
-        if after_es < BRILLIANT_MIN_AFTER_EXPECTED:
-            out["candidate"] = False
-            out["reasons"].append("resulting_position_not_viable")
-
+    if not out["candidate"]:
+        out.update(status="unresolved" if unresolved else "no_new_concession",
+                   effective_material_risk_cp=None if unresolved else risk)
+    for score, key in ((best_score, "prior_expected"), (played_score, "after_expected")):
+        if score is not None:
+            out[key] = expected_score(score_to_mover_cp(score, mover))
+    if out.get("prior_expected", 0) >= BRILLIANT_MAX_PRIOR_EXPECTED:
+        out["candidate"] = False
+        out["reasons"].append("already_overwhelmingly_winning")
+    if out.get("after_expected", 1) < BRILLIANT_MIN_AFTER_EXPECTED:
+        out["candidate"] = False
+        out["reasons"].append("resulting_position_not_viable")
     return out

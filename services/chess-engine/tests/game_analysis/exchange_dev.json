@@ -1,0 +1,290 @@
+[
+  {
+    "name": "pinned",
+    "fen": "4k3/4b3/8/3N4/8/8/8/K3R3 w - - 0 1",
+    "move": "Nf6+",
+    "target": "f6",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "equal_knights",
+    "fen": "7k/8/2n5/8/3P4/5N2/8/K7 w - - 0 1",
+    "move": "Ne5",
+    "target": "e5",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "minor_gift",
+    "fen": "4k3/8/8/1n6/8/8/4N3/4K3 w - - 0 1",
+    "move": "Nc3",
+    "target": "c3",
+    "expected_net_cp": -300,
+    "new_candidate": true
+  },
+  {
+    "name": "rook_gift",
+    "fen": "7k/8/2p5/8/8/8/8/K2R4 w - - 0 1",
+    "move": "Rd5",
+    "target": "d5",
+    "expected_net_cp": -500,
+    "new_candidate": true
+  },
+  {
+    "name": "queen_gift",
+    "fen": "7k/8/2p5/8/8/8/8/K2Q4 w - - 0 1",
+    "move": "Qd5",
+    "target": "d5",
+    "expected_net_cp": -900,
+    "new_candidate": true
+  },
+  {
+    "name": "exchange_sac",
+    "fen": "7k/8/2p5/3b4/8/8/8/K2R4 w - - 0 1",
+    "move": "Rxd5",
+    "target": "d5",
+    "expected_net_cp": -200,
+    "new_candidate": true
+  },
+  {
+    "name": "rook_trade",
+    "fen": "7k/8/2p5/3r4/8/8/8/K2R4 w - - 0 1",
+    "move": "Rxd5",
+    "target": "d5",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "queen_trade",
+    "fen": "7k/8/2p5/3q4/8/8/8/K2Q4 w - - 0 1",
+    "move": "Qxd5",
+    "target": "d5",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "king_accept",
+    "fen": "8/8/4k3/8/8/8/8/K2R4 w - - 0 1",
+    "move": "Rd5",
+    "target": "d5",
+    "expected_net_cp": -500,
+    "new_candidate": true
+  },
+  {
+    "name": "protected_king",
+    "fen": "8/8/4k3/8/2P5/8/8/K2R4 w - - 0 1",
+    "move": "Rd5",
+    "target": "d5",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "two_acceptors",
+    "fen": "7k/8/2p1p3/8/8/8/8/K2R4 w - - 0 1",
+    "move": "Rd5",
+    "target": "d5",
+    "expected_net_cp": -500,
+    "new_candidate": true
+  },
+  {
+    "name": "xray",
+    "fen": "3r3k/3r4/8/3p4/2P5/8/8/K2R4 w - - 0 1",
+    "move": "Rxd5",
+    "target": "d5",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "displaced_defender",
+    "fen": "7k/8/2p5/3Q4/2P5/8/8/K7 w - - 0 1",
+    "move": "c5",
+    "target": "d5",
+    "expected_net_cp": -900,
+    "new_candidate": false
+  },
+  {
+    "name": "uncovered_attack",
+    "fen": "7k/8/8/r2N2Q1/8/8/8/1K6 w - - 0 1",
+    "move": "Ne3",
+    "target": "g5",
+    "expected_net_cp": -900,
+    "new_candidate": true
+  },
+  {
+    "name": "existing",
+    "fen": "7k/8/2p5/3Q4/8/8/8/K7 w - - 0 1",
+    "move": "Kb1",
+    "target": "d5",
+    "expected_net_cp": -900,
+    "new_candidate": false
+  },
+  {
+    "name": "promotion",
+    "fen": "7k/P7/8/8/8/8/8/K7 w - - 0 1",
+    "move": "a8=Q+",
+    "target": "a8",
+    "expected_net_cp": 800,
+    "new_candidate": false
+  },
+  {
+    "name": "underpromotion",
+    "fen": "7k/P7/8/8/8/8/8/K7 w - - 0 1",
+    "move": "a8=N",
+    "target": "a8",
+    "expected_net_cp": 200,
+    "new_candidate": false
+  },
+  {
+    "name": "promotion_capture",
+    "fen": "1r5k/P7/8/8/8/8/8/K7 w - - 0 1",
+    "move": "axb8=N",
+    "target": "b8",
+    "expected_net_cp": 700,
+    "new_candidate": false
+  },
+  {
+    "name": "ep_accept",
+    "fen": "7k/8/8/8/3p4/8/4P3/K7 w - - 0 1",
+    "move": "e4",
+    "target": "e4",
+    "expected_net_cp": -100,
+    "new_candidate": false
+  },
+  {
+    "name": "ep_original",
+    "fen": "7k/8/2p5/3pP3/8/8/8/K7 w - d6 0 1",
+    "move": "exd6",
+    "target": "d6",
+    "expected_net_cp": 100,
+    "new_candidate": false
+  },
+  {
+    "name": "checkmate",
+    "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+    "move": "Qg7#",
+    "target": "g7",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "stalemate",
+    "fen": "7k/8/5K2/6Q1/8/8/8/8 w - - 0 1",
+    "move": "Qg6",
+    "target": "g6",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "forced_check_accept",
+    "fen": "6k1/5ppp/8/8/8/8/8/K5R1 w - - 0 1",
+    "move": "Rxg7+",
+    "target": "g7",
+    "expected_net_cp": -400,
+    "new_candidate": true
+  },
+  {
+    "name": "changed_exposure",
+    "fen": "7k/8/8/3Q3r/2P5/8/8/K7 w - - 0 1",
+    "move": "c5",
+    "target": "d5",
+    "expected_net_cp": -900,
+    "new_candidate": true
+  },
+  {
+    "name": "repeated_exposure",
+    "fen": "7k/8/1p2p3/2Q5/8/8/8/K7 w - - 0 1",
+    "move": "Qd5",
+    "target": "d5",
+    "expected_net_cp": -900,
+    "new_candidate": false
+  },
+  {
+    "name": "alternative_recaptures",
+    "fen": "7k/8/2n5/8/3P1P2/5N2/8/K7 w - - 0 1",
+    "move": "Ne5",
+    "target": "e5",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "black_offer",
+    "fen": "7k/8/8/8/8/2P5/K7/3r4 b - - 0 1",
+    "move": "Rd4",
+    "target": "d4",
+    "expected_net_cp": -500,
+    "new_candidate": true
+  },
+  {
+    "name": "cross_square_recovery",
+    "fen": "k7/6q1/2p5/8/8/8/1B6/3R3K w - - 0 1",
+    "move": "Rd5",
+    "target": "d5",
+    "expected_net_cp": -500,
+    "new_candidate": true
+  },
+  {
+    "name": "ep_recapture",
+    "fen": "7k/2p5/8/3pP3/8/8/8/K7 w - d6 0 1",
+    "move": "exd6",
+    "target": "d6",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "capture_with_promotion",
+    "fen": "7k/8/8/8/8/8/pR6/7K w - - 0 1",
+    "move": "Rb1",
+    "target": "b1",
+    "expected_net_cp": null,
+    "new_candidate": false
+  },
+  {
+    "name": "morphy_opera18",
+    "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+    "move": "Nxb5",
+    "target": "b5",
+    "expected_net_cp": null,
+    "new_candidate": false
+  },
+  {
+    "name": "morphy_opera24",
+    "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+    "move": "Rxd7",
+    "target": "d7",
+    "expected_net_cp": -200,
+    "new_candidate": true
+  },
+  {
+    "name": "morphy_opera30",
+    "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+    "move": "Qb8+",
+    "target": "b8",
+    "expected_net_cp": -900,
+    "new_candidate": true
+  },
+  {
+    "name": "immortal_game42",
+    "fen": "r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 1 22",
+    "move": "Qf6+",
+    "target": "f6",
+    "expected_net_cp": -600,
+    "new_candidate": true
+  },
+  {
+    "name": "decline_better",
+    "fen": "7k/8/8/4q3/8/3P4/4P3/1K6 w - - 0 1",
+    "move": "e4",
+    "target": "e4",
+    "expected_net_cp": 0,
+    "new_candidate": false
+  },
+  {
+    "name": "accepting_promotion",
+    "fen": "7k/8/8/8/8/7K/pR6/8 w - - 0 1",
+    "move": "Rb1",
+    "target": "b1",
+    "expected_net_cp": -1300,
+    "new_candidate": true
+  }
+]

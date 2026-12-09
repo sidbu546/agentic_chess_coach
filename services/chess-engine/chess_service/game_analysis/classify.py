@@ -11,6 +11,7 @@ from typing import Any, Literal
 
 import chess
 
+from ..rules.exchange import ExchangeBudget
 from ..skills.policy import classify_gap
 from .evidence import PlyEvidence
 from .methodology import (
@@ -279,13 +280,14 @@ def assess_miss(
     return out
 
 
-def assess_brilliant(ev: PlyEvidence, gap: float, engine_best: bool, board: chess.Board | None) -> dict[str, Any]:
+def assess_brilliant(ev: PlyEvidence, gap: float, engine_best: bool, board: chess.Board | None,
+                     budget: ExchangeBudget | None = None) -> dict[str, Any]:
     """Final Brilliant eligibility after sacrifice screening.
 
     Screening (screen_sacrifice) only proposes candidates. Final award still needs:
     near-best objective quality, eligible material evidence, and non-failed search.
-    Opponent acceptance/refusal lines are NOT searched in 9B.1 — soundness is the
-    played-candidate expected score remaining viable (after_es >= 0.35).
+    The material result is local. Existing played/best scores gate objective
+    quality; no new engine searches compare accepting and declining the offer.
     """
     out: dict[str, Any] = {"eligible": False, "reasons": [], "sacrifice": None}
     near_best = engine_best or gap <= BRILLIANT_MAX_GAP
@@ -309,13 +311,14 @@ def assess_brilliant(ev: PlyEvidence, gap: float, engine_best: bool, board: ches
         move,
         played_score=pa.played_score if pa else None,
         best_score=pa.best_score if pa else None,
+        budget=budget,
     )
     out["sacrifice"] = sac
     if not sac.get("candidate") or not sac.get("eligible_brilliant_material"):
         out["reasons"].extend(sac.get("reasons") or ["sacrifice_screen_failed"])
         return out
     out["eligible"] = True
-    out["reasons"].append("sound_piece_sacrifice_near_best")
+    out["reasons"].append("local_material_concession_near_best")
     return out
 
 
@@ -324,6 +327,7 @@ def classify_ply(
     *,
     prev: PlyEvidence | None = None,
     board: chess.Board | None = None,
+    exchange_budget: ExchangeBudget | None = None,
 ) -> MoveClassification:
     gap, kind, uncertainty = _gap_from_assessment(ev)
     book = _book_membership(ev)
@@ -373,7 +377,7 @@ def classify_ply(
     if legal == 1:
         ordinary = "best" if engine_best or gap < EPSILON + BOUNDARY_SLACK else ordinary
 
-    brilliant = assess_brilliant(ev, gap, engine_best, board)
+    brilliant = assess_brilliant(ev, gap, engine_best, board, exchange_budget)
     great = assess_great(ev, gap, engine_best)
     miss = assess_miss(ev, prev, gap)
 
@@ -451,9 +455,10 @@ def classify_game(
 ) -> dict[int, MoveClassification]:
     out: dict[int, MoveClassification] = {}
     prev = None
+    exchange_budget = ExchangeBudget()
     for ply in sorted(plies):
         ev = plies[ply]
         board = None if boards is None else boards.get(ply)
-        out[ply] = classify_ply(ev, prev=prev, board=board)
+        out[ply] = classify_ply(ev, prev=prev, board=board, exchange_budget=exchange_budget)
         prev = ev
     return out
