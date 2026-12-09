@@ -1,5 +1,5 @@
 import { Box, Paper, Stack, Tooltip } from "@mantine/core";
-import { IconChess, IconSettings } from "@tabler/icons-react";
+import { IconChess, IconChessBishop, IconReportAnalytics, IconSettings } from "@tabler/icons-react";
 import { useCallback, useRef } from "react";
 import { Board } from "@/board/Board";
 import { BoardControls } from "@/board/BoardControls";
@@ -9,7 +9,7 @@ import { NotationPanel } from "@/notation/NotationPanel";
 import { CoachPanel } from "@/panels/CoachPanel";
 import { EditPanel } from "@/panels/EditPanel";
 import { EnginePanel } from "@/panels/EnginePanel";
-import { GameAnalysisStatus } from "@/panels/GameAnalysisStatus";
+import { GameReviewPanel } from "@/panels/GameReviewPanel";
 import { ImportModal } from "@/panels/ImportModal";
 import { useHealth } from "@/panels/InfoPanel";
 import { SettingsModal } from "@/panels/SettingsModal";
@@ -21,6 +21,7 @@ export default function App() {
   useBoardHotkeys();
   const editing = useUi((s) => s.editing);
   const multipv = useUi((s) => s.multipv);
+  const workspaceMode = useUi((s) => s.workspaceMode);
   const playingLine = useLinePlayer((s) => s.line !== null);
   const rightPct = useLayout((s) => s.rightPct);
   const setLayout = useLayout((s) => s.set);
@@ -85,7 +86,7 @@ export default function App() {
           onPointerDown={startColResize}
         />
 
-        <section className="side-pane" aria-label="Engine and coach">
+        <section className="side-pane" aria-label={workspaceMode === "review" ? "Engine and game review" : "Engine and coach"}>
           <Paper
             className="panel engine-panel"
             withBorder
@@ -93,9 +94,8 @@ export default function App() {
           >
             <EnginePanel />
           </Paper>
-          <GameAnalysisStatus />
           <Paper className="panel coach-shell" withBorder style={{ flex: "1 1 auto", minHeight: 0 }}>
-            <CoachPanel />
+            {workspaceMode === "review" ? <GameReviewPanel /> : <CoachPanel />}
           </Paper>
         </section>
       </main>
@@ -107,6 +107,8 @@ export default function App() {
 
 function Rail() {
   const health = useHealth();
+  const workspaceMode = useUi((s) => s.workspaceMode);
+  const setUi = useUi((s) => s.set);
   const status = health.loading ? "checking" : health.data ? (health.data.data.engine?.name === "mock" ? "mock" : "ok") : "offline";
   const label = { checking: "Checking chess API…", mock: "Chess API: mock server", ok: "Chess API connected", offline: "Chess API offline" }[status];
   return (
@@ -117,13 +119,39 @@ function Rail() {
             <IconChess size={22} />
           </Box>
         </Tooltip>
+        <Tooltip label="Analysis" position="right">
+          <Box
+            component="button"
+            type="button"
+            className="rail-btn"
+            data-active={workspaceMode === "analysis" || undefined}
+            aria-label="Analysis"
+            aria-pressed={workspaceMode === "analysis"}
+            onClick={() => setUi({ workspaceMode: "analysis" })}
+          >
+            <IconChessBishop size={20} />
+          </Box>
+        </Tooltip>
+        <Tooltip label="Game Review" position="right">
+          <Box
+            component="button"
+            type="button"
+            className="rail-btn"
+            data-active={workspaceMode === "review" || undefined}
+            aria-label="Game Review"
+            aria-pressed={workspaceMode === "review"}
+            onClick={() => setUi({ workspaceMode: "review" })}
+          >
+            <IconReportAnalytics size={20} />
+          </Box>
+        </Tooltip>
       </Stack>
       <Stack gap="md" align="center">
         <Tooltip label={label} position="right">
           <Box className="status-dot" data-status={status} aria-label={label} />
         </Tooltip>
         <Tooltip label="Board settings" position="right">
-          <Box component="button" type="button" className="rail-btn" aria-label="Board settings" onClick={() => useUi.getState().set({ settingsOpen: true })}>
+          <Box component="button" type="button" className="rail-btn" aria-label="Board settings" onClick={() => setUi({ settingsOpen: true })}>
             <IconSettings size={20} />
           </Box>
         </Tooltip>

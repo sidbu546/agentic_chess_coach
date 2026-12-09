@@ -20,6 +20,7 @@ import { useUi } from "@/state/ui";
 export function BoardControls() {
   const node = useCurrentNode();
   const editing = useUi((s) => s.editing);
+  const workspaceMode = useUi((s) => s.workspaceMode);
   const orientation = useSettings((s) => s.orientation);
   const setSettings = useSettings((s) => s.set);
   const setUi = useUi((s) => s.set);
@@ -60,9 +61,13 @@ export function BoardControls() {
         <IconPlus size={18} />
       </Btn>
       <Btn
-        label="Analyze game (Phase 9A diagnostic)"
+        label="Game Review"
         disabled={editing}
-        onClick={() => void useGameAnalysis.getState().submitMainline()}
+        active={workspaceMode === "review"}
+        onClick={() => {
+          setUi({ workspaceMode: "review" });
+          void useGameAnalysis.getState().submitMainline();
+        }}
       >
         <IconChartBar size={18} />
       </Btn>

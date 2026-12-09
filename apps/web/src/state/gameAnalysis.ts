@@ -1,4 +1,4 @@
-/** Associates Phase 9A job results with the current game revision (not selected node). */
+/** Associates Phase 9A/9B job results with the current game revision (not selected node). */
 import { create } from "zustand";
 import type { GameAnalysisJob } from "@/api/gameAnalysis";
 import { gameAnalysisApi } from "@/api/gameAnalysis";
@@ -6,11 +6,14 @@ import { ROOT_ID, useGameTree } from "@/state/gameTree";
 
 interface GameAnalysisState {
   job: GameAnalysisJob | null;
+  /** Local gameVersion when the job was submitted; stale when mainline changes. */
+  boundGameVersion: number | null;
   polling: boolean;
   error: string | null;
   submitMainline: () => Promise<void>;
   cancel: () => Promise<void>;
   clear: () => void;
+  isStaleForCurrentGame: () => boolean;
 }
 
 let pollTimer: ReturnType<typeof setInterval> | null = null;
@@ -24,12 +27,19 @@ function stopPolling() {
 
 export const useGameAnalysis = create<GameAnalysisState>((set, get) => ({
   job: null,
+  boundGameVersion: null,
   polling: false,
   error: null,
 
   clear: () => {
     stopPolling();
-    set({ job: null, polling: false, error: null });
+    set({ job: null, boundGameVersion: null, polling: false, error: null });
+  },
+
+  isStaleForCurrentGame: () => {
+    const bound = get().boundGameVersion;
+    if (bound == null) return false;
+    return bound !== useGameTree.getState().gameVersion;
   },
 
   cancel: async () => {
@@ -46,8 +56,19 @@ export const useGameAnalysis = create<GameAnalysisState>((set, get) => ({
 
   submitMainline: async () => {
     stopPolling();
-    set({ error: null, polling: true });
     const tree = useGameTree.getState();
+    const gameVersion = tree.gameVersion;
+    // Reuse completed in-session result for the same game revision.
+    const existing = get().job;
+    if (
+      existing?.status === "completed" &&
+      get().boundGameVersion === gameVersion &&
+      existing.result?.review_report
+    ) {
+      set({ error: null, polling: false });
+      return;
+    }
+    set({ error: null, polling: true });
     const moves: string[] = [];
     let id = ROOT_ID;
     while (true) {
@@ -74,7 +95,7 @@ export const useGameAnalysis = create<GameAnalysisState>((set, get) => ({
           search_order: "forward",
         },
       });
-      set({ job, polling: true });
+      set({ job, boundGameVersion: gameVersion, polling: true });
       pollTimer = setInterval(async () => {
         const current = get().job;
         if (!current) return;

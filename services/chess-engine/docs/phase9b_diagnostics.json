@@ -1,0 +1,410 @@
+{
+  "methodology": "knightlife.game_review.v1",
+  "games": {
+    "scholars": {
+      "move_count": 7,
+      "elapsed_s": 2.654,
+      "diagnostics": {
+        "search_count": 18,
+        "stage1_ms": 1518,
+        "stage2_ms": 644,
+        "stage_c_ms": 489,
+        "stage_de_ms": 1,
+        "class_candidates_screened": 7,
+        "brilliant_count": 0,
+        "great_count": 1,
+        "miss_count": 0,
+        "cache_hits": 0,
+        "cache_misses": 44,
+        "history_board": "build_board_full_stack"
+      },
+      "white_accuracy": 95.16,
+      "black_accuracy": 68.02,
+      "coverage": {
+        "moves_assessed": 7,
+        "classified": 7,
+        "unclassified": 0,
+        "coverage_ratio": 1.0
+      },
+      "classification_counts": {
+        "brilliant": 0,
+        "great": 1,
+        "best": 0,
+        "excellent": 0,
+        "good": 0,
+        "inaccuracy": 0,
+        "mistake": 0,
+        "miss": 0,
+        "blunder": 1,
+        "book": 5,
+        "unclassified": 0
+      },
+      "critical_moment_count": 2,
+      "sample_moves": [
+        {
+          "ply": 0,
+          "san": "e4",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 1,
+          "san": "e5",
+          "primary": "book",
+          "es_loss": 0.007335,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 2,
+          "san": "Qh5",
+          "primary": "book",
+          "es_loss": 0.047745,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 3,
+          "san": "Nc6",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 4,
+          "san": "Bc4",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "Nf6",
+          "primary": "blunder",
+          "es_loss": 0.525752,
+          "reasons": [
+            "severe_expected_score_loss"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "Qxf7#",
+          "primary": "great",
+          "es_loss": 0.0,
+          "reasons": [
+            "unique_or_near_unique_strong_resource"
+          ]
+        }
+      ]
+    },
+    "quiet_ruylopaz": {
+      "move_count": 16,
+      "elapsed_s": 0.915,
+      "diagnostics": {
+        "search_count": 22,
+        "stage1_ms": 363,
+        "stage2_ms": 0,
+        "stage_c_ms": 546,
+        "stage_de_ms": 4,
+        "class_candidates_screened": 16,
+        "brilliant_count": 0,
+        "great_count": 1,
+        "miss_count": 0,
+        "cache_hits": 6,
+        "cache_misses": 76,
+        "history_board": "build_board_full_stack"
+      },
+      "white_accuracy": 100.0,
+      "black_accuracy": 98.59,
+      "coverage": {
+        "moves_assessed": 16,
+        "classified": 16,
+        "unclassified": 0,
+        "coverage_ratio": 1.0
+      },
+      "classification_counts": {
+        "brilliant": 0,
+        "great": 1,
+        "best": 0,
+        "excellent": 0,
+        "good": 0,
+        "inaccuracy": 0,
+        "mistake": 0,
+        "miss": 0,
+        "blunder": 0,
+        "book": 15,
+        "unclassified": 0
+      },
+      "critical_moment_count": 1,
+      "sample_moves": [
+        {
+          "ply": 0,
+          "san": "e4",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 1,
+          "san": "e5",
+          "primary": "book",
+          "es_loss": 0.007335,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 2,
+          "san": "Nf3",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 3,
+          "san": "Nc6",
+          "primary": "book",
+          "es_loss": 0.01467,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 4,
+          "san": "Bb5",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "a6",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "Ba4",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 7,
+          "san": "Nf6",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "O-O",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 9,
+          "san": "Be7",
+          "primary": "book",
+          "es_loss": 0.003664,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 10,
+          "san": "Re1",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 11,
+          "san": "b5",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        }
+      ]
+    },
+    "italian_tactical": {
+      "move_count": 29,
+      "elapsed_s": 2.222,
+      "diagnostics": {
+        "search_count": 45,
+        "stage1_ms": 694,
+        "stage2_ms": 1037,
+        "stage_c_ms": 482,
+        "stage_de_ms": 8,
+        "class_candidates_screened": 28,
+        "brilliant_count": 0,
+        "great_count": 4,
+        "miss_count": 0,
+        "cache_hits": 16,
+        "cache_misses": 158,
+        "history_board": "build_board_full_stack"
+      },
+      "white_accuracy": 97.17,
+      "black_accuracy": 89.44,
+      "coverage": {
+        "moves_assessed": 29,
+        "classified": 29,
+        "unclassified": 0,
+        "coverage_ratio": 1.0
+      },
+      "classification_counts": {
+        "brilliant": 0,
+        "great": 4,
+        "best": 2,
+        "excellent": 1,
+        "good": 1,
+        "inaccuracy": 0,
+        "mistake": 0,
+        "miss": 0,
+        "blunder": 1,
+        "book": 20,
+        "unclassified": 0
+      },
+      "critical_moment_count": 12,
+      "sample_moves": [
+        {
+          "ply": 0,
+          "san": "e4",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 1,
+          "san": "e5",
+          "primary": "book",
+          "es_loss": 0.007335,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 2,
+          "san": "Nf3",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 3,
+          "san": "Nc6",
+          "primary": "book",
+          "es_loss": 0.01467,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 4,
+          "san": "Bc4",
+          "primary": "book",
+          "es_loss": 0.001832,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "Bc5",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "c3",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 7,
+          "san": "Nf6",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "d4",
+          "primary": "book",
+          "es_loss": 0.006429,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 9,
+          "san": "exd4",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 10,
+          "san": "cxd4",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        },
+        {
+          "ply": 11,
+          "san": "Bb4+",
+          "primary": "book",
+          "es_loss": 0.0,
+          "reasons": [
+            "catalog_edge_from_parent"
+          ]
+        }
+      ]
+    }
+  }
+}

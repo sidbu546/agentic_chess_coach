@@ -47,6 +47,7 @@ export interface GameAnalysisJob {
     critical_moments?: unknown[];
     diagnostics?: Record<string, unknown>;
     plies?: unknown[];
+    review_report?: Record<string, unknown>;
   };
 }
 

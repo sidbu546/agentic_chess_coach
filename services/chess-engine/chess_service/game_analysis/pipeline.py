@@ -13,6 +13,8 @@ from ..engine.pool import EnginePool
 from ..engine.search import analyse, compare_at_root, line_for_move
 from ..engine.types import EngineTimeout, EngineUnavailable, LimitSpec, SearchResult
 from ..handlers.scoring import candidate_from_line
+from ..rules.board import build_board
+from .classify import classify_game
 from .config import AnalysisConfig
 from .document import GamePly, ValidatedGameDocument
 from .evidence import (
@@ -21,6 +23,8 @@ from .evidence import (
     PlayedMoveAssessment,
     PlyEvidence,
 )
+from .methodology import BAND_INACCURACY_MAX, BAND_MISTAKE_MAX, EPSILON, METHODOLOGY_VERSION
+from .report import build_game_review_report
 from .signals import collect_signals, rank_critical_moments
 
 log = logging.getLogger("chess_service.game_analysis.pipeline")
@@ -165,14 +169,26 @@ def _assess_played(
     )
 
 
-def _cheap_opening(board: chess.Board) -> dict[str, Any] | None:
-    """Inexpensive catalog identity only — no LLM / conceptual retrieval."""
+def _cheap_opening(board: chess.Board, *, played_uci: str | None = None) -> dict[str, Any] | None:
+    """Inexpensive catalog identity + played-move edge check — no LLM."""
     try:
+        from ..openings.graph import get_graph
         from ..openings.identity import identify_opening
+        from ..openings.keys import position_key as opening_position_key
     except Exception:
         return None
     try:
-        state = identify_opening(fen=board.fen())
+        # History-aware when we have a move stack: convert to SAN for identify_opening.
+        sans: list[str] | None = None
+        if board.move_stack:
+            tmp = board.root().copy(stack=False)
+            sans = []
+            for mv in board.move_stack:
+                sans.append(tmp.san(mv))
+                tmp.push(mv)
+            state = identify_opening(sans=sans)
+        else:
+            state = identify_opening(fen=board.fen())
         exact = getattr(state, "exact_identities", None) or []
         coverage = getattr(state, "coverage", None)
         name = exact[0].name if exact else None
@@ -182,12 +198,27 @@ def _cheap_opening(board: chess.Board) -> dict[str, Any] | None:
             kind = getattr(coverage, "kind", None)
             if kind in ("outside_catalog_coverage", "recorded_continuation_available"):
                 transition = kind
+        played_is_catalog_edge = False
+        catalog_edge_san = None
+        if played_uci:
+            try:
+                graph = get_graph()
+                key = opening_position_key(board)
+                for edge in graph.catalog_children(key):
+                    if edge.uci == played_uci:
+                        played_is_catalog_edge = True
+                        catalog_edge_san = edge.san
+                        break
+            except Exception:
+                pass
         return {
             "name": name,
             "eco": eco,
             "coverage_kind": getattr(coverage, "kind", None) if coverage else None,
             "transition": transition,
             "represented": bool(getattr(coverage, "represented", False)) if coverage else False,
+            "played_is_catalog_edge": played_is_catalog_edge,
+            "catalog_edge_san": catalog_edge_san,
         }
     except Exception:
         return None
@@ -219,6 +250,16 @@ def _cheap_endgame(board: chess.Board) -> dict[str, Any] | None:
         return None
 
 
+def _board_for_ply(parent: GamePly) -> chess.Board:
+    """History-preserving board for engine/cache identity (repetition-safe).
+
+    Bare ``chess.Board(fen)`` drops quiet history after the last irreversible
+    move and can incorrectly merge or miss repetition-sensitive outcomes.
+    """
+    pref = parent.position_after
+    return build_board(pref.get("start_fen"), pref.get("moves") or [])
+
+
 def _analyze_parent(
     *,
     doc: ValidatedGameDocument,
@@ -233,7 +274,7 @@ def _analyze_parent(
     search_count: list[int],
     nodes_total: list[int],
 ) -> PlyEvidence:
-    board = chess.Board(parent.fen_after)
+    board = _board_for_ply(parent)
     # Parent row stores the position BEFORE the child move; played move is child's move.
     played_uci = child.move_uci if child else None
     played_san = child.move_san if child else None
@@ -301,7 +342,7 @@ def _analyze_parent(
         search_count[0] += 1
         nodes_total[0] += int(_extra.nodes or 0)
 
-    opening = _cheap_opening(board) if config.include_opening_context else None
+    opening = _cheap_opening(board, played_uci=played_uci) if config.include_opening_context else None
     endgame = _cheap_endgame(board) if config.include_endgame_context else None
 
     top = cands[0].score if cands else None
@@ -355,6 +396,60 @@ def _needs_deepen(ev: PlyEvidence, config: AnalysisConfig) -> bool:
     if pa.played_score and pa.played_score.get("type") == "mate":
         return True
     return False
+
+
+def _classification_deepen_candidates(plies: dict[int, PlyEvidence], doc: ValidatedGameDocument) -> list[int]:
+    """Stage B screening: uncertain ordinary / exceptional candidates needing deeper search."""
+    from .classify import _gap_from_assessment
+    from .sacrifice import screen_sacrifice
+
+    out: list[int] = []
+    prev = None
+    for ply in sorted(plies):
+        ev = plies[ply]
+        gap, kind, unc = _gap_from_assessment(ev)
+        if gap is None:
+            continue
+        # Near meaningful boundaries.
+        near_boundary = any(
+            abs(gap - b) <= 0.015
+            for b in (BAND_INACCURACY_MAX, BAND_MISTAKE_MAX, EPSILON, 0.02, 0.05, 0.20)
+        )
+        if near_boundary or unc:
+            out.append(ply)
+            prev = ev
+            continue
+        # Sacrifice screen on material-changing SANs.
+        if ev.played_move_uci and ("x" in (ev.played_move_san or "") or gap <= EPSILON):
+            try:
+                parent = doc.plies[ply]
+                board = _board_for_ply(parent)
+                move = chess.Move.from_uci(ev.played_move_uci)
+                pa = ev.played_assessment
+                sac = screen_sacrifice(
+                    board,
+                    move,
+                    played_score=pa.played_score if pa else None,
+                    best_score=pa.best_score if pa else None,
+                )
+                if sac.get("candidate"):
+                    out.append(ply)
+            except Exception:
+                pass
+        # Potential miss after opponent error.
+        if prev is not None:
+            pg, _, _ = _gap_from_assessment(prev)
+            if pg is not None and pg >= 0.10 and gap is not None and gap >= 0.10:
+                out.append(ply)
+        prev = ev
+    # Dedup preserve order
+    seen: set[int] = set()
+    uniq: list[int] = []
+    for p in out:
+        if p not in seen:
+            seen.add(p)
+            uniq.append(p)
+    return uniq
 
 
 def run_pipeline(
@@ -455,13 +550,87 @@ def run_pipeline(
         time.sleep(0)
     stage2_ms = int((time.monotonic() - stage2_t0) * 1000)
 
-    # Signals after both stages.
+    # Stage B/C — classification screening + selective deepen for exceptional candidates.
+    stage_c_t0 = time.monotonic()
+    class_candidates = _classification_deepen_candidates(plies, doc)
+    # Avoid re-searching plies already deepened in stage 2; cap extras.
+    already = set(deepen_idxs)
+    class_deepen = [p for p in class_candidates if p not in already][: max(0, config.stage2_max_positions)]
+    for j, ply in enumerate(class_deepen):
+        if cancel.is_set():
+            break
+        parent = doc.plies[ply]
+        child = doc.plies[ply + 1] if ply + 1 < len(doc.plies) else None
+        ev = _analyze_parent(
+            doc=doc,
+            parent=parent,
+            child=child,
+            pool=pool,
+            config=config,
+            stage="stage_c_class",
+            depth=config.stage2_depth,
+            multipv=max(config.stage2_multipv, 3),
+            cancel=cancel,
+            search_count=search_count,
+            nodes_total=nodes_total,
+        )
+        plies[ply] = ev
+        if on_progress:
+            on_progress(
+                {
+                    "stage": "stage_c_class",
+                    "positions_analyzed": len(plies),
+                    "total_positions": len(parents),
+                    "class_deepened": j + 1,
+                    "class_deepen_total": len(class_deepen),
+                    "current_ply": ply,
+                    "searches": search_count[0],
+                    "cancelled": cancel.is_set(),
+                }
+            )
+        time.sleep(0)
+    stage_c_ms = int((time.monotonic() - stage_c_t0) * 1000)
+
+    # Signals after analysis stages.
     prev = None
     for ply in sorted(plies):
         ev = plies[ply]
         ev.critical_signals = collect_signals(ev, prev=prev, deepen_cp=config.deepen_cp_threshold)
         prev = ev
     moments = rank_critical_moments(plies)
+
+    # Stage D/E — deterministic classification + report (no LLM).
+    stage_de_t0 = time.monotonic()
+    boards = {ply: _board_for_ply(doc.plies[ply]) for ply in plies if ply < len(doc.plies)}
+    classifications = classify_game(plies, boards=boards)
+    review_report = build_game_review_report(
+        GameAnalysisResult(
+            schema_version=SCHEMA_VERSION,
+            game_id=doc.game_id,
+            revision_id=doc.revision_id,
+            branch_id=doc.branch_id,
+            config_id=config.config_id,
+            config=config.as_dict(),
+            engine=pool.engine_id.as_wire() if pool.engine_id else None,
+            status="complete",
+            plies=plies,
+            critical_moments=moments,
+            diagnostics={},
+        ),
+        doc,
+        classifications=classifications,
+    )
+    stage_de_ms = int((time.monotonic() - stage_de_t0) * 1000)
+    if on_progress:
+        on_progress(
+            {
+                "stage": "report",
+                "positions_analyzed": len(plies),
+                "total_positions": len(parents),
+                "searches": search_count[0],
+                "cancelled": cancel.is_set(),
+            }
+        )
 
     status: Any = "complete"
     if cancel.is_set():
@@ -470,6 +639,10 @@ def run_pipeline(
         status = "partial"
     elif len(plies) < len(parents):
         status = "incomplete"
+
+    brilliant_n = sum(1 for c in classifications.values() if c.primary == "brilliant")
+    great_n = sum(1 for c in classifications.values() if c.primary == "great")
+    miss_n = sum(1 for c in classifications.values() if c.primary == "miss")
 
     return GameAnalysisResult(
         schema_version=SCHEMA_VERSION,
@@ -482,6 +655,7 @@ def run_pipeline(
         status=status,
         plies=plies,
         critical_moments=moments,
+        review_report=review_report,
         diagnostics={
             "move_count": doc.move_count(),
             "positions_targeted": len(parents),
@@ -490,9 +664,17 @@ def run_pipeline(
             "nodes_total": nodes_total[0],
             "stage1_ms": stage1_ms,
             "stage2_ms": stage2_ms,
+            "stage_c_ms": stage_c_ms,
+            "stage_de_ms": stage_de_ms,
             "elapsed_ms": int((time.monotonic() - started) * 1000),
             "search_order": config.search_order,
             "deepened_plies": deepen_idxs,
+            "class_deepen_plies": class_deepen,
+            "class_candidates_screened": len(class_candidates),
+            "brilliant_count": brilliant_n,
+            "great_count": great_n,
+            "miss_count": miss_n,
+            "methodology_version": METHODOLOGY_VERSION,
             "cancelled": cancel.is_set(),
             "cache_hits": getattr(pool.cache, "hits", None),
             "cache_misses": getattr(pool.cache, "misses", None),
@@ -500,5 +682,6 @@ def run_pipeline(
             "engine_hash_mb": pool.hash_mb,
             "tt_reuse": "pool_worker_persistent",
             "persistence": "in_memory_job_store_lost_on_restart",
+            "history_board": "build_board_full_stack",
         },
     )

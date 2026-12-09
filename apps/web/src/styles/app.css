@@ -54,6 +54,26 @@ code {
   background: var(--mantine-color-dark-5);
   color: var(--mantine-color-gray-0);
 }
+.rail-btn[data-active] {
+  background: var(--mantine-color-dark-5);
+  color: var(--mantine-color-gray-0);
+}
+.game-review-panel {
+  padding: 10px 12px;
+  min-height: 0;
+}
+.review-stat {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--mantine-color-dark-6);
+}
+.eval-graph {
+  min-width: 0;
+}
+.review-class-glyph {
+  font-size: 0.85em;
+  font-weight: 700;
+}
 .status-dot {
   width: 10px;
   height: 10px;

@@ -1,7 +1,10 @@
 import { Box, Menu, Text } from "@mantine/core";
 import { IconArrowBigUpLines, IconTrash } from "@tabler/icons-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { classMeta } from "@/review/classifications";
+import { useGameAnalysis } from "@/state/gameAnalysis";
 import { isMainline, moveNumber, ROOT_ID, useGameTree, type TreeNode } from "@/state/gameTree";
+import { useUi } from "@/state/ui";
 
 // Standard NAG glyphs ($1..$6) with En Croissant-like colors.
 const NAGS: Record<number, { glyph: string; color: string }> = {
@@ -24,9 +27,19 @@ export function MoveTree() {
   const currentId = useGameTree((s) => s.currentId);
   const result = useGameTree((s) => s.result);
   const goTo = useGameTree((s) => s.goTo);
+  const workspaceMode = useUi((s) => s.workspaceMode);
+  const reviewReport = useGameAnalysis((s) => s.job?.result?.review_report);
   const [menu, setMenu] = useState<MenuState | null>(null);
   const rootFen = nodes[ROOT_ID].fen;
   const activeRef = useRef<HTMLButtonElement | null>(null);
+
+  const reviewByParentPly = useMemo(() => {
+    const map = new Map<number, string>();
+    const moves = (reviewReport as { moves?: Array<{ ply: number; primary: string }> } | undefined)?.moves;
+    if (!moves) return map;
+    for (const m of moves) map.set(m.ply, m.primary);
+    return map;
+  }, [reviewReport]);
 
   useEffect(() => {
     activeRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -35,6 +48,9 @@ export function MoveTree() {
   const moveButton = (n: TreeNode, showNumber: boolean) => {
     const mn = moveNumber(rootFen, n.ply);
     const nag = n.nags.map((x) => NAGS[x]).find(Boolean);
+    // Review classification is indexed by parent ply (= node.ply - 1).
+    const reviewClass = workspaceMode === "review" ? reviewByParentPly.get(n.ply - 1) : undefined;
+    const reviewMeta = reviewClass ? classMeta(reviewClass) : null;
     const active = n.id === currentId;
     return (
       <span key={n.id} className="move-wrap">
@@ -56,7 +72,17 @@ export function MoveTree() {
           }}
         >
           {n.move!.san}
-          {nag && <span style={{ color: nag.color, marginLeft: 1 }}>{nag.glyph}</span>}
+          {reviewMeta && reviewClass && reviewClass !== "best" && reviewClass !== "unclassified" && (
+            <span
+              className="review-class-glyph"
+              style={{ color: reviewMeta.color, marginLeft: 1 }}
+              title={`KnightLife: ${reviewMeta.label}`}
+            >
+              {reviewMeta.glyph}
+            </span>
+          )}
+          {/* Imported PGN NAGs remain distinct from KnightLife classifications. */}
+          {nag && <span style={{ color: nag.color, marginLeft: 1 }} title="PGN annotation">{nag.glyph}</span>}
         </button>
       </span>
     );

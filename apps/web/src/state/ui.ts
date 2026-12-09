@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import type { DrawShape } from "@lichess-org/chessground/draw";
 
+export type WorkspaceMode = "analysis" | "review";
+
 interface UiState {
   editing: boolean;
   /** Shapes previewed while hovering a fact, an engine line or a coach claim. */
@@ -12,6 +14,8 @@ interface UiState {
   moveInFlight: boolean;
   importOpen: boolean;
   settingsOpen: boolean;
+  /** Analysis keeps the AI coach; Review shows deterministic Game Review. */
+  workspaceMode: WorkspaceMode;
   set: (patch: Partial<Omit<UiState, "set">>) => void;
 }
 
@@ -25,5 +29,6 @@ export const useUi = create<UiState>()((set) => ({
   moveInFlight: false,
   importOpen: false,
   settingsOpen: false,
+  workspaceMode: "analysis",
   set: (patch) => set(patch),
 }));

@@ -124,6 +124,7 @@ class GameAnalysisResult:
     critical_moments: list[dict[str, Any]] = field(default_factory=list)
     diagnostics: dict[str, Any] = field(default_factory=dict)
     error: str | None = None
+    review_report: dict[str, Any] | None = None
 
     def ply(self, n: int) -> PlyEvidence | None:
         return self.plies.get(n)
@@ -144,4 +145,5 @@ class GameAnalysisResult:
             "critical_moments": self.critical_moments,
             "diagnostics": self.diagnostics,
             "error": self.error,
+            "review_report": self.review_report,
         }

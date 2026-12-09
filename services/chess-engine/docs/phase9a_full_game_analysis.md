@@ -22,3 +22,11 @@ Batch jobs sleep(0) between positions so other FIFO callers can interleave.
 ## Evidence reuse rules
 
 Reuse ply evidence only when game_id, revision_id, config_id, position_key, search scope, and evaluation perspective match. Interactive live analysis must not overwrite batch evidence and vice versa.
+
+## History window (Phase 9B fix)
+
+Batch analysis must reconstruct boards with full move stacks (`build_board`), not bare FENs. Quiet moves after the last capture/pawn move remain part of the Stockfish analysis window and cache key so repetition-sensitive positions do not incorrectly merge.
+
+## Unfinished Phase 9A narrative
+
+The truncated diagnostic phrase “Root cause: importing a ne…” referred to coach/opening **Sicilian contamination when importing a new game**, not an analysis-window bug. Addressed in the conversation-isolation commit on the Phase 9 branch.
