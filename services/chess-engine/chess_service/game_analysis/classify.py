@@ -28,8 +28,11 @@ from .methodology import (
     GREAT_MIN_SECOND_GAP,
     METHODOLOGY_VERSION,
     MISS_AVAILABLE_ADVANTAGE,
+    MISS_BEST_MIN_EXPECTED,
     MISS_FORFEITED_FRACTION,
+    MISS_MIN_OPPORTUNITY_SWING,
     MISS_MIN_PLAYED_GAP,
+    MISS_PLAYED_MAX_EXPECTED,
     MISS_PRIOR_OPPONENT_MIN_GAP,
     ORDINARY_BOUNDARY_SLACK,
     BOUNDARY_SLACK,
@@ -174,14 +177,24 @@ def _legal_move_count(fen: str) -> int:
 
 
 def assess_great(ev: PlyEvidence, gap: float, engine_best: bool) -> dict[str, Any]:
+    """Final Great eligibility (not screening).
+
+    Requires near-best play (engine-preferred OR gap <= GREAT_MAX_PLAYED_GAP),
+    at least two legal moves, and a compatible MultiPV best−second EP gap
+    >= GREAT_MIN_SECOND_GAP. Incomplete candidate lists never claim uniqueness.
+    """
     out: dict[str, Any] = {"eligible": False, "reasons": []}
     legal = _legal_move_count(ev.fen)
     out["legal_moves"] = legal
     if legal < GREAT_MIN_LEGAL_MOVES:
-        out["reasons"].append("only_legal_or_forced_recapture_scope")
+        out["reasons"].append("only_legal_move_excluded")
         return out
-    if gap > GREAT_MAX_PLAYED_GAP and not engine_best:
+    near_best = engine_best or gap <= GREAT_MAX_PLAYED_GAP
+    if not near_best:
         out["reasons"].append("played_not_near_best")
+        return out
+    if ev.completeness in ("failed", "incomplete"):
+        out["reasons"].append("incomplete_search_evidence")
         return out
     second = _second_best_gap(ev)
     out["best_second_gap"] = second
@@ -191,10 +204,10 @@ def assess_great(ev: PlyEvidence, gap: float, engine_best: bool) -> dict[str, An
     if second < GREAT_MIN_SECOND_GAP:
         out["reasons"].append("not_uniquely_consequential")
         return out
-    # Avoid labeling ordinary only-good-among-multipv without significance.
-    if engine_best and second >= GREAT_MIN_SECOND_GAP:
-        out["eligible"] = True
-        out["reasons"].append("unique_or_near_unique_strong_resource")
+    # Gap is among investigated MultiPV candidates only — not global uniqueness.
+    out["eligible"] = True
+    out["reasons"].append("unique_or_near_unique_strong_resource_among_candidates")
+    out["scope"] = "investigated_multipv_candidates"
     return out
 
 
@@ -224,14 +237,29 @@ def assess_miss(
     mover_is_white = ev.side_to_move == "white"
     best_es = expected_score(score_to_mover_cp(pa.best_score, mover_is_white))
     played_es = expected_score(score_to_mover_cp(pa.played_score, mover_is_white))
-    available = best_es - 0.5  # advantage vs equality proxy
     out["best_expected"] = best_es
     out["played_expected"] = played_es
-    if best_es < 0.5 + MISS_AVAILABLE_ADVANTAGE:
-        # Also allow mate-in-N as opportunity.
-        if pa.best_score.get("type") != "mate" or int(pa.best_score.get("value") or 0) <= 0:
-            out["reasons"].append("best_continuation_not_winning_enough")
-            return out
+    mate_win = pa.best_score.get("type") == "mate" and int(pa.best_score.get("value") or 0) > 0
+    if not mate_win and best_es < max(0.5 + MISS_AVAILABLE_ADVANTAGE, MISS_BEST_MIN_EXPECTED):
+        out["reasons"].append("best_continuation_not_winning_enough")
+        return out
+    if not mate_win and played_es > MISS_PLAYED_MAX_EXPECTED:
+        out["reasons"].append("played_retained_sufficient_advantage_not_miss")
+        return out
+
+    # Opportunity swing: compare current best to the position *before* the opponent moved.
+    prior_score = prev.played_assessment.best_score or prev.evaluation
+    if prior_score is None:
+        out["reasons"].append("missing_prior_position_score")
+        return out
+    prior_es_for_mover = expected_score(score_to_mover_cp(prior_score, mover_is_white))
+    swing = best_es - prior_es_for_mover
+    out["opportunity_swing"] = swing
+    out["prior_expected_for_mover"] = prior_es_for_mover
+    if not mate_win and swing < MISS_MIN_OPPORTUNITY_SWING:
+        out["reasons"].append("opponent_did_not_create_sufficient_new_opportunity")
+        return out
+
     forfeited = best_es - played_es
     if best_es > played_es and forfeited >= MISS_FORFEITED_FRACTION * max(best_es - 0.5, gap):
         out["eligible"] = True
@@ -252,9 +280,20 @@ def assess_miss(
 
 
 def assess_brilliant(ev: PlyEvidence, gap: float, engine_best: bool, board: chess.Board | None) -> dict[str, Any]:
+    """Final Brilliant eligibility after sacrifice screening.
+
+    Screening (screen_sacrifice) only proposes candidates. Final award still needs:
+    near-best objective quality, eligible material evidence, and non-failed search.
+    Opponent acceptance/refusal lines are NOT searched in 9B.1 — soundness is the
+    played-candidate expected score remaining viable (after_es >= 0.35).
+    """
     out: dict[str, Any] = {"eligible": False, "reasons": [], "sacrifice": None}
-    if gap > BRILLIANT_MAX_GAP and not engine_best:
+    near_best = engine_best or gap <= BRILLIANT_MAX_GAP
+    if not near_best:
         out["reasons"].append("not_near_best")
+        return out
+    if ev.completeness == "failed":
+        out["reasons"].append("failed_search_evidence")
         return out
     if not ev.played_move_uci or board is None:
         out["reasons"].append("missing_board_or_move")
@@ -272,7 +311,7 @@ def assess_brilliant(ev: PlyEvidence, gap: float, engine_best: bool, board: ches
         best_score=pa.best_score if pa else None,
     )
     out["sacrifice"] = sac
-    if not sac.get("candidate"):
+    if not sac.get("candidate") or not sac.get("eligible_brilliant_material"):
         out["reasons"].extend(sac.get("reasons") or ["sacrifice_screen_failed"])
         return out
     out["eligible"] = True

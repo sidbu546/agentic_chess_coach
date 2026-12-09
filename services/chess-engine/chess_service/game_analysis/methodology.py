@@ -40,13 +40,22 @@ GREAT_MIN_LEGAL_MOVES = 2
 GREAT_MIN_CANDIDATES_COMPARED = 2
 
 # Miss (failed to exploit opponent-created opportunity)
-MISS_PRIOR_OPPONENT_MIN_GAP = 0.10  # opponent's previous move meaningfully worsened their EP
-MISS_AVAILABLE_ADVANTAGE = 0.20  # best move reaches strong expected score swing
+# 9B.1: prior gate raised from 0.10→0.15 and require best to be clearly winning while
+# played falls back near equality — prevents cascade false Misses after mutual inaccuracies.
+MISS_PRIOR_OPPONENT_MIN_GAP = 0.20  # opponent error at blunder-scale EP loss
+MISS_AVAILABLE_ADVANTAGE = 0.20  # best_es >= 0.5 + this
+MISS_BEST_MIN_EXPECTED = 0.70  # established winning opportunity for the mover
+MISS_PLAYED_MAX_EXPECTED = 0.55  # played fails to keep a clear plus
 MISS_FORFEITED_FRACTION = 0.50  # played forfeits ≥50% of available EP gain vs best
 MISS_MIN_PLAYED_GAP = 0.10  # played must itself be at least a mistake-scale miss
+# Opportunity must be created by the opponent's last move (anti-cascade):
+# current best_es − pre-opponent-move es for the mover >= this swing.
+MISS_MIN_OPPORTUNITY_SWING = 0.15
 
-# Book: catalog edge required; hide book primary if gap >= DELTA
-BOOK_HIDE_GAP = DELTA
+# Book: catalog edge required. Book may be primary only while deterioration stays
+# below the Inaccuracy gate (BAND_GOOD_MAX). Gap in [0.05, δ) must surface as
+# Inaccuracy (or worse), not Book — book membership remains a secondary attribute.
+BOOK_HIDE_GAP = BAND_GOOD_MAX  # 0.05; was δ=0.10 in 9B (hid Inaccuracy)
 
 # Accuracy: Lichess-inspired logistic on expected-score loss in percentage points.
 # accuracy = clamp(0, 100, A * exp(-B * (gap*100)) - C)

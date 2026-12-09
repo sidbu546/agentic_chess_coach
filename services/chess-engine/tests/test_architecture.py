@@ -51,7 +51,7 @@ def sources(layer: str) -> list[pathlib.Path]:
 
 def test_layers_exist_as_expected():
     assert {p.name for p in PACKAGE.iterdir() if p.is_dir() and not p.name.startswith("__")} == {
-        "api", "handlers", "rules", "engine", "skills", "openings", "endgames"}
+        "api", "handlers", "rules", "engine", "skills", "openings", "endgames", "game_analysis"}
     assert {p.stem for p in sources("skills")} >= {
         "policy", "anchor", "forcedness", "review_move", "threat_analysis",
         "tactical_mechanism", "shared_budget", "strategic_reasoning",

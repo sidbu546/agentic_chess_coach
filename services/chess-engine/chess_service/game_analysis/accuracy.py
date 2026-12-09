@@ -96,14 +96,23 @@ def aggregate_accuracy(
 
     def side_block(side: str) -> dict[str, Any]:
         vals = buckets[side]
+        n_excl = len(excluded[side])
+        n_inc = len(vals)
+        total = n_inc + n_excl
+        coverage_ratio = (n_inc / total) if total else None
+        # Require a usable sample: at least 3 included moves, or ≥50% coverage with ≥1.
+        sufficient = n_inc >= 3 or (n_inc >= 1 and coverage_ratio is not None and coverage_ratio >= 0.5)
         return {
-            "accuracy": _mean(vals),
-            "moves_included": len(vals),
-            "moves_excluded": len(excluded[side]),
+            "accuracy": _mean(vals) if sufficient else None,
+            "accuracy_raw_mean": _mean(vals),
+            "moves_included": n_inc,
+            "moves_excluded": n_excl,
             "excluded_plies": excluded[side],
             "mean_expected_score_loss": _mean(mean_es_loss[side]),
             "mean_cp_loss": _mean(mean_cp_loss[side]),
-            "sufficient": len(vals) >= 1,
+            "coverage_ratio": round(coverage_ratio, 4) if coverage_ratio is not None else None,
+            "sufficient": sufficient,
+            "suppressed_reason": None if sufficient else "insufficient_coverage",
         }
 
     white = side_block("white")

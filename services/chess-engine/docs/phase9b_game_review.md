@@ -27,11 +27,15 @@ Loss is **best-candidate EP − played-candidate EP** from compatible MultiPV or
 - **Brilliant**: near-best + deterministic piece-sacrifice screen (hanging / net ≥300cp concession), not already overwhelmingly winning, resulting position viable. Conservative; non-sacrificial brilliants deferred.
 - **Great**: near-best + best−second EP gap ≥ 0.12 + ≥2 legal moves + ≥2 candidates compared. Not awarded for only-legal moves.
 - **Miss**: opponent prior gap ≥ 0.10, played gap ≥ 0.10, failed to take an established winning opportunity; may supersede Mistake/Blunder. Preserving an overwhelming win while missing mate is not Miss.
-- **Book**: catalog graph edge from the parent position (`played_is_catalog_edge`). Opening name alone is insufficient. Book cannot be primary when gap ≥ δ.
+- **Book**: catalog graph edge from the parent position (`played_is_catalog_edge`). Opening name alone is insufficient. Book cannot be primary when gap ≥ **0.05** (Inaccuracy gate). Membership remains a secondary attribute when ordinary error labels apply.
 
 ## Precedence
 
-`unclassified` → `brilliant` → `great` → `miss` → `book` (if gap &lt; δ) → ordinary.
+`unclassified` → `brilliant` → `great` → `miss` → `book` (if gap &lt; 0.05) → ordinary.
+
+### 9B.1 precedence correction
+
+Phase 9B initially used `BOOK_HIDE_GAP = δ = 0.10`, which allowed Book to conceal Inaccuracy when `0.05 ≤ gap < 0.10`. 9B.1 sets `BOOK_HIDE_GAP = 0.05` so catalogued error-level moves surface as Inaccuracy/Mistake/Blunder.
 
 Secondary attributes retain book membership, ordinary bucket, and ReviewMove verdict.
 

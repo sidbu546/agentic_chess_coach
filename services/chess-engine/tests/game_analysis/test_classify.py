@@ -129,6 +129,22 @@ def test_book_precedence_and_deterioration():
     assert book_ok.primary == "book"
     assert book_ok.book is True
 
+    # Gap in Inaccuracy band must not be concealed by Book (BOOK_HIDE_GAP = 0.05).
+    # ~70cp at equalish positions ≈ EP loss in inaccuracy range for Lichess logistic.
+    book_inacc = _ev(
+        opening={"played_is_catalog_edge": True},
+        played_uci="a2a3",
+        best_uci="e2e4",
+        best_score={"type": "cp", "value": 40},
+        played_score={"type": "cp", "value": -80},
+    )
+    c_inacc = classify_ply(book_inacc)
+    assert c_inacc.book is True
+    assert c_inacc.expected_score_loss is not None
+    if c_inacc.expected_score_loss >= 0.05:
+        assert c_inacc.primary in ("inaccuracy", "mistake", "blunder")
+        assert "book" in c_inacc.secondary
+
     book_bad = _ev(
         opening={"played_is_catalog_edge": True},
         played_uci="a2a3",

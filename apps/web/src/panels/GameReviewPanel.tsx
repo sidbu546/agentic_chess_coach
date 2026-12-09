@@ -263,7 +263,6 @@ function ClassDistribution({
           const meta = classMeta(key);
           const w = white?.[key] ?? 0;
           const b = black?.[key] ?? 0;
-          if (w + b === 0) return null;
           return (
             <Group key={key} gap={8} wrap="nowrap">
               <Text size="xs" w={16} style={{ color: meta.color }} title={meta.label}>
