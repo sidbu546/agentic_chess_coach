@@ -9,8 +9,8 @@ import {
   IconSwitchVertical,
   IconChartBar,
 } from "@tabler/icons-react";
-import { useCoach } from "@/coach/coachStore";
 import { useEditor } from "@/state/editor";
+import { clearBoardSession } from "@/state/actions";
 import { useGameAnalysis } from "@/state/gameAnalysis";
 import { useCurrentNode, useGameTree } from "@/state/gameTree";
 import { useSettings } from "@/state/settings";
@@ -53,9 +53,8 @@ export function BoardControls() {
         label="New game"
         disabled={editing}
         onClick={() => {
+          clearBoardSession();
           useGameTree.getState().reset();
-          useCoach.getState().show(null);
-          useGameAnalysis.getState().clear();
         }}
       >
         <IconPlus size={18} />

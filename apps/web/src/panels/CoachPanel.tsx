@@ -1,4 +1,4 @@
-import { ActionIcon, Alert, Badge, Box, Button, Collapse, Group, Loader, ScrollArea, Stack, Switch, Text, Textarea, Tooltip, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Alert, Badge, Box, Button, Collapse, Group, Loader, Menu, ScrollArea, Stack, Switch, Text, Textarea, Tooltip, UnstyledButton } from "@mantine/core";
 import {
   IconChevronDown,
   IconChevronRight,
@@ -7,6 +7,7 @@ import {
   IconEye,
   IconEyeOff,
   IconHelpCircle,
+  IconHistory,
   IconPlayerPlayFilled,
   IconSend,
   IconTrash,
@@ -15,13 +16,16 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { positionKey } from "@/api/chessApi";
 import { askCoach, CoachApiError, COACH_API_URL } from "@/coach/coachApi";
+import { useConversationHistory } from "@/coach/conversationHistory";
 import { playerId, sessionId, useCoach, type ChatMessage } from "@/coach/coachStore";
 import { usePlayer } from "@/coach/playerStore";
 import type { CheckedClaim, CoachLine } from "@/coach/types";
 import { SafeMarkdown } from "@/lib/safeMarkdown";
+import { useGameAnalysis } from "@/state/gameAnalysis";
 import { moveNumber, pathTo, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
 import { lineText, useLinePlayer } from "@/state/linePlayer";
 import { useSettings } from "@/state/settings";
+import { useUi } from "@/state/ui";
 import { applyWorkspaceActions } from "@/state/workspaceActions";
 import { PlayerModal } from "./PlayerModal";
 
@@ -40,6 +44,12 @@ export function CoachPanel() {
   const nodes = useGameTree((s) => s.nodes);
   const rootFen = nodes[ROOT_ID].fen;
   const { messages, shownId, add, update, show, clear, registerVariations, rememberShownVariation } = useCoach();
+  const conversations = useConversationHistory((s) => s.conversations);
+  const activeId = useConversationHistory((s) => s.activeId);
+  const saveActive = useConversationHistory((s) => s.saveActive);
+  const startFresh = useConversationHistory((s) => s.startFresh);
+  const loadConversation = useConversationHistory((s) => s.loadConversation);
+  const removeConversation = useConversationHistory((s) => s.removeConversation);
   const [draft, setDraft] = useState("");
   const [thinkHarder, setThinkHarder] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -47,6 +57,7 @@ export function CoachPanel() {
   const loadProfile = usePlayer((s) => s.load);
   const viewport = useRef<HTMLDivElement>(null);
   const busy = messages.some((m) => m.status === "pending");
+  const historyItems = conversations.filter((c) => c.messages.some((m) => m.status === "ok"));
 
   useEffect(() => {
     loadProfile();
@@ -55,6 +66,13 @@ export function CoachPanel() {
   useEffect(() => {
     viewport.current?.scrollTo({ top: viewport.current.scrollHeight, behavior: "smooth" });
   }, [messages.length, messages.at(-1)?.status]);
+
+  // Keep the active conversation synced with board + messages (skip in-flight coach replies).
+  useEffect(() => {
+    if (busy) return;
+    if (!messages.some((m) => m.status === "ok")) return;
+    saveActive();
+  }, [messages, busy, saveActive, nodes, node.id]);
 
   const where = (nodeId: string) => {
     const n = nodes[nodeId];
@@ -196,6 +214,76 @@ export function CoachPanel() {
                 {profile ? `${cap(profile.level)} · ${profile.explanation_depth}` : "Profile"}
               </Button>
             </Tooltip>
+            <Menu shadow="md" width={320} position="top-end" withinPortal>
+              <Menu.Target>
+                <Tooltip label="Previous conversations (each keeps its board notation)">
+                  <ActionIcon
+                    variant="transparent"
+                    color="gray"
+                    size="md"
+                    aria-label="Conversation history"
+                    className="conversation-history-btn"
+                  >
+                    <IconHistory size={20} stroke={1.5} color="var(--mantine-color-gray-2)" />
+                  </ActionIcon>
+                </Tooltip>
+              </Menu.Target>
+              <Menu.Dropdown>
+                <Menu.Label>Conversations</Menu.Label>
+                {historyItems.length === 0 && (
+                  <Menu.Item disabled>No saved conversations yet</Menu.Item>
+                )}
+                {historyItems.map((c) => (
+                  <Menu.Item
+                    key={c.id}
+                    onClick={() => {
+                      useLinePlayer.getState().close();
+                      useGameAnalysis.getState().clear();
+                      useUi.getState().set({ hoverShapes: [] });
+                      loadConversation(c.id);
+                    }}
+                    rightSection={
+                      activeId === c.id ? (
+                        <Badge size="xs" variant="light">
+                          open
+                        </Badge>
+                      ) : (
+                        <ActionIcon
+                          size="xs"
+                          variant="subtle"
+                          color="gray"
+                          aria-label="Delete conversation"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            removeConversation(c.id);
+                            if (activeId === c.id) clear();
+                          }}
+                        >
+                          <IconTrash size={12} />
+                        </ActionIcon>
+                      )
+                    }
+                  >
+                    <Stack gap={0} maw={220}>
+                      <Text size="xs" fw={600} truncate>
+                        {c.title}
+                      </Text>
+                      <Text size="xs" c="dimmed" truncate>
+                        {c.moveCount} moves · {new Date(c.updatedAt).toLocaleString()}
+                      </Text>
+                    </Stack>
+                  </Menu.Item>
+                ))}
+                <Menu.Divider />
+                <Menu.Item
+                  onClick={() => {
+                    startFresh();
+                  }}
+                >
+                  New conversation (same board)
+                </Menu.Item>
+              </Menu.Dropdown>
+            </Menu>
           </Group>
         </Group>
         <Textarea
@@ -218,8 +306,13 @@ export function CoachPanel() {
           rightSection={
             <Group gap={2} wrap="nowrap">
               {messages.length > 0 && (
-                <Tooltip label="Clear conversation">
-                  <ActionIcon variant="subtle" color="gray" onClick={clear} aria-label="Clear conversation">
+                <Tooltip label="Clear conversation (kept in history)">
+                  <ActionIcon
+                    variant="subtle"
+                    color="gray"
+                    onClick={() => startFresh()}
+                    aria-label="Clear conversation"
+                  >
                     <IconTrash size={16} />
                   </ActionIcon>
                 </Tooltip>

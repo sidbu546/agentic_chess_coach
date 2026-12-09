@@ -16,6 +16,7 @@ export function NotationPanel({ embedded = false }: { embedded?: boolean }) {
   const atEnd = useGameTree((s) => s.nodes[s.currentId].children.length === 0);
   const headers = useGameTree((s) => s.headers);
   const nodes = useGameTree((s) => s.nodes);
+  const gameVersion = useGameTree((s) => s.gameVersion);
   const node = useCurrentNode();
 
   const sans = useMemo(
@@ -26,7 +27,7 @@ export function NotationPanel({ embedded = false }: { embedded?: boolean }) {
         .filter((s): s is string => !!s),
     [nodes, node.id],
   );
-  const { title } = useOpeningTitle(node.position, sans, node.ply);
+  const { title } = useOpeningTitle(node.position, sans, node.ply, gameVersion);
 
   const body = (
     <>

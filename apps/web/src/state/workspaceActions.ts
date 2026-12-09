@@ -65,7 +65,11 @@ function lineFromAction(action: WorkspaceAction, lines: CoachLine[] | undefined,
     };
   }
   if (action.variation_id) {
-    const hit = known.find((l) => l.variation_id === action.variation_id) ?? lines?.find((l) => l.variation_id === action.variation_id);
+    const rootFen = useGameTree.getState().nodes[ROOT_ID]?.fen;
+    const sameGame = (l: CoachLine) => !rootFen || !l.start_fen || l.start_fen === rootFen;
+    const hit =
+      known.find((l) => l.variation_id === action.variation_id && sameGame(l)) ??
+      lines?.find((l) => l.variation_id === action.variation_id && sameGame(l));
     if (hit?.steps?.length) return hit;
   }
   const idx = action.line_index ?? 0;
