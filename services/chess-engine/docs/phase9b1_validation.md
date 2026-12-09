@@ -83,4 +83,33 @@ Unchanged formula; **9B.1:** suppress displayed accuracy unless ≥3 included mo
 
 ## History cache
 
-`build_board` full stacks + analysis_window: identical FEN with different quiet history → distinct `(fen, moves)` cache identity. Test: `tests/game_analysis/test_history_cache.py`.
+`build_board` full stacks + analysis_window: identical FEN with different quiet history → distinct `(fen, moves)` cache identity. Negative control covered in `tests/game_analysis/test_history_cache.py` (3 passed).
+
+## Concurrent engines (measured)
+
+During a running `/v1/analyze-game` job (40-ply Ruy Lopez fragment, depth 14/18):
+
+- `/v1/analyze` with full-history `position.{start_fen,moves}`: **6/6 OK** (not blocked; responses returned immediately from pool/cache).
+- Cancel `/v1/analyze-game/{id}/cancel`: status → **cancelled** with `progress.cancelled=true` after 2 searches (job stopped early).
+- Post-cancel `/v1/analyze`: **200**.
+- UI observation: interactive Stockfish (depth 40, 3 lines) remained live and updating while Game Review ran and after completion; review classifications persisted independently of live eval arrows.
+- Note: bare-`fen` analyze payloads are rejected (422); history-bearing `position` is required — consistent with cache-safety design.
+
+## Regressions (full suites)
+
+| Suite | Result |
+|---|---|
+| chess-engine | **584 passed, 1 failed**, 0 skipped (`tests/test_architecture.py::…[interactive.py]` pre-existing import-layer check) |
+| analysis-schema | **76 passed, 38 skipped** |
+| coach | **176 passed** |
+| web | **20 passed** (3 files) |
+| game_analysis focused | **93 passed, 1 failed** (same architecture interactive.py fail) |
+
+## Screenshots
+
+Under `docs/phase9b1_screenshots/`:
+
+1. `01_overview_graph_accuracy_all_ten.png` — overview, eval graph, W/B accuracy, all ten rows, critical moments, notation glyphs, live engine.
+2. `02_selected_move_critical.png` — selected blunder assessment + critical list.
+3. `03_notation_play_line.png` — notation annotations + Play line control.
+4. `04_analysis_game_review_nav.png` — Analysis workspace with shared board after Review navigation.
