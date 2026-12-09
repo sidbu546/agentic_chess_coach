@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 import time
+import types
 from pathlib import Path
 from unittest.mock import patch
 
@@ -38,7 +39,24 @@ def timed_screen(fn, rows):
     return measured
 
 
+PHASE10A1 = "c9836d8f0c0234a7f682b02138a63df7e6d06d67"
+
+
+def previous_classifier():
+    key = "chess_service.game_analysis._phase10a1"
+    mod = types.ModuleType(key)
+    sys.modules[key] = mod
+    mod.__package__ = "chess_service.game_analysis"
+    path = "services/chess-engine/chess_service/game_analysis/classify.py"
+    src = subprocess.check_output(["git","show",f"{PHASE10A1}:{path}"],text=True)
+    exec(compile(src,path,"exec"),mod.__dict__)
+    return mod
+
+
 def main():
+    # Replay the historical v1.1 classifier even on later methodology branches.
+    from chess_service.game_analysis import pipeline
+    classify = previous_classifier()
     old, new = baseline(), classify.screen_sacrifice
     config = AnalysisConfig(stage1_depth=8, stage2_depth=10, stage2_max_positions=4)
     for name, game in GAMES.items():
@@ -53,7 +71,7 @@ def main():
                 with patch.object(pool._worker, "search", wraps=pool._worker.search) as physical:
                     for temperature in ("cold", "warm"):
                         before = physical.call_count
-                        with patch.object(classify, "screen_sacrifice", fn):
+                        with patch.object(pipeline, "classify_game", classify.classify_game), patch.object(classify, "screen_sacrifice", fn):
                             start = time.perf_counter()
                             result = run_pipeline(doc, pool, config)
                             data[f"{temperature}_{method}"] = {

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from ..skills.policy import BOUNDARY_SLACK, DELTA, EPSILON, expected_score, score_to_mover_cp
 
-METHODOLOGY_VERSION = "knightlife.game_review.v1.1"
+METHODOLOGY_VERSION = "knightlife.game_review.v1.2"
 ACCURACY_METHODOLOGY_VERSION = "knightlife.accuracy.v1"
 
 # Ordinary expected-score loss bands (mover POV). Boundaries are exclusive on the

@@ -20,7 +20,6 @@ from .methodology import (
     BAND_INACCURACY_MAX,
     BAND_MISTAKE_MAX,
     BOOK_HIDE_GAP,
-    BRILLIANT_MAX_GAP,
     DELTA,
     EPSILON,
     GREAT_MAX_PLAYED_GAP,
@@ -40,7 +39,7 @@ from .methodology import (
     expected_score,
     score_to_mover_cp,
 )
-from .sacrifice import screen_sacrifice
+from .brilliant import assess_brilliant
 
 VisibleClass = Literal[
     "brilliant",
@@ -71,6 +70,7 @@ class MoveClassification:
     secondary: list[str] = field(default_factory=list)
     book: bool = False
     sacrifice: dict[str, Any] | None = None
+    brilliant: dict[str, Any] | None = None
     great: dict[str, Any] | None = None
     miss: dict[str, Any] | None = None
     forcedness: dict[str, Any] | None = None
@@ -91,6 +91,7 @@ class MoveClassification:
             "secondary": self.secondary,
             "book": self.book,
             "sacrifice": self.sacrifice,
+            "brilliant": self.brilliant,
             "great": self.great,
             "miss": self.miss,
             "forcedness": self.forcedness,
@@ -280,54 +281,13 @@ def assess_miss(
     return out
 
 
-def assess_brilliant(ev: PlyEvidence, gap: float, engine_best: bool, board: chess.Board | None,
-                     budget: ExchangeBudget | None = None) -> dict[str, Any]:
-    """Final Brilliant eligibility after sacrifice screening.
-
-    Screening (screen_sacrifice) only proposes candidates. Final award still needs:
-    near-best objective quality, eligible material evidence, and non-failed search.
-    The material result is local. Existing played/best scores gate objective
-    quality; no new engine searches compare accepting and declining the offer.
-    """
-    out: dict[str, Any] = {"eligible": False, "reasons": [], "sacrifice": None}
-    near_best = engine_best or gap <= BRILLIANT_MAX_GAP
-    if not near_best:
-        out["reasons"].append("not_near_best")
-        return out
-    if ev.completeness == "failed":
-        out["reasons"].append("failed_search_evidence")
-        return out
-    if not ev.played_move_uci or board is None:
-        out["reasons"].append("missing_board_or_move")
-        return out
-    try:
-        move = chess.Move.from_uci(ev.played_move_uci)
-    except ValueError:
-        out["reasons"].append("bad_uci")
-        return out
-    pa = ev.played_assessment
-    sac = screen_sacrifice(
-        board,
-        move,
-        played_score=pa.played_score if pa else None,
-        best_score=pa.best_score if pa else None,
-        budget=budget,
-    )
-    out["sacrifice"] = sac
-    if not sac.get("candidate") or not sac.get("eligible_brilliant_material"):
-        out["reasons"].extend(sac.get("reasons") or ["sacrifice_screen_failed"])
-        return out
-    out["eligible"] = True
-    out["reasons"].append("local_material_concession_near_best")
-    return out
-
-
 def classify_ply(
     ev: PlyEvidence,
     *,
     prev: PlyEvidence | None = None,
     board: chess.Board | None = None,
     exchange_budget: ExchangeBudget | None = None,
+    child: PlyEvidence | None = None,
 ) -> MoveClassification:
     gap, kind, uncertainty = _gap_from_assessment(ev)
     book = _book_membership(ev)
@@ -353,8 +313,12 @@ def classify_ply(
             best_alt["pv_san"] = c0.pv_san[:8]
             best_alt["pv_uci"] = c0.pv_uci[:8]
 
+    brilliant = assess_brilliant(ev, gap, engine_best, board, exchange_budget, child)
+    sacrifice = brilliant.pop("sacrifice")
     if gap is None:
         return MoveClassification(
+            sacrifice=sacrifice,
+            brilliant=brilliant,
             ply=ev.ply,
             primary="unclassified",
             ordinary=None,
@@ -377,7 +341,6 @@ def classify_ply(
     if legal == 1:
         ordinary = "best" if engine_best or gap < EPSILON + BOUNDARY_SLACK else ordinary
 
-    brilliant = assess_brilliant(ev, gap, engine_best, board, exchange_budget)
     great = assess_great(ev, gap, engine_best)
     miss = assess_miss(ev, prev, gap)
 
@@ -438,7 +401,8 @@ def classify_ply(
         reason_codes=reason_codes,
         secondary=secondary,
         book=book,
-        sacrifice=brilliant.get("sacrifice"),
+        sacrifice=sacrifice,
+        brilliant=brilliant,
         great={k: v for k, v in great.items() if k != "sacrifice"} if great else None,
         miss=miss,
         forcedness=forcedness,
@@ -459,6 +423,8 @@ def classify_game(
     for ply in sorted(plies):
         ev = plies[ply]
         board = None if boards is None else boards.get(ply)
-        out[ply] = classify_ply(ev, prev=prev, board=board, exchange_budget=exchange_budget)
+        out[ply] = classify_ply(
+            ev, prev=prev, board=board, exchange_budget=exchange_budget, child=plies.get(ply + 1)
+        )
         prev = ev
     return out
