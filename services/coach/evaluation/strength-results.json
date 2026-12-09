@@ -1,0 +1,125 @@
+{
+ "model": "gpt-6.2-sol",
+ "games": [
+  {
+   "elo": 2000,
+   "think64": "white",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 51,
+   "fallbacks": 0,
+   "cost_usd": 0.6042,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Think64\"]\n[Black \"Stockfish 2000\"]\n[Result \"1-0\"]\n\n1. e4 Nc6 2. d4 d6 3. d5 Nb4 4. Be3 c6 5. c3 Na6 6. Bxa6 bxa6 7. Qa4 Nf6 8. f3 Qc7 9. dxc6 e6 10. c4 Rb8 11. Ne2 d5 12. Bf4 Rb4 13. Bxc7 Nxe4 14. Qd1 e5 15. fxe4 Rxb2 16. Bxe5 d4 17. Bxd4 Be6 18. Bxb2 Bb4+ 19. Nbc3 f5 20. Nf4 O-O 21. a3 fxe4 22. Nxe6 Rf3 23. gxf3 Bd6 24. Qxd6 Kf7 25. Ng5+ Kg8 26. Qd8# 1-0"
+  },
+  {
+   "elo": 2000,
+   "think64": "black",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 54,
+   "fallbacks": 0,
+   "cost_usd": 0.6444,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Stockfish 2000\"]\n[Black \"Think64\"]\n[Result \"0-1\"]\n\n1. Nc3 d5 2. e4 d4 3. Nce2 e5 4. Nf3 f6 5. a4 Be6 6. Ng3 h5 7. Nh4 Bf7 8. a5 a6 9. Be2 g6 10. b3 Nc6 11. h3 f5 12. Ngxf5 Qf6 13. Bc4 gxf5 14. Nxf5 Bxc4 15. Ba3 Be6 16. O-O Bxf5 17. exf5 Nge7 18. c4 Nxf5 19. Bxf8 Qg6 20. b4 Nh4 21. g3 Rxf8 22. b5 Nf3+ 23. Kh1 Qf5 24. Kg2 Ne7 25. Qb3 Qe4 26. Ra2 Nh4+ 27. Kh2 Qg2# 0-1"
+  },
+  {
+   "elo": 2000,
+   "think64": "white",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 45,
+   "fallbacks": 0,
+   "cost_usd": 0.5441,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Think64\"]\n[Black \"Stockfish 2000\"]\n[Result \"1-0\"]\n\n1. e4 d6 2. d4 g6 3. Nc3 Nf6 4. f4 d5 5. e5 Bg4 6. Be2 Bxe2 7. Qxe2 Ng8 8. Qb5+ Nc6 9. Nxd5 Rb8 10. Nf3 a6 11. Qc4 h6 12. Nc3 e6 13. d5 exd5 14. Nxd5 Bg7 15. Bd2 Ra8 16. Bb4 Nge7 17. Bxe7 Qc8 18. Ba3 Nxe5 19. Nxe5 c6 20. Nf6+ Kd8 21. Nxf7+ Kc7 22. Bd6+ Kb6 23. Qc5# 1-0"
+  },
+  {
+   "elo": 2000,
+   "think64": "black",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 54,
+   "fallbacks": 0,
+   "cost_usd": 0.6551,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Stockfish 2000\"]\n[Black \"Think64\"]\n[Result \"0-1\"]\n\n1. Nf3 d5 2. e3 e6 3. Be2 Nf6 4. b3 b6 5. Bb2 Bb7 6. O-O Nbd7 7. c4 Bd6 8. cxd5 exd5 9. Qc2 Rc8 10. a4 c5 11. Qd1 O-O 12. d4 Ne4 13. dxc5 bxc5 14. Re1 f5 15. a5 Ndf6 16. Nc3 Ng4 17. a6 Ba8 18. Rf1 Qc7 19. g3 Bxg3 20. Nxd5 Bxh2+ 21. Kg2 Qd6 22. Bc4 Kh8 23. Ra2 Qg6 24. Nf4 Bxf4 25. Bxg7+ Qxg7 26. Ra1 Nxe3+ 27. Kh1 Qg2# 0-1"
+  },
+  {
+   "elo": 2500,
+   "think64": "white",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 49,
+   "fallbacks": 0,
+   "cost_usd": 0.5978,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Think64\"]\n[Black \"Stockfish 2500\"]\n[Result \"1-0\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 Qf6 4. c3 Bc5 5. d4 exd4 6. e5 Nxe5 7. Qe2 c6 8. Bd3 dxc3 9. Nxe5 Bxf2+ 10. Kd1 d5 11. Rf1 Bd4 12. Rxf6 Bxe5 13. Qxe5+ Kf8 14. Qd6+ Ke8 15. bxc3 Nxf6 16. Ba3 Ng8 17. Qf8+ Kd7 18. Qxf7+ Kd8 19. Qf8+ Kd7 20. Bf5+ Kc7 21. Qd6+ Kb6 22. Qb4+ Ka6 23. Qa4+ Kb6 24. Bc5+ Kxc5 25. Qb4# 1-0"
+  },
+  {
+   "elo": 2500,
+   "think64": "black",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 80,
+   "fallbacks": 0,
+   "cost_usd": 0.9534,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Stockfish 2500\"]\n[Black \"Think64\"]\n[Result \"0-1\"]\n\n1. Nf3 d5 2. d4 Nf6 3. e3 e6 4. c4 Be7 5. Nc3 O-O 6. Be2 b6 7. O-O Bb7 8. a3 Nbd7 9. Ne5 c5 10. a4 dxc4 11. f4 cxd4 12. exd4 Nxe5 13. fxe5 Nd5 14. Rf3 Rc8 15. a5 Nxc3 16. Rxc3 b5 17. Rg3 Be4 18. Be3 b4 19. d5 Qxd5 20. Qxd5 exd5 21. Bxa7 f6 22. Bf3 Bxf3 23. Rxf3 fxe5 24. Rxf8+ Kxf8 25. a6 Ra8 26. Bb6 Ke8 27. a7 Kd7 28. Bf2 d4 29. Bg3 Bc5 30. Ra5 Kc6 31. Bxe5 d3+ 32. Kf1 Rxa7 33. Bxg7 Rxa5 34. Ke1 Ra7 35. Be5 Re7 36. Kd1 Rxe5 37. Kd2 b3 38. Kc3 d2 39. g4 d1=Q 40. Kxc4 Qc2# 0-1"
+  },
+  {
+   "elo": 2500,
+   "think64": "white",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 57,
+   "fallbacks": 0,
+   "cost_usd": 0.6668,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Think64\"]\n[Black \"Stockfish 2500\"]\n[Result \"1-0\"]\n\n1. e4 e5 2. Nf3 d5 3. exd5 e4 4. Qe2 Nf6 5. d3 Qxd5 6. Nbd2 Nc6 7. dxe4 Qa5 8. c3 Bg4 9. h3 Qh5 10. e5 Nd7 11. hxg4 Qg6 12. Qe4 Qxe4+ 13. Nxe4 O-O-O 14. Be2 f5 15. gxf5 h6 16. Bg5 Ba3 17. Bxd8 Nc5 18. Nxc5 Bxb2 19. Na4 Bxc3+ 20. Nxc3 Nb4 21. Be7 Nc2+ 22. Kd2 Rf8 23. Bxf8 Nxa1 24. Rxa1 h5 25. e6 h4 26. e7 Kd7 27. Ne5+ Ke8 28. Bh5+ g6 29. Bxg6# 1-0"
+  },
+  {
+   "elo": 2500,
+   "think64": "black",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 40,
+   "fallbacks": 0,
+   "cost_usd": 0.4531,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Stockfish 2500\"]\n[Black \"Think64\"]\n[Result \"0-1\"]\n\n1. e4 e5 2. Bc4 Nf6 3. Nc3 Bc5 4. Bb3 Nc6 5. h3 d6 6. d3 a5 7. a3 Be6 8. Bxe6 fxe6 9. Be3 a4 10. Bxc5 dxc5 11. g3 O-O 12. Nf3 Nd4 13. Nxe5 Nd7 14. Nxd7 Nf3+ 15. Ke2 Qxd7 16. Nb1 Rf7 17. Kf1 Raf8 18. Nd2 Qd4 19. Kg2 Nh4+ 20. Kh2 Qxf2# 0-1"
+  },
+  {
+   "elo": 3000,
+   "think64": "white",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 133,
+   "fallbacks": 0,
+   "cost_usd": 1.635,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Think64\"]\n[Black \"Stockfish 3000\"]\n[Result \"1-0\"]\n\n1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 e5 5. Bb5+ Nd7 6. Nf5 a6 7. Ba4 b5 8. Bb3 Bb7 9. Nxd6+ Bxd6 10. Qxd6 Bxe4 11. Nc3 Bb7 12. Bd5 Rb8 13. Be3 Ne7 14. Bxb7 Rxb7 15. O-O-O Qc8 16. Rhe1 Qc6 17. Qb4 Rc7 18. f4 Nb8 19. Bg1 Qh6 20. Rd6 f6 21. Rd2 Rd7 22. Rxd7 Kxd7 23. Ne4 Rd8 24. Bb6 Qxf4+ 25. Kb1 Rc8 26. Be3 Qf5 27. Rd1+ Ke6 28. Rd6+ Kf7 29. Rxf6+ gxf6 30. Nd6+ Ke6 31. Nxf5 Nxf5 32. Ba7 Nd7 33. Qg4 h5 34. Qxh5 Nd6 35. g4 e4 36. g5 Ne5 37. Qh6 Ng4 38. Qg6 Ra8 39. Bd4 Nf5 40. gxf6 Ne5 41. Bxe5 Kxe5 42. f7 Rf8 43. Qg8 Rxg8 44. fxg8=Q a5 45. Kc1 Kf4 46. Qb8+ Kf3 47. Qe5 Ne3 48. Qg3+ Ke2 49. h4 a4 50. Qf4 Nf1 51. Qxe4+ Kf2 52. Qf4+ Kg2 53. Kd1 Ng3 54. Ke1 b4 55. Qf2+ Kh3 56. Qf4 Nh5 57. Qg5 Ng3 58. h5 a3 59. b3 Kg2 60. Qxg3+ Kxg3 61. h6 Kh3 62. Ke2 Kh2 63. Kf3 Kh3 64. h7 Kh2 65. h8=Q+ Kg1 66. Qh4 Kf1 67. Qf2# 1-0"
+  },
+  {
+   "elo": 3000,
+   "think64": "black",
+   "score": 0.5,
+   "ended": "adjudicated (+0 cp)",
+   "plies": 160,
+   "fallbacks": 0,
+   "cost_usd": 2.166,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Stockfish 3000\"]\n[Black \"Think64\"]\n[Result \"*\"]\n\n1. d4 Nf6 2. e3 d5 3. Be2 c5 4. Nf3 cxd4 5. exd4 Bg4 6. c4 dxc4 7. h3 Bh5 8. Bxc4 e6 9. Nc3 Bb4 10. g4 Bg6 11. Bb5+ Nbd7 12. O-O O-O 13. Qb3 Bxc3 14. bxc3 h5 15. g5 Ne4 16. c4 a6 17. Bxd7 Qxd7 18. Rd1 Qc7 19. Ne5 Bf5 20. f3 Ng3 21. Qb2 f6 22. gxf6 gxf6 23. Bf4 h4 24. Bxg3 hxg3 25. Ng4 Bxg4 26. fxg4 Qxc4 27. Rac1 Qd5 28. Qg2 Rad8 29. Qxd5 exd5 30. Kg2 Rc8 31. Rc5 Rxc5 32. dxc5 Rd8 33. a3 d4 34. Kxg3 Rd5 35. h4 Kf7 36. h5 d3 37. Kf3 d2 38. Ke3 Rg5 39. Kf4 Rxc5 40. Kf3 Ra5 41. Rxd2 Rxa3+ 42. Ke4 Ra4+ 43. Kf3 Rb4 44. Rd7+ Kg8 45. Rd5 Rb3+ 46. Ke4 Rb6 47. Kf5 Kh7 48. Rc5 Kg7 49. Rd5 Rb5 50. h6+ Kf7 51. Rxb5 axb5 52. h7 Kg7 53. h8=Q+ Kxh8 54. Kxf6 Kg8 55. Kf5 Kf7 56. Ke4 Kf6 57. Kd4 b4 58. Ke4 b3 59. Kd3 Kg5 60. Kc3 b2 61. Kxb2 Kxg4 62. Ka2 Kf4 63. Kb2 Ke5 64. Ka3 Kd5 65. Kb4 Kc6 66. Kc4 Kb6 67. Kb4 Ka6 68. Ka4 b5+ 69. Ka3 Ka5 70. Kb3 b4 71. Ka2 Ka4 72. Kb2 b3 73. Kb1 Ka3 74. Ka1 Ka4 75. Kb2 Kb4 76. Kb1 Ka3 77. Ka1 Kb4 78. Kb2 Kc4 79. Kb1 Kc3 80. Kc1 b2+ *"
+  },
+  {
+   "elo": 3000,
+   "think64": "white",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 133,
+   "fallbacks": 0,
+   "cost_usd": 1.6896,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Think64\"]\n[Black \"Stockfish 3000\"]\n[Result \"1-0\"]\n\n1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 e5 5. Nf3 Nf6 6. Bd3 Be7 7. O-O Bg4 8. c4 O-O 9. h3 Bh5 10. Nc3 Nc6 11. Be3 Nd7 12. g4 Bg6 13. Qd2 a5 14. Rad1 Nc5 15. Qe2 Ne6 16. Bb1 a4 17. Nb5 b6 18. Kh1 Nc5 19. Nc3 h6 20. Rg1 Bg5 21. Nxg5 hxg5 22. Nb5 Rc8 23. Rd5 Ne6 24. Nxd6 Ncd4 25. Bxd4 exd4 26. Nxc8 Qxc8 27. Rd1 Qc7 28. R1xd4 Nxd4 29. Rxd4 f6 30. Kg2 Rd8 31. Rxd8+ Qxd8 32. c5 Qc7 33. cxb6 Qxb6 34. Qc4+ Bf7 35. Qc8+ Kh7 36. e5+ g6 37. Qd7 Kg8 38. Be4 fxe5 39. Qxa4 Qxb2 40. Qa8+ Kg7 41. a3 Qc1 42. Qa5 Kh7 43. Qb4 Kg8 44. Qd6 Qf4 45. Bxg6 Qa4 46. Qd3 Kg7 47. Bxf7 Kf8 48. Bc4 Ke7 49. Bd5 Ke8 50. Qb3 Qf4 51. Qb4 Kd8 52. Qxf4 gxf4 53. Be4 Kc7 54. f3 Kd8 55. a4 Kc7 56. g5 Kd8 57. a5 Ke8 58. h4 Kd8 59. h5 Kc7 60. h6 Kd6 61. h7 Kc5 62. h8=Q Kd4 63. Qc8 Ke3 64. Qc3+ Ke2 65. Bd3+ Kd1 66. Qc2+ Ke1 67. Qe2# 1-0"
+  },
+  {
+   "elo": 3000,
+   "think64": "black",
+   "score": 1.0,
+   "ended": "checkmate",
+   "plies": 114,
+   "fallbacks": 0,
+   "cost_usd": 1.4124,
+   "pgn": "[Event \"Think64 strength test\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"Stockfish 3000\"]\n[Black \"Think64\"]\n[Result \"0-1\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Nxe5 7. Bf1 Be7 8. Rxe5 O-O 9. Nc3 Bf6 10. Re1 Nf5 11. Ne4 Be7 12. Ng3 d5 13. a4 Bd6 14. d4 Qh4 15. c4 c6 16. a5 Be6 17. c5 Bc7 18. Bd3 Nh6 19. h3 Bxh3 20. Bxh6 Bg4 21. Be2 Bxe2 22. Qd2 gxh6 23. Qxe2 Bxg3 24. fxg3 Qxd4+ 25. Kh2 Qxc5 26. Ra4 Qd6 27. Rf4 f5 28. Qf1 a6 29. Rxf5 Rae8 30. Rxf8+ Qxf8 31. Rxe8 Qxe8 32. Qf5 Qf7 33. Qe5 Qd7 34. Kg1 Kf7 35. Qf4+ Kg6 36. Qe3 Qf7 37. Qe5 h5 38. b3 Qd7 39. Qe3 Qd6 40. Qd3+ Kf6 41. Qxh7 Qc5+ 42. Kh2 d4 43. Qxb7 d3 44. Qa8 Qd6 45. Qh8+ Kg6 46. Qe8+ Kg7 47. b4 d2 48. b5 cxb5 49. Qxh5 Qh6 50. Qxh6+ Kxh6 51. Kg1 d1=Q+ 52. Kh2 b4 53. g4 Qe1 54. Kh3 b3 55. Kh2 b2 56. g5+ Kxg5 57. Kh3 Qh4# 0-1"
+  }
+ ]
+}

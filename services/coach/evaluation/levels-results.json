@@ -1,0 +1,1180 @@
+{
+ "model": "gpt-6.2-sol",
+ "rows": [
+  {
+   "id": "start-best-move-beginner",
+   "rating": 800,
+   "level": "beginner",
+   "question": "What's the best move here, and why?",
+   "answer": "**Play 1. e4.** Moving your king’s pawn two squares does two jobs at once: the pawn controls **d5** and **f5**, and it clears the way for your bishop on **f1** to come out.\n\nFor example, if Black replies **1...e5**, you can play **2. Nf3 Nc6 3. Bc4**. You’ve brought out a knight and a bishop, clearing the spaces between your king and rook so you can castle soon.\n\n**1. d4** is also a strong start. The useful habit is to look for opening moves that help you control the center *and* bring your pieces into play.",
+   "lines": [
+    [
+     "e4",
+     "e5",
+     "Nf3",
+     "Nc6",
+     "Bc4"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "e4 is within 0.3 pawns of the engine's best move",
+     "verdict": "supported"
+    },
+    {
+     "text": "after e4: the piece on e4 attacks d5",
+     "verdict": "supported"
+    },
+    {
+     "text": "after e4: the piece on e4 attacks f5",
+     "verdict": "supported"
+    },
+    {
+     "text": "after e4: the piece on f1 attacks c4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the moves e4 e5 Nf3 Nc6 Bc4 can be played",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.043588,
+   "words": 96,
+   "grade": 2.4,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 9,
+   "longest_line": 5,
+   "refuted": 0
+  },
+  {
+   "id": "start-best-move-beginner",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "What's the best move here, and why?",
+   "answer": "I’d play **1. e4**. It’s one of the strongest first moves, and **1. d4** is just as good.\n\n**1. e4** takes space in the center, controls **d5**, and opens a diagonal for the bishop on f1. For example, **1. e4 e5 2. Nf3 Nc6 3. Bb5** develops your kingside knight and bishop, clearing the way to castle. That’s what makes **e4** a good first move: it claims space while helping your pieces get out.",
+   "lines": [
+    [
+     "e4",
+     "e5",
+     "Nf3",
+     "Nc6",
+     "Bb5"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "e4 is within 0.3 pawns of the engine's best move",
+     "verdict": "supported"
+    },
+    {
+     "text": "after e4: a white pawn is on e4",
+     "verdict": "supported"
+    },
+    {
+     "text": "after e4: the piece on e4 attacks d5",
+     "verdict": "supported"
+    },
+    {
+     "text": "after e4: the piece on f1 attacks b5",
+     "verdict": "supported"
+    },
+    {
+     "text": "the moves e4 e5 Nf3 Nc6 Bb5 can be played",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.045196,
+   "words": 74,
+   "grade": 1.9,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 8,
+   "longest_line": 5,
+   "refuted": 0
+  },
+  {
+   "id": "start-best-move-beginner",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "What's the best move here, and why?",
+   "answer": "**1.e4** is my pick, though **1.d4** is effectively just as good. The point of 1.e4 is that it controls d5 and opens the f1 bishop’s diagonal in one move.\n\nAgainst the Sicilian, **1...c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4** illustrates what that move order buys you: a centralized knight while you keep your e4 pawn. With **1.d4**, a typical approach is to follow with **c4** and put pressure on d5 from the flank. The choice is more about the kinds of positions you want to play than about a meaningful edge on move one.",
+   "lines": [
+    [
+     "e4",
+     "c5",
+     "Nf3",
+     "Nc6",
+     "d4",
+     "cxd4",
+     "Nxd4"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "e4 is within 0.3 pawns of the engine's best move",
+     "verdict": "supported"
+    },
+    {
+     "text": "after e4: the piece on e4 attacks d5",
+     "verdict": "supported"
+    },
+    {
+     "text": "the moves e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "after e4 c5 Nf3 Nc6 d4 cxd4 Nxd4: a white knight is on d4",
+     "verdict": "supported"
+    },
+    {
+     "text": "after e4 c5 Nf3 Nc6 d4 cxd4 Nxd4: a white pawn is on e4",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.041545,
+   "words": 93,
+   "grade": 3.1,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 10,
+   "longest_line": 7,
+   "refuted": 0
+  },
+  {
+   "id": "nimzo-pin",
+   "rating": 800,
+   "level": "beginner",
+   "question": "Is my knight on c3 pinned? Can I move it?",
+   "answer": "Yes—your c3 knight is pinned, and it can’t move right now. Black’s bishop on b4 lines up with your king on e1. If the knight jumps away, the bishop would give check, and you’re not allowed to leave your own king in check. That’s called an **absolute pin**.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "the piece on c3 is absolutely pinned",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.023406,
+   "words": 48,
+   "grade": 3.4,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 3,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "nimzo-pin",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "Is my knight on c3 pinned? Can I move it?",
+   "answer": "Yes—your c3 knight is **absolutely pinned**, so it has no legal move right now. Black’s bishop on b4 lines up with your king on e1 along b4–c3–d2–e1. Any knight move would uncover that diagonal and put your king in check.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "the piece on c3 is absolutely pinned",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.013592,
+   "words": 40,
+   "grade": 5.5,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 4,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "nimzo-pin",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "Is my knight on c3 pinned? Can I move it?",
+   "answer": "Yes. Your c3 knight is absolutely pinned by Black’s bishop on b4 along the b4–c3–d2–e1 diagonal. You can’t move it now: every knight move would expose your king on e1 to check.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "the piece on c3 is absolutely pinned",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.0133,
+   "words": 32,
+   "grade": 4.8,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 4,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "relative-pin-bg4",
+   "rating": 800,
+   "level": "beginner",
+   "question": "What is Black's bishop on g4 doing?",
+   "answer": "Black’s bishop on g4 is **pinning your knight on f3 to your queen on d1**. The knight is in the way: if it moves, it opens the diagonal for the bishop to take your queen. The knight is still allowed to move because it’s shielding your queen, not your king. That’s called a **relative pin**.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "the piece on f3 is pinned",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.01432,
+   "words": 55,
+   "grade": 4.6,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 3,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "relative-pin-bg4",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "What is Black's bishop on g4 doing?",
+   "answer": "Black’s bishop on g4 pins your f3-knight to your queen on d1. It’s a **relative pin**: the knight can legally move, but doing so opens the g4–f3–e2–d1 diagonal and lets Black take your queen. So the bishop’s main job here is to restrict the knight, not necessarily to capture it.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "the piece on f3 is pinned",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.013632,
+   "words": 50,
+   "grade": 6.2,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 4,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "relative-pin-bg4",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "What is Black's bishop on g4 doing?",
+   "answer": "The bishop on g4 **pins your f3-knight to the queen on d1** along the g4–f3–e2–d1 diagonal. It’s a relative pin: the knight can legally move, but doing so opens the line for Black to take your queen.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "the piece on f3 is pinned",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.01333,
+   "words": 37,
+   "grade": 6.1,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 4,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "mate-in-one",
+   "rating": 800,
+   "level": "beginner",
+   "question": "Is there a checkmate for White right now?",
+   "answer": "Yes—**4. Qxf7#** is checkmate. Your queen captures the pawn on f7, and your bishop on c4 protects the queen, so Black’s king can’t take it. This is Scholar’s Mate.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "after Qxf7#: it is checkmate; white wins",
+     "verdict": "supported"
+    },
+    {
+     "text": "a black pawn is on f7",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Qxf7#: the piece on c4 defends f7",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.017214,
+   "words": 29,
+   "grade": 1.5,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 3,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "mate-in-one",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "Is there a checkmate for White right now?",
+   "answer": "Yes—**4. Qxf7#** is checkmate. The bishop on c4 protects the queen on f7, so Black’s king can’t capture her. This is the classic Scholar’s Mate.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "after Qxf7#: it is checkmate; white wins",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Qxf7#: the piece on c4 defends f7",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.015736,
+   "words": 25,
+   "grade": 1.5,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 3,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "mate-in-one",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "Is there a checkmate for White right now?",
+   "answer": "Yes: **4. Qxf7#** is checkmate. The bishop on c4 protects the queen on f7, so Black’s king can’t capture it.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "after Qxf7#: it is checkmate; white wins",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Qxf7#: the piece on c4 defends f7",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.011257,
+   "words": 20,
+   "grade": 1.2,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 3,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "italian-why",
+   "rating": 800,
+   "level": "beginner",
+   "question": "Why is Nf6 a good move for Black here, and what should White do about it?",
+   "answer": "**3...Nf6 is good because Black develops a knight and attacks your undefended e4-pawn at the same time.** It also clears g8, bringing Black a step closer to castling kingside.\n\n**I’d play 4.d3.** The pawn on d3 protects e4: if Black plays **4...Nxe4**, you can take the knight with **5.dxe4**. It also opens a path for your bishop on c1, and you can aim to castle kingside next.\n\nIf you’d rather counterattack, **4.Ng5** puts both your knight and your c4-bishop on f7. Black can answer with **4...d5**, though, so **4.d3** is the simpler choice.",
+   "lines": [
+    [
+     "d3",
+     "Nxe4",
+     "dxe4"
+    ],
+    [
+     "Ng5",
+     "d5"
+    ],
+    [
+     "Nf6"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "[position_id=hist_ply_5] Nf6 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on f6 attacks e4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on e4 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "d3 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "after d3: the piece on d3 defends e4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the moves d3 Nxe4 dxe4 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "after d3 Nxe4 dxe4: White is up a knight but a pawn down",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5: the piece on g5 attacks f7",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5: the piece on c4 attacks f7",
+     "verdict": "supported"
+    },
+    {
+     "text": "the moves Ng5 d5 can be played",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.053472,
+   "words": 93,
+   "grade": 2.3,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 11,
+   "longest_line": 3,
+   "refuted": 0
+  },
+  {
+   "id": "italian-why",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "Why is Nf6 a good move for Black here, and what should White do about it?",
+   "answer": "**3...Nf6 is good because it develops with a threat.** Black brings the kingside knight into play, gets a step closer to castling, and attacks your undefended e4-pawn. This is the **Two Knights Defense**.\n\n**I’d recommend 4.d3** if you want a straightforward game. It protects e4 and opens a diagonal for your c1-bishop. After **4...Bc5 5.O-O**, you’ve secured your king without giving up the center.\n\n**4.Ng5** is the sharper option. Instead of defending e4, you counterattack f7 with both your knight and your c4-bishop. Be ready for **4...d5 5.exd5 Na5**, when Black attacks your bishop and **6.Bb5+** is a good response.\n\nThe choice is practical: **4.d3** keeps things simple; **4.Ng5** makes Black answer a threat of your own.",
+   "lines": [
+    [
+     "Ng5",
+     "d5",
+     "exd5",
+     "Na5",
+     "Bb5+"
+    ],
+    [
+     "d3",
+     "Bc5",
+     "O-O"
+    ],
+    [
+     "Nf6"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "[position_id=hist_ply_5] Nf6 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on f6 attacks e4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on e4 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "after d3: the piece on d3 defends e4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the moves d3 Bc5 O-O can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5: the piece on g5 attacks f7",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5: the piece on c4 attacks f7",
+     "verdict": "supported"
+    },
+    {
+     "text": "the moves Ng5 d5 exd5 Na5 Bb5+ can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5 d5 exd5 Na5: the piece on a5 attacks c4",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.054444,
+   "words": 117,
+   "grade": 3.3,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 13,
+   "longest_line": 5,
+   "refuted": 0
+  },
+  {
+   "id": "italian-why",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "Why is Nf6 a good move for Black here, and what should White do about it?",
+   "answer": "**3...Nf6 develops with tempo.** Black brings the g8-knight toward the center, clears g8 for castling, and attacks the undefended e4-pawn. That’s the point of the Two Knights Defense: White can defend e4 or make Black respond to a counterattack.\n\n- **4.d3** is my recommendation for a quieter game. It protects e4 and opens the c1-bishop’s diagonal. A natural continuation is **4...Bc5 5.c3 d6 6.O-O**, with **d4** a possible later break.\n- **4.Ng5** is the sharp alternative. The knight joins the c4-bishop in attacking f7. Black’s central answer is **4...d5 5.exd5 Na5**: **...d5** cuts the bishop’s line to f7, and **...Na5** attacks the bishop on c4. One continuation is **6.Bb5+ c6 7.dxc6 bxc6**, where Black is a pawn down but attacks the bishop again.",
+   "lines": [
+    [
+     "Ng5",
+     "d5",
+     "exd5",
+     "Na5",
+     "Bb5+",
+     "c6",
+     "dxc6",
+     "bxc6"
+    ],
+    [
+     "d3",
+     "Bc5",
+     "c3",
+     "d6",
+     "O-O"
+    ],
+    [
+     "Nf6"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "[position_id=hist_ply_5] Nf6 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on f6 attacks e4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on e4 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "after d3: the piece on d3 defends e4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the moves d3 Bc5 c3 d6 O-O can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5: the piece on g5 attacks f7",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5: the piece on c4 attacks f7",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5 d5: a black pawn is on d5",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5 d5 exd5 Na5: the piece on a5 attacks c4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the moves Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6: White is up a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6: the piece on c6 attacks b5",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.062125,
+   "words": 123,
+   "grade": 3.9,
+   "jargon": [
+    "tempo"
+   ],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 20,
+   "longest_line": 8,
+   "refuted": 0
+  },
+  {
+   "id": "last-move-blunder",
+   "rating": 800,
+   "level": "beginner",
+   "question": "What was wrong with my last move?",
+   "answer": "**2.Ba6 left your bishop undefended.** Black can take it with either **2...bxa6** or **2...Nxa6**. After either capture, you can’t take back, so Black wins a bishop for free.\n\nA useful habit: before moving a piece, ask, “Can anything take it on that square, and can I take back?”",
+   "lines": [
+    [
+     "bxa6"
+    ],
+    [
+     "Nxa6"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "the piece on a6 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "bxa6 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "Nxa6 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "after bxa6: Black is up a bishop",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Nxa6: Black is up a bishop",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.017928,
+   "words": 48,
+   "grade": 3.9,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 3,
+   "longest_line": 1,
+   "refuted": 0
+  },
+  {
+   "id": "last-move-blunder",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "What was wrong with my last move?",
+   "answer": "**2.Ba6 left your bishop hanging.** Black can take it with either **2...bxa6** or **2...Nxa6**, and you can’t recapture on a6.\n\nThe subtle point is that the b7-pawn is pinned to the **bishop** on c8, not to the king. That’s a relative pin: the pawn can move, and **...bxa6** removes the very bishop that was pinning it.\n\nBefore committing to a move like Ba6, ask: “What can capture my piece on its new square, and what would I take back with?”",
+   "lines": [
+    [
+     "bxa6"
+    ],
+    [
+     "Nxa6"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "the piece on a6 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "bxa6 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "Nxa6 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on b7 is pinned",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.01738,
+   "words": 80,
+   "grade": 3.2,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 6,
+   "longest_line": 1,
+   "refuted": 0
+  },
+  {
+   "id": "last-move-blunder",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "What was wrong with my last move?",
+   "answer": "**2.Ba6? hangs the bishop.** Black can take it with either **2...bxa6** or **2...Nxa6**, and White has no recapture. The pin on b7 is only relative: the pawn is pinned to the bishop on c8, not the king, and **...bxa6** removes the very piece creating the pin. **2.Nf3** is a sound alternative: it develops the knight and attacks e5.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "the piece on a6 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "after bxa6: Black is up a bishop",
+     "verdict": "supported"
+    },
+    {
+     "text": "after Nxa6: Black is up a bishop",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on b7 is pinned",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.016578,
+   "words": 58,
+   "grade": 2.9,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 7,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "game-review-black",
+   "rating": 800,
+   "level": "beginner",
+   "question": "I am Black. What mistakes did I make this game, and what should I not repeat?",
+   "answer": "You made two clear mistakes as Black. **The one to fix first is missing the attack on your queen.**\n\n1. **5...c5 lost your queen.** White’s **5.Nc3** wasn’t just a developing move: the knight on c3 attacked your undefended queen on d5. After **5...c5**, the knight still attacked d5, and White took the queen for free with **6.Nxd5**. **5...Qe6** was a better choice: it would have moved the queen out of the knight’s reach.\n2. **1...b5 gave away a pawn.** White’s bishop on f1 had a clear diagonal to b5, so **2.Bxb5** took the undefended pawn. **1...e5** was a better start: it put a pawn in the center without giving one away.\n\n**What to do next game:** After your opponent moves, ask **“What does that piece attack now?”** Before you commit to your own move, ask **“What can they take after I play this?”** The first question catches the attack on your queen; the second catches the loose b-pawn.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "[position_id=hist_ply_9] the piece on c3 attacks d5",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] the piece on d5 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] after c5: the piece on c3 attacks d5",
+     "verdict": "supported"
+    },
+    {
+     "text": "after c5 Nxd5: White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] Qe6 scores better than c5 for the side to move",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_1] after b5: the piece on f1 attacks b5",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_1] after b5: the piece on b5 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "after b5 Bxb5: White is up a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_1] e5 scores better than b5 for the side to move",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.107186,
+   "words": 158,
+   "grade": 3.0,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 10,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "game-review-black",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "I am Black. What mistakes did I make this game, and what should I not repeat?",
+   "answer": "As Black, your biggest mistake was **5...c5?**, which lost your queen. **1...b5?!** was the smaller mistake: it gave up a pawn.\n\n- **5...c5? — You missed what 5.Nc3 attacked.** White’s knight on c3 attacked your undefended queen on d5. Pushing the c-pawn did nothing about that, so **6.Nxd5** won the queen for free. **5...Qe6** would have moved the queen out of danger and kept your e5-pawn defended.\n- **1...b5?! — You offered a pawn without getting it back.** White took it with **2.Bxb5**, and you never recovered it in the moves shown. **1...e5** is a better default: it contests the center without giving away the b-pawn.\n\n**What to practice first:** After your opponent moves, ask, *“What does that move attack now?”* Then, before committing to your reply, ask, *“Can they still take it?”* Here, spotting **Nc3 → d5** mattered much more than memorizing an opening.",
+   "lines": [
+    [
+     "Qe6"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "[position_id=hist_ply_9] the piece on c3 attacks d5",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] after c5: the piece on d5 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "after c5 Nxd5: White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] Qe6 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] after Qe6: the piece on e6 defends e5",
+     "verdict": "supported"
+    },
+    {
+     "text": "after b5 Bxb5: White is up a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_1] e5 scores better than b5 for the side to move",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.069455,
+   "words": 145,
+   "grade": 3.7,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 9,
+   "longest_line": 1,
+   "refuted": 0
+  },
+  {
+   "id": "game-review-black",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "I am Black. What mistakes did I make this game, and what should I not repeat?",
+   "answer": "Your biggest mistake as Black was **5...c5??**, not **4...Qxd5**. The game turned on how you responded to White’s next move.\n\n- **5...c5?? lost the queen.** After **5.Nc3**, the knight on c3 attacked your undefended queen on d5. **5...c5** did nothing about that, and **6.Nxd5** won the queen outright. **5...Qe6** was much better: it moved the queen out of attack.\n- **1...b5?! gave up a pawn.** After **2.Bxb5**, you were a pawn down, and the bishop also pinned your d7-pawn to your king. Unless you have a concrete plan for the compensation, prefer a direct central reply like **1...e5**.\n\n**What not to repeat:** Don’t let your planned pawn break outrank a new threat. After a developing move like **Nc3**, ask what the piece attacks from its new square. Then check what your opponent can take after your intended reply. Here, that check would have caught **Nxd5** before you played **...c5**.",
+   "lines": [
+    [
+     "c5",
+     "Nxd5"
+    ],
+    [
+     "e5"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "[position_id=hist_ply_9] the piece on c3 attacks d5",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] the piece on d5 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] after c5: the piece on d5 is attacked and undefended",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] the moves c5 Nxd5 can be played",
+     "verdict": "supported"
+    },
+    {
+     "text": "after c5 Nxd5: White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_9] Qe6 scores better than c5 for the side to move",
+     "verdict": "supported"
+    },
+    {
+     "text": "after b5 Bxb5: White is up a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_1] after b5 Bxb5: the piece on d7 is absolutely pinned",
+     "verdict": "supported"
+    },
+    {
+     "text": "[position_id=hist_ply_1] e5 can be played",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.085562,
+   "words": 149,
+   "grade": 2.4,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 11,
+   "longest_line": 2,
+   "refuted": 0
+  },
+  {
+   "id": "material-count",
+   "rating": 800,
+   "level": "beginner",
+   "question": "Who is ahead in material, and by how much?",
+   "answer": "**White is ahead by a queen and a pawn**, for a total material lead of **10 points**. A queen is worth 9 points and a pawn is worth 1.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.016132,
+   "words": 29,
+   "grade": 3.1,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 0,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "material-count",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "Who is ahead in material, and by how much?",
+   "answer": "White is ahead by **a queen and a pawn**, worth **10 points of material** by standard piece values.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.015904,
+   "words": 18,
+   "grade": 6.3,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 0,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "material-count",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "Who is ahead in material, and by how much?",
+   "answer": "White is ahead by a queen and a pawn, worth 10 points of material. All other piece counts are equal.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    },
+    {
+     "text": "White is up a queen and a pawn",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.020242,
+   "words": 20,
+   "grade": 3.0,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 0,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "structure-doubled-pawns",
+   "rating": 800,
+   "level": "beginner",
+   "question": "What happened to White's pawn structure after bxc3?",
+   "answer": "After **5. bxc3**, White’s b-pawn moved to c3, leaving White with **doubled c-pawns** on c3 and c4. With no White pawn left on the b-file, that file is now **semi-open for White**, and the a3 pawn is **isolated**: it has no friendly pawn on the neighboring b-file.\n\nThe doubled pawns aren’t all bad: the c3 pawn helps hold the center by protecting d4.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "white has doubled c-pawns",
+     "verdict": "supported"
+    },
+    {
+     "text": "the b-file is semi-open for white",
+     "verdict": "supported"
+    },
+    {
+     "text": "the pawn on a3 is isolated",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on c3 defends d4",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.020132,
+   "words": 63,
+   "grade": 5.5,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 5,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "structure-doubled-pawns",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "What happened to White's pawn structure after bxc3?",
+   "answer": "After **5. bxc3**, White has **doubled c-pawns on c3 and c4**. The b-pawn’s move to c3 also leaves White with a **semi-open b-file** and an **isolated a3-pawn**, since White no longer has a b-pawn to support it.\n\nThe doubled pawns aren’t just a weakness: the c3-pawn supports d4, while the c4-pawn controls d5. So White’s queenside structure is less tidy, but the c-pawns help control the center.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "white has doubled c-pawns",
+     "verdict": "supported"
+    },
+    {
+     "text": "the b-file is semi-open for white",
+     "verdict": "supported"
+    },
+    {
+     "text": "the pawn on a3 is isolated",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on c3 defends d4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on c4 attacks d5",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.021794,
+   "words": 67,
+   "grade": 5.2,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 6,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "structure-doubled-pawns",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "What happened to White's pawn structure after bxc3?",
+   "answer": "After **5. bxc3**, White has **doubled c-pawns on c3 and c4**. With no b-pawn left, the **a3-pawn is isolated** and the **b-file is semi-open for White**. The doubled pawns can become targets, but the rear pawn on c3 also supports d4.",
+   "lines": [],
+   "claims": [
+    {
+     "text": "white has doubled c-pawns",
+     "verdict": "supported"
+    },
+    {
+     "text": "a white pawn is on c3",
+     "verdict": "supported"
+    },
+    {
+     "text": "a white pawn is on c4",
+     "verdict": "supported"
+    },
+    {
+     "text": "the pawn on a3 is isolated",
+     "verdict": "supported"
+    },
+    {
+     "text": "the b-file is semi-open for white",
+     "verdict": "supported"
+    },
+    {
+     "text": "the piece on c3 defends d4",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.024162,
+   "words": 41,
+   "grade": 4.0,
+   "jargon": [],
+   "moves_in_words": null,
+   "moves_mentioned": 5,
+   "longest_line": 0,
+   "refuted": 0
+  },
+  {
+   "id": "best-two-moves",
+   "rating": 800,
+   "level": "beginner",
+   "question": "Just tell me the best 2 moves for White, no need for checkmate.",
+   "answer": "1. **2. Nf3** — best choice.\n2. **2. Nc3** — next-best choice.",
+   "lines": [
+    [
+     "Nf3"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "Nf3 is within 0.3 pawns of the engine's best move",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.021479,
+   "words": 12,
+   "grade": -0.6,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 2,
+   "longest_line": 1,
+   "refuted": 0
+  },
+  {
+   "id": "best-two-moves",
+   "rating": 1500,
+   "level": "intermediate",
+   "question": "Just tell me the best 2 moves for White, no need for checkmate.",
+   "answer": "1. **2. Nf3** — top choice.\n2. **2. Nc3** — close alternative.",
+   "lines": [
+    [
+     "Nf3"
+    ],
+    [
+     "Nc3"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "Nf3 is within 0.3 pawns of the engine's best move",
+     "verdict": "supported"
+    },
+    {
+     "text": "Nc3 can be played",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.023437,
+   "words": 12,
+   "grade": 5.3,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 2,
+   "longest_line": 1,
+   "refuted": 0
+  },
+  {
+   "id": "best-two-moves",
+   "rating": 2200,
+   "level": "advanced",
+   "question": "Just tell me the best 2 moves for White, no need for checkmate.",
+   "answer": "**2.Nf3** is my first choice; **2.Nc3** is the next-best alternative.",
+   "lines": [
+    [
+     "Nf3"
+    ]
+   ],
+   "claims": [
+    {
+     "text": "Nf3 is within 0.3 pawns of the engine's best move",
+     "verdict": "supported"
+    },
+    {
+     "text": "Nf3 scores better than Nc3 for the side to move",
+     "verdict": "supported"
+    }
+   ],
+   "cost_usd": 0.023463,
+   "words": 10,
+   "grade": 3.2,
+   "jargon": [],
+   "moves_in_words": 0.0,
+   "moves_mentioned": 2,
+   "longest_line": 1,
+   "refuted": 0
+  }
+ ]
+}

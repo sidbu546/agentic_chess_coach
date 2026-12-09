@@ -2,6 +2,9 @@
 
 Runs the coach on a fixed set of positions and questions, scores every answer, and compares models.
 
+**Results:** [RESULTS.md](RESULTS.md) (fit to player rating, playing strength vs Stockfish) and
+[puzzles/RESULTS.md](puzzles/RESULTS.md) (puzzle solving, Think64 vs Claude).
+
 ```bash
 cd services/coach && source ../../.venv/bin/activate
 
