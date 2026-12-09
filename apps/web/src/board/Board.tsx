@@ -197,9 +197,11 @@ export function Board() {
         },
       };
 
-  // ----- sizing: the largest square that fits beside the eval bar and between the player bars -----
+  // ----- sizing: largest square in the flex area above the fixed notation/controls -----
   const evalSpace = st.showEvalBar ? EVAL_WIDTH + GAP : 0;
-  const size = Math.max(160, Math.floor(Math.min(width - evalSpace, height - 2 * BAR_HEIGHT - 2 * GAP)));
+  const maxByWidth = width - evalSpace;
+  const maxByHeight = height - 2 * BAR_HEIGHT - 2 * GAP;
+  const size = Math.max(160, Math.floor(Math.min(maxByWidth, maxByHeight)));
   const ready = width > 0 && height > 0;
 
   const theme = BOARD_THEMES[st.boardTheme];

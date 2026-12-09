@@ -5,7 +5,9 @@ import {
   IconChevronsLeft,
   IconChevronsRight,
 } from "@tabler/icons-react";
-import { useGameTree } from "@/state/gameTree";
+import { useMemo } from "react";
+import { useOpeningTitle } from "@/api/hooks";
+import { pathTo, useCurrentNode, useGameTree } from "@/state/gameTree";
 import { MoveTree } from "./MoveTree";
 
 export function NotationPanel({ embedded = false }: { embedded?: boolean }) {
@@ -13,17 +15,27 @@ export function NotationPanel({ embedded = false }: { embedded?: boolean }) {
   const atStart = useGameTree((s) => s.nodes[s.currentId].parentId === null);
   const atEnd = useGameTree((s) => s.nodes[s.currentId].children.length === 0);
   const headers = useGameTree((s) => s.headers);
-  const known = (v?: string) => !!v && v !== "?";
-  const title = known(headers.White) && known(headers.Black) ? `${headers.White} – ${headers.Black}` : "Game notation";
+  const nodes = useGameTree((s) => s.nodes);
+  const node = useCurrentNode();
+
+  const sans = useMemo(
+    () =>
+      pathTo(nodes, node.id)
+        .slice(1)
+        .map((n) => n.move?.san)
+        .filter((s): s is string => !!s),
+    [nodes, node.id],
+  );
+  const { title } = useOpeningTitle(node.position, sans, node.ply);
 
   const body = (
     <>
-      <Group className="panel-header" justify="space-between" wrap="nowrap">
-        <Text fw={600} size="sm" truncate>
+      <Group className="panel-header" justify="space-between" wrap="nowrap" gap="sm">
+        <Text fw={600} size="sm" truncate title={title} miw={0} style={{ flex: 1 }}>
           {title}
         </Text>
         {headers.Event && headers.Event !== "?" && (
-          <Text size="xs" c="dimmed" truncate>
+          <Text size="xs" c="dimmed" truncate maw="40%">
             {headers.Event}
           </Text>
         )}
@@ -53,7 +65,7 @@ export function NotationPanel({ embedded = false }: { embedded?: boolean }) {
 function Control({ label, onClick, disabled, icon }: { label: string; onClick: () => void; disabled: boolean; icon: React.ReactNode }) {
   return (
     <Tooltip label={label} openDelay={400}>
-      <ActionIcon variant="default" size="lg" onClick={onClick} disabled={disabled} aria-label={label}>
+      <ActionIcon variant="default" size="md" onClick={onClick} disabled={disabled} aria-label={label}>
         {icon}
       </ActionIcon>
     </Tooltip>

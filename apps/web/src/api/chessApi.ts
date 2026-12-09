@@ -11,6 +11,8 @@ import type {
   HealthResponse,
   MoveRequest,
   MoveResponse,
+  OpeningContextRequest,
+  OpeningContextResponse,
   PositionRef,
   PositionRequest,
   PositionResponse,
@@ -72,6 +74,8 @@ export const chessApi = {
   compare: (req: CompareRequest, signal?: AbortSignal) => call<CompareResponse>("POST", "/v1/compare", req, signal),
   verify: (req: VerifyRequest, signal?: AbortSignal) => call<VerifyResponse>("POST", "/v1/verify", req, signal),
   game: (req: GameRequest, signal?: AbortSignal) => call<GameResponse>("POST", "/v1/game", req, signal),
+  openingContext: (req: OpeningContextRequest, signal?: AbortSignal) =>
+    call<OpeningContextResponse>("POST", "/v1/opening-context", req, signal),
 };
 
 export const STARTPOS = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";

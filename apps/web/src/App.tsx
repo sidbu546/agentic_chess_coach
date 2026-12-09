@@ -12,21 +12,19 @@ import { EnginePanel } from "@/panels/EnginePanel";
 import { ImportModal } from "@/panels/ImportModal";
 import { useHealth } from "@/panels/InfoPanel";
 import { SettingsModal } from "@/panels/SettingsModal";
-import { LAYOUT_LIMITS, useLayout } from "@/state/layout";
+import { enginePanelHeightPx, FIXED_LAYOUT, LAYOUT_LIMITS, useLayout } from "@/state/layout";
 import { useLinePlayer } from "@/state/linePlayer";
 import { useUi } from "@/state/ui";
 
 export default function App() {
   useBoardHotkeys();
   const editing = useUi((s) => s.editing);
+  const multipv = useUi((s) => s.multipv);
   const playingLine = useLinePlayer((s) => s.line !== null);
   const rightPct = useLayout((s) => s.rightPct);
-  const enginePct = useLayout((s) => s.enginePct);
-  const notationPx = useLayout((s) => s.notationPx);
   const setLayout = useLayout((s) => s.set);
 
   const workspaceRef = useRef<HTMLElement>(null);
-  const rightRef = useRef<HTMLElement>(null);
 
   const startColResize = useCallback(
     (e: React.PointerEvent) => {
@@ -48,51 +46,15 @@ export default function App() {
     [setLayout],
   );
 
-  const startEngineResize = useCallback(
-    (e: React.PointerEvent) => {
-      e.preventDefault();
-      const root = rightRef.current;
-      if (!root) return;
-      const rect = root.getBoundingClientRect();
-      const onMove = (ev: PointerEvent) => {
-        const pct = ((ev.clientY - rect.top) / rect.height) * 100;
-        setLayout({ enginePct: pct });
-      };
-      const onUp = () => {
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerup", onUp);
-      };
-      window.addEventListener("pointermove", onMove);
-      window.addEventListener("pointerup", onUp);
-    },
-    [setLayout],
-  );
-
-  const startNotationResize = useCallback(
-    (e: React.PointerEvent) => {
-      e.preventDefault();
-      const startY = e.clientY;
-      const startH = useLayout.getState().notationPx;
-      const onMove = (ev: PointerEvent) => {
-        setLayout({ notationPx: startH + (ev.clientY - startY) });
-      };
-      const onUp = () => {
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerup", onUp);
-      };
-      window.addEventListener("pointermove", onMove);
-      window.addEventListener("pointerup", onUp);
-    },
-    [setLayout],
-  );
-
   return (
     <Box className="app-shell">
       <Rail />
       <main
         className="workspace"
         ref={workspaceRef}
-        style={{ gridTemplateColumns: `minmax(0, 1fr) 6px minmax(${LAYOUT_LIMITS.rightPct.min}%, ${rightPct}%)` }}
+        style={{
+          gridTemplateColumns: `minmax(0, 1fr) 6px minmax(${LAYOUT_LIMITS.rightPct.min}%, ${rightPct}%)`,
+        }}
       >
         <section className="board-pane" aria-label="Board">
           <Board />
@@ -102,16 +64,13 @@ export default function App() {
             </Paper>
           ) : (
             <>
-              <Paper className="panel notation-panel" withBorder style={{ height: notationPx, flex: "none" }}>
+              <Paper
+                className="panel notation-panel"
+                withBorder
+                style={{ height: FIXED_LAYOUT.notationPx, flex: "none" }}
+              >
                 <NotationPanel embedded />
               </Paper>
-              <div
-                className="pane-resizer pane-resizer-h"
-                role="separator"
-                aria-orientation="horizontal"
-                aria-label="Resize notation panel"
-                onPointerDown={startNotationResize}
-              />
               {playingLine ? <LinePlayerBar /> : <BoardControls />}
             </>
           )}
@@ -121,22 +80,19 @@ export default function App() {
           className="pane-resizer pane-resizer-v"
           role="separator"
           aria-orientation="vertical"
-          aria-label="Resize analysis column"
+          aria-label="Resize coach column"
           onPointerDown={startColResize}
         />
 
-        <section className="side-pane" aria-label="Engine and coach" ref={rightRef}>
-          <Paper className="panel engine-panel" withBorder style={{ flex: `0 0 ${enginePct}%` }}>
+        <section className="side-pane" aria-label="Engine and coach">
+          <Paper
+            className="panel engine-panel"
+            withBorder
+            style={{ height: enginePanelHeightPx(multipv), flex: "none" }}
+          >
             <EnginePanel />
           </Paper>
-          <div
-            className="pane-resizer pane-resizer-h"
-            role="separator"
-            aria-orientation="horizontal"
-            aria-label="Resize engine panel"
-            onPointerDown={startEngineResize}
-          />
-          <Paper className="panel coach-shell" withBorder style={{ flex: "1 1 auto" }}>
+          <Paper className="panel coach-shell" withBorder style={{ flex: "1 1 auto", minHeight: 0 }}>
             <CoachPanel />
           </Paper>
         </section>

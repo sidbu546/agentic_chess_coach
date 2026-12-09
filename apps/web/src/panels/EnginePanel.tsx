@@ -1,11 +1,8 @@
-import { Badge, Box, Collapse, Group, Loader, ScrollArea, SegmentedControl, Select, Stack, Switch, Text, Tooltip, UnstyledButton } from "@mantine/core";
-import { IconChevronDown, IconChevronRight, IconFlask } from "@tabler/icons-react";
-import { useState } from "react";
+import { Badge, Box, Group, Loader, Select, Switch, Text, Tooltip } from "@mantine/core";
+import { IconFlask } from "@tabler/icons-react";
 import type { CandidateLine } from "@schema";
-import { usePositionInfo } from "@/api/hooks";
 import { formatScore } from "@/lib/chess";
-import { describeFact } from "@/lib/describe";
-import { engineShapes, factShapes, lineShapes } from "@/lib/shapes";
+import { engineShapes, lineShapes } from "@/lib/shapes";
 import { playLine } from "@/state/actions";
 import { moveNumber, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
 import { useLiveAnalysis } from "@/state/liveAnalysis";
@@ -20,14 +17,11 @@ export function EnginePanel() {
   const { engineOn, multipv, depth, set } = useUi();
   const showFullPv = useSettings((s) => s.showFullEnginePvArrows);
   const live = useLiveAnalysis();
-  const info = usePositionInfo(node.position);
-  const [factsOpen, setFactsOpen] = useState(false);
 
   const engine = live.engine;
   const isMock = engine?.name === "mock";
   const turn = (node.fen.split(" ")[1] === "b" ? "black" : "white") as "white" | "black";
   const searching = engineOn && (live.status === "searching" || live.status === "connecting" || live.pending);
-  const hoverShapes = (shapes: ReturnType<typeof lineShapes>) => set({ hoverShapes: shapes });
   const hoverLine = (line: CandidateLine) => {
     if (showFullPv) set({ hoverShapes: lineShapes(line.pv.map((m) => m.uci)) });
     else set({ hoverShapes: engineShapes([line], turn) });
@@ -36,8 +30,8 @@ export function EnginePanel() {
 
   return (
     <Box className="engine-panel-inner">
-      <Group className="panel-header engine-header" justify="space-between" wrap="nowrap" gap="xs">
-        <Group gap="xs" wrap="nowrap">
+      <Group className="panel-header engine-header" justify="space-between" wrap="nowrap" gap="xs" miw={0}>
+        <Group gap="xs" wrap="nowrap" miw={0} style={{ flex: "1 1 auto", overflow: "hidden" }}>
           <Switch
             checked={engineOn}
             onChange={(e) => set({ engineOn: e.currentTarget.checked })}
@@ -46,23 +40,24 @@ export function EnginePanel() {
           />
           {engine && (
             <Tooltip label={isMock ? "Mock engine" : `${engine.name} ${engine.version}`}>
-              <Badge variant="light" color={isMock ? "orange" : "teal"} leftSection={isMock ? <IconFlask size={12} /> : undefined} size="sm">
+              <Badge
+                variant="light"
+                color={isMock ? "orange" : "teal"}
+                leftSection={isMock ? <IconFlask size={12} /> : undefined}
+                size="sm"
+                className="engine-name-badge"
+              >
                 {isMock ? "mock" : engine.name}
               </Badge>
             </Tooltip>
           )}
           {searching && <Loader size="xs" />}
-          {live.pending && engineOn && (
-            <Text size="xs" c="dimmed">
-              updating…
-            </Text>
-          )}
         </Group>
-        <Group gap={6} wrap="nowrap">
+        <Group gap={6} wrap="nowrap" style={{ flexShrink: 0 }}>
           <Select
             aria-label="Max search depth"
             size="xs"
-            w={100}
+            w={92}
             data={[
               { value: "18", label: "depth 18" },
               { value: "22", label: "depth 22" },
@@ -74,97 +69,55 @@ export function EnginePanel() {
             onChange={(v) => v && set({ depth: Number(v) })}
             allowDeselect={false}
           />
-          <SegmentedControl
+          <Select
             aria-label="Number of lines"
             size="xs"
-            data={["1", "2", "3", "4", "5"]}
+            w={78}
+            data={[
+              { value: "1", label: "1 line" },
+              { value: "2", label: "2 lines" },
+              { value: "3", label: "3 lines" },
+              { value: "4", label: "4 lines" },
+              { value: "5", label: "5 lines" },
+            ]}
             value={String(multipv)}
-            onChange={(v) => set({ multipv: Number(v) })}
+            onChange={(v) => v && set({ multipv: Number(v) })}
+            allowDeselect={false}
           />
         </Group>
       </Group>
 
-      <ScrollArea className="engine-scroll" type="auto" offsetScrollbars>
-        <Stack gap="sm" p="xs">
-          {engineOn && live.error && <ApiErrorAlert error={{ message: live.error, code: "http" }} />}
+      <Box className="engine-body">
+        {engineOn && live.error && <ApiErrorAlert error={{ message: live.error, code: "http" }} />}
 
-          {engineOn && (
-            <Box className="engine-lines">
-              {live.candidates.length === 0 && !searching && (
-                <Text size="sm" c="dimmed">
-                  {live.status === "complete" ? "No moves: the game is over." : "Waiting for Stockfish…"}
-                </Text>
-              )}
-              {live.candidates.map((c) => (
-                <EngineLine
-                  key={c.rank}
-                  line={c}
-                  startPly={node.ply}
-                  rootFen={rootFen}
-                  onHover={() => hoverLine(c)}
-                  onLeave={unhover}
-                />
-              ))}
-              {(live.depth > 0 || live.nodes > 0) && (
-                <Text size="xs" c="dimmed" mt={4} className="engine-stats">
-                  {[
-                    `depth ${live.depth}${live.seldepth > live.depth ? `/${live.seldepth}` : ""}`,
-                    `${live.nodes.toLocaleString()} nodes`,
-                    live.nps > 0 ? `${(live.nps / 1000).toFixed(0)}k nps` : null,
-                    live.time_ms > 0 ? `${(live.time_ms / 1000).toFixed(1)}s` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </Text>
-              )}
-            </Box>
-          )}
-
-          {!engineOn && (
-            <Text size="sm" c="dimmed">
-              Engine analysis is off.
-            </Text>
-          )}
-
-          <UnstyledButton className="facts-toggle" onClick={() => setFactsOpen((v) => !v)}>
-            <Group gap={4}>
-              {factsOpen ? <IconChevronDown size={14} /> : <IconChevronRight size={14} />}
-              <Text size="xs" c="dimmed" fw={600}>
-                Position facts
+        {engineOn && (
+          <Box className="engine-lines">
+            {live.candidates.length === 0 && !searching && (
+              <Text size="sm" c="dimmed">
+                {live.status === "complete" ? "No moves: the game is over." : "Waiting for Stockfish…"}
               </Text>
-            </Group>
-          </UnstyledButton>
-          <Collapse expanded={factsOpen}>
-            <Stack gap={4}>
-              {info.data?.data.facts.length === 0 && (
-                <Text size="sm" c="dimmed">
-                  No pins, checks, x-rays, hanging pieces or open files.
-                </Text>
-              )}
-              {info.data?.data.facts.map((f, i) => {
-                const d = describeFact(f);
-                if (!d) return null;
-                return (
-                  <Box key={i} className="fact-row" onMouseEnter={() => hoverShapes(factShapes(f))} onMouseLeave={unhover}>
-                    <Badge size="xs" variant="light" color={factColor(f.kind)} mr={8}>
-                      {d.title}
-                    </Badge>
-                    <Text span size="sm">
-                      {d.detail}
-                    </Text>
-                  </Box>
-                );
-              })}
-            </Stack>
-          </Collapse>
-        </Stack>
-      </ScrollArea>
+            )}
+            {live.candidates.map((c) => (
+              <EngineLine
+                key={c.rank}
+                line={c}
+                startPly={node.ply}
+                rootFen={rootFen}
+                onHover={() => hoverLine(c)}
+                onLeave={unhover}
+              />
+            ))}
+          </Box>
+        )}
+
+        {!engineOn && (
+          <Text size="sm" c="dimmed">
+            Engine analysis is off.
+          </Text>
+        )}
+      </Box>
     </Box>
   );
-}
-
-function factColor(kind: string) {
-  return kind === "check" || kind === "hanging" ? "red" : kind === "pin" ? "yellow" : kind === "xray" ? "blue" : "green";
 }
 
 function EngineLine({
@@ -182,9 +135,9 @@ function EngineLine({
 }) {
   const white = line.score.type === "mate" ? line.score.value > 0 : line.score.value >= 0;
   return (
-    <Group className="engine-line" gap={8} wrap="nowrap" align="flex-start" onMouseEnter={onHover} onMouseLeave={onLeave}>
+    <Group className="engine-line" gap={8} wrap="nowrap" align="center" onMouseEnter={onHover} onMouseLeave={onLeave}>
       <Box className={`score-chip ${white ? "score-white" : "score-black"}`}>{formatScore(line.score)}</Box>
-      <Text size="sm" className="pv">
+      <Text size="sm" className="pv" title={line.pv.map((m) => m.san).join(" ")}>
         {line.pv.map((m, i) => {
           const mn = moveNumber(rootFen, startPly + i + 1);
           return (

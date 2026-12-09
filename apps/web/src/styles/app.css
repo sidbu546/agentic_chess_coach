@@ -87,16 +87,24 @@ code {
   min-height: 0;
   min-width: 0;
   padding-right: 6px;
+  /* Notation + utility buttons stay pinned at the bottom; board fills the rest. */
   justify-content: flex-start;
 }
 .board-pane > .board-area {
+  /* Grow into leftover space so the board can scale with column width/height. */
   flex: 1 1 auto;
-  min-height: 200px;
+  width: 100%;
+  min-height: 160px;
+}
+.board-pane > .notation-panel,
+.board-pane > .board-controls,
+.board-pane > .line-player {
+  flex: 0 0 auto;
 }
 .side-pane {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 6px;
   min-height: 0;
   min-width: 0;
   overflow: hidden;
@@ -155,13 +163,16 @@ code {
   background: var(--mantine-color-dark-7);
 }
 .panel-header {
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--mantine-color-dark-4);
   flex-shrink: 0;
 }
+.notation-panel .panel-header {
+  padding: 5px 10px;
+}
 .notation-panel {
-  min-height: 120px;
-  max-height: 420px;
+  flex: none;
+  overflow: hidden;
 }
 .notation-embedded {
   display: flex;
@@ -176,7 +187,7 @@ code {
   overflow-y: auto;
 }
 .engine-panel {
-  min-height: 140px;
+  flex: none;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -189,11 +200,21 @@ code {
 }
 .engine-header {
   flex-shrink: 0;
+  min-width: 0;
+  overflow: hidden;
 }
-.engine-scroll {
-  flex: 1;
+.engine-header .engine-name-badge {
+  max-width: 7.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.engine-body {
+  flex: 1 1 auto;
   min-height: 0;
-  overflow-x: hidden;
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px 8px;
+  box-sizing: border-box;
 }
 .coach-shell {
   min-height: 160px;
@@ -205,23 +226,17 @@ code {
   flex: 1;
   min-height: 0;
 }
-.facts-toggle {
-  margin-top: 4px;
-}
 .tab-scroll,
 .notation-scroll,
-.chat-scroll,
-.engine-scroll {
+.chat-scroll {
   flex: 1;
   min-height: 0;
 }
-.engine-stats {
-  font-variant-numeric: tabular-nums;
-}
 .move-controls {
-  padding: 8px;
+  padding: 4px 6px;
   border-top: 1px solid var(--mantine-color-dark-4);
   flex-shrink: 0;
+  margin: 0;
 }
 
 /* ---------- notation (En Croissant style) ---------- */
@@ -283,20 +298,24 @@ code {
   gap: 2px;
 }
 .engine-line {
-  padding: 4px 6px;
+  height: 28px;
+  padding: 0 6px;
   border-radius: 4px;
-  align-items: flex-start;
+  min-width: 0;
+  width: 100%;
+  flex: none;
 }
-.engine-line:hover,
-.fact-row:hover {
+.engine-line:hover {
   background: var(--mantine-color-dark-6);
 }
 .engine-line .pv {
+  display: block;
   min-width: 0;
-  flex: 1;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  line-height: 1.45;
+  flex: 1 1 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 28px;
 }
 .pv-move {
   padding: 0 3px;
@@ -307,13 +326,16 @@ code {
   overflow-x: hidden;
 }
 .score-chip {
-  min-width: 60px;
+  min-width: 56px;
+  height: 22px;
+  line-height: 22px;
   text-align: center;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   border-radius: 4px;
-  padding: 2px 6px;
+  padding: 0 6px;
   flex-shrink: 0;
+  box-sizing: border-box;
 }
 .score-white {
   background: var(--mantine-color-gray-2);
@@ -323,11 +345,6 @@ code {
   background: var(--mantine-color-dark-4);
   color: var(--mantine-color-gray-2);
 }
-.fact-row {
-  padding: 4px 6px;
-  border-radius: 4px;
-}
-
 /* ---------- coach chat ---------- */
 .coach-panel {
   display: flex;
@@ -462,17 +479,9 @@ code {
   .pane-resizer-v {
     display: none;
   }
-  .engine-panel {
-    flex: none !important;
-    height: 320px;
-  }
   .coach-shell {
     flex: none !important;
     height: 420px;
-  }
-  .notation-panel {
-    flex: none;
-    height: 220px;
   }
 }
 

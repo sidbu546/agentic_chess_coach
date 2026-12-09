@@ -4,6 +4,9 @@ Isolated from the FIFO EnginePool used by coach skills and /v1/analyze.
 One long-lived UCI process streams MultiPV updates; position changes stop the
 current search and start a new one without quitting the process (TT retained
 within a game session unless reset).
+
+SimpleEngine has no stop(); interrupting a search requires AnalysisResult.stop()
+on the active analysis handle. Protocol errors recover by restarting the process.
 """
 from __future__ import annotations
 
@@ -57,6 +60,7 @@ class InteractiveEngine:
         self._generation = 0
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
+        self._analysis: chess.engine.SimpleAnalysisResult | None = None
         self._game_token = object()  # shared within a session for TT reuse
         self._degraded = True
 
@@ -72,38 +76,52 @@ class InteractiveEngine:
         with self._lock:
             if self._engine is not None and self._id is not None:
                 return self._id
-            try:
-                engine = chess.engine.SimpleEngine.popen_uci(self.path)
-                engine.configure({"Threads": self.threads, "Hash": self.hash_mb})
-            except Exception as exc:
-                self._engine = None
-                self._id = None
-                self._degraded = True
-                raise EngineUnavailable(f"Could not start interactive Stockfish: {exc}") from exc
-            self._engine = engine
-            self._id = _parse_engine_id(engine.id.get("name", "Stockfish"))
-            self._degraded = False
-            log.info(
-                "interactive_engine_started name=%s version=%s threads=%s hash=%s",
-                self._id.name, self._id.version, self.threads, self.hash_mb,
-            )
-            return self._id
+            return self._spawn_unlocked()
 
-    def shutdown(self) -> None:
-        with self._lock:
-            self._stop_search_unlocked()
-            engine = self._engine
+    def _spawn_unlocked(self) -> EngineId:
+        try:
+            engine = chess.engine.SimpleEngine.popen_uci(self.path)
+            engine.configure({"Threads": self.threads, "Hash": self.hash_mb})
+        except Exception as exc:
             self._engine = None
             self._id = None
             self._degraded = True
-            if engine is not None:
-                try:
-                    engine.quit()
-                except Exception:
-                    try:
-                        engine.close()
-                    except Exception:
-                        pass
+            raise EngineUnavailable(f"Could not start interactive Stockfish: {exc}") from exc
+        self._engine = engine
+        self._id = _parse_engine_id(engine.id.get("name", "Stockfish"))
+        self._degraded = False
+        log.info(
+            "interactive_engine_started name=%s version=%s threads=%s hash=%s",
+            self._id.name, self._id.version, self.threads, self.hash_mb,
+        )
+        return self._id
+
+    def _quit_engine_unlocked(self) -> None:
+        engine = self._engine
+        self._engine = None
+        self._id = None
+        self._degraded = True
+        self._analysis = None
+        if engine is None:
+            return
+        try:
+            engine.quit()
+        except Exception:
+            try:
+                engine.close()
+            except Exception:
+                pass
+
+    def _restart_unlocked(self) -> EngineId:
+        """Replace a wedged UCI process (e.g. after CommandState protocol errors)."""
+        log.warning("interactive_engine_restarting")
+        self._quit_engine_unlocked()
+        return self._spawn_unlocked()
+
+    def shutdown(self) -> None:
+        self.stop_search()
+        with self._lock:
+            self._quit_engine_unlocked()
             log.info("interactive_engine_shutdown")
 
     def reset_game(self) -> None:
@@ -112,24 +130,36 @@ class InteractiveEngine:
             self._game_token = object()
 
     def stop_search(self) -> int:
-        """Stop the current search; returns the generation that was stopped."""
+        """Stop the current search; returns the generation that was stopped.
+
+        Must not hold ``_lock`` while joining the analysis thread (the worker
+        briefly needs the lock to publish/clear the analysis handle).
+        """
         with self._lock:
             gen = self._generation
-            self._stop_search_unlocked()
-            return gen
-
-    def _stop_search_unlocked(self) -> None:
-        self._stop.set()
-        thread = self._thread
-        # python-chess analysis responds to stop via the context manager / engine.stop
-        if self._engine is not None:
+            self._stop.set()
+            analysis = self._analysis
+            thread = self._thread
+        # SimpleEngine has no stop(); interrupt via the active analysis handle.
+        if analysis is not None:
             try:
-                self._engine.stop()
+                analysis.stop()
             except Exception:
                 pass
         if thread is not None and thread.is_alive() and thread is not threading.current_thread():
-            thread.join(timeout=2.0)
-        self._thread = None
+            thread.join(timeout=3.0)
+            timed_out = thread.is_alive()
+        else:
+            timed_out = False
+        with self._lock:
+            if self._thread is thread:
+                self._thread = None
+            if self._analysis is analysis:
+                self._analysis = None
+            if timed_out:
+                log.warning("interactive_search_join_timeout generation=%s", gen)
+                self._quit_engine_unlocked()
+        return gen
 
     def stream(
         self,
@@ -145,11 +175,12 @@ class InteractiveEngine:
         periodically for the same depth as nodes grow). Stops when stop_search()
         is called, max_depth is reached, or the engine errors.
         """
+        self.stop_search()
+
         with self._lock:
             if self._engine is None or self._id is None:
                 self.start()
             assert self._engine is not None and self._id is not None
-            self._stop_search_unlocked()
             self._generation += 1
             generation = self._generation
             self._stop.clear()
@@ -163,8 +194,10 @@ class InteractiveEngine:
         q_lock = threading.Lock()
         done = threading.Event()
         error_box: dict[str, BaseException] = {}
+        restart_needed = threading.Event()
 
         def run() -> None:
+            nonlocal engine, engine_id
             try:
                 # Depth 99 → unbounded search until stop (interactive analysis).
                 limit = chess.engine.Limit() if max_depth >= 99 else chess.engine.Limit(depth=max_depth)
@@ -173,51 +206,95 @@ class InteractiveEngine:
                 last_emit_nodes = 0
                 # Keep one slot per multipv rank (1-indexed).
                 slots: dict[int, dict] = {}
-                with engine.analysis(board, limit, multipv=multipv, game=game) as analysis:
-                    for info in analysis:
-                        if self._stop.is_set() or generation != self._generation:
-                            analysis.stop()
-                            break
-                        rank = int(info.get("multipv") or 1)
-                        if info.get("pv"):
-                            slots[rank] = dict(info)
-                        # Emit when we have a complete MultiPV set for the current depth of PV1.
-                        pv1 = slots.get(1)
-                        if not pv1:
-                            continue
-                        depth = int(pv1.get("depth") or 0)
-                        nodes = int(pv1.get("nodes") or 0)
-                        if not all(
-                            r in slots and int(slots[r].get("depth") or 0) >= depth
-                            for r in range(1, multipv + 1)
-                        ):
-                            continue
-                        # Emit on depth increase, or every ~250k nodes at same depth.
-                        if depth <= last_emitted_depth and nodes - last_emit_nodes < 250_000:
-                            continue
-                        ordered = [slots[r] for r in range(1, multipv + 1)]
-                        snap = InteractiveSnapshot(
-                            generation=generation,
-                            depth=depth,
-                            seldepth=int(pv1.get("seldepth") or depth),
-                            nodes=nodes,
-                            nps=int(pv1.get("nps") or 0),
-                            time_ms=int((time.monotonic() - started) * 1000),
-                            multipv=multipv,
-                            infos=ordered,
-                            engine=engine_id,
-                        )
-                        last_emitted_depth = depth
-                        last_emit_nodes = nodes
-                        with q_lock:
-                            out_q.append(snap)
-                        if on_update:
-                            on_update({"generation": generation, "depth": depth, "nodes": nodes})
-                        if depth >= max_depth:
-                            break
+
+                def open_analysis():
+                    return engine.analysis(board, limit, multipv=multipv, game=game)
+
+                try:
+                    analysis_cm = open_analysis()
+                except (AssertionError, chess.engine.EngineError) as exc:
+                    log.warning("interactive_analysis_start_failed err=%s; restarting", exc)
+                    restart_needed.set()
+                    with self._lock:
+                        if generation != self._generation:
+                            return
+                        try:
+                            engine_id = self._restart_unlocked()
+                            engine = self._engine
+                            assert engine is not None
+                        except EngineUnavailable as unavailable:
+                            error_box["error"] = unavailable
+                            return
+                    try:
+                        analysis_cm = open_analysis()
+                    except Exception as exc2:
+                        error_box["error"] = exc2
+                        log.exception("interactive_search_failed generation=%s", generation)
+                        return
+
+                with analysis_cm as analysis:
+                    with self._lock:
+                        if generation != self._generation:
+                            try:
+                                analysis.stop()
+                            except Exception:
+                                pass
+                            return
+                        self._analysis = analysis
+                    try:
+                        for info in analysis:
+                            if self._stop.is_set() or generation != self._generation:
+                                try:
+                                    analysis.stop()
+                                except Exception:
+                                    pass
+                                break
+                            rank = int(info.get("multipv") or 1)
+                            if info.get("pv"):
+                                slots[rank] = dict(info)
+                            # Emit when we have a complete MultiPV set for the current depth of PV1.
+                            pv1 = slots.get(1)
+                            if not pv1:
+                                continue
+                            depth = int(pv1.get("depth") or 0)
+                            nodes = int(pv1.get("nodes") or 0)
+                            if not all(
+                                r in slots and int(slots[r].get("depth") or 0) >= depth
+                                for r in range(1, multipv + 1)
+                            ):
+                                continue
+                            # Emit on depth increase, or every ~250k nodes at same depth.
+                            if depth <= last_emitted_depth and nodes - last_emit_nodes < 250_000:
+                                continue
+                            ordered = [slots[r] for r in range(1, multipv + 1)]
+                            snap = InteractiveSnapshot(
+                                generation=generation,
+                                depth=depth,
+                                seldepth=int(pv1.get("seldepth") or depth),
+                                nodes=nodes,
+                                nps=int(pv1.get("nps") or 0),
+                                time_ms=int((time.monotonic() - started) * 1000),
+                                multipv=multipv,
+                                infos=ordered,
+                                engine=engine_id,
+                            )
+                            last_emitted_depth = depth
+                            last_emit_nodes = nodes
+                            with q_lock:
+                                out_q.append(snap)
+                            if on_update:
+                                on_update({"generation": generation, "depth": depth, "nodes": nodes})
+                            if depth >= max_depth:
+                                break
+                    finally:
+                        with self._lock:
+                            if self._analysis is analysis:
+                                self._analysis = None
             except Exception as exc:
                 error_box["error"] = exc
                 log.exception("interactive_search_failed generation=%s", generation)
+                if isinstance(exc, (AssertionError, chess.engine.EngineError)):
+                    restart_needed.set()
             finally:
                 done.set()
 
@@ -248,12 +325,18 @@ class InteractiveEngine:
                     break
                 time.sleep(0.03)
         finally:
-            self._stop.set()
-            try:
-                engine.stop()
-            except Exception:
-                pass
-            thread.join(timeout=2.0)
+            # Only stop if this generation still owns the search. A newer stream()
+            # already bumped generation and manages its own lifecycle.
+            if generation == self._generation:
+                self.stop_search()
+            else:
+                thread.join(timeout=0.1)
+            with self._lock:
+                if restart_needed.is_set() and generation == self._generation and self._engine is not None:
+                    try:
+                        self._quit_engine_unlocked()
+                    except Exception:
+                        pass
             if error_box.get("error") and generation == self._generation:
                 raise error_box["error"]
 

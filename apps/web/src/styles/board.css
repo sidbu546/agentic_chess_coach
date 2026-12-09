@@ -1,10 +1,11 @@
 /* Board look modelled on En Croissant: chessground + Mantine dark, gray board, staunty pieces. */
 
 .board-area {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 .board-column {
   display: flex;
