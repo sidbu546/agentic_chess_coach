@@ -31,7 +31,10 @@ from ..engine.interactive import InteractiveEngine
 from ..engine.pool import EnginePool
 from ..engine.types import EngineUnavailable
 from ..errors import ContractError
+from ..game_analysis.document import InvalidGameDocument
+from ..game_analysis.jobs import GameAnalysisJobStore
 from ..handlers.analyze import analyze
+from ..handlers.analyze_game import cancel_game_analysis, get_game_analysis, submit_game_analysis
 from ..handlers.analyze_live import analyze_live_events
 from ..handlers.compare import compare
 from ..handlers.game import game
@@ -165,9 +168,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         app.state.pool = _build_pool(settings)
         app.state.interactive = _build_interactive(settings)
+        jobs = GameAnalysisJobStore(app.state.pool)
+        jobs.start()
+        app.state.game_analysis_jobs = jobs
         try:
             yield
         finally:
+            jobs = getattr(app.state, "game_analysis_jobs", None)
+            if jobs is not None:
+                jobs.stop()
+            app.state.game_analysis_jobs = None
             interactive = getattr(app.state, "interactive", None)
             if interactive is not None:
                 interactive.shutdown()
@@ -189,6 +199,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.contract = contract
     app.state.pool = None
     app.state.interactive = None
+    app.state.game_analysis_jobs = None
 
     cors: dict = {"allow_methods": ["GET", "POST", "OPTIONS"], "allow_headers": ["*"]}
     if settings.cors_origins:
@@ -237,6 +248,40 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "X-Accel-Buffering": "no",
             },
         )
+
+    @app.post("/v1/analyze-game", response_model=None)
+    async def analyze_game_submit(request: Request):
+        """Submit a full-game analysis job (Phase 9A). Not part of OpenAPI yet."""
+        raw = await request.body()
+        try:
+            body = json.loads(raw or b"{}")
+        except (ValueError, RecursionError):
+            return _error(400, "invalid_request", "Body is not valid JSON")
+        if not isinstance(body, dict):
+            return _error(422, "invalid_request", "Body must be a JSON object")
+        store: GameAnalysisJobStore | None = getattr(request.app.state, "game_analysis_jobs", None)
+        try:
+            return JSONResponse(await run_in_threadpool(submit_game_analysis, store, body))
+        except InvalidGameDocument as exc:
+            return JSONResponse(exc.body(), status_code=exc.status)
+        except ContractError as exc:
+            return JSONResponse(exc.body(), status_code=exc.status)
+
+    @app.get("/v1/analyze-game/{job_id}", response_model=None)
+    async def analyze_game_get(job_id: str, request: Request):
+        store: GameAnalysisJobStore | None = getattr(request.app.state, "game_analysis_jobs", None)
+        payload = await run_in_threadpool(get_game_analysis, store, job_id)
+        if payload is None:
+            return _error(404, "invalid_request", f"Unknown game analysis job {job_id}")
+        return JSONResponse(payload)
+
+    @app.post("/v1/analyze-game/{job_id}/cancel", response_model=None)
+    async def analyze_game_cancel(job_id: str, request: Request):
+        store: GameAnalysisJobStore | None = getattr(request.app.state, "game_analysis_jobs", None)
+        payload = await run_in_threadpool(cancel_game_analysis, store, job_id)
+        if payload is None:
+            return _error(404, "invalid_request", f"Unknown game analysis job {job_id}")
+        return JSONResponse(payload)
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:

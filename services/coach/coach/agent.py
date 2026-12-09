@@ -147,7 +147,7 @@ class CoachAgent:
         task = mate_task(req.question, side_to_move)
         ply_count = len(req.position.moves)
         status = pos.get("status") or {}
-        gkey = game_key_for(position)
+        gkey = game_key_for(position, req.workspace)
         work = WORKING_CONTEXT.get(req.player_id, req.session_id, gkey)
         opening_route, endgame_route, active_domain = (
             resolve_domain_routes(

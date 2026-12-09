@@ -217,10 +217,23 @@ class WorkingContextStore:
 WORKING_CONTEXT = WorkingContextStore()
 
 
-def game_key_for(position: dict[str, Any]) -> str:
-    """Stable game association for working context (start FEN only).
+def game_key_for(position: dict[str, Any], workspace: Any | None = None) -> str:
+    """Stable game association for working context.
 
     Ply changes during navigation must not isolate follow-ups like
     "show that variation" from earlier answers in the same imported game.
+
+    Start FEN alone is not enough: two independent games from the standard
+    start would collide. Prefer workspace.game_version (revision within the
+    page session) when present so imports/resets isolate conversational state
+    without tying the key to the selected node.
     """
-    return str(position.get("start_fen") or "")
+    start = str(position.get("start_fen") or "")
+    gv = None
+    if workspace is not None:
+        gv = getattr(workspace, "game_version", None)
+        if gv is None and isinstance(workspace, dict):
+            gv = workspace.get("game_version")
+    if gv is not None:
+        return f"{start}|gv{int(gv)}"
+    return start

@@ -7,12 +7,14 @@ import {
   IconPlus,
   IconSettings,
   IconSwitchVertical,
+  IconChartBar,
 } from "@tabler/icons-react";
+import { useCoach } from "@/coach/coachStore";
 import { useEditor } from "@/state/editor";
+import { useGameAnalysis } from "@/state/gameAnalysis";
 import { useCurrentNode, useGameTree } from "@/state/gameTree";
 import { useSettings } from "@/state/settings";
 import { useUi } from "@/state/ui";
-import { useCoach } from "@/coach/coachStore";
 
 /** Toolbar under the board, like En Croissant's board controls. */
 export function BoardControls() {
@@ -53,9 +55,17 @@ export function BoardControls() {
         onClick={() => {
           useGameTree.getState().reset();
           useCoach.getState().show(null);
+          useGameAnalysis.getState().clear();
         }}
       >
         <IconPlus size={18} />
+      </Btn>
+      <Btn
+        label="Analyze game (Phase 9A diagnostic)"
+        disabled={editing}
+        onClick={() => void useGameAnalysis.getState().submitMainline()}
+      >
+        <IconChartBar size={18} />
       </Btn>
       <Btn label="Board settings" onClick={() => setUi({ settingsOpen: true })}>
         <IconSettings size={18} />

@@ -9,6 +9,7 @@ import { NotationPanel } from "@/notation/NotationPanel";
 import { CoachPanel } from "@/panels/CoachPanel";
 import { EditPanel } from "@/panels/EditPanel";
 import { EnginePanel } from "@/panels/EnginePanel";
+import { GameAnalysisStatus } from "@/panels/GameAnalysisStatus";
 import { ImportModal } from "@/panels/ImportModal";
 import { useHealth } from "@/panels/InfoPanel";
 import { SettingsModal } from "@/panels/SettingsModal";
@@ -92,6 +93,7 @@ export default function App() {
           >
             <EnginePanel />
           </Paper>
+          <GameAnalysisStatus />
           <Paper className="panel coach-shell" withBorder style={{ flex: "1 1 auto", minHeight: 0 }}>
             <CoachPanel />
           </Paper>
