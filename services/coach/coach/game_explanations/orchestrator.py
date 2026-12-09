@@ -323,11 +323,19 @@ class GameExplanationOrchestrator:
         if not budgets.allow_llm():
             return self._fallback_synthesis(moments, compact)
 
+        mode = (req.get("mode") or "full").lower()
+        summary_mode = mode == "summary"
+        # Progressive Start Review: narrative from compact evidence; deeper tools on demand via coach.
+        active_tools = [] if summary_mode else tools
+        max_rounds = 0 if summary_mode else budgets.max_tool_rounds_per_llm
+        model = self.settings.fast.model if summary_mode else self.settings.deep.model
+        effort = self.settings.fast.effort if summary_mode else self.settings.deep.effort
+
         budgets.record_llm()
         usage = LLMUsage()
         result = await self.llm.run(
-            model=self.settings.deep.model,
-            effort=self.settings.deep.effort,
+            model=model,
+            effort=effort,
             system=explanation_system_prompt(level, depth),
             messages=[
                 {
@@ -338,13 +346,20 @@ class GameExplanationOrchestrator:
                         moments=moments,
                         personalization=pers,
                         prioritize_ply=req.get("prioritize_ply"),
+                    )
+                    + (
+                        "\n\nMode: progressive game summary. Produce a concise evidence-grounded overview "
+                        "and instructional priorities from the compact review packet and selected moments. "
+                        "Do not invent causal stories. Deeper per-move investigation happens later in chat."
+                        if summary_mode
+                        else ""
                     ),
                 }
             ],
-            tools=tools,
+            tools=active_tools,
             execute=budgeted.run,
             output_schema=EXPLANATION_OUTPUT_SCHEMA,
-            max_tool_rounds=budgets.max_tool_rounds_per_llm,
+            max_tool_rounds=max_rounds,
         )
         usage.add(result.usage)
         art["diagnostics"]["llm_calls"] = budgets.llm_calls

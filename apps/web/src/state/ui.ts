@@ -1,7 +1,8 @@
 import { create } from "zustand";
 import type { DrawShape } from "@lichess-org/chessground/draw";
 
-export type WorkspaceMode = "analysis" | "review" | "explanations";
+/** Primary workspace modes. Game Explanations is integrated into Game Review (Phase 9D). */
+export type WorkspaceMode = "analysis" | "review";
 
 interface UiState {
   editing: boolean;
@@ -14,7 +15,7 @@ interface UiState {
   moveInFlight: boolean;
   importOpen: boolean;
   settingsOpen: boolean;
-  /** Analysis = coach; Review = deterministic labels; Explanations = AI game narrative. */
+  /** Analysis = free exploration + coach; Review = import → report → interactive coach. */
   workspaceMode: WorkspaceMode;
   set: (patch: Partial<Omit<UiState, "set">>) => void;
 }

@@ -25,6 +25,7 @@ import { useGameAnalysis } from "@/state/gameAnalysis";
 import { useGameExplanations } from "@/state/gameExplanations";
 import { moveNumber, pathTo, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
 import { lineText, useLinePlayer } from "@/state/linePlayer";
+import { useReviewSession } from "@/state/reviewSession";
 import { useSettings } from "@/state/settings";
 import { useUi } from "@/state/ui";
 import { applyWorkspaceActions } from "@/state/workspaceActions";
@@ -37,10 +38,17 @@ const SUGGESTIONS = [
   "Show that variation on the board",
 ];
 
+const REVIEW_SUGGESTIONS = [
+  "Why was my first major mistake inferior?",
+  "What should I have played instead?",
+  "Show me the best alternative line",
+  "What should I practice after this game?",
+];
+
 let msgCounter = 0;
 const newMsgId = () => `msg${++msgCounter}`;
 
-export function CoachPanel() {
+export function CoachPanel({ reviewMode = false }: { reviewMode?: boolean }) {
   const node = useCurrentNode();
   const nodes = useGameTree((s) => s.nodes);
   const rootFen = nodes[ROOT_ID].fen;
@@ -113,6 +121,13 @@ export function CoachPanel() {
           path_length: Math.max(0, pathTo(tree.nodes, node.id).length - 1),
         },
         explanation_id: useGameExplanations.getState().explanationId,
+        ...(reviewMode
+          ? {
+              review_session_id: useReviewSession.getState().sessionId,
+              review_perspective: useReviewSession.getState().perspective,
+              review_stage: "interactive" as const,
+            }
+          : {}),
       });
       registerVariations(res.lines);
       const known = useCoach.getState().knownVariations;
@@ -153,12 +168,14 @@ export function CoachPanel() {
         <Stack gap="sm" p="xs">
           {messages.length === 0 && (
             <Stack gap="xs" mt="md">
-              <Text fw={600}>Ask your coach about this position</Text>
+              <Text fw={600}>{reviewMode ? "Ask about this reviewed game" : "Ask your coach about this position"}</Text>
               <Text size="sm" c="dimmed">
-                Get grounded coaching on plans, tactics, and openings. Ask to move the board or replay a variation you discussed.
+                {reviewMode
+                  ? "Navigate any move, explore alternatives, and ask why decisions mattered. Stockfish above stays live."
+                  : "Get grounded coaching on plans, tactics, and openings. Ask to move the board or replay a variation you discussed."}
               </Text>
               <Group gap={6} mt={4}>
-                {SUGGESTIONS.map((s) => (
+                {(reviewMode ? REVIEW_SUGGESTIONS : SUGGESTIONS).map((s) => (
                   <Button key={s} size="compact-sm" variant="light" radius="xl" onClick={() => send(s)}>
                     {s}
                   </Button>

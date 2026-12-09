@@ -13,7 +13,12 @@ interface GameExplanationsState {
   explanationId: string | null;
   setPerspective: (p: ExplanationPerspective) => void;
   selectMoment: (momentId: string | null) => void;
-  start: (opts?: { prioritizePly?: number | null; force?: boolean }) => Promise<void>;
+  start: (opts?: {
+    prioritizePly?: number | null;
+    force?: boolean;
+    mode?: "summary" | "full";
+    maxMoments?: number;
+  }) => Promise<void>;
   cancel: () => Promise<void>;
   clear: () => void;
 }
@@ -108,9 +113,10 @@ export const useGameExplanations = create<GameExplanationsState>((set, get) => (
         perspective: get().perspective,
         player_id: playerId(),
         session_id: sessionId(),
-        max_moments: 6,
+        max_moments: opts?.maxMoments ?? (opts?.mode === "summary" ? 4 : 6),
         prioritize_ply: opts?.prioritizePly ?? null,
         force: opts?.force ?? false,
+        mode: opts?.mode ?? "full",
       });
       set({
         job: body,

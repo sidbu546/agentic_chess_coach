@@ -1,5 +1,5 @@
 import { Box, Paper, Stack, Tooltip } from "@mantine/core";
-import { IconBook2, IconChess, IconChessBishop, IconReportAnalytics, IconSettings } from "@tabler/icons-react";
+import { IconChess, IconChessBishop, IconReportAnalytics, IconSettings } from "@tabler/icons-react";
 import { useCallback, useRef } from "react";
 import { Board } from "@/board/Board";
 import { BoardControls } from "@/board/BoardControls";
@@ -9,13 +9,14 @@ import { NotationPanel } from "@/notation/NotationPanel";
 import { CoachPanel } from "@/panels/CoachPanel";
 import { EditPanel } from "@/panels/EditPanel";
 import { EnginePanel } from "@/panels/EnginePanel";
-import { GameExplanationsPanel } from "@/panels/GameExplanationsPanel";
+import { GameReviewImportModal } from "@/panels/GameReviewImportModal";
 import { GameReviewPanel } from "@/panels/GameReviewPanel";
 import { ImportModal } from "@/panels/ImportModal";
 import { useHealth } from "@/panels/InfoPanel";
 import { SettingsModal } from "@/panels/SettingsModal";
 import { enginePanelHeightPx, FIXED_LAYOUT, LAYOUT_LIMITS, useLayout } from "@/state/layout";
 import { useLinePlayer } from "@/state/linePlayer";
+import { enterGameReviewFromRail } from "@/state/reviewSession";
 import { useUi } from "@/state/ui";
 
 export default function App() {
@@ -89,13 +90,7 @@ export default function App() {
 
         <section
           className="side-pane"
-          aria-label={
-            workspaceMode === "review"
-              ? "Engine and game review"
-              : workspaceMode === "explanations"
-                ? "Engine and game explanations"
-                : "Engine and coach"
-          }
+          aria-label={workspaceMode === "review" ? "Engine and game review" : "Engine and coach"}
         >
           <Paper
             className="panel engine-panel"
@@ -105,17 +100,12 @@ export default function App() {
             <EnginePanel />
           </Paper>
           <Paper className="panel coach-shell" withBorder style={{ flex: "1 1 auto", minHeight: 0 }}>
-            {workspaceMode === "review" ? (
-              <GameReviewPanel />
-            ) : workspaceMode === "explanations" ? (
-              <GameExplanationsPanel />
-            ) : (
-              <CoachPanel />
-            )}
+            {workspaceMode === "review" ? <GameReviewPanel /> : <CoachPanel />}
           </Paper>
         </section>
       </main>
       <ImportModal />
+      <GameReviewImportModal />
       <SettingsModal />
     </Box>
   );
@@ -156,22 +146,9 @@ function Rail() {
             data-active={workspaceMode === "review" || undefined}
             aria-label="Game Review"
             aria-pressed={workspaceMode === "review"}
-            onClick={() => setUi({ workspaceMode: "review" })}
+            onClick={() => enterGameReviewFromRail()}
           >
             <IconReportAnalytics size={20} />
-          </Box>
-        </Tooltip>
-        <Tooltip label="Game Explanations" position="right">
-          <Box
-            component="button"
-            type="button"
-            className="rail-btn"
-            data-active={workspaceMode === "explanations" || undefined}
-            aria-label="Game Explanations"
-            aria-pressed={workspaceMode === "explanations"}
-            onClick={() => setUi({ workspaceMode: "explanations" })}
-          >
-            <IconBook2 size={20} />
           </Box>
         </Tooltip>
       </Stack>

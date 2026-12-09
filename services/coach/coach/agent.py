@@ -411,6 +411,8 @@ class CoachAgent:
             ex_job = self.explanation_store.get(req.explanation_id)
             if ex_job and ex_job.get("artifact"):
                 context += "\n\n" + self._explanation_followup_block(ex_job["artifact"])
+        if req.review_session_id or req.review_stage == "interactive":
+            context += "\n\n" + self._review_session_block(req)
         context += f"\n\n{workspace_policy_note()}"
         messages.append({"role": "user", "content": context})
         tool_defs = TOOL_DEFINITIONS
@@ -908,6 +910,19 @@ class CoachAgent:
             if SQUARE.match(h.get("square") or "")
         ]
         return BoardAnnotations(arrows=arrows, highlights=highlights)
+
+    def _review_session_block(self, req: CoachRequest) -> str:
+        """Compact Game Review session cues for the shared conversational agent."""
+        lines = [
+            "Active Game Review session (interactive study of an imported game):",
+            f"- review_session_id={req.review_session_id or '(none)'}",
+            f"- review_perspective={req.review_perspective or '(unspecified)'}",
+            f"- review_stage={req.review_stage or 'interactive'}",
+            "- Prefer historical game-tree roots via register_game_position when the user asks about a past move.",
+            "- Do not silently rewrite deterministic Game Review classifications or accuracy stats.",
+            "- Distinguish the actual mainline from hypothetical / engine variations.",
+        ]
+        return "\n".join(lines)
 
     def _explanation_followup_block(self, artifact: dict[str, Any]) -> str:
         """Compact Game Explanations context for conversational follow-ups."""

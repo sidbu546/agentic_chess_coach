@@ -1,13 +1,15 @@
 import { Badge, Box, Button, Group, Progress, ScrollArea, Stack, Text, Tooltip } from "@mantine/core";
-import { IconPlayerPlay, IconX } from "@tabler/icons-react";
+import { IconPlayerPlay, IconReportAnalytics, IconX } from "@tabler/icons-react";
 import { Chess } from "chess.js";
 import { useMemo } from "react";
 import type { CoachLine, LineStep } from "@/coach/types";
+import { CoachPanel } from "@/panels/CoachPanel";
+import { CLASS_ORDER, classMeta, type ReviewClass } from "@/review/classifications";
+import { EvalGraph } from "@/review/EvalGraph";
 import { useGameAnalysis } from "@/state/gameAnalysis";
 import { ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
 import { useLinePlayer } from "@/state/linePlayer";
-import { CLASS_ORDER, classMeta, type ReviewClass } from "@/review/classifications";
-import { EvalGraph } from "@/review/EvalGraph";
+import { useReviewSession } from "@/state/reviewSession";
 
 type MoveAssessment = {
   ply: number;
@@ -34,8 +36,8 @@ type ReviewReport = {
   methodology_version?: string;
   opening?: { name?: string; eco?: string } | null;
   result?: string;
-  white?: { accuracy?: number | null; classification_counts?: Record<string, number> };
-  black?: { accuracy?: number | null; classification_counts?: Record<string, number> };
+  white?: { accuracy?: number | null; classification_counts?: Record<string, number>; name?: string };
+  black?: { accuracy?: number | null; classification_counts?: Record<string, number>; name?: string };
   evidence_coverage?: { classified?: number; unclassified?: number; coverage_ratio?: number | null };
   evaluation_series?: Array<{
     ply: number;
@@ -90,19 +92,8 @@ function buildReviewLine(title: string, startFen: string, ucis: string[], sans?:
 
 function navigateToPly(ply: number) {
   const tree = useGameTree.getState();
-  // Mainline: root children[0] chain; ply N is the Nth move node.
-  let id = ROOT_ID;
-  for (let i = 0; i < ply; i++) {
-    const node = tree.nodes[id];
-    if (!node?.children?.length) break;
-    id = node.children[0];
-  }
-  // Classification ply indexes the parent position; selecting the move means child at ply+1...
-  // Our evidence ply is parent before played move; navigating to the played move node = ply+1 from root count.
-  // Parent ply 0 → after first move node has ply 1 in gameTree.
-  // So go to node with gameTree.ply === ply + 1 when classification ply is the parent.
   const targetPly = ply + 1;
-  id = ROOT_ID;
+  let id = ROOT_ID;
   while (true) {
     const node = tree.nodes[id];
     if (!node) break;
@@ -116,12 +107,44 @@ function navigateToPly(ply: number) {
 }
 
 export function GameReviewPanel() {
+  const stage = useReviewSession((s) => s.stage);
+  if (stage === "interactive") {
+    return (
+      <Stack gap={0} style={{ height: "100%", minHeight: 0 }}>
+        <Group justify="space-between" px="xs" py={6} style={{ borderBottom: "1px solid var(--mantine-color-dark-4)" }}>
+          <Text size="xs" c="dimmed">
+            Interactive Game Review
+          </Text>
+          <Group gap={6}>
+            <Button size="compact-xs" variant="light" leftSection={<IconReportAnalytics size={14} />} onClick={() => useReviewSession.getState().viewReport()}>
+              View Report
+            </Button>
+            <Button size="compact-xs" variant="subtle" onClick={() => useReviewSession.getState().newReview()}>
+              New Review
+            </Button>
+          </Group>
+        </Group>
+        <Box style={{ flex: 1, minHeight: 0 }}>
+          <CoachPanel reviewMode />
+        </Box>
+      </Stack>
+    );
+  }
+  return <GameReviewReportView />;
+}
+
+function GameReviewReportView() {
   const job = useGameAnalysis((s) => s.job);
   const error = useGameAnalysis((s) => s.error);
   const polling = useGameAnalysis((s) => s.polling);
-  const submit = useGameAnalysis((s) => s.submitMainline);
   const cancel = useGameAnalysis((s) => s.cancel);
   const current = useCurrentNode();
+  const headers = useGameTree((s) => s.headers);
+  const stage = useReviewSession((s) => s.stage);
+  const startInteractive = useReviewSession((s) => s.startInteractive);
+  const resumeInteractive = useReviewSession((s) => s.resumeInteractive);
+  const openImport = useReviewSession((s) => s.openImport);
+  const summaryRequested = useReviewSession((s) => s.summaryRequested);
 
   const report = (job?.result?.review_report ?? null) as ReviewReport | null;
   const moves = report?.moves ?? [];
@@ -131,7 +154,6 @@ export function GameReviewPanel() {
     return m;
   }, [moves]);
 
-  // Selected move: current node ply-1 is parent classification ply when on a move node.
   const selectedPly = current.ply > 0 ? current.ply - 1 : null;
   const selected = selectedPly != null ? byPly.get(selectedPly) : undefined;
 
@@ -143,7 +165,8 @@ export function GameReviewPanel() {
         ? 100
         : 0;
 
-  const running = job?.status === "running" || job?.status === "queued" || polling;
+  const running = job?.status === "running" || job?.status === "queued" || polling || stage === "analyzing";
+  const hadInteractive = summaryRequested || stage === "report";
 
   return (
     <Stack className="game-review-panel" gap="sm" style={{ height: "100%", minHeight: 0 }}>
@@ -157,8 +180,8 @@ export function GameReviewPanel() {
               Cancel
             </Button>
           ) : (
-            <Button size="compact-xs" variant="light" leftSection={<IconPlayerPlay size={14} />} onClick={() => void submit()}>
-              {report ? "Re-run" : "Start review"}
+            <Button size="compact-xs" variant="subtle" onClick={openImport}>
+              New Review
             </Button>
           )}
         </Group>
@@ -173,7 +196,7 @@ export function GameReviewPanel() {
       {running && (
         <Box>
           <Text size="xs" c="dimmed" mb={4}>
-            {progress?.stage ?? job?.status}
+            {progress?.stage ?? job?.status ?? "analyzing"}
             {progress?.current_ply != null ? ` · ply ${progress.current_ply}` : ""}
           </Text>
           <Progress value={pct} size="sm" animated />
@@ -181,20 +204,19 @@ export function GameReviewPanel() {
       )}
 
       {!report && !running && (
-        <Text size="sm" c="dimmed">
-          Run Game Review for a deterministic classification of the mainline. Live Stockfish above remains independent.
-        </Text>
+        <Stack gap="xs">
+          <Text size="sm" c="dimmed">
+            Import a completed game to run deterministic full-game analysis. Live Stockfish above stays independent.
+          </Text>
+          <Button onClick={openImport}>Import game</Button>
+        </Stack>
       )}
 
       {report && (
         <ScrollArea style={{ flex: 1 }} offsetScrollbars type="auto">
           <Stack gap="md" pr={4}>
-            <Overview report={report} />
-            <EvalGraph
-              series={report.evaluation_series ?? []}
-              selectedPly={selectedPly}
-              onSelectPly={navigateToPly}
-            />
+            <Overview report={report} headers={headers} />
+            <EvalGraph series={report.evaluation_series ?? []} selectedPly={selectedPly} onSelectPly={navigateToPly} />
             <ClassDistribution white={report.white?.classification_counts} black={report.black?.classification_counts} />
             <SelectedMove assessment={selected} />
             <CriticalMoments moments={report.critical_moments ?? []} />
@@ -206,6 +228,21 @@ export function GameReviewPanel() {
                   : ""}
               </Text>
             )}
+            <Stack gap={6} mt="sm">
+              {summaryRequested ? (
+                <Button size="sm" leftSection={<IconPlayerPlay size={16} />} onClick={resumeInteractive}>
+                  Resume Review
+                </Button>
+              ) : (
+                <Button size="sm" leftSection={<IconPlayerPlay size={16} />} onClick={() => void startInteractive()}>
+                  Start Review
+                </Button>
+              )}
+              <Text size="xs" c="dimmed">
+                Opens interactive study from the game&apos;s initial position with Stockfish and the AI Coach.
+                {hadInteractive && !summaryRequested ? "" : ""}
+              </Text>
+            </Stack>
           </Stack>
         </ScrollArea>
       )}
@@ -213,9 +250,14 @@ export function GameReviewPanel() {
   );
 }
 
-function Overview({ report }: { report: ReviewReport }) {
+function Overview({ report, headers }: { report: ReviewReport; headers: Record<string, string> }) {
+  const whiteName = headers.White && headers.White !== "?" ? headers.White : report.white?.name || "White";
+  const blackName = headers.Black && headers.Black !== "?" ? headers.Black : report.black?.name || "Black";
   return (
     <Box>
+      <Text size="xs" mb={4}>
+        {whiteName} vs {blackName}
+      </Text>
       <Group gap="xs" mb={6}>
         {report.result && report.result !== "*" && <Badge size="sm">{report.result}</Badge>}
         {report.opening?.name && (
@@ -335,7 +377,6 @@ function SelectedMove({ assessment }: { assessment?: MoveAssessment }) {
               variant="subtle"
               onClick={() => {
                 const tree = useGameTree.getState();
-                // Alternative line starts from the parent of the selected move.
                 const parentId = tree.nodes[tree.currentId]?.parentId ?? tree.currentId;
                 const startFen = tree.nodes[parentId]?.fen;
                 if (!startFen || !parentId) return;
@@ -353,11 +394,7 @@ function SelectedMove({ assessment }: { assessment?: MoveAssessment }) {
   );
 }
 
-function CriticalMoments({
-  moments,
-}: {
-  moments: NonNullable<ReviewReport["critical_moments"]>;
-}) {
+function CriticalMoments({ moments }: { moments: NonNullable<ReviewReport["critical_moments"]> }) {
   if (!moments.length) return null;
   return (
     <Box>

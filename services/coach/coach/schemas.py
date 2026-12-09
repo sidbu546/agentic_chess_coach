@@ -93,6 +93,10 @@ class CoachRequest(BaseModel):
     workspace: WorkspaceContext | None = None
     # Phase 9C: bind follow-ups to a Game Explanations artifact (session store).
     explanation_id: str | None = Field(default=None, max_length=64)
+    # Phase 9D: interactive Game Review session (shared coach; not a second agent).
+    review_session_id: str | None = Field(default=None, max_length=64)
+    review_perspective: Literal["white", "black", "observer"] | None = None
+    review_stage: Literal["report", "interactive"] | None = None
 
 
 class BoardArrow(BaseModel):
@@ -196,5 +200,15 @@ class GameExplanationRequest(BaseModel):
     max_moments: int = Field(default=6, ge=2, le=10)
     prioritize_ply: int | None = Field(default=None, ge=0, le=600)
     force: bool = False
+    # Phase 9D: summary = compact progressive overview; full = deeper moment investigation.
+    mode: Literal["summary", "full"] = "full"
+
+    model_config = {"extra": "forbid"}
+
+
+class GameUrlImportRequest(BaseModel):
+    """POST /v1/import-game-url — fetch a public game PGN from an allowlisted provider."""
+
+    url: str = Field(min_length=12, max_length=500)
 
     model_config = {"extra": "forbid"}

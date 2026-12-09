@@ -85,6 +85,10 @@ export interface CoachRequest {
   workspace?: WorkspaceContext;
   /** Phase 9C: bind follow-ups to a Game Explanations artifact. */
   explanation_id?: string | null;
+  /** Phase 9D: interactive Game Review session identity. */
+  review_session_id?: string | null;
+  review_perspective?: "white" | "black" | "observer" | null;
+  review_stage?: "report" | "interactive" | null;
 }
 
 export interface CoachUsage {

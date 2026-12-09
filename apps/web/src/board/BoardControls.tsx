@@ -11,8 +11,8 @@ import {
 } from "@tabler/icons-react";
 import { useEditor } from "@/state/editor";
 import { clearBoardSession } from "@/state/actions";
-import { useGameAnalysis } from "@/state/gameAnalysis";
 import { useCurrentNode, useGameTree } from "@/state/gameTree";
+import { enterGameReviewFromRail } from "@/state/reviewSession";
 import { useSettings } from "@/state/settings";
 import { useUi } from "@/state/ui";
 
@@ -60,15 +60,7 @@ export function BoardControls() {
       >
         <IconPlus size={18} />
       </Btn>
-      <Btn
-        label="Game Review"
-        disabled={editing}
-        active={workspaceMode === "review"}
-        onClick={() => {
-          setUi({ workspaceMode: "review" });
-          void useGameAnalysis.getState().submitMainline();
-        }}
-      >
+      <Btn label="Game Review" disabled={editing} active={workspaceMode === "review"} onClick={() => enterGameReviewFromRail()}>
         <IconChartBar size={18} />
       </Btn>
       <Btn label="Board settings" onClick={() => setUi({ settingsOpen: true })}>

@@ -29,7 +29,7 @@ from .game_explanations import ExplanationStore, GameExplanationOrchestrator
 from .llm.base import LLMAdapter, LLMError
 from .llm.scripted import ScriptedAdapter
 from .memory import PlayerMemory
-from .schemas import PLAYER_ID, CoachRequest, GameExplanationRequest, PlayerUpdate
+from .schemas import PLAYER_ID, CoachRequest, GameExplanationRequest, GameUrlImportRequest, PlayerUpdate
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("coach")
@@ -150,6 +150,27 @@ def create_app(
             "status": (job.get("artifact") or {}).get("status"),
             "cancel_requested": True,
         }
+
+    @app.post("/v1/import-game-url")
+    async def import_game_url(req: GameUrlImportRequest) -> Any:
+        """Fetch a public PGN from Lichess or Chess.com (allowlisted HTTPS only)."""
+        from .game_import import GameImportError, import_game_url as fetch_game
+
+        try:
+            return await fetch_game(req.url)
+        except GameImportError as exc:
+            status = {
+                "invalid_url": 422,
+                "unsupported_provider": 422,
+                "unsupported": 422,
+                "not_found": 404,
+                "rate_limited": 429,
+                "too_large": 413,
+                "invalid_pgn": 422,
+                "provider_error": 502,
+                "network": 502,
+            }.get(exc.code, 400)
+            return error(status, exc.code, exc.message)
 
     @app.get("/v1/health")
     async def health() -> Any:

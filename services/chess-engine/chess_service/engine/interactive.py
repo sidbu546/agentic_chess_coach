@@ -341,9 +341,29 @@ class InteractiveEngine:
                 raise error_box["error"]
 
 
+def _pv_moves_wire(board: chess.Board, moves: tuple[chess.Move, ...] | list[chess.Move]) -> list[dict[str, str]]:
+    """SAN/UCI PV steps without importing handlers (keeps engine layer below handlers)."""
+    cursor = board.copy()
+    out: list[dict[str, str]] = []
+    for move in moves:
+        out.append({"uci": move.uci(), "san": cursor.san(move)})
+        cursor.push(move)
+    return out
+
+
+def _candidate_from_line(board: chess.Board, line: Any) -> dict[str, Any]:
+    pv = _pv_moves_wire(board, line.pv)
+    return {
+        "rank": line.rank,
+        "move": pv[0],
+        "score": line.score_white,
+        "pv": pv,
+        "depth": line.depth,
+    }
+
+
 def snapshot_to_wire(board: chess.Board, snap: InteractiveSnapshot) -> dict[str, Any]:
     """Convert a snapshot to the analyze-live SSE payload (candidates match /v1/analyze shape)."""
-    from ..handlers.scoring import candidate_from_line
     from .types import SearchLine
 
     lines: list[SearchLine] = []
@@ -365,5 +385,5 @@ def snapshot_to_wire(board: chess.Board, snap: InteractiveSnapshot) -> dict[str,
         "nps": snap.nps,
         "time_ms": snap.time_ms,
         "multipv": snap.multipv,
-        "candidates": [candidate_from_line(board, line) for line in lines],
+        "candidates": [_candidate_from_line(board, line) for line in lines],
     }

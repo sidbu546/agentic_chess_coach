@@ -21,7 +21,9 @@ export function EnginePanel() {
   const engine = live.engine;
   const isMock = engine?.name === "mock";
   const turn = (node.fen.split(" ")[1] === "b" ? "black" : "white") as "white" | "black";
+  const connecting = engineOn && (live.status === "connecting" || (live.pending && live.candidates.length === 0));
   const searching = engineOn && (live.status === "searching" || live.status === "connecting" || live.pending);
+  const waitingForEngine = connecting || (engineOn && live.candidates.length === 0 && live.status !== "complete");
   const hoverLine = (line: CandidateLine) => {
     if (showFullPv) set({ hoverShapes: lineShapes(line.pv.map((m) => m.uci)) });
     else set({ hoverShapes: engineShapes([line], turn) });
@@ -38,7 +40,7 @@ export function EnginePanel() {
             label="Engine"
             size="sm"
           />
-          {engine && (
+          {engine && !waitingForEngine && (
             <Tooltip label={isMock ? "Mock engine" : `${engine.name} ${engine.version}`}>
               <Badge
                 variant="light"
@@ -51,7 +53,12 @@ export function EnginePanel() {
               </Badge>
             </Tooltip>
           )}
-          {searching && <Loader size="xs" />}
+          {waitingForEngine && (
+            <Badge variant="light" color="gray" size="sm" leftSection={<Loader size={10} />}>
+              Loading
+            </Badge>
+          )}
+          {searching && !waitingForEngine && <Loader size="xs" />}
         </Group>
         <Group gap={6} wrap="nowrap" style={{ flexShrink: 0 }}>
           <Select
@@ -88,14 +95,23 @@ export function EnginePanel() {
       </Group>
 
       <Box className="engine-body">
-        {engineOn && live.error && <ApiErrorAlert error={{ message: live.error, code: "http" }} />}
+        {engineOn && live.error && live.status === "error" && (
+          <ApiErrorAlert error={{ message: live.error, code: "http" }} />
+        )}
 
         {engineOn && (
           <Box className="engine-lines">
-            {live.candidates.length === 0 && !searching && (
-              <Text size="sm" c="dimmed">
-                {live.status === "complete" ? "No moves: the game is over." : "Waiting for Stockfish…"}
-              </Text>
+            {live.candidates.length === 0 && (
+              <Group gap="xs" align="center" py={4}>
+                {(searching || connecting) && <Loader size="xs" />}
+                <Text size="sm" c="dimmed">
+                  {live.status === "complete"
+                    ? "No moves: the game is over."
+                    : connecting || searching
+                      ? live.error || "Connecting to Stockfish…"
+                      : "Waiting for Stockfish…"}
+                </Text>
+              </Group>
             )}
             {live.candidates.map((c) => (
               <EngineLine

@@ -14,6 +14,7 @@ export interface GameExplanationStartRequest {
   max_moments?: number;
   prioritize_ply?: number | null;
   force?: boolean;
+  mode?: "summary" | "full";
 }
 
 export interface GameExplanationJob {
