@@ -22,6 +22,7 @@ import { usePlayer } from "@/coach/playerStore";
 import type { CheckedClaim, CoachLine } from "@/coach/types";
 import { SafeMarkdown } from "@/lib/safeMarkdown";
 import { useGameAnalysis } from "@/state/gameAnalysis";
+import { useGameExplanations } from "@/state/gameExplanations";
 import { moveNumber, pathTo, ROOT_ID, useCurrentNode, useGameTree } from "@/state/gameTree";
 import { lineText, useLinePlayer } from "@/state/linePlayer";
 import { useSettings } from "@/state/settings";
@@ -111,6 +112,7 @@ export function CoachPanel() {
           current_ply: node.ply,
           path_length: Math.max(0, pathTo(tree.nodes, node.id).length - 1),
         },
+        explanation_id: useGameExplanations.getState().explanationId,
       });
       registerVariations(res.lines);
       const known = useCoach.getState().knownVariations;

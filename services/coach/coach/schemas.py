@@ -91,6 +91,8 @@ class CoachRequest(BaseModel):
     player_color: Literal["white", "black"] | None = None
     # Phase 9: displayed-board workspace (not investigation roots).
     workspace: WorkspaceContext | None = None
+    # Phase 9C: bind follow-ups to a Game Explanations artifact (session store).
+    explanation_id: str | None = Field(default=None, max_length=64)
 
 
 class BoardArrow(BaseModel):
@@ -176,5 +178,23 @@ class PlayerUpdate(BaseModel):
     rating: int | None = Field(default=None, ge=100, le=3500)
     level: Level | None = None
     explanation_depth: ExplanationDepth | None = None
+
+    model_config = {"extra": "forbid"}
+
+
+class GameExplanationRequest(BaseModel):
+    """POST /v1/game-explanations — start AI Game Explanations from shared Game Review evidence."""
+
+    review_report: dict[str, Any]
+    game: dict[str, Any] | None = None
+    analysis_job_id: str | None = None
+    start_fen: str | None = None
+    mainline_uci: list[str] | None = None
+    perspective: Literal["white", "black", "observer"] = "observer"
+    player_id: str = Field(default="p_anonymous", pattern=PLAYER_ID)
+    session_id: str | None = Field(default=None, max_length=64)
+    max_moments: int = Field(default=6, ge=2, le=10)
+    prioritize_ply: int | None = Field(default=None, ge=0, le=600)
+    force: bool = False
 
     model_config = {"extra": "forbid"}

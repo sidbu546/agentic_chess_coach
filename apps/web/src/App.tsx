@@ -1,5 +1,5 @@
 import { Box, Paper, Stack, Tooltip } from "@mantine/core";
-import { IconChess, IconChessBishop, IconReportAnalytics, IconSettings } from "@tabler/icons-react";
+import { IconBook2, IconChess, IconChessBishop, IconReportAnalytics, IconSettings } from "@tabler/icons-react";
 import { useCallback, useRef } from "react";
 import { Board } from "@/board/Board";
 import { BoardControls } from "@/board/BoardControls";
@@ -9,6 +9,7 @@ import { NotationPanel } from "@/notation/NotationPanel";
 import { CoachPanel } from "@/panels/CoachPanel";
 import { EditPanel } from "@/panels/EditPanel";
 import { EnginePanel } from "@/panels/EnginePanel";
+import { GameExplanationsPanel } from "@/panels/GameExplanationsPanel";
 import { GameReviewPanel } from "@/panels/GameReviewPanel";
 import { ImportModal } from "@/panels/ImportModal";
 import { useHealth } from "@/panels/InfoPanel";
@@ -86,7 +87,16 @@ export default function App() {
           onPointerDown={startColResize}
         />
 
-        <section className="side-pane" aria-label={workspaceMode === "review" ? "Engine and game review" : "Engine and coach"}>
+        <section
+          className="side-pane"
+          aria-label={
+            workspaceMode === "review"
+              ? "Engine and game review"
+              : workspaceMode === "explanations"
+                ? "Engine and game explanations"
+                : "Engine and coach"
+          }
+        >
           <Paper
             className="panel engine-panel"
             withBorder
@@ -95,7 +105,13 @@ export default function App() {
             <EnginePanel />
           </Paper>
           <Paper className="panel coach-shell" withBorder style={{ flex: "1 1 auto", minHeight: 0 }}>
-            {workspaceMode === "review" ? <GameReviewPanel /> : <CoachPanel />}
+            {workspaceMode === "review" ? (
+              <GameReviewPanel />
+            ) : workspaceMode === "explanations" ? (
+              <GameExplanationsPanel />
+            ) : (
+              <CoachPanel />
+            )}
           </Paper>
         </section>
       </main>
@@ -143,6 +159,19 @@ function Rail() {
             onClick={() => setUi({ workspaceMode: "review" })}
           >
             <IconReportAnalytics size={20} />
+          </Box>
+        </Tooltip>
+        <Tooltip label="Game Explanations" position="right">
+          <Box
+            component="button"
+            type="button"
+            className="rail-btn"
+            data-active={workspaceMode === "explanations" || undefined}
+            aria-label="Game Explanations"
+            aria-pressed={workspaceMode === "explanations"}
+            onClick={() => setUi({ workspaceMode: "explanations" })}
+          >
+            <IconBook2 size={20} />
           </Box>
         </Tooltip>
       </Stack>

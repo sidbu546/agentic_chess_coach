@@ -120,11 +120,19 @@ def route(req: CoachRequest) -> str:
 
 
 class CoachAgent:
-    def __init__(self, settings: Settings, chess: ChessClient, llm: LLMAdapter, memory: PlayerMemory | None = None):
+    def __init__(
+        self,
+        settings: Settings,
+        chess: ChessClient,
+        llm: LLMAdapter,
+        memory: PlayerMemory | None = None,
+        explanation_store: Any | None = None,
+    ):
         self.settings = settings
         self.chess = chess
         self.llm = llm
         self.memory = memory
+        self.explanation_store = explanation_store
         self.replay = GameReplay(chess)
         self._engine_real: bool | None = None
 
@@ -399,6 +407,10 @@ class CoachAgent:
         )
         if task:
             context += f"\n\nTask: give a line that ends in {task.text()}."
+        if req.explanation_id and self.explanation_store is not None:
+            ex_job = self.explanation_store.get(req.explanation_id)
+            if ex_job and ex_job.get("artifact"):
+                context += "\n\n" + self._explanation_followup_block(ex_job["artifact"])
         context += f"\n\n{workspace_policy_note()}"
         messages.append({"role": "user", "content": context})
         tool_defs = TOOL_DEFINITIONS
@@ -896,6 +908,32 @@ class CoachAgent:
             if SQUARE.match(h.get("square") or "")
         ]
         return BoardAnnotations(arrows=arrows, highlights=highlights)
+
+    def _explanation_followup_block(self, artifact: dict[str, Any]) -> str:
+        """Compact Game Explanations context for conversational follow-ups."""
+        moments = artifact.get("selected_moments") or []
+        lines = [
+            "Active Game Explanations artifact (follow-up context):",
+            f"- explanation_id={artifact.get('explanation_id')} status={artifact.get('status')}",
+            f"- perspective={artifact.get('perspective')}",
+            f"- narrative={(artifact.get('narrative') or {}).get('summary') or '(none)'}",
+            "- Selected moments (labels are signals only):",
+        ]
+        for m in moments[:8]:
+            lines.append(
+                f"  • {m.get('moment_id')} ply={m.get('ply')} {m.get('san')} "
+                f"label={m.get('classification_label')} q={m.get('investigation_question')}"
+            )
+        lessons = artifact.get("lessons") or []
+        if lessons:
+            lines.append("- Lessons:")
+            for L in lessons[:5]:
+                lines.append(f"  • {L.get('title')}: {L.get('what_to_notice')}")
+        lines.append(
+            "Use register_game_position for the relevant ply before analyzing. "
+            "Do not silently alter stored Game Review classifications."
+        )
+        return "\n".join(lines)
 
     # ---------------------------------------------------------------- workspace (Phase 9)
 

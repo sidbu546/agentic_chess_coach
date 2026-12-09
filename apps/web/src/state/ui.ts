@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { DrawShape } from "@lichess-org/chessground/draw";
 
-export type WorkspaceMode = "analysis" | "review";
+export type WorkspaceMode = "analysis" | "review" | "explanations";
 
 interface UiState {
   editing: boolean;
@@ -14,7 +14,7 @@ interface UiState {
   moveInFlight: boolean;
   importOpen: boolean;
   settingsOpen: boolean;
-  /** Analysis keeps the AI coach; Review shows deterministic Game Review. */
+  /** Analysis = coach; Review = deterministic labels; Explanations = AI game narrative. */
   workspaceMode: WorkspaceMode;
   set: (patch: Partial<Omit<UiState, "set">>) => void;
 }

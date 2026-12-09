@@ -83,6 +83,8 @@ export interface CoachRequest {
   player_color?: "white" | "black";
   /** Displayed-board workspace (not investigation roots). */
   workspace?: WorkspaceContext;
+  /** Phase 9C: bind follow-ups to a Game Explanations artifact. */
+  explanation_id?: string | null;
 }
 
 export interface CoachUsage {

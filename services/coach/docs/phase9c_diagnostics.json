@@ -1,0 +1,226 @@
+{
+  "phase": "9C",
+  "provider_note": "Local COACH env currently points OPENAI_BASE_URL at OpenRouter; Phase 9C baseline requires Direct OpenAI. Live Sol attempt may still run via that route but is not a Direct OpenAI product run.",
+  "games": {},
+  "selection": {
+    "moments": [
+      {
+        "ply": 4,
+        "san": "Qh5",
+        "label": "inaccuracy",
+        "question": "Why was Qh5 inferior to the established alternative, and does a familiar principle mislead here?",
+        "reasons": [
+          "game_review_critical_moment",
+          "mild_error"
+        ]
+      },
+      {
+        "ply": 5,
+        "san": "Nf6",
+        "label": "blunder",
+        "question": "Why did Nf6 lose value, what was overlooked, and what was the strongest alternative?",
+        "reasons": [
+          "game_review_critical_moment",
+          "severe_error",
+          "classification:blunder"
+        ]
+      },
+      {
+        "ply": 6,
+        "san": "Qxf7#",
+        "label": "great",
+        "question": "Why did Qxf7# matter, and which alternatives fail or are inferior among investigated candidates?",
+        "reasons": [
+          "game_review_critical_moment",
+          "exceptional_success",
+          "classification:great"
+        ]
+      }
+    ],
+    "episodes": [
+      {
+        "episode_id": "e0",
+        "title": "Plies 4\u20136 (mild_error)",
+        "moment_ids": [
+          "m0_4",
+          "m1_5",
+          "m2_6"
+        ],
+        "plies": [
+          4,
+          5,
+          6
+        ],
+        "theme": "mild_error"
+      }
+    ],
+    "overview": {
+      "name": "Bishop's Opening",
+      "eco": "C23",
+      "ply": 3
+    }
+  },
+  "live_explanation": {
+    "status": "partial",
+    "explanation_id": "de36bae4e99b",
+    "reused": false,
+    "elapsed_s": 70.272,
+    "narrative": "This Bishop\u2019s Opening ended in Scholar\u2019s Mate: 3.Qh5 Nf6 4.Qxf7#. The key distinction is that 3.Qh5 was slightly less accurate than 3.Nf3, but its threat was real. Black\u2019s 3...Nf6 attacked the queen without stopping mate; 3...g6 would have done both.",
+    "moments": [
+      {
+        "ply": 4,
+        "san": "Qh5",
+        "label": "inaccuracy",
+        "text": "Stockfish slightly prefers 3.Nf3 to 3.Qh5. The knight develops and clears g1 for castling while keeping the queen at home. White doesn\u2019t have to give up on f7: in the sample line 3.Nf3 Nf6 4.Ng5, the knight joins the c4-bishop in attacking it. By contrast, 3.Qh5 threatens mate immediately, but Black can block the queen\u2019s path to f7 and attack it with 3...g6.",
+        "mechanism": "The queen on h5 and bishop on c4 converge on f7. The pawn move ...g6 cuts the h5\u2013g6\u2013f7 diagonal and attacks the queen at the same time.",
+        "discrepancy": null
+      },
+      {
+        "ply": 5,
+        "san": "Nf6",
+        "label": "blunder",
+        "text": "3...Nf6 develops with an attack on the queen, but White doesn\u2019t have to retreat. The knight leaves the route from h5 to f7 open, and 4.Qxf7# ends the game before the knight can capture anything. Stockfish\u2019s preferred defense was 3...g6: it attacks the same queen and closes that route.",
+        "mechanism": "The difference is what happens to g6. After ...Nf6 it is empty, so the queen can reach f7. After ...g6 the pawn occupies the square the queen would have to pass through.",
+        "discrepancy": null
+      },
+      {
+        "ply": 6,
+        "san": "Qxf7#",
+        "label": "great",
+        "text": "4.Qxf7# is mate, not just a pawn grab. The c4-bishop protects the queen on f7, so the king can\u2019t capture it. The queen checks from an adjacent square, so nothing can block the check. It also covers e7, while Black\u2019s own pieces occupy d7, d8, and f8.",
+        "mechanism": "A bishop-protected queen delivers an adjacent check with no legal capture, block, or king escape.",
+        "discrepancy": null
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Test a tempo move against the actual threat",
+        "what_happened": "Black attacked the queen with ...Nf6, but the queen escaped the attack by delivering mate.",
+        "overlooked_or_executed": "Black needed to stop Qxf7#, not merely threaten to take the queen on h5.",
+        "what_to_notice": "Trace the queen\u2019s route: h5\u2013g6\u2013f7. Compare which defensive moves change that route.",
+        "habit": "Before playing an attack on the queen, name the opponent\u2019s most dangerous reply and test it on the board after your intended move.",
+        "applies_when": "An opponent\u2019s piece is attacking near your king and you can hit it with a developing move.",
+        "exceptions": "Developing with tempo is fine if the move also neutralizes the threat, as ...g6 does here without developing a piece.",
+        "related_moment_ids": [
+          "m0_4",
+          "m1_5"
+        ]
+      },
+      {
+        "title": "Check the capture, block, and escape",
+        "what_happened": "White played Qxf7# rather than retreating the attacked queen.",
+        "overlooked_or_executed": "The bishop on c4 made the difference between a queen that could be taken and a mating queen.",
+        "what_to_notice": "On f7 the queen is protected, gives an unblockable adjacent check, and covers e7.",
+        "habit": "Before moving an attacked queen to safety, scan its checks. For any apparent mate, test whether the defender can capture the checker, block the check, or move the king.",
+        "applies_when": "Your queen is under attack but has a forcing move near the enemy king.",
+        "exceptions": "An adjacent check cannot be blocked, but it is not mate if the checker can be captured or the king can escape.",
+        "related_moment_ids": [
+          "m1_5",
+          "m2_6"
+        ]
+      }
+    ],
+    "strengths": [
+      "White coordinated the queen and bishop against f7, creating a concrete threat despite the early queen move.",
+      "White converted immediately with 4.Qxf7# rather than retreating when the queen was attacked."
+    ],
+    "uncertainty": [
+      "The engine comparisons are bounded. The 3.Nf3 and 3...g6 continuations illustrate alternatives, not forced play. The final checkmate is exact.",
+      "claim_verification_partial:ChessApiError"
+    ],
+    "diagnostics": {
+      "moments_selected": 3,
+      "moments_investigated": 3,
+      "evidence_reused": 3,
+      "additional_engine_searches": 9,
+      "skill_invocations": {
+        "register_game_position": 4,
+        "list_investigation_positions": 1,
+        "review_move": 2,
+        "inspect_relationships": 3,
+        "analyze_tactics": 1,
+        "analyze_position": 1,
+        "explore_line": 5
+      },
+      "llm_calls": 1,
+      "input_tokens": 65359,
+      "output_tokens": 5383,
+      "reasoning_tokens": 1012,
+      "cost_usd": 0.0,
+      "verification_attempts": 1,
+      "elapsed_ms": 70267,
+      "stages_ms": {
+        "select_ms": 0,
+        "investigate_synthesize_ms": 70257,
+        "verify_ms": 10
+      },
+      "cancelled": false,
+      "budget": {
+        "limits": {
+          "max_moments": 4,
+          "max_llm_calls": 4,
+          "max_tool_calls": 36,
+          "max_engine_searches": 18,
+          "max_skill_invocations": 24,
+          "max_verification_revisions": 1,
+          "max_tool_rounds_per_llm": 8
+        },
+        "used": {
+          "llm_calls": 1,
+          "tool_calls": 17,
+          "engine_searches": 9,
+          "skill_invocations": {
+            "register_game_position": 4,
+            "list_investigation_positions": 1,
+            "review_move": 2,
+            "inspect_relationships": 3,
+            "analyze_tactics": 1,
+            "analyze_position": 1,
+            "explore_line": 5
+          },
+          "verification_attempts": 1
+        },
+        "cancelled": false,
+        "notes": []
+      }
+    },
+    "model": "openai/gpt-6.2-sol"
+  },
+  "errors": [],
+  "game": {
+    "pgn": "scholars_mate_sample",
+    "status": "completed",
+    "move_count": 7,
+    "has_review": true,
+    "classification_counts": {
+      "brilliant": 0,
+      "great": 1,
+      "best": 0,
+      "excellent": 0,
+      "good": 0,
+      "inaccuracy": 1,
+      "mistake": 0,
+      "miss": 0,
+      "blunder": 1,
+      "book": 4,
+      "unclassified": 0
+    }
+  },
+  "ui_followup": {
+    "question": "Why was castling not relevant here, and why might developing with ...Nf6 look correct even though it fails?",
+    "answer_excerpt": "Castling was a plan for later, not a defense to the immediate threat. After 3.Qh5, Black\u2019s bishop on f8 and knight on g8 still blocked kingside castling.",
+    "principle_exception": "Developing with tempo (...Nf6 attacking the queen) looks like a sound principle but fails when it does not address the concrete mate threat on f7; ...g6 is preferred because it both attacks the queen and blocks the diagonal."
+  },
+  "blocking_fixes": [
+    "Moment navigation uses ply+1 like Game Review",
+    "LLMUsage.cost_usd AttributeError fixed via pricing helper",
+    "claim_verification_partial:ChessApiError retained as uncertainty"
+  ],
+  "regressions": {
+    "coach": "179 passed",
+    "web": "20 passed",
+    "analysis_schema": "76 passed, 38 skipped",
+    "chess_engine": "584 passed, 1 failed (test_architecture interactive.py \u2014 retained outstanding limitation)",
+    "game_explanations_unit": "3 passed"
+  }
+}
