@@ -1,6 +1,7 @@
 import { Box, Menu, Text } from "@mantine/core";
 import { IconArrowBigUpLines, IconTrash } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { withoutPgnClock } from "@/lib/pgnClock";
 import { ClassGlyph } from "@/review/ClassGlyph";
 import { classMeta } from "@/review/classifications";
 import { useGameAnalysis } from "@/state/gameAnalysis";
@@ -127,10 +128,11 @@ export function MoveTree() {
       const mn = moveNumber(rootFen, n.ply);
       out.push(moveButton(n, { showNumber: forceNumber || mn.white, ellipsis: forceNumber && !mn.white }));
       forceNumber = false;
-      if (n.comment) {
+      const comment = withoutPgnClock(n.comment);
+      if (comment) {
         out.push(
           <span key={`c${n.id}`} className="move-comment">
-            {n.comment}
+            {comment}
           </span>,
         );
         forceNumber = true;
@@ -168,10 +170,12 @@ export function MoveTree() {
     while (id) {
       const whiteOrFirst: TreeNode = nodes[id];
       const mn = moveNumber(rootFen, whiteOrFirst.ply);
+      const whiteOrFirstComment = withoutPgnClock(whiteOrFirst.comment);
 
       if (mn.white) {
         const blackId: string | undefined = whiteOrFirst.children[0];
         const black: TreeNode | undefined = blackId ? nodes[blackId] : undefined;
+        const blackComment = withoutPgnClock(black?.comment);
         const afterWhite = siblingVariations(whiteOrFirst, 0);
         const afterBlack = black ? siblingVariations(black, 0) : [];
 
@@ -183,18 +187,18 @@ export function MoveTree() {
           </div>,
         );
         out.push(...afterWhite);
-        if (whiteOrFirst.comment) {
+        if (whiteOrFirstComment) {
           out.push(
             <div key={`c${whiteOrFirst.id}`} className="move-comment-row">
-              {whiteOrFirst.comment}
+              {whiteOrFirstComment}
             </div>,
           );
         }
         out.push(...afterBlack);
-        if (black?.comment) {
+        if (black && blackComment) {
           out.push(
             <div key={`c${black.id}`} className="move-comment-row">
-              {black.comment}
+              {blackComment}
             </div>,
           );
         }
@@ -209,10 +213,10 @@ export function MoveTree() {
           </div>,
         );
         out.push(...siblingVariations(whiteOrFirst, 0));
-        if (whiteOrFirst.comment) {
+        if (whiteOrFirstComment) {
           out.push(
             <div key={`c${whiteOrFirst.id}`} className="move-comment-row">
-              {whiteOrFirst.comment}
+              {whiteOrFirstComment}
             </div>,
           );
         }

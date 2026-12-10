@@ -1,6 +1,8 @@
 import { Box, Group, Text } from "@mantine/core";
+import { IconClock } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { materialDiff, ROLE_ORDER } from "@/lib/chess";
+import { formatPgnClock } from "@/lib/pgnClock";
 import type { PieceSet } from "@/state/settings";
 
 const ROLE_UPPER = { q: "Q", r: "R", b: "B", n: "N", p: "P" } as const;
@@ -43,10 +45,12 @@ interface BoardBarProps {
   rating?: string;
   toMove: boolean;
   colorDot: "white" | "black";
+  clock?: number;
   children?: ReactNode;
 }
 
-export function BoardBar({ name, rating, toMove, colorDot, children }: BoardBarProps) {
+export function BoardBar({ name, rating, toMove, colorDot, clock, children }: BoardBarProps) {
+  const time = formatPgnClock(clock);
   return (
     <Group className="board-bar" justify="space-between" wrap="nowrap" gap="xs">
       <Group gap={8} wrap="nowrap" style={{ minWidth: 0 }}>
@@ -60,8 +64,17 @@ export function BoardBar({ name, rating, toMove, colorDot, children }: BoardBarP
           </Text>
         )}
       </Group>
-      <Group gap="sm" wrap="nowrap">
-        {children}
+      <Group className="board-bar-right" gap="xs" wrap="nowrap">
+        <Group className="board-bar-extras" gap="xs" wrap="nowrap">{children}</Group>
+        <Box
+          component="span"
+          className="board-clock"
+          data-active={toMove || undefined}
+          aria-label={clock === undefined ? `${colorDot} clock unavailable` : `${colorDot} clock ${time}`}
+        >
+          <IconClock size={16} stroke={1.9} aria-hidden />
+          {time}
+        </Box>
       </Group>
     </Group>
   );

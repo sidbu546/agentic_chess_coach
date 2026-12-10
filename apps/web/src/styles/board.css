@@ -157,7 +157,35 @@
 /* Player bars */
 .board-bar {
   height: 100%;
-  align-items: flex-end;
+  align-items: center;
+}
+.board-bar-right,
+.board-bar-extras {
+  min-width: 0;
+}
+.board-bar-extras {
+  overflow: hidden;
+}
+.board-clock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 8px;
+  min-width: 74px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #c5c6c9;
+  color: #414345;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+.board-clock[data-active] {
+  background: #fff;
+  color: #242424;
 }
 .turn-dot {
   width: 11px;

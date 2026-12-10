@@ -12,6 +12,7 @@ import { usePositionInfo } from "@/api/hooks";
 import { useLiveAnalysisSession } from "@/api/useLiveAnalysisSession";
 import { useCoach } from "@/coach/coachStore";
 import { isPromotion, localPosition } from "@/lib/chess";
+import { clocksAtNode, startingPgnClock } from "@/lib/pgnClock";
 import { coachShapes, engineShapes, reviewClassShape } from "@/lib/shapes";
 import { classMeta } from "@/review/classifications";
 import { playMove } from "@/state/actions";
@@ -57,6 +58,7 @@ function statusLabel(s: GameStatus): string | null {
 
 export function Board() {
   const node = useCurrentNode();
+  const nodes = useGameTree((s) => s.nodes);
   const gameVersion = useGameTree((s) => s.gameVersion);
   const headers = useGameTree((s) => s.headers);
   const st = useSettings(
@@ -94,6 +96,8 @@ export function Board() {
   const previewAt = usePreviewPosition();
   // While a coach line plays back, the board shows the line's positions instead of the game's.
   const preview = !ui.editing && lp.line && previewAt ? { ...previewAt, line: lp.line, index: lp.index } : null;
+  const initialClock = useMemo(() => startingPgnClock(headers.TimeControl, nodes), [headers.TimeControl, nodes]);
+  const clocks = useMemo(() => clocksAtNode(node, nodes, initialClock), [node, nodes, initialClock]);
   const viewFen = preview ? preview.fen : node.fen;
   const viewPosition = preview ? preview.position : node.position;
 
@@ -277,6 +281,7 @@ export function Board() {
               name={name(topColor)}
               rating={elo(topColor)}
               colorDot={topColor}
+              clock={ui.editing || preview ? undefined : clocks[topColor]}
               toMove={(ui.editing ? editTurn : turn) === topColor}
             >
               {!ui.editing && <MaterialStrip fen={viewFen} color={topColor} pieceSet={st.pieceSet} />}
@@ -341,6 +346,7 @@ export function Board() {
               name={name(bottomColor)}
               rating={elo(bottomColor)}
               colorDot={bottomColor}
+              clock={ui.editing || preview ? undefined : clocks[bottomColor]}
               toMove={(ui.editing ? editTurn : turn) === bottomColor}
             >
               {label && !ui.editing && (
